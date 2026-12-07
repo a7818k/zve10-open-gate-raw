@@ -1,0 +1,799 @@
+{
+  "schema": "libmpr-shard-v1",
+  "domain": "M2D",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "MprLib, MprLibCore & encoder parameters",
+  "description": "MprLib, MprLibCore (EncOpen, GetPictureSize, ShowEncOpenParam), codec config.",
+  "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
+  "abi_items": [
+    {
+      "id": "mprlib-encopen-abi",
+      "state": "SPEC_READY",
+      "description": "MprLibCore::EncOpen / GetPictureSize resolution and bitrate contract",
+      "evidence": [
+        "E0795:M2D:gates"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "_ZN10MprLibCore19MakeWriteStillImageEPN5MprIf20WriteStillImageParamEPN3MPR9StillInfoE",
+      "vaddr": "0x0087bfec",
+      "size": 656,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore16GetExifCarryDataEPN5MprIf23GetExifCarryDataInParamE",
+      "vaddr": "0x0087c27c",
+      "size": 388,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore9IsSpfFileERN3MPR16StillDataAreaDivEPm",
+      "vaddr": "0x0087c400",
+      "size": 92,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore28SucceedSoundDataToStillImageERN3MPR16StillDataAreaDivERNS0_16SoundDataAreaAllEPS1_PS3_",
+      "vaddr": "0x0087c494",
+      "size": 128,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore22GetEvReadThumbnailDataEPN5MprIf17Evt_ReadThumbnailE",
+      "vaddr": "0x0087c514",
+      "size": 1628,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore15ParseStillImageEPN5MprIf22ParseStillImageInParamEPNS0_23ParseStillImageOutParamE",
+      "vaddr": "0x0087cc00",
+      "size": 1828,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore27DecodeStillOnMemoryToRegionEPN6MprLib32DecodeStillOnMemoryToRegionParamEPN3MPR10RectLayoutE",
+      "vaddr": "0x0087d520",
+      "size": 2036,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore14PlayStillImageEPN3MPR10RegionInfoEPN5MprIf21PlayStillImageInParamEPNS3_22PlayStillImageOutParamE",
+      "vaddr": "0x0087dd14",
+      "size": 5456,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore13AudioDecCloseEPN5MprIf18AudioDecCloseParamE",
+      "vaddr": "0x0087f272",
+      "size": 34,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore12AudioDecStopEPN5MprIf17AudioDecStopParamE",
+      "vaddr": "0x0087f294",
+      "size": 34,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore19AudioDecChangeSpeedEPN5MprIf24AudioDecChangeSpeedParamE",
+      "vaddr": "0x0087f2b6",
+      "size": 44,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore13AudioDecStartEPN5MprIf18AudioDecStartParamE",
+      "vaddr": "0x0087f2e2",
+      "size": 54,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore12AudioDecOpenEPN5MprIf17AudioDecOpenParamE",
+      "vaddr": "0x0087f318",
+      "size": 68,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore7EncStopEPN5MprIf12EncStopParamE",
+      "vaddr": "0x0087f35c",
+      "size": 64,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore8EncCloseEPN5MprIf13EncCloseParamE",
+      "vaddr": "0x0087f39c",
+      "size": 76,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore8PostProcEPN5MprIf16PostRecStopParamE",
+      "vaddr": "0x0087f3e8",
+      "size": 52,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore23GetCodecInfoForCodecDrvEN3MPR11ContentTypeEPN8CodecDrv9CodecTypeEPNS2_10FileFormatE",
+      "vaddr": "0x0087f474",
+      "size": 356,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore27GetPictureAspectForCodecDrvEN3MPR7VAspectEPh",
+      "vaddr": "0x0087f5d8",
+      "size": 28,
+      "cpp_class": "MprLibCore",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:M2D:aspect"
+      ]
+    },
+    {
+      "symbol": "_ZN10MprLibCore25GetPictureTypeForCodecDrvEN3MPR8ScanModeEPh",
+      "vaddr": "0x0087f5f4",
+      "size": 88,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore28GetPictureQualityForCodecDrvEN3MPR8VQualityEPh",
+      "vaddr": "0x0087f64c",
+      "size": 96,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore14GetPictureSizeEN3MPR11VResolutionEPtS2_",
+      "vaddr": "0x0087f6ac",
+      "size": 180,
+      "cpp_class": "MprLibCore",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:M2D:getpictureSize"
+      ]
+    },
+    {
+      "symbol": "_ZN10MprLibCore7PreProcEPN5MprIf16PreRecStartParamE",
+      "vaddr": "0x0087f760",
+      "size": 344,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore16ShowEncOpenParamEPN5MprIf12EncOpenParamE",
+      "vaddr": "0x0087f8b8",
+      "size": 504,
+      "cpp_class": "MprLibCore",
+      "state": "DECOMPILED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore7EncOpenEPN5MprIf12EncOpenParamE",
+      "vaddr": "0x0087fab0",
+      "size": 288,
+      "cpp_class": "MprLibCore",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:M2D:encopen"
+      ]
+    },
+    {
+      "symbol": "_ZN10MprLibCore17ShowEncStartParamEPN5MprIf13EncStartParamE",
+      "vaddr": "0x0087fbd0",
+      "size": 288,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10MprLibCore8EncStartEPN5MprIf13EncStartParamE",
+      "vaddr": "0x0087fcf0",
+      "size": 180,
+      "cpp_class": "MprLibCore",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib27DecodeStillOnMemoryToRegionEPNS_32DecodeStillOnMemoryToRegionParamEPN3MPR10RectLayoutE",
+      "vaddr": "0x00880360",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib19MakeWriteStillImageEPN5MprIf20WriteStillImageParamEPN3MPR9StillInfoE",
+      "vaddr": "0x00880384",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib15ParseStillImageEPN5MprIf22ParseStillImageInParamEPNS0_23ParseStillImageOutParamE",
+      "vaddr": "0x00880390",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib14PlayStillImageEPN3MPR10RegionInfoEPN5MprIf21PlayStillImageInParamEPNS3_22PlayStillImageOutParamE",
+      "vaddr": "0x0088039c",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib16GetExifCarryDataEPN5MprIf23GetExifCarryDataInParamE",
+      "vaddr": "0x008803a8",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib12AudioDecOpenEPN5MprIf17AudioDecOpenParamE",
+      "vaddr": "0x008803cc",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib13AudioDecStartEPN5MprIf18AudioDecStartParamE",
+      "vaddr": "0x008803d8",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib19AudioDecChangeSpeedEPN5MprIf24AudioDecChangeSpeedParamE",
+      "vaddr": "0x008803e4",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib12AudioDecStopEPN5MprIf17AudioDecStopParamE",
+      "vaddr": "0x008803f0",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib13AudioDecCloseEPN5MprIf18AudioDecCloseParamE",
+      "vaddr": "0x008803fc",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib9IsSpfFileERN3MPR16StillDataAreaDivEPm",
+      "vaddr": "0x00880408",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib28SucceedSoundDataToStillImageERN3MPR16StillDataAreaDivERNS0_16SoundDataAreaAllEPS1_PS3_",
+      "vaddr": "0x00880420",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib7EncOpenEPN5MprIf12EncOpenParamE",
+      "vaddr": "0x0088042c",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "DECOMPILED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib8EncStartEPN5MprIf13EncStartParamE",
+      "vaddr": "0x00880438",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "DECOMPILED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib7EncStopEPN5MprIf12EncStopParamE",
+      "vaddr": "0x00880444",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "DECOMPILED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib8EncCloseEPN5MprIf13EncCloseParamE",
+      "vaddr": "0x00880450",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "DECOMPILED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib7PreProcEPN5MprIf16PreRecStartParamE",
+      "vaddr": "0x0088045c",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "DECOMPILED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprLib8PostProcEPN5MprIf16PostRecStopParamE",
+      "vaddr": "0x00880468",
+      "size": 12,
+      "cpp_class": "MprLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN21mxfIfo_CommonSequence20CnvRecQualityMBtoMPRE18MBP_SCCLIPFORMAT_t15MBP_SCBITRATE_t17MBP_SCFRAMERATE_t17MBP_SCIMAGESIZE_tPbPN8PubCodec14PictureQualityE",
+      "vaddr": "0x008b7b38",
+      "size": 264,
+      "cpp_class": "mxfIfo_CommonSequence",
+      "state": "LOCATED",
+      "evidence": []
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN14HeaderSearchIf12EventHandlerEN8CodecDrv9IntFactorEPNS0_11PayloadDataE",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MovieConvertorIf12EventHandlerEN8CodecDrv9IntFactorEPNS0_11PayloadDataE",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN18DvdMultiplexFilter21ConnectAINFOInputPlugEP25EncodeAudioInfoOutputPlug",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN18DvdMultiplexFilter21ConnectVINFOInputPlugEP25EncodeVideoInfoOutputPlug",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN20DvAviMultiplexFilter21ConnectAINFOInputPlugEP25EncodeAudioInfoOutputPlug",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN20DvAviMultiplexFilter21ConnectVINFOInputPlugEP25EncodeVideoInfoOutputPlug",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN21mxfIfo_CommonSequence14setCurrentTimeEv",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN21mxfIfo_CommonSequence17setContCreateTimeEmmmmmmm",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN21mxfIfo_CommonSequence25setContTimeToRecAttributeEv",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN22DvdIpicMultiplexFilter21ConnectVINFOInputPlugEP25EncodeVideoInfoOutputPlug",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "metaEssenceMarkGet",
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "tags": [
+    {
+      "tag": "AUDIO_CODEC_AAC_24KHZ",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096b240",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "AUDIO_CODEC_AAC_48KHZ",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096b258",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "AUDIO_CODEC_DOLBY_AC3",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096b215",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "AUDIO_CODEC_LPCM",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096b22d",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "AUDIO_CODEC_UNKNOWN",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096b270",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CODEC_UNKNOWN",
+      "occurrences": 1,
+      "sample_vaddr": "0x009dbd86",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CODEC_XX",
+      "occurrences": 1,
+      "sample_vaddr": "0x009dbe30",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CodecID",
+      "occurrences": 1,
+      "sample_vaddr": "0x009aec80",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CodecId",
+      "occurrences": 1,
+      "sample_vaddr": "0x009aec25",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CodecType",
+      "occurrences": 3,
+      "sample_vaddr": "0x009aeb30",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "DirectEngBaseSequencer",
+      "occurrences": 1,
+      "sample_vaddr": "0x00a1a449",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "DirectEngRssSequencer",
+      "occurrences": 1,
+      "sample_vaddr": "0x00a1ccfe",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "DirectEngSequencer",
+      "occurrences": 1,
+      "sample_vaddr": "0x00a1d200",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "EssenceMarkBuffer",
+      "occurrences": 5,
+      "sample_vaddr": "0x00a610aa",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MENC",
+      "occurrences": 5,
+      "sample_vaddr": "0x009af3f8",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "SENC",
+      "occurrences": 5,
+      "sample_vaddr": "0x009af3f8",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "VIDEO_CODEC_AVC",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096af19",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "VIDEO_CODEC_AVC_BSF",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096af2b",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "VIDEO_CODEC_MPEG_1",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096aeda",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "VIDEO_CODEC_MPEG_2",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096aeef",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "VIDEO_CODEC_MPEG_4",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096af04",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "VIDEO_CODEC_UNKNOWN",
+      "occurrences": 1,
+      "sample_vaddr": "0x0096af41",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "audioEncodeAreaInfo",
+      "occurrences": 1,
+      "sample_vaddr": "0x00b311c7",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "bDifference",
+      "occurrences": 1,
+      "sample_vaddr": "0x00b352b2",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "codecType",
+      "occurrences": 1,
+      "sample_vaddr": "0x00a42e27",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "mb_BadBlockEmergence",
+      "occurrences": 2,
+      "sample_vaddr": "0x009a69f7",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "videoEncodeAreaInfo",
+      "occurrences": 1,
+      "sample_vaddr": "0x00b31134",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 45,
+    "unmapped": 0,
+    "located": 34,
+    "decompiled": 11,
+    "spec_ready": 0,
+    "sample_entries": [
+      {
+        "vaddr": "0x0087bfec",
+        "name": "_ZN10MprLibCore19MakeWriteStillImageEPN5MprIf20WriteStillImageParamEPN3MPR9StillInfoE"
+      },
+      {
+        "vaddr": "0x0087c27c",
+        "name": "_ZN10MprLibCore16GetExifCarryDataEPN5MprIf23GetExifCarryDataInParamE"
+      },
+      {
+        "vaddr": "0x0087c400",
+        "name": "_ZN10MprLibCore9IsSpfFileERN3MPR16StillDataAreaDivEPm"
+      },
+      {
+        "vaddr": "0x0087c494",
+        "name": "_ZN10MprLibCore28SucceedSoundDataToStillImageERN3MPR16StillDataAreaDivERNS0_16SoundDataAreaAllEPS1_PS3_"
+      },
+      {
+        "vaddr": "0x0087c514",
+        "name": "_ZN10MprLibCore22GetEvReadThumbnailDataEPN5MprIf17Evt_ReadThumbnailE"
+      },
+      {
+        "vaddr": "0x0087cc00",
+        "name": "_ZN10MprLibCore15ParseStillImageEPN5MprIf22ParseStillImageInParamEPNS0_23ParseStillImageOutParamE"
+      },
+      {
+        "vaddr": "0x0087d520",
+        "name": "_ZN10MprLibCore27DecodeStillOnMemoryToRegionEPN6MprLib32DecodeStillOnMemoryToRegionParamEPN3MPR10RectLayoutE"
+      },
+      {
+        "vaddr": "0x0087dd14",
+        "name": "_ZN10MprLibCore14PlayStillImageEPN3MPR10RegionInfoEPN5MprIf21PlayStillImageInParamEPNS3_22PlayStillImageOutParamE"
+      },
+      {
+        "vaddr": "0x0087f272",
+        "name": "_ZN10MprLibCore13AudioDecCloseEPN5MprIf18AudioDecCloseParamE"
+      },
+      {
+        "vaddr": "0x0087f294",
+        "name": "_ZN10MprLibCore12AudioDecStopEPN5MprIf17AudioDecStopParamE"
+      },
+      {
+        "vaddr": "0x0087f2b6",
+        "name": "_ZN10MprLibCore19AudioDecChangeSpeedEPN5MprIf24AudioDecChangeSpeedParamE"
+      },
+      {
+        "vaddr": "0x0087f2e2",
+        "name": "_ZN10MprLibCore13AudioDecStartEPN5MprIf18AudioDecStartParamE"
+      },
+      {
+        "vaddr": "0x0087f318",
+        "name": "_ZN10MprLibCore12AudioDecOpenEPN5MprIf17AudioDecOpenParamE"
+      },
+      {
+        "vaddr": "0x0087f35c",
+        "name": "_ZN10MprLibCore7EncStopEPN5MprIf12EncStopParamE"
+      },
+      {
+        "vaddr": "0x0087f39c",
+        "name": "_ZN10MprLibCore8EncCloseEPN5MprIf13EncCloseParamE"
+      },
+      {
+        "vaddr": "0x0087f3e8",
+        "name": "_ZN10MprLibCore8PostProcEPN5MprIf16PostRecStopParamE"
+      },
+      {
+        "vaddr": "0x0087f474",
+        "name": "_ZN10MprLibCore23GetCodecInfoForCodecDrvEN3MPR11ContentTypeEPN8CodecDrv9CodecTypeEPNS2_10FileFormatE"
+      },
+      {
+        "vaddr": "0x0087f5d8",
+        "name": "_ZN10MprLibCore27GetPictureAspectForCodecDrvEN3MPR7VAspectEPh"
+      },
+      {
+        "vaddr": "0x0087f5f4",
+        "name": "_ZN10MprLibCore25GetPictureTypeForCodecDrvEN3MPR8ScanModeEPh"
+      },
+      {
+        "vaddr": "0x0087f64c",
+        "name": "_ZN10MprLibCore28GetPictureQualityForCodecDrvEN3MPR8VQualityEPh"
+      },
+      {
+        "vaddr": "0x0087f6ac",
+        "name": "_ZN10MprLibCore14GetPictureSizeEN3MPR11VResolutionEPtS2_"
+      },
+      {
+        "vaddr": "0x0087f760",
+        "name": "_ZN10MprLibCore7PreProcEPN5MprIf16PreRecStartParamE"
+      },
+      {
+        "vaddr": "0x0087f8b8",
+        "name": "_ZN10MprLibCore16ShowEncOpenParamEPN5MprIf12EncOpenParamE"
+      },
+      {
+        "vaddr": "0x0087fab0",
+        "name": "_ZN10MprLibCore7EncOpenEPN5MprIf12EncOpenParamE"
+      },
+      {
+        "vaddr": "0x0087fbd0",
+        "name": "_ZN10MprLibCore17ShowEncStartParamEPN5MprIf13EncStartParamE"
+      }
+    ],
+    "states": {}
+  }
+}

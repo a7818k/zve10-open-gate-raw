@@ -1,0 +1,27 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x002036a0..0x0020383a (111 instructions)
+  direct_calls: 0x001c01b8, 0x001dbfb4, 0x001df640, 0x001e3d64
+
+0020389e: mrrc2 p6, #0, r4, fp, c2
+[disassembly stripped] 0x002038a2..0x002038e8 (24 instructions)
+  direct_calls: 0x001d34ca, 0x001e0e44
+
+002038bc: cdp2 p6, #0, c4, c6, c2, #0
+[disassembly stripped] 0x002038c0..0x00203a88 (319 instructions)
+  direct_calls: 0x0019d984, 0x001db5b6, 0x001e0e44
+
+00203a96: mrrc2 p6, #0, r4, r6, c2
+[disassembly stripped] 0x00203a9a..0x00203ae0 (24 instructions)
+  direct_calls: 0x001d34ca, 0x001e0e44
+
+00203ab4: stc2 p6, c4, [sl, #-8]
+[disassembly stripped] 0x00203ab8..0x00203c36 (243 instructions)
+  direct_calls: 0x001d31b4, 0x001db5b6, 0x001dc316, 0x001dc3e0, 0x001e0e44, 0x001fd5c6
+
+00203c10: ldc2l p6, c4, [sl], {2}
+[disassembly stripped] 0x00203c14..0x00203ce8 (243 instructions)
+  direct_calls: 0x001db7c0
+
+00203d00: smlad r6, r1, r2, r4
+[disassembly stripped] 0x00203d04..0x008f8de4 (967 instructions)
+  direct_calls: 0x0019d864, 0x0019ebf2, 0x0019fb54, 0x001d34ca, 0x001db5b6, 0x001e0e44, 0x0025ffe8, 0x00377ebc, 0x0037803c, 0x004143d0, 0x004157a8, 0x00549bbc, 0x00553184, 0x00611dd0, 0x0072b690, 0x00736008, 0x007ed2e4, 0x007ed4ae

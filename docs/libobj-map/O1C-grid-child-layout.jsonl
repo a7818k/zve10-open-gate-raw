@@ -1,0 +1,3 @@
+{"symbol":"_ZN12GEN_GridList13calcItemIndexEi","entry":"0x3ea84a","size":52,"state":"SPEC_READY","evidence":["E8567"],"returns":792,"maximum_instructions":204,"stubbed_calls":0}
+{"symbol":"_ZN12GEN_GridList10getItemPosEi","entry":"0x3eab72","size":178,"state":"SPEC_READY","evidence":["E8567"],"returns":865,"maximum_instructions":229,"stubbed_calls":0}
+{"symbol":"_ZN12GEN_GridList11getListItemEi","entry":"0x3eb1c8","size":68,"state":"SPEC_READY","evidence":["E8567"],"returns":2145,"maximum_instructions":102,"stubbed_calls":0}

@@ -1,0 +1,127 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+osal_record_pro.clone.0 0x0 size 0x180
+[disassembly stripped] 0x00000000..0x0000016c (92 instructions)
+
+core_cb_nop 0x67c size 0x10
+[disassembly stripped] 0x0000067c..0x00000688 (4 instructions)
+
+core_cb_set_halt 0x68c size 0x14
+[disassembly stripped] 0x0000068c..0x0000069c (5 instructions)
+
+core_cb_clear_halt 0x6ec size 0x38
+[disassembly stripped] 0x000006ec..0x00000720 (14 instructions)
+
+core_cb_stop 0x744 size 0x184
+[disassembly stripped] 0x00000744..0x000008c4 (97 instructions)
+
+usbg_video_st_write_comp 0x248c size 0x194
+[disassembly stripped] 0x0000248c..0x0000261c (101 instructions)
+
+core_cb_start 0x10f0 size 0xcc
+[disassembly stripped] 0x000010f0..0x000011b8 (51 instructions)
+
+uvc_ep0_comp 0x1a74 size 0x54
+[disassembly stripped] 0x00001a74..0x00001ac4 (21 instructions)
+
+core_cb_class 0x17b0 size 0x2c4
+[disassembly stripped] 0x000017b0..0x00001a70 (177 instructions)
+
+usbg_cmn_copy_probe_info 0x277c size 0x160
+[disassembly stripped] 0x0000277c..0x000027a0 (10 instructions)
+000027a4: sbcslo    r2, r2, r3 
+[disassembly stripped] 0x000027a8..0x00002800 (23 instructions)
+00002804: sbcslo    ip, ip, r3 
+[disassembly stripped] 0x00002808..0x00002888 (33 instructions)
+0000288c: sbcslo    ip, ip, r3 
+[disassembly stripped] 0x00002890..0x000028d8 (19 instructions)
+
+disable_flag 0x243c size 0x50
+[disassembly stripped] 0x0000243c..0x00002488 (20 instructions)
+
+cleanup_module 0x0 size 0x50
+[disassembly stripped] 0x00000000..0x0000004c (20 instructions)
+
+usbg_cmn_clear_ep_list 0x295c size 0x2c
+[disassembly stripped] 0x0000295c..0x00002984 (11 instructions)
+
+usbg_video_core_release 0x1cac size 0x164
+[disassembly stripped] 0x00001cac..0x00001e0c (89 instructions)
+
+init_module 0x0 size 0x1d8
+[disassembly stripped] 0x00000000..0x0000016c (92 instructions)
+
+usbg_video_core_open 0x1ac8 size 0x1e4
+[disassembly stripped] 0x00001ac8..0x00001ca8 (121 instructions)
+
+usbg_cmn_delete 0x271c size 0x1c
+[disassembly stripped] 0x0000271c..0x00002734 (7 instructions)
+
+usbg_cmn_clear_probe_info 0x2738 size 0x44
+[disassembly stripped] 0x00002738..0x00002778 (17 instructions)
+
+usbg_video_get_this_ex 0x424 size 0x24
+[disassembly stripped] 0x00000424..0x00000444 (9 instructions)
+
+usbg_video_get_ep0_buffer 0x588 size 0x1c
+[disassembly stripped] 0x00000588..0x000005a0 (7 instructions)
+
+usbg_video_delete_this 0x448 size 0x48
+[disassembly stripped] 0x00000448..0x0000048c (18 instructions)
+
+uvc_transfer_dmac_cb 0x6a0 size 0x4c
+[disassembly stripped] 0x000006a0..0x000006e8 (19 instructions)
+
+usb_sync_alloc_phys_buffer 0x2988 size 0x124
+[disassembly stripped] 0x00002988..0x00002aa4 (72 instructions)
+
+usbg_cmn_new 0x26c0 size 0x5c
+[disassembly stripped] 0x000026c0..0x00002718 (23 instructions)
+
+usbg_video_call_user_cb 0x4b4 size 0xd4
+[disassembly stripped] 0x000004b4..0x00000584 (53 instructions)
+
+usb_sync_free_phys_buffer 0x2aac size 0xe4
+[disassembly stripped] 0x00002aac..0x00002b88 (56 instructions)
+
+usbg_video_link_this_to_file 0x490 size 0x24
+[disassembly stripped] 0x00000490..0x000004b0 (9 instructions)
+
+usbg_cmn_make_ep_list 0x28dc size 0x80
+[disassembly stripped] 0x000028dc..0x00002958 (32 instructions)
+
+usbg_video_create_this 0x300 size 0x108
+[disassembly stripped] 0x00000300..0x00000404 (66 instructions)
+
+usbg_cmn_reg 0x2620 size 0x70
+[disassembly stripped] 0x00002620..0x0000268c (28 instructions)
+
+usbg_video_core_ioctl 0x1e10 size 0x5e0
+[disassembly stripped] 0x00001e10..0x00001e5c (20 instructions)
+00001e60: sbcslo    r1, r1, r3 
+[disassembly stripped] 0x00001e64..0x00001e88 (10 instructions)
+00001e8c: sbcslo    r1, r1, r3 
+[disassembly stripped] 0x00001e90..0x000020e4 (150 instructions)
+000020e8: sbcslo    r1, r1, r3 
+[disassembly stripped] 0x000020ec..0x00002110 (10 instructions)
+00002114: sbcslo    r1, r1, r3 
+[disassembly stripped] 0x00002118..0x00002200 (59 instructions)
+00002204: sbcslo    r2, r2, r3 
+[disassembly stripped] 0x00002208..0x000023bc (110 instructions)
+000023c0: eorsmi    lr, r8, r0 
+[disassembly stripped] 0x000023c4..0x000023ec (11 instructions)
+
+usbg_video_get_ep_info 0x664 size 0x18
+[disassembly stripped] 0x00000664..0x00000678 (6 instructions)
+
+usbg_video_get_this 0x408 size 0x1c
+[disassembly stripped] 0x00000408..0x00000420 (7 instructions)
+
+usbg_cmn_dereg 0x2690 size 0x30
+[disassembly stripped] 0x00002690..0x000026bc (12 instructions)
+
+usbg_video_core_write 0x23f0 size 0x4c
+[disassembly stripped] 0x000023f0..0x00002438 (19 instructions)
+
+usbg_video_get_ep 0x5a4 size 0xc0
+[disassembly stripped] 0x000005a4..0x00000660 (48 instructions)

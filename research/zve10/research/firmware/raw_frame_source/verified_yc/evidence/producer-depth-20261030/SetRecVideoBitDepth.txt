@@ -1,0 +1,13 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN5FeaIf19SetRecVideoBitDepthEPN5MprIf14VBitdepthParamEm @0x5549a4
+[disassembly stripped] 0x005549a4..0x00554a3e (52 instructions)
+  direct_calls: 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00898c34, 0x00899774
+
+_ZN5MprIf19SetRecVideoBitDepthEPNS_14VBitdepthParamEm @0x8aee08
+[disassembly stripped] 0x008aee08..0x008aee52 (33 instructions)
+  direct_calls: 0x005549a4, 0x008ae246, 0x008b24f4, 0x008b2618
+
+_ZN7FeaCore19SetRecVideoBitDepthEPN5MprIf14VBitdepthParamEm @0x5420dc
+[disassembly stripped] 0x005420dc..0x0054215e (53 instructions)
+  direct_calls: 0x00549b08

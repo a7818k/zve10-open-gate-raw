@@ -1,0 +1,11 @@
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="D keyboard"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input0
+U: Uniq=
+H: Handlers=mouse0 event0 
+B: PROP=0
+B: EV=b
+B: KEY=80000000 0 0 7ffff ffffffff ffffffff ffffffff fffffffe 0 0 0 0 0 400 0 0 10120 8000 0 40000000 1016c0 0 0 0
+B: ABS=3
+

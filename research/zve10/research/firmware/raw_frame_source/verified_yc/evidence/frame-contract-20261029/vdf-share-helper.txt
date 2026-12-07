@@ -1,0 +1,6 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6371f60c..0x6371f6be (70 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580
+  annotated_refs: [6371f6bc]=0061003c | [6371f6c4]=0082d817 | [6371f6c8]=0082d810 | [6371f6c0]=dee0eee7
+6371f6c0: cdp       p14, #0xe, c13, c7, c0, #7
+[disassembly stripped] 0x6371f6c4..0x6371f6ca (4 instructions)

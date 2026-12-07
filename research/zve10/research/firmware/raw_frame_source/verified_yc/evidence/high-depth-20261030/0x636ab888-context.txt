@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+636ab850: stc2l     p8, c6, [pc, #-0x1ac] ; [636ab6a8]=93062202
+[disassembly stripped] 0x636ab854..0x636ab8cc (51 instructions)
+  direct_calls: 0x63a062f0, 0x63c602be, 0x63daee88
+  annotated_refs: [636ab958]=0087e046 | [636ab95c]=0087ed38 | [636ab960]=0087e004 | [636ab964]=0087ed2c

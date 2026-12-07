@@ -1,0 +1,2 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x000052f0..0x000061dc (188 instructions)

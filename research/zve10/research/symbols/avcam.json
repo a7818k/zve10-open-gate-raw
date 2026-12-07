@@ -1,0 +1,1784 @@
+{
+ "schema": 1,
+ "target": "avcam",
+ "runtime_base": "0x635c6000",
+ "note": "Addresses are FILE OFFSETS (base 0x0). Runtime VA = off + runtime_base.",
+ "symbols": [
+  {
+   "off": 0,
+   "va": "0x635c6000",
+   "name": "LIRO_ResetHandler",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:38"
+  },
+  {
+   "off": 4,
+   "va": "0x635c6004",
+   "name": "LIRO_Header_Magic_0x04",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:39"
+  },
+  {
+   "off": 549772,
+   "va": "0x6364c38c",
+   "name": "per_cmd_param_apply",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:110"
+  },
+  {
+   "off": 550480,
+   "va": "0x6364c650",
+   "name": "ISP_command_dispatcher",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:48"
+  },
+  {
+   "off": 570252,
+   "va": "0x6365138c",
+   "name": "ISP_write_encode_param_block",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:49"
+  },
+  {
+   "off": 570852,
+   "va": "0x636515e4",
+   "name": "CODECA_AudioParamApply",
+   "kind": "auto",
+   "comment": "16 regs 0x453..0x474",
+   "source": "RE_STATE.md:97"
+  },
+  {
+   "off": 587256,
+   "va": "0x636555f8",
+   "name": "recmode_name_get",
+   "kind": "func",
+   "comment": "recording-mode id -> name string; part of an enum-to-string getter family at 0x8f1a4..0x8f7e8",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 587752,
+   "va": "0x636557e8",
+   "name": "DEC_MVC_name_get",
+   "kind": "func",
+   "comment": "enum-to-string getter returning DEC_MVC",
+   "source": "SUBSYSTEM_MAP.md"
+  },
+  {
+   "off": 587912,
+   "va": "0x63655888",
+   "name": "ENC_state_machine",
+   "kind": "func",
+   "comment": "encoder state machine / state-name table: 11 ENC_* states (ENC_IDLE, ENC_ENCODING, ENC_POSTPROC, ENC_FINALIZE, ENC_CUT, ENC_MVC); ~6x the decoder dispatcher size",
+   "source": "SUBSYSTEM_MAP.md"
+  },
+  {
+   "off": 609600,
+   "va": "0x6365ad40",
+   "name": "composite_calibration",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:109"
+  },
+  {
+   "off": 641892,
+   "va": "0x63662b64",
+   "name": "ISP_table_lookup_indexed",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:52"
+  },
+  {
+   "off": 652516,
+   "va": "0x636654e4",
+   "name": "ISP_tuning_commit_and_launch",
+   "kind": "auto",
+   "comment": "writes reg 0x1e (block 0x06) + conditional ZIMA_DVENC_launch",
+   "source": "RE_STATE.md:134"
+  },
+  {
+   "off": 653032,
+   "va": "0x636656e8",
+   "name": "ISP_apply_tuning_0x40_0x54",
+   "kind": "auto",
+   "comment": "blasts 21 regs 0x40..0x54 (block 0x09 sub 0x03) from byte buf",
+   "source": "RE_STATE.md:137"
+  },
+  {
+   "off": 654872,
+   "va": "0x63665e18",
+   "name": "ISP_apply_tuning_0x7c_0x99",
+   "kind": "auto",
+   "comment": "blasts 30 regs 0x7c..0x99 from byte buf",
+   "source": "RE_STATE.md:138"
+  },
+  {
+   "off": 658156,
+   "va": "0x63666aec",
+   "name": "ISP_apply_tuning_0xf3_0xf4",
+   "kind": "auto",
+   "comment": "2 regs 0xf3,0xf4",
+   "source": "RE_STATE.md:139"
+  },
+  {
+   "off": 658248,
+   "va": "0x63666b48",
+   "name": "ISP_apply_tuning_0xf9_0xfb",
+   "kind": "auto",
+   "comment": "3 regs 0xf9..0xfb",
+   "source": "RE_STATE.md:140"
+  },
+  {
+   "off": 669112,
+   "va": "0x636695b8",
+   "name": "ISP_tuning_stage_commit",
+   "kind": "auto",
+   "comment": "orchestrates one tuning stage: setup hw ctx (PROISP_get_hw_ctx_ptr), write reg 0x1e (block 0x06), ISP_tuning_stage_apply_wrapper, ZIMA_DVENC_launch on error",
+   "source": "RE_STATE.md:133"
+  },
+  {
+   "off": 669716,
+   "va": "0x63669814",
+   "name": "ISP_tuning_stage_reset",
+   "kind": "auto",
+   "comment": "writes reg 0x4a (block 0x02), stage=0, then ISP_tuning_stage_commit",
+   "source": "RE_STATE.md:132"
+  },
+  {
+   "off": 710104,
+   "va": "0x636735d8",
+   "name": "handler_95ace1",
+   "kind": "auto",
+   "comment": "FUN_000ad5d8 <- chromaFormat string @0x95ace1 (ref @0xad972). Codec/chroma-format stage.",
+   "source": "pipeline.md:132"
+  },
+  {
+   "off": 719520,
+   "va": "0x63675aa0",
+   "name": "ISP_apply_mode_config_a_wrapper",
+   "kind": "auto",
+   "comment": "mode apply entry wrapper: init + setup + config + ISP_apply_mode_config_a",
+   "source": "RE_STATE.md:115"
+  },
+  {
+   "off": 719568,
+   "va": "0x63675ad0",
+   "name": "ISP_apply_mode_config_b",
+   "kind": "auto",
+   "comment": "mode apply entry (variant b), no return",
+   "source": "RE_STATE.md:121"
+  },
+  {
+   "off": 719984,
+   "va": "0x63675c70",
+   "name": "ISP_apply_stream_pipe",
+   "kind": "auto",
+   "comment": "counter-driven multi-stage stream/pipe apply (iterates N sub-streams via PTR_LAB_000afdd0 counter vs stage count 0xafde8), conditionally calls set_active_window",
+   "source": "RE_STATE.md:122"
+  },
+  {
+   "off": 720548,
+   "va": "0x63675ea4",
+   "name": "ISP_apply_config_conditional",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:117"
+  },
+  {
+   "off": 722884,
+   "va": "0x636767c4",
+   "name": "ISP_commit_config_block",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:116"
+  },
+  {
+   "off": 733620,
+   "va": "0x636791b4",
+   "name": "ISP_set_active_window_and_tuning",
+   "kind": "auto",
+   "comment": "TOP geometry/tuning coordinator: tracks active res/offset state (param_1[0x12fa..d]), computes output W/H (param_1[0x46e/46f] + offsets), ROI calc via FUN_006ae248, writes regs 0x185/0x191/0x1b6, calls ISP_tuning_apply_for_stream. KEY OpenGate target (active resolution programming)",
+   "source": "RE_STATE.md:111"
+  },
+  {
+   "off": 765736,
+   "va": "0x63680f28",
+   "name": "DEC_state_dispatch_b",
+   "kind": "func",
+   "comment": "second decode state dispatcher, 5 DEC_* tags",
+   "source": "SUBSYSTEM_MAP.md"
+  },
+  {
+   "off": 767548,
+   "va": "0x6368163c",
+   "name": "DEC_state_dispatch",
+   "kind": "func",
+   "comment": "decoder state dispatcher: switches on 17 distinct DEC_* log states (DEC_IDLE, DEC_FULL, DEC_EMERGENCY, ...); decoder is ~0x0a0000-0x0b0000",
+   "source": "SUBSYSTEM_MAP.md"
+  },
+  {
+   "off": 767816,
+   "va": "0x63681748",
+   "name": "DEC_state_dispatch_c",
+   "kind": "func",
+   "comment": "decode state handler, 470 bytes, 2 DEC_* tags",
+   "source": "SUBSYSTEM_MAP.md"
+  },
+  {
+   "off": 805172,
+   "va": "0x6368a934",
+   "name": "CODECA_write_config_0x668_0x681",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:98"
+  },
+  {
+   "off": 812664,
+   "va": "0x6368c678",
+   "name": "CODECV_validate_codec_type_reg_0x1c2",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:78"
+  },
+  {
+   "off": 813348,
+   "va": "0x6368c924",
+   "name": "capture_gamma",
+   "kind": "auto",
+   "comment": "",
+   "source": "pipeline.md:183"
+  },
+  {
+   "off": 813584,
+   "va": "0x6368ca10",
+   "name": "CODECV_get_scan_type_reg_0x34f",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:78"
+  },
+  {
+   "off": 907224,
+   "va": "0x636a37d8",
+   "name": "ENC_state_handler",
+   "kind": "func",
+   "comment": "encode state handler, 8 ENC_* tags",
+   "source": "SUBSYSTEM_MAP.md"
+  },
+  {
+   "off": 967416,
+   "va": "0x636b22f8",
+   "name": "VideoEncode_ExecutionWrapper",
+   "kind": "auto",
+   "comment": "pre/post + signal ISP_WriteRegister",
+   "source": "RE_STATE.md:73"
+  },
+  {
+   "off": 975972,
+   "va": "0x636b4464",
+   "name": "VideoEncode_StateMachine",
+   "kind": "auto",
+   "comment": "7 states",
+   "source": "RE_STATE.md:72"
+  },
+  {
+   "off": 1011384,
+   "va": "0x636bceb8",
+   "name": "SDF_JPEG_CommandRouter",
+   "kind": "auto",
+   "comment": "switch on msg ids 0x1..0x502",
+   "source": "RE_STATE.md:101"
+  },
+  {
+   "off": 1747364,
+   "va": "0x637709a4",
+   "name": "ISP_copy_mode_record_52",
+   "kind": "func",
+   "comment": "copies 13 words (52 bytes) from 0x89DC20 + 52*idx to *arg1",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 1747932,
+   "va": "0x63770bdc",
+   "name": "ISP_resolve_mode_by_width",
+   "kind": "func",
+   "comment": "memoised lookup of the mode table: base 0x89DADE stride 16, reads fields as base+2 +[0,4,8,0xc]; caches via .bss table at 0xC972C8, scans records on a miss comparing the mode id. Only caller 0x3ab074 is DMM/OSAL memory code.",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 1918332,
+   "va": "0x6379a57c",
+   "name": "DFE_core_dispatch",
+   "kind": "func",
+   "comment": "Invokes vtable[4] (+0x10 setup) over active entries of 0xe8B subsystem table and applies block params",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1921552,
+   "va": "0x6379b210",
+   "name": "DFE_dump_timing_regs",
+   "kind": "func",
+   "comment": "Logs DFE/SGC timing registers",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1922076,
+   "va": "0x6379b41c",
+   "name": "DFE_dump_enable_regs",
+   "kind": "func",
+   "comment": "Logs DFE/SGC enable registers",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1924424,
+   "va": "0x6379bd48",
+   "name": "DFE_slvsec_status_dump",
+   "kind": "func",
+   "comment": "Conditionally logs DFE/SGC/SLVS-EC status via DFE_dump_timing_regs and DFE_dump_enable_regs",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1926456,
+   "va": "0x6379c538",
+   "name": "DFE_init_mode_ctrl",
+   "kind": "func",
+   "comment": "Conditional mode init helper called from DFE_driver_init",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1928040,
+   "va": "0x6379cb68",
+   "name": "DFE_mode_apply",
+   "kind": "func",
+   "comment": "Computes DFE mode timing/SGC config and dispatches via DFE_core_dispatch",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1928792,
+   "va": "0x6379ce58",
+   "name": "DFE_drv_sgc_start",
+   "kind": "func",
+   "comment": "Updates DFE windows (FUN_635c8628), programs HV (FUN_63d26acc), and calls DfeDrvSgc_start",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1930316,
+   "va": "0x6379d44c",
+   "name": "DFE_construct_subsystems",
+   "kind": "func",
+   "comment": "Constructs DFE subsystem objects into GOT table (DAT_6379dc10=0x00e9acc0) via FUN_63ae1ba4",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1933416,
+   "va": "0x6379e068",
+   "name": "DFE_resource_mask_check",
+   "kind": "func",
+   "comment": "Checks DFE resource bitmask conflict table under lock 0x24",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1936644,
+   "va": "0x6379ed04",
+   "name": "DFE_top_irq_init",
+   "kind": "func",
+   "comment": "Enables bits 5 and 6 in 0xfc0a0000 and registers IRQ callbacks 10 and 0xb",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1956272,
+   "va": "0x637a39b0",
+   "name": "DfeTrsSgc_ctor",
+   "kind": "func",
+   "comment": "Constructs DfeTrsSgc subsystem object (vtable 0x64588bd0)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1956560,
+   "va": "0x637a3ad0",
+   "name": "DfeTimer_trigger",
+   "kind": "func",
+   "comment": "Sets bit 0 of 0xfc098200+ch*0x80 (0xfc098280|=1) when channel idle to trigger timer",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1956832,
+   "va": "0x637a3be0",
+   "name": "DfeTimer_ctor",
+   "kind": "func",
+   "comment": "Constructs DfeTimer subsystem object (0xfc098000..0xfc0ac000, vtable 0x64588c00)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1956936,
+   "va": "0x637a3c48",
+   "name": "DfeTimer_wait_stop",
+   "kind": "func",
+   "comment": "Disables timer channel bit 0 (0xfc098280 for ch 1) and polls busy bit 31",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1957092,
+   "va": "0x637a3ce4",
+   "name": "DfeTimer_cfg_set_step",
+   "kind": "func",
+   "comment": "Programs timer +0x224 register (8-byte aligned)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1957208,
+   "va": "0x637a3d58",
+   "name": "DfeTimer_cfg_set_start",
+   "kind": "func",
+   "comment": "Programs timer +0x220 register (8-byte aligned)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1957668,
+   "va": "0x637a3f24",
+   "name": "DfeDrvSgc_reg08_bit0_set",
+   "kind": "func",
+   "comment": "Sets or clears bit 0 of DrvSgc+0x000a1108",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1957712,
+   "va": "0x637a3f50",
+   "name": "DfeDrvSgc_enable_set",
+   "kind": "func",
+   "comment": "Sets or clears bit 0 of DrvSgc+0x000a1110",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1957824,
+   "va": "0x637a3fc0",
+   "name": "DfeDrvSgc_sync_mode_set",
+   "kind": "func",
+   "comment": "Writes DrvSgc+0x000a112c (0=free-run, 1=SSG/Zpd sync)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1957836,
+   "va": "0x637a3fcc",
+   "name": "DfeDrvSgc_reg30_bit16_set",
+   "kind": "func",
+   "comment": "Sets or clears bit 16 of DrvSgc+0x000a1130",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1958520,
+   "va": "0x637a4278",
+   "name": "DfeDrvSgc_start",
+   "kind": "func",
+   "comment": "Sets 0xfc0a112c sync mode, 0xfc0a1130 bit 16, 0xfc0a1108 bit 0, and enables 0xfc0a1110 bit 0",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1959080,
+   "va": "0x637a44a8",
+   "name": "DfeZpd_trigger",
+   "kind": "func",
+   "comment": "Checks 0xfc099110 bit 0 and sets bit 0 via DfeZpd_trigger_bit0",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1959352,
+   "va": "0x637a45b8",
+   "name": "DfeZpdCtl_ctor",
+   "kind": "func",
+   "comment": "Constructs DfeZpdCtl (vtable 0x64588c90) wrapping DfeZpd and DfeTimer(1)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1959404,
+   "va": "0x637a45ec",
+   "name": "DfeZpdCtl_enable_0xfc098908",
+   "kind": "func",
+   "comment": "Sets 0xfc098908 bit 17 (0x20000) and calls DfeTimer_enable_0xfc098808",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1959608,
+   "va": "0x637a46b8",
+   "name": "DfeZpd_ctor",
+   "kind": "func",
+   "comment": "Constructs DfeZpd object (0xfc0991xx, vtable 0x64588c60)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1969284,
+   "va": "0x637a6c84",
+   "name": "DFE_resource_desc_get",
+   "kind": "func",
+   "comment": "Returns static DFE resource descriptor pointer by resource ID",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1969800,
+   "va": "0x637a6e88",
+   "name": "DFE_mode_table_entry",
+   "kind": "func",
+   "comment": "Returns DFE mode table entry pointer by mode ID",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1971896,
+   "va": "0x637a76b8",
+   "name": "ComboPHY_crg_reset_cfg",
+   "kind": "func",
+   "comment": "Reads (0xf292a070&0x1fff)>>8; case 1 clears clocks/resets, case 3 sets 0xf292a028/38/48/1e8",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1973300,
+   "va": "0x637a7c34",
+   "name": "SLVSEC_port_cfg",
+   "kind": "func",
+   "comment": "Programs SLVS-EC port 0 (0xfc0f00xx) or port 1 (0xfc0f01xx) registers",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1978876,
+   "va": "0x637a91fc",
+   "name": "IMG_FuncID_enable_gate",
+   "kind": "func",
+   "comment": "ISP per-function enable check; logs \"FuncType:%x is not enable at FuncID:%x\" and returns error 0x230 when a FuncType (0x21, 0x22, ...) is gated off",
+   "source": "FEATURE_GATES.md"
+  },
+  {
+   "off": 1986476,
+   "va": "0x637aafac",
+   "name": "IMX284_factory_register",
+   "kind": "func",
+   "comment": "Constructs Imx284 via IMX284_ctor and registers via FUN_63ae1ba4",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1989116,
+   "va": "0x637ab9fc",
+   "name": "IMX284_vtable_power_off",
+   "kind": "func",
+   "comment": "Imx284 vtable +0x24: clears 0xfc029000 bit 6 and runs power-down sequence",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1989512,
+   "va": "0x637abb88",
+   "name": "IMX284_vtable_power_on",
+   "kind": "func",
+   "comment": "Imx284 vtable +0x20: invokes IMX284_power_on",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1989604,
+   "va": "0x637abbe4",
+   "name": "IMX284_ctor",
+   "kind": "func",
+   "comment": "Constructs Imx284 driver object (vtable 0x64588e88)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1990116,
+   "va": "0x637abde4",
+   "name": "IMX284_reset_gpio_0xf",
+   "kind": "func",
+   "comment": "Clears 0xfc029000 pin 0xf and releases PMIC channel 0xb",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1993948,
+   "va": "0x637accdc",
+   "name": "IMX284_mode_switch_lanes",
+   "kind": "func",
+   "comment": "Updates SLVS-EC lanes on sensor mode switch",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1994472,
+   "va": "0x637acee8",
+   "name": "IMX284_stream_ctrl",
+   "kind": "func",
+   "comment": "Imx284 vtable +0x6c: controls sensor streaming and 0xfc029000 bit 6",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1995536,
+   "va": "0x637ad310",
+   "name": "IMX284_wake",
+   "kind": "func",
+   "comment": "Imx284 vtable +0x98: runs SLVSEC_bringup, SLVSEC_reconfig_lanes, vtable+0xfc, IMX284_pmic_acquire, GPIO 0xfc029020, SPI",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 1996800,
+   "va": "0x637ad800",
+   "name": "IMX284_power_on",
+   "kind": "func",
+   "comment": "Reads Backup 0xbc0014, acquires domain 0xb (PMIC/SOC_clk 0x4e), executes power-on commands",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 2000920,
+   "va": "0x637ae818",
+   "name": "SLVSEC_phy_pll_0xfc02a010_sync",
+   "kind": "func",
+   "comment": "If 0xfc02a064==0x1111, toggles 0xfc02a010=0, calls FUN_635df684(0x910041), sets 0xfc02a010=1",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 2001280,
+   "va": "0x637ae980",
+   "name": "SLVSEC_lane_map_cfg",
+   "kind": "func",
+   "comment": "Computes SLVS-EC lane enable mask from 0x20B mode entry",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 2001632,
+   "va": "0x637aeae0",
+   "name": "SLVSEC_bringup",
+   "kind": "func",
+   "comment": "One-time-guarded ComboPHY/SLVS-EC init (0xf292a000, 0xf2931000, 0xfc02a010 sync, 0xfc02a040..5c, 0xfc0f00xx)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 2001872,
+   "va": "0x637aebd0",
+   "name": "SLVSEC_reconfig_lanes",
+   "kind": "func",
+   "comment": "Reconfigures SLVS-EC lanes and 0xfc02a040..5c/0xfc0f00xx",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 3334088,
+   "va": "0x638f3fc8",
+   "name": "IMG_BOL310_no_imagersleep",
+   "kind": "func",
+   "comment": "model gate: ImagerSleep forcibly disabled on BOL310",
+   "source": "FEATURE_GATES.md"
+  },
+  {
+   "off": 3351760,
+   "va": "0x638f84d0",
+   "name": "IMG_stage_read_AsyncLv_BOL310_BOL473",
+   "kind": "func",
+   "comment": "sensor readout stage implemented per BOL310/BOL473 model pair",
+   "source": "FEATURE_GATES.md"
+  },
+  {
+   "off": 4319440,
+   "va": "0x639e48d0",
+   "name": "DFE_register_table",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:65"
+  },
+  {
+   "off": 4340652,
+   "va": "0x639e9bac",
+   "name": "DFE_apply_pipeline_registers",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:64"
+  },
+  {
+   "off": 4371548,
+   "va": "0x639f145c",
+   "name": "DFE_config_apply",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:65"
+  },
+  {
+   "off": 4374516,
+   "va": "0x639f1ff4",
+   "name": "DFE_ISP_apply",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:63"
+  },
+  {
+   "off": 4382288,
+   "va": "0x639f3e50",
+   "name": "DFE_core",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:63"
+  },
+  {
+   "off": 4388256,
+   "va": "0x639f55a0",
+   "name": "DFE_state_machine",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:63"
+  },
+  {
+   "off": 4400884,
+   "va": "0x639f86f4",
+   "name": "DFE_write_stage_0x2e",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:67"
+  },
+  {
+   "off": 4400992,
+   "va": "0x639f8760",
+   "name": "DFE_write_stage_0x3d",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:67"
+  },
+  {
+   "off": 4456256,
+   "va": "0x63a05f40",
+   "name": "DFE_write_stage_0x12_0x13",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:67"
+  },
+  {
+   "off": 4457200,
+   "va": "0x63a062f0",
+   "name": "DFE_get_block_id",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:66"
+  },
+  {
+   "off": 4462064,
+   "va": "0x63a075f0",
+   "name": "DFE_set_mode",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:65"
+  },
+  {
+   "off": 4462280,
+   "va": "0x63a076c8",
+   "name": "DFE_write_mode_regs_0x111_0x114",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:68"
+  },
+  {
+   "off": 4462508,
+   "va": "0x63a077ac",
+   "name": "DFE_write_motion_regs_0x16c_0x174",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:68"
+  },
+  {
+   "off": 4585748,
+   "va": "0x63a25914",
+   "name": "SOC_clk_domain_disable",
+   "kind": "func",
+   "comment": "SoC clock/reset domain disable switch",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 4588600,
+   "va": "0x63a26438",
+   "name": "SOC_clk_domain_enable",
+   "kind": "func",
+   "comment": "SoC clock/reset domain enable switch (0x0..0x55: 0xf3400xxx, 0xf2a300xx, 0xf2a000xx, 0xf29000xx)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 5032584,
+   "va": "0x63a92a88",
+   "name": "SOC_pmic_domain_enable",
+   "kind": "func",
+   "comment": "Maps domain 0..0xf to 0x43..0x52 (0xb->0x4e), calls SOC_clk_domain_enable and FUN_63a925ec",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 5223508,
+   "va": "0x63ac1454",
+   "name": "encode_param_copy",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:93"
+  },
+  {
+   "off": 5223572,
+   "va": "0x63ac1494",
+   "name": "encode_param_error",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:91"
+  },
+  {
+   "off": 5223668,
+   "va": "0x63ac14f4",
+   "name": "encode_param_reset_vtable",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:94"
+  },
+  {
+   "off": 5223684,
+   "va": "0x63ac1504",
+   "name": "encode_param_init",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:89"
+  },
+  {
+   "off": 5224016,
+   "va": "0x63ac1650",
+   "name": "encode_param_setup",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:90"
+  },
+  {
+   "off": 5224084,
+   "va": "0x63ac1694",
+   "name": "encode_param_validate_pack",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:90"
+  },
+  {
+   "off": 5227472,
+   "va": "0x63ac23d0",
+   "name": "encode_param_reset_state",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:94"
+  },
+  {
+   "off": 5227488,
+   "va": "0x63ac23e0",
+   "name": "encode_param_set_default",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:89"
+  },
+  {
+   "off": 5227504,
+   "va": "0x63ac23f0",
+   "name": "encode_param_finish",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:93"
+  },
+  {
+   "off": 5228192,
+   "va": "0x63ac26a0",
+   "name": "encode_param_start",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:91"
+  },
+  {
+   "off": 5383148,
+   "va": "0x63ae83ec",
+   "name": "memcpy",
+   "kind": "func",
+   "comment": "ARM memcpy, NOT encode_param_submit. ands ip,r0,#3 alignment fixup then unrolled ldm/stm by 16 bytes. 5,004 xrefs. Formerly named encode_param_submit with no comment and no verification.",
+   "source": "verified: disassembly 0x5223ec (ARM)"
+  },
+  {
+   "off": 5384912,
+   "va": "0x63ae8ad0",
+   "name": "memset",
+   "kind": "func",
+   "comment": "ARM memset, NOT a ZIMA entry point. Fills byte 0xFF, replicates with orr lsl 8/16, unrolled stmge. 5,459 xrefs. Formerly named ZIMA_DVENC_launch on the strength of a rizin comment that was itself a guess at a nearby string.",
+   "source": "verified: disassembly 0x522ad0 (ARM)"
+  },
+  {
+   "off": 5622112,
+   "va": "0x63b22960",
+   "name": "matrix",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:106"
+  },
+  {
+   "off": 5631848,
+   "va": "0x63b24f68",
+   "name": "apply",
+   "kind": "auto",
+   "comment": "color temp gain computation",
+   "source": "RE_STATE.md:105"
+  },
+  {
+   "off": 5636416,
+   "va": "0x63b26140",
+   "name": "GetAWBLevel",
+   "kind": "auto",
+   "comment": "18.9MB body, largest function",
+   "source": "RE_STATE.md:104"
+  },
+  {
+   "off": 6886862,
+   "va": "0x63c575ce",
+   "name": "PROISP_CommandRouter",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:44"
+  },
+  {
+   "off": 6887546,
+   "va": "0x63c5787a",
+   "name": "PROISP_SubmitRouter",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:45"
+  },
+  {
+   "off": 6922826,
+   "va": "0x63c6024a",
+   "name": "ZIMA_DVENC_flush_sync",
+   "kind": "auto",
+   "comment": "cmd 0xd20, ZIMA_DVENC_flush_sync (0x0069a24a)",
+   "source": "RE_STATE.md:74"
+  },
+  {
+   "off": 6922942,
+   "va": "0x63c602be",
+   "name": "ISP_get_channel_id",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:82"
+  },
+  {
+   "off": 6924738,
+   "va": "0x63c609c2",
+   "name": "PROISP_get_hw_ctx_ptr",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:79"
+  },
+  {
+   "off": 6929440,
+   "va": "0x63c61c20",
+   "name": "LIROSeq_TuningBlockHandler",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:47"
+  },
+  {
+   "off": 6929458,
+   "va": "0x63c61c32",
+   "name": "LIROSeq_codec_dispatch_motion",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:86"
+  },
+  {
+   "off": 6929498,
+   "va": "0x63c61c5a",
+   "name": "LIROSeq_is_codec_active",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:86"
+  },
+  {
+   "off": 6929534,
+   "va": "0x63c61c7e",
+   "name": "PROISP_get_channel_id",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:82"
+  },
+  {
+   "off": 6930402,
+   "va": "0x63c61fe2",
+   "name": "GOP_init_param_header",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:82"
+  },
+  {
+   "off": 6930634,
+   "va": "0x63c620ca",
+   "name": "CODECV_init_peak_bitrate_header",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:81"
+  },
+  {
+   "off": 6930654,
+   "va": "0x63c620de",
+   "name": "CODECV_build_peak_bitrate_block",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:81"
+  },
+  {
+   "off": 6930794,
+   "va": "0x63c6216a",
+   "name": "CODECV_init_bitrate_header",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:80"
+  },
+  {
+   "off": 6930814,
+   "va": "0x63c6217e",
+   "name": "CODECV_build_target_bitrate_block",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:80"
+  },
+  {
+   "off": 6950738,
+   "va": "0x63c66f52",
+   "name": "LIROSeq_CommandHandler",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:46"
+  },
+  {
+   "off": 6963036,
+   "va": "0x63c69f5c",
+   "name": "tuning_table_apply",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:50"
+  },
+  {
+   "off": 6963076,
+   "va": "0x63c69f84",
+   "name": "tuning_table_apply_short",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:51"
+  },
+  {
+   "off": 6975414,
+   "va": "0x63c6cfb6",
+   "name": "ISP_tuning_stage_apply_wrapper",
+   "kind": "auto",
+   "comment": "calls ISP_apply_tuning_0x40_0x54 + buffer cmp/validate",
+   "source": "RE_STATE.md:135"
+  },
+  {
+   "off": 6976216,
+   "va": "0x63c6d2d8",
+   "name": "LIROSeq_video_stream_apply_v2",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:85"
+  },
+  {
+   "off": 6976260,
+   "va": "0x63c6d304",
+   "name": "LIROSeq_video_stream_reg_apply",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:85"
+  },
+  {
+   "off": 6981832,
+   "va": "0x63c6e8c8",
+   "name": "ISP_tuning_apply_for_stream",
+   "kind": "auto",
+   "comment": "TOP-LEVEL: builds tuning config from param struct (window/crop math via FUN_006b46xx), alloc hw ctx, calls ISP_tuning_stage_commit per stage",
+   "source": "RE_STATE.md:136"
+  },
+  {
+   "off": 7002934,
+   "va": "0x63c73b36",
+   "name": "ISP_stream_start_handler_a",
+   "kind": "auto",
+   "comment": "per-stream start: FUN_000b7590(pre) + ISP_apply_stream_pipe + FUN_000b6ef8(post), returns 1",
+   "source": "RE_STATE.md:112"
+  },
+  {
+   "off": 7002964,
+   "va": "0x63c73b54",
+   "name": "ISP_stream_start_handler_b",
+   "kind": "auto",
+   "comment": "per-stream start (variant, identical shape)",
+   "source": "RE_STATE.md:113"
+  },
+  {
+   "off": 7002994,
+   "va": "0x63c73b72",
+   "name": "ISP_stream_start_handler_c",
+   "kind": "auto",
+   "comment": "additional stream-start handlers (same family, table-dispatched)",
+   "source": "RE_STATE.md:114"
+  },
+  {
+   "off": 7003034,
+   "va": "0x63c73b9a",
+   "name": "ISP_stream_start_handler_d",
+   "kind": "auto",
+   "comment": "additional stream-start handlers (same family, table-dispatched)",
+   "source": "RE_STATE.md:114"
+  },
+  {
+   "off": 7036838,
+   "va": "0x63c7bfa6",
+   "name": "CODECV_stream_type_dispatch",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:75"
+  },
+  {
+   "off": 7070788,
+   "va": "0x63c84444",
+   "name": "CODECV_cmd_dispatch_with_motion",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:76"
+  },
+  {
+   "off": 7071904,
+   "va": "0x63c848a0",
+   "name": "VideoEncode_Start",
+   "kind": "auto",
+   "comment": "builds 272B param, GOP config, launches ZIMA DVENC",
+   "source": "RE_STATE.md:71"
+  },
+  {
+   "off": 7072646,
+   "va": "0x63c84b86",
+   "name": "CODECV_prepare_encode_ctx",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:76"
+  },
+  {
+   "off": 7073370,
+   "va": "0x63c84e5a",
+   "name": "CODECV_stream_launch_prep",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:77"
+  },
+  {
+   "off": 7089524,
+   "va": "0x63c88d74",
+   "name": "CODECV_get_ctx_bitrate_params",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:79"
+  },
+  {
+   "off": 7138372,
+   "va": "0x63c94c44",
+   "name": "CODECV_apply_hevc_param_block",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:77"
+  },
+  {
+   "off": 7720362,
+   "va": "0x63d22daa",
+   "name": "DFE_top_clk_gate_batch",
+   "kind": "func",
+   "comment": "Sets/clears DFE top clock gate bits 0x27, 0x30, 0x31, 0x33, 0x34, 0x35",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7720998,
+   "va": "0x63d23026",
+   "name": "DFE_core_acquire",
+   "kind": "func",
+   "comment": "Allocates DFE session handle; runs DFE_resource_mask_check + DFE_top_clk_gate_batch + vtable[0] start over 0xe8B subsystem table",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7721084,
+   "va": "0x63d2307c",
+   "name": "DFE_core_release",
+   "kind": "func",
+   "comment": "Releases DFE session handle; runs vtable[1] stop over 0xe8B subsystem table and clears top clock gates",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7721248,
+   "va": "0x63d23120",
+   "name": "DFE_core_start",
+   "kind": "func",
+   "comment": "Starts acquired DFE sub-blocks per handle bitmasks",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7721294,
+   "va": "0x63d2314e",
+   "name": "DFE_core_frame_arm",
+   "kind": "func",
+   "comment": "Calls DfeZpdCtl_set_phase on DfeZpdCtl (0xa01c) and logs via DFE_slvsec_status_dump",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7721348,
+   "va": "0x63d23184",
+   "name": "DFE_core_trigger",
+   "kind": "func",
+   "comment": "Calls DfeZpdCtl_trigger on DfeZpdCtl (0xa01c) when active and stops/logs via FUN_6379bbb0",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7721568,
+   "va": "0x63d23260",
+   "name": "IMG_gpio_0xfc029000_set",
+   "kind": "func",
+   "comment": "Sets bit (pin%8) in 0xfc029000 + (pin/8)*4",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7721616,
+   "va": "0x63d23290",
+   "name": "IMG_gpio_0xfc029000_clr",
+   "kind": "func",
+   "comment": "Clears bit (pin%8) in 0xfc029000 + (pin/8)*4",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7721664,
+   "va": "0x63d232c0",
+   "name": "IMG_gpio_0xfc029020_set",
+   "kind": "func",
+   "comment": "Sets or clears pin (active-low invert) in 0xfc029020 + (pin/8)*4",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7722632,
+   "va": "0x63d23688",
+   "name": "DFE_mode_flag_scan",
+   "kind": "func",
+   "comment": "Scans 0xba entries of DFE_mode_table_entry for nonzero +0x38/+0x3c/+0x40 flags",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7722768,
+   "va": "0x63d23710",
+   "name": "DFE_crg_clk_enable",
+   "kind": "func",
+   "comment": "Writes 0xfc020104..194 clock enables and conditional 0x14/0x22, 0x15/0x16 clocks",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7733596,
+   "va": "0x63d2615c",
+   "name": "DfeTimer_start",
+   "kind": "func",
+   "comment": "Writes IRQ clear bits in 0xfc098000 for timer channel",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7733724,
+   "va": "0x63d261dc",
+   "name": "DfeTimer_ch_trigger_bit0",
+   "kind": "func",
+   "comment": "Sets or clears bit 0 of base+0x200+ch*0x80 (0xfc098280)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7733740,
+   "va": "0x63d261ec",
+   "name": "DfeTimer_ch_mode_bits12",
+   "kind": "func",
+   "comment": "Sets bits [2:1] of base+0x200+ch*0x80",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7733820,
+   "va": "0x63d2623c",
+   "name": "DfeTimer_ch_ctrl204_bit0",
+   "kind": "func",
+   "comment": "Sets or clears bit 0 of base+0x204+ch*0x80",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7734122,
+   "va": "0x63d2636a",
+   "name": "DfeTimer_stop",
+   "kind": "func",
+   "comment": "Tail-branches to DfeTimer_wait_stop",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7734130,
+   "va": "0x63d26372",
+   "name": "DfeTimer_enable_0xfc098808",
+   "kind": "func",
+   "comment": "Sets/clears bit (ch*4) in 0xfc098808 and clears 0xfc098000 on disable",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7734192,
+   "va": "0x63d263b0",
+   "name": "DfeTimer_ch_setup_mode",
+   "kind": "func",
+   "comment": "Clears +0x204 bit 0 and sets +0x200 mode bits [2:1] and bit 4",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7734444,
+   "va": "0x63d264ac",
+   "name": "DfeTimer_ch_program_window",
+   "kind": "func",
+   "comment": "Programs 10-word timer window registers (+0x220..0x250)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7735204,
+   "va": "0x63d267a4",
+   "name": "DfeDrvSgc_init",
+   "kind": "func",
+   "comment": "Releases CRG reset 6/7 and enables 0xfc0a0000 bit 8/9 for Drv0/Drv1",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7735350,
+   "va": "0x63d26836",
+   "name": "DfeDrvSgc_stop",
+   "kind": "func",
+   "comment": "Clears 0xfc0a112c and 0xfc0a1110 bit 0, waits idle, clears 0xfc0a0000 bit 8/9, resets CRG 6/7",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737102,
+   "va": "0x63d26f0e",
+   "name": "DfeZpd_start",
+   "kind": "func",
+   "comment": "Writes 1 to 0xfc099100 via DfeZpd_reg00_write",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737148,
+   "va": "0x63d26f3c",
+   "name": "DfeZpd_trigger_bit0",
+   "kind": "func",
+   "comment": "Sets or clears bit 0 of 0xfc099110",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737228,
+   "va": "0x63d26f8c",
+   "name": "DfeZpd_stop",
+   "kind": "func",
+   "comment": "Clears 0xfc09911c, 0xfc099110, 0xfc099100 and polls busy until 0",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737390,
+   "va": "0x63d2702e",
+   "name": "DfeZpdCtl_trigger",
+   "kind": "func",
+   "comment": "Invokes DfeTimer_trigger and DfeZpd_trigger when armed (+0x14!=0); missing in cold/M5/M37",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737550,
+   "va": "0x63d270ce",
+   "name": "DfeZpdCtl_0xfc098908_bit17",
+   "kind": "func",
+   "comment": "Sets or clears bit 17 (0x20000) in 0xfc098908",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737560,
+   "va": "0x63d270d8",
+   "name": "DfeZpdCtl_stop",
+   "kind": "func",
+   "comment": "Clears 0xfc0a0000 bit 4 (0x10), stops DfeZpd and DfeTimer, clears 0xfc09880c and 0xfc098000",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737610,
+   "va": "0x63d2710a",
+   "name": "DfeZpdCtl_set_phase",
+   "kind": "func",
+   "comment": "Applies param_2 + phase offset (+0x18) to DfeTimer_cfg_set_start",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737620,
+   "va": "0x63d27114",
+   "name": "DfeZpdCtl_start",
+   "kind": "func",
+   "comment": "Writes 0xfc098808=0x20000/1, starts DfeTimer and DfeZpd, enables 0xfc098908 bit 17 and 0xfc0a0000 bit 4 (0x10)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737688,
+   "va": "0x63d27158",
+   "name": "DfeZpdCtl_compute_window",
+   "kind": "func",
+   "comment": "Computes 10-word 0xfc0982xx window schedule and phase offset (+0x18)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7737770,
+   "va": "0x63d271aa",
+   "name": "DfeZpdCtl_setup",
+   "kind": "func",
+   "comment": "Computes window geometry and configures DfeTimer via DfeTimer_ch_program_window + DfeTimer_ch_setup_mode",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7749706,
+   "va": "0x63d2a04a",
+   "name": "SLVSEC_afe_0xf2931000_init",
+   "kind": "func",
+   "comment": "Configures 0xf2931000 analog PHY registers by link rate",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7749982,
+   "va": "0x63d2a15e",
+   "name": "ComboPHY_slvsec_init",
+   "kind": "func",
+   "comment": "Calls ComboPHY_crg_reset_cfg, configures 0xf292a000/0xf29000xx/0xf2a300xx and polls lock",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7750208,
+   "va": "0x63d2a240",
+   "name": "SLVSEC_0xfc02a008_bit12",
+   "kind": "func",
+   "comment": "Sets 0xfc02a040 mode and ORs 0x1000 into 0xfc02a008",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7750260,
+   "va": "0x63d2a274",
+   "name": "SLVSEC_0xfc02a040_lane_en",
+   "kind": "func",
+   "comment": "Configures 0xfc02a040..5c lane enables for port 0/1",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 7752734,
+   "va": "0x63d2ac1e",
+   "name": "IMX284_pmic_acquire",
+   "kind": "func",
+   "comment": "Acquires sensor power domain 0xb via FUN_63d2a018(0xa4) and SOC_pmic_domain_enable(0xb)",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 8049922,
+   "va": "0x63d73502",
+   "name": "DFE_mode_apply_wrapper",
+   "kind": "func",
+   "comment": "Builds 0x34B request and invokes DFE_mode_apply",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 8050056,
+   "va": "0x63d73588",
+   "name": "DFE_core_start_wrapper",
+   "kind": "func",
+   "comment": "Calls DFE_core_start and records result via FUN_63d7342e",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 8050080,
+   "va": "0x63d735a0",
+   "name": "DFE_core_frame_arm_and_trigger",
+   "kind": "func",
+   "comment": "Calls DFE_core_frame_arm then DFE_core_trigger",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 8050168,
+   "va": "0x63d735f8",
+   "name": "DFE_drv_sgc_start_wrapper",
+   "kind": "func",
+   "comment": "Builds descriptor and invokes DFE_drv_sgc_start",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 8050830,
+   "va": "0x63d7388e",
+   "name": "DFE_driver_init",
+   "kind": "func",
+   "comment": "Initializes DFE mode descriptor (0x84B); calls FUN_63d238b2, FUN_6379c538, FUN_6379ed04, DfeDrvSgc_init, FUN_63d26a42, FUN_637a3858",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 8294024,
+   "va": "0x63daee88",
+   "name": "ISP_WriteRegister",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:43"
+  },
+  {
+   "off": 8345322,
+   "va": "0x63dbb6ea",
+   "name": "SOC_clk_acquire",
+   "kind": "func",
+   "comment": "Checks/enables SoC clock domain and configures dividers via SOC_clk_domain_enable",
+   "source": "ghidra:query59-71"
+  },
+  {
+   "off": 8494494,
+   "va": "0x63ddfd9e",
+   "name": "encode_param_set_hw_ctx",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:94"
+  },
+  {
+   "off": 8494582,
+   "va": "0x63ddfdf6",
+   "name": "encode_param_init_state",
+   "kind": "auto",
+   "comment": "",
+   "source": "RE_STATE.md:92"
+  },
+  {
+   "off": 9034462,
+   "va": "0x63e63ade",
+   "name": "ISP_mode_table",
+   "kind": "data",
+   "comment": "output mode table, base 0x89DADE stride 16, 19 records, terminator id=0xFFFFFFFF at 0x89dc1c. Record: u16 pad, u32 (height<<16)|width @+2, u32 flags @+6, u32 family @+10, u32 mode id @+14. 4K records are ids 0,19,1,20.",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034478,
+   "va": "0x63e63aee",
+   "name": "ISP_mode_4k_3840_fam3",
+   "kind": "data",
+   "comment": "2160x3840 flags 1 family 3 id 19 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034494,
+   "va": "0x63e63afe",
+   "name": "ISP_mode_4k_4096_fam2",
+   "kind": "data",
+   "comment": "2160x4096 flags 1 family 2 id 1 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034510,
+   "va": "0x63e63b0e",
+   "name": "ISP_mode_4k_4096_fam3",
+   "kind": "data",
+   "comment": "2160x4096 flags 1 family 3 id 20 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034526,
+   "va": "0x63e63b1e",
+   "name": "ISP_mode_1920x1080",
+   "kind": "data",
+   "comment": "1080x1920 flags 1 family 1 id 3 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034542,
+   "va": "0x63e63b2e",
+   "name": "ISP_mode_2048x1080",
+   "kind": "data",
+   "comment": "1080x2048 flags 1 family 1 id 4 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034558,
+   "va": "0x63e63b3e",
+   "name": "ISP_mode_960x1080",
+   "kind": "data",
+   "comment": "1080x960 flags 1 family 1 id 5 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034574,
+   "va": "0x63e63b4e",
+   "name": "ISP_mode_640x480",
+   "kind": "data",
+   "comment": "480x640 flags 1 family 1 id 6 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034590,
+   "va": "0x63e63b5e",
+   "name": "ISP_mode_768x480",
+   "kind": "data",
+   "comment": "480x768 flags 1 family 1 id 7 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034606,
+   "va": "0x63e63b6e",
+   "name": "ISP_mode_1280x720",
+   "kind": "data",
+   "comment": "1280x720 flags 1 family 1 id 8 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034622,
+   "va": "0x63e63b7e",
+   "name": "ISP_mode_812x1440",
+   "kind": "data",
+   "comment": "812x1440 flags 1 family 1 id 9 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034638,
+   "va": "0x63e63b8e",
+   "name": "ISP_mode_920x1440",
+   "kind": "data",
+   "comment": "920x1440 flags 1 family 1 id 10 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034654,
+   "va": "0x63e63b9e",
+   "name": "ISP_mode_1080x1440",
+   "kind": "data",
+   "comment": "1080x1440 flags 1 family 1 id 11 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034670,
+   "va": "0x63e63bae",
+   "name": "ISP_mode_540x960",
+   "kind": "data",
+   "comment": "540x960 flags 1 family 1 id 12 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034686,
+   "va": "0x63e63bbe",
+   "name": "ISP_mode_540x1440",
+   "kind": "data",
+   "comment": "540x1440 flags 0 family 1 id 14 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034702,
+   "va": "0x63e63bce",
+   "name": "ISP_mode_540x1920",
+   "kind": "data",
+   "comment": "540x1920 flags 0 family 1 id 15 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034718,
+   "va": "0x63e63bde",
+   "name": "ISP_mode_540x960_b",
+   "kind": "data",
+   "comment": "540x960 flags 0 family 1 id 16 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034734,
+   "va": "0x63e63bee",
+   "name": "ISP_mode_240x720",
+   "kind": "data",
+   "comment": "240x720 flags 0 family 1 id 17 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9034750,
+   "va": "0x63e63bfe",
+   "name": "ISP_mode_288x720",
+   "kind": "data",
+   "comment": "288x720 flags 0 family 1 id 18 -- record: u16 pad, u32 (h<<16)|w @+2, u32 flags @+6, u32 family @+10, u32 id @+14",
+   "source": "TABLE_PURPOSE_CORRECTION.md"
+  },
+  {
+   "off": 9648423,
+   "va": "0x63ef9927",
+   "name": "str_SET_PROISP_MODE",
+   "kind": "data",
+   "comment": "SET_PROISP_MODE string anchor +3 more; handler FUN_00035cec",
+   "source": "pipeline.md:103"
+  },
+  {
+   "off": 9723341,
+   "va": "0x63f0bdcd",
+   "name": "str_LIRO_RTOS_markers",
+   "kind": "data",
+   "comment": "LIRO RTOS markers string anchor; no static xref (indirect dispatch)",
+   "source": "pipeline.md:114"
+  },
+  {
+   "off": 9795666,
+   "va": "0x63f1d852",
+   "name": "str_chromaPhase",
+   "kind": "data",
+   "comment": "chromaPhase string anchor; handler FUN_000a02b4",
+   "source": "pipeline.md:113"
+  },
+  {
+   "off": 9824346,
+   "va": "0x63f2485a",
+   "name": "str_capture_gamma",
+   "kind": "data",
+   "comment": "capture_gamma string anchor; handler FUN_000c6924",
+   "source": "pipeline.md:111"
+  },
+  {
+   "off": 10136513,
+   "va": "0x63f70bc1",
+   "name": "str_DDS00",
+   "kind": "data",
+   "comment": "DDS00 string anchor; no static xref (indirect dispatch)",
+   "source": "pipeline.md:106"
+  },
+  {
+   "off": 10140301,
+   "va": "0x63f71a8d",
+   "name": "str_GInv",
+   "kind": "data",
+   "comment": "GInv string anchor; no static xref (indirect dispatch)",
+   "source": "pipeline.md:105"
+  },
+  {
+   "off": 10141980,
+   "va": "0x63f7211c",
+   "name": "str_LoadLensAberrationData",
+   "kind": "data",
+   "comment": "LoadLensAberrationData string anchor +1 more; handler FUN_0029e660",
+   "source": "pipeline.md:104"
+  },
+  {
+   "off": 10175023,
+   "va": "0x63f7a22f",
+   "name": "str_GetAWBLevel",
+   "kind": "data",
+   "comment": "GetAWBLevel string anchor; handler FUN_00000000",
+   "source": "pipeline.md:109"
+  },
+  {
+   "off": 10177108,
+   "va": "0x63f7aa54",
+   "name": "str_DFE_SET_RAWB",
+   "kind": "data",
+   "comment": "DFE_SET_RAWB string anchor; no static xref (indirect dispatch)",
+   "source": "pipeline.md:110"
+  },
+  {
+   "off": 10294800,
+   "va": "0x63f97610",
+   "name": "str_YC_OLC_gamma",
+   "kind": "data",
+   "comment": "YC OLC gamma string anchor; no static xref (indirect dispatch)",
+   "source": "pipeline.md:112"
+  },
+  {
+   "off": 10683168,
+   "va": "0x63ff6320",
+   "name": "str_shading_correction",
+   "kind": "data",
+   "comment": "shading_correction string anchor; handler FUN_0065dee0",
+   "source": "pipeline.md:107"
+  },
+  {
+   "off": 10683744,
+   "va": "0x63ff6560",
+   "name": "str_lens_shading_data",
+   "kind": "data",
+   "comment": "lens_shading_data string anchor; handler FUN_00000000",
+   "source": "pipeline.md:108"
+  }
+ ]
+}

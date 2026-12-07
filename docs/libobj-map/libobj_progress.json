@@ -1,0 +1,180 @@
+{
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "image_bytes": 20860436,
+  "overall_pct": 37.940400095491526,
+  "metrics": {
+    "abi": {
+      "weight": 0.15,
+      "denominator": 10,
+      "maturity_pct": 72.49999999999997,
+      "states": {
+        "SPEC_READY": 4,
+        "DECOMPILED": 5,
+        "LOCATED": 1
+      }
+    },
+    "exports": {
+      "weight": 0.2,
+      "denominator": 1853,
+      "maturity_pct": 56.15758229897463,
+      "states": {
+        "DECOMPILED": 786,
+        "SPEC_READY": 403,
+        "LOCATED": 664
+      }
+    },
+    "tags": {
+      "weight": 0.15,
+      "denominator": 1548,
+      "maturity_pct": 29.363695090439304,
+      "states": {
+        "LOCATED": 1307,
+        "DECOMPILED": 213,
+        "UNMAPPED": 28
+      }
+    },
+    "functions": {
+      "weight": 0.3,
+      "denominator": 60213,
+      "maturity_pct": 20.22387192134589,
+      "states": {
+        "UNMAPPED": 41393,
+        "LOCATED": 876,
+        "DECOMPILED": 14964,
+        "SPEC_READY": 2980
+      }
+    },
+    "imports": {
+      "weight": 0.2,
+      "denominator": 1919,
+      "maturity_pct": 26.81083897863468,
+      "states": {
+        "LOCATED": 1806,
+        "DECOMPILED": 105,
+        "UNMAPPED": 8
+      }
+    }
+  },
+  "domains": [
+    {
+      "id": "O1A",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "ELF ABI, .init_array, OSAL/UIPC & DefRootView",
+      "abi": 5,
+      "exports": 22,
+      "imports": 95,
+      "tags": 10,
+      "functions": 22,
+      "maturity_pct": 37.175324675324674
+    },
+    {
+      "id": "O1B",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "ux, ViewBase, InputService & Layout core",
+      "abi": 1,
+      "exports": 409,
+      "imports": 0,
+      "tags": 13,
+      "functions": 407,
+      "maturity_pct": 60.379518072289095
+    },
+    {
+      "id": "O1C",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "GEN_* widgets & CmnViewMenuData",
+      "abi": 1,
+      "exports": 472,
+      "imports": 0,
+      "tags": 36,
+      "functions": 472,
+      "maturity_pct": 58.19571865443427
+    },
+    {
+      "id": "O2A",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "ModelCamera, M_MEDIA, M_REPAIR & InfBase",
+      "abi": 1,
+      "exports": 188,
+      "imports": 0,
+      "tags": 19,
+      "functions": 188,
+      "maturity_pct": 38.27020202020203
+    },
+    {
+      "id": "O2B",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "InfMovieEncoder, MprAcsr & Movie/Open Gate",
+      "abi": 1,
+      "exports": 14,
+      "imports": 442,
+      "tags": 9,
+      "functions": 14,
+      "maturity_pct": 28.427083333333325
+    },
+    {
+      "id": "O2C",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "ObjEffect, InfAVEFCT, InfDecoder & Still",
+      "abi": 0,
+      "exports": 21,
+      "imports": 0,
+      "tags": 61,
+      "functions": 21,
+      "maturity_pct": 43.737864077669904
+    },
+    {
+      "id": "O2D",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "ObjRenderer, ObjDisplay & HighlightManager",
+      "abi": 1,
+      "exports": 35,
+      "imports": 59,
+      "tags": 7,
+      "functions": 35,
+      "maturity_pct": 46.05839416058395
+    },
+    {
+      "id": "O2E",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "ObjSpeaker, AudioProcessor & ObjMixer",
+      "abi": 0,
+      "exports": 14,
+      "imports": 2,
+      "tags": 12,
+      "functions": 14,
+      "maturity_pct": 55.0
+    },
+    {
+      "id": "O2F",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "USB, PTP, Network & External Interfaces",
+      "abi": 0,
+      "exports": 48,
+      "imports": 74,
+      "tags": 18,
+      "functions": 48,
+      "maturity_pct": 42.76595744680853
+    },
+    {
+      "id": "O9R",
+      "phase": 2,
+      "milestone": "none",
+      "title": "Residue: unclassified tags, exports, imports & functions",
+      "abi": 0,
+      "exports": 630,
+      "imports": 1247,
+      "tags": 1363,
+      "functions": 58992,
+      "maturity_pct": 20.191139606633243
+    }
+  ]
+}

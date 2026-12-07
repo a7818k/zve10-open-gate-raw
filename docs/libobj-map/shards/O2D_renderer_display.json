@@ -1,0 +1,957 @@
+{
+  "schema": "libobj-shard-v1",
+  "domain": "O2D",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "ObjRenderer, ObjDisplay & HighlightManager",
+  "description": "ObjRenderer, ObjDisplay, HighlightManager & OSD/GLES composition.",
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "abi_items": [
+    {
+      "id": "obj-display-renderer",
+      "state": "DECOMPILED",
+      "description": "ObjRenderer / ObjDisplay / Sugilite GLES composition contract",
+      "evidence": [
+        "E0795:O2D:negative"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "ObjRenderer_Create",
+      "vaddr": "0x001e1a4c",
+      "size": 44,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:O2D:entry"
+      ]
+    },
+    {
+      "symbol": "ObjRenderer_Destroy",
+      "vaddr": "0x001e1a78",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8515"
+      ]
+    },
+    {
+      "symbol": "ObjRenderer_RegisterCommand",
+      "vaddr": "0x001e1b38",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjRenderer_UnregisterCommand",
+      "vaddr": "0x001e1b44",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8LkmGpxIF14DrawAndMuteOffEv",
+      "vaddr": "0x003cbe24",
+      "size": 28,
+      "cpp_class": "LkmGpxIF",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8LkmGpxIF14DrawAndMuteOffEPKc",
+      "vaddr": "0x003cbe40",
+      "size": 28,
+      "cpp_class": "LkmGpxIF",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager7suspendEv",
+      "vaddr": "0x004096f4",
+      "size": 6,
+      "cpp_class": "HighlightManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager6resumeEv",
+      "vaddr": "0x004096fa",
+      "size": 6,
+      "cpp_class": "HighlightManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager17playDirectionBeepEi21HighlightKeyDirection",
+      "vaddr": "0x00409700",
+      "size": 6,
+      "cpp_class": "HighlightManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManagerC2EP14UtilityManager",
+      "vaddr": "0x004097c4",
+      "size": 64,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager15getHighlightPosEiPjS0_",
+      "vaddr": "0x00409870",
+      "size": 20,
+      "cpp_class": "HighlightManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager19highlightInfoSearchEjj",
+      "vaddr": "0x00409884",
+      "size": 42,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager12updateTargetEi",
+      "vaddr": "0x004098ae",
+      "size": 314,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager22setDefaultHighlightPosEi",
+      "vaddr": "0x004099e8",
+      "size": 26,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager13isWidgetValidEi",
+      "vaddr": "0x00409a94",
+      "size": 36,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager19clearSelfDrawTargetEi",
+      "vaddr": "0x00409ad2",
+      "size": 112,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager18updateHighlightPosEi21HighlightKeyDirection",
+      "vaddr": "0x00409b42",
+      "size": 354,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager11getDistanceEN2ux4core7Vector2ES2_",
+      "vaddr": "0x00409d10",
+      "size": 90,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager12eventHandlerEP5Event",
+      "vaddr": "0x0040a008",
+      "size": 40,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager21getHighlightInfoTableEi",
+      "vaddr": "0x0040a030",
+      "size": 356,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager18setDefaultHighligtEi",
+      "vaddr": "0x0040a1d8",
+      "size": 188,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager19updateHighlightInfoEi",
+      "vaddr": "0x0040a324",
+      "size": 78,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager15setHighlightPosEijj",
+      "vaddr": "0x0040a372",
+      "size": 82,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager17notifyCloseLayoutEi",
+      "vaddr": "0x0040a3c4",
+      "size": 162,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN16HighlightManager18setHighlightLayoutEijji",
+      "vaddr": "0x0040a466",
+      "size": 200,
+      "cpp_class": "HighlightManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8503"
+      ]
+    },
+    {
+      "symbol": "_ZN10LkmLineout17setDisplayPrepareEb",
+      "vaddr": "0x0041b608",
+      "size": 138,
+      "cpp_class": "LkmLineout",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8515"
+      ]
+    },
+    {
+      "symbol": "ModelDisplayToInstance",
+      "vaddr": "0x0053191c",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8515"
+      ]
+    },
+    {
+      "symbol": "TextRM_drawText",
+      "vaddr": "0x0054f808",
+      "size": 812,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8515"
+      ]
+    },
+    {
+      "symbol": "ModelFocusDisplayHsToInstance",
+      "vaddr": "0x005535c0",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8515"
+      ]
+    },
+    {
+      "symbol": "TsDrawGlyphParams_init",
+      "vaddr": "0x0057b1a8",
+      "size": 22,
+      "cpp_class": "<C/other>",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN4View10drawDirectEv",
+      "vaddr": "0x00840e78",
+      "size": 14,
+      "cpp_class": "View",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8515"
+      ]
+    },
+    {
+      "symbol": "ObjDisplay_Create",
+      "vaddr": "0x00da3f84",
+      "size": 44,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8515"
+      ]
+    },
+    {
+      "symbol": "ObjDisplay_Destroy",
+      "vaddr": "0x00da3fb0",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8515"
+      ]
+    },
+    {
+      "symbol": "ObjDisplay_RegisterCommand",
+      "vaddr": "0x00da4070",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjDisplay_UnregisterCommand",
+      "vaddr": "0x00da407c",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN12SequenceBase12ExecSendCompEP14GlobalAccessor",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN12SequenceBase20RegistGlobalAccessorEP14GlobalAccessor",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor10GetPinInfoEi",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor10GetPinInfoEiPiS0_S0_",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor10GetSwBlockEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor10SetPinInfoEPN17OBJAVBBCBASECLASS9BizObjPinEi",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor10SetPinInfoEPN17OBJAVBBCBASECLASS9BizObjPinEiiii",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor12SendAppEventEPN3MWF6ObjMsgE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor13RegistSwBlockEjPv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor14GetEventSenderEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor14GetObjAvbbcCmnEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor14GetSubsystemIdEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor14SetEventSenderEPN3MWF11EventSenderE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor14SetObjAvbbcCmnEP11ObjAvbbcCmn",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor16GetObjCategoryIDEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor16SetObjCategoryIDEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor20GetEventSenderForAppEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessor20SetEventSenderForAppEPN3MWF11EventSenderE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessorC2Ev",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN14GlobalAccessorD2Ev",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN15IExecCmdFactory17GetAndExecCommandEiP14GlobalAccessorPN3MWF6ObjMsgES4_i",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN15SequenceManager20RegistGlobalAccessorEP14GlobalAccessor",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN16DataflowInfraMsg12SetGlobalMsgEPvt",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN17OBJAVBBCBASECLASS16SequenceBase_Fsm12ExecSendCompEP14GlobalAccessor",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN17OBJAVBBCBASECLASS16SequenceBase_Fsm13GetGlobalAccsEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN17OBJAVBBCBASECLASS20DefaultSeqControllerC2EjP18ObjActiveBaseAvbbcP14GlobalAccessor",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN17OBJAVBBCBASECLASS5VdfCh11getPanelOutERN3VDF31VDF_PRM_DISP_GET_PANEL_OUT_COMPE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN17OBJAVBBCBASECLASS5VdfCh13setPanelColorERKN3VDF28VDF_PRM_DISP_SET_PANEL_COLORE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN17OBJAVBBCBASECLASS5VdfCh14getPanelAspectERN3VDF34VDF_PRM_DISP_GET_PANEL_ASPECT_COMPE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN17OBJAVBBCBASECLASS5VdfCh18drawFocusLockFrameERKN3VDF27VDF_PRM_DISP_SET_HDMI_INPUTE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN18ObjActiveBaseAvbbc17GetGlobalAccessorEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN26C_DataflowInfra_StdData_YC20GetEntry_DisplayInfoEP33C_DataflowInfra_Entry_DisplayInfo",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN26C_DataflowInfra_StdData_YC20SetEntry_DisplayInfoEP33C_DataflowInfra_Entry_DisplayInfo",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN33C_DataflowInfra_Entry_DisplayInfo11GetData_AllEPN19DataflowInfra_StdYc19PIN_YC_DISPLAY_INFOE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN33C_DataflowInfra_Entry_DisplayInfo11SetData_AllEPN19DataflowInfra_StdYc19PIN_YC_DISPLAY_INFOE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN33C_DataflowInfra_Entry_DisplayInfoC1Ev",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN33C_DataflowInfra_Entry_DisplayInfoD1Ev",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList10removeHeadEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList5ClearEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList6GetMsgEi",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList8Iterator4prevEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList8Iterator5valueEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList8IteratorC1EPNS0_11ObjMsgEntryE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList8IteratorD1Ev",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList8IteratoraSERKS1_",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList8pop_headEPNS_6ObjMsgE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList8pop_tailEPNS_6ObjMsgE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList9push_headEPKNS_6ObjMsgE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgList9push_tailEPKNS_6ObjMsgE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgListC1Ev",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF10ObjMsgListD1Ev",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3UFW11RsrcWrapper13AcquireSingleEN7DefRsrc8AcsrId_tEN3MWF8RsrcAcsr8AcqAct_tEjRNS3_6ObjMsgE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3UFW3Fsm13DispatchEventEiPv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN5AVBIZ8UNIVERSE2Uc11GetLogLevelEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN5AVBIZ8UNIVERSE2Uc11SetLogLevelEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN5AVBIZ8UNIVERSE4USeq11DispatchMsgEPN3MWF6ObjMsgE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZTI14GlobalAccessor",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "__cxa_demangle",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "DispInfo",
+      "occurrences": 1,
+      "sample_vaddr": "0x01030ef1",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "DisposeRestoreStatusCmd",
+      "occurrences": 1,
+      "sample_vaddr": "0x010654f6",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "IsDisposeTargetMedia",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106572d",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "ObjDisplay",
+      "occurrences": 2666,
+      "sample_vaddr": "0x01158b6b",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "ObjRenderer",
+      "occurrences": 3110,
+      "sample_vaddr": "0x00e8cffa",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "VdfDispSetPanelOut",
+      "occurrences": 1,
+      "sample_vaddr": "0x011687bf",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "dispYcMem",
+      "occurrences": 1,
+      "sample_vaddr": "0x00e46d38",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 35,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 30,
+    "spec_ready": 5,
+    "sample_entries": [
+      {
+        "vaddr": "0x001e1a4c",
+        "name": "ObjRenderer_Create"
+      },
+      {
+        "vaddr": "0x001e1a78",
+        "name": "ObjRenderer_Destroy"
+      },
+      {
+        "vaddr": "0x001e1b38",
+        "name": "ObjRenderer_RegisterCommand"
+      },
+      {
+        "vaddr": "0x001e1b44",
+        "name": "ObjRenderer_UnregisterCommand"
+      },
+      {
+        "vaddr": "0x003cbe24",
+        "name": "_ZN8LkmGpxIF14DrawAndMuteOffEv"
+      },
+      {
+        "vaddr": "0x003cbe40",
+        "name": "_ZN8LkmGpxIF14DrawAndMuteOffEPKc"
+      },
+      {
+        "vaddr": "0x004096f4",
+        "name": "_ZN16HighlightManager7suspendEv"
+      },
+      {
+        "vaddr": "0x004096fa",
+        "name": "_ZN16HighlightManager6resumeEv"
+      },
+      {
+        "vaddr": "0x00409700",
+        "name": "_ZN16HighlightManager17playDirectionBeepEi21HighlightKeyDirection"
+      },
+      {
+        "vaddr": "0x004097c4",
+        "name": "_ZN16HighlightManagerC2EP14UtilityManager"
+      },
+      {
+        "vaddr": "0x00409870",
+        "name": "_ZN16HighlightManager15getHighlightPosEiPjS0_"
+      },
+      {
+        "vaddr": "0x00409884",
+        "name": "_ZN16HighlightManager19highlightInfoSearchEjj"
+      },
+      {
+        "vaddr": "0x004098ae",
+        "name": "_ZN16HighlightManager12updateTargetEi"
+      },
+      {
+        "vaddr": "0x004099e8",
+        "name": "_ZN16HighlightManager22setDefaultHighlightPosEi"
+      },
+      {
+        "vaddr": "0x00409a94",
+        "name": "_ZN16HighlightManager13isWidgetValidEi"
+      },
+      {
+        "vaddr": "0x00409ad2",
+        "name": "_ZN16HighlightManager19clearSelfDrawTargetEi"
+      },
+      {
+        "vaddr": "0x00409b42",
+        "name": "_ZN16HighlightManager18updateHighlightPosEi21HighlightKeyDirection"
+      },
+      {
+        "vaddr": "0x00409d10",
+        "name": "_ZN16HighlightManager11getDistanceEN2ux4core7Vector2ES2_"
+      },
+      {
+        "vaddr": "0x0040a008",
+        "name": "_ZN16HighlightManager12eventHandlerEP5Event"
+      },
+      {
+        "vaddr": "0x0040a030",
+        "name": "_ZN16HighlightManager21getHighlightInfoTableEi"
+      },
+      {
+        "vaddr": "0x0040a1d8",
+        "name": "_ZN16HighlightManager18setDefaultHighligtEi"
+      },
+      {
+        "vaddr": "0x0040a324",
+        "name": "_ZN16HighlightManager19updateHighlightInfoEi"
+      },
+      {
+        "vaddr": "0x0040a372",
+        "name": "_ZN16HighlightManager15setHighlightPosEijj"
+      },
+      {
+        "vaddr": "0x0040a3c4",
+        "name": "_ZN16HighlightManager17notifyCloseLayoutEi"
+      },
+      {
+        "vaddr": "0x0040a466",
+        "name": "_ZN16HighlightManager18setHighlightLayoutEijji"
+      }
+    ],
+    "states": {}
+  }
+}

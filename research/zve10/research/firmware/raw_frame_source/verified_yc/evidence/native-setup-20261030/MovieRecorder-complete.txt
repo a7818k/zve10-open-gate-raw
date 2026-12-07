@@ -1,0 +1,15 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN13MovieRecorder17ConvMovieRecParamEPNS_17MovieRecConvParamEPN11RecorderDef13MovieRecParamEbbN3MPR11ContentTypeE @0x3f6370
+[disassembly stripped] 0x003f6370..0x003f685e (474 instructions)
+  direct_calls: 0x0019d984, 0x0019fb54, 0x003ef464, 0x007386b8, 0x007ed408
+
+_ZN13MovieRecorder24ConvertAudioTypeMprToPubEN3MPR9AudioTypeEbPNS_14MovieConvParamEPb @0x3f61ec
+[disassembly stripped] 0x003f61ec..0x003f6280 (74 instructions)
+
+_ZN13MovieRecorder16AddHighlightMarkEmN3MPR8MarkTypeENS0_11TriggerTypeE @0x3f95a8
+[disassembly stripped] 0x003f95a8..0x003f95e2 (25 instructions)
+  direct_calls: 0x007ed408
+
+_ZN13MovieRecorder28ConvertPictureQualityMpr2PubEN3MPR8VQualityEbNS0_11ContentTypeENS0_11ColorFormatENS0_13VideoBitDepthE @0x3f6282
+[disassembly stripped] 0x003f6282..0x003f62a4 (14 instructions)

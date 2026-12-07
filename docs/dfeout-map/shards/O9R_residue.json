@@ -1,0 +1,14 @@
+{
+  "schema": "dfeout-shard-v1",
+  "domain": "O9R",
+  "phase": 2,
+  "milestone": "none",
+  "title": "Residue: unattributed DFE-path items",
+  "description": "Items reached by the scan that are not yet attributed to a specific block.",
+  "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+  "contracts": [],
+  "pages": [],
+  "registers": [],
+  "functions": [],
+  "strings": []
+}

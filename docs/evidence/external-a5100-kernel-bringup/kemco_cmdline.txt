@@ -1,0 +1,77 @@
+kemco
+ramdisk_size=8192
+rw noatime noalign lpj=1671168
+heap_profile.records=0
+snsc_workqueue.kipid=130 manage.irqd=129 softirq.sirqd=128
+exception.reboot=1
+softlockup_panic=0
+softlockup_thresh=30
+cfg.uart=5
+wdt.timeout=500
+warm.mode=2
+warm.tmo=50000
+warm.resume_drop=0
+warm.boot_drop=0
+warm.ignore_drop=1
+basic.prof_path=/log/ssbi_prof.bin
+cfg.poff=0,10
+error.led=0,0
+page_alloc.minkb=256
+console=ttynull xrstreq=1 wdt.mode=1 stack_usage=n cxd90014.bam=N
+ip=off
+cmpr.path=/system/sabin/ssboot.bin cmpr.path2=/system/sabin/ssboot_any.bin
+tmonitor.addr=0x82000000 tmonitor.size=0x500000 tmonitor.mask=0
+rootfstype=ext2 root=/dev/ram0 init=/sbin/init initrd=0x80628000,8M
+pm.resume=0x80021054 pm.sus_error=0x80021060
+wbi_memclr=0x800210e8
+wbimem=0x1000@0x80021000
+wbimem=0xE5000@0x82D90000
+wbimem=0x8000@0x82EAE000
+wbimem=0x500000@0x82FC0000
+wbimem=0x30000@0x96800000
+wbimem=0x80000@0x8E680000
+wbimem=0x384E000@0x8F708000
+wbimem=0x1E000@0x9334F000
+wbimem=0x2000@0x93383000
+wbimem=0x680000@0x933AD000
+wbimem=0xEC000@0x96083000
+wbimem=0x200000@0x96600000
+cmpr.mem=0x8000@0x9A000000
+warm.mem_dst=0xC00000@0x9B000000
+warm.mem_work=0x600000@0x9C000000
+wbi_cmpr.waddr=0x5D000000 wbi_cmpr.wsize=0x100000
+wbi_cmpr.nbuf=12
+boottime=0x20000@0x834C0000
+klog.addr=0x834E0000 klog.size=0x20000
+alog.addr=0x8345ffc0 alog.size=0x60040 alog.clock=cpu
+mem=256M@0x80000000@0
+mem=576M@0x9C000000@2
+memrsv=0x28000@0x80000000
+memrsv=0x13B1000@0x82D90000
+memrsv=0x1980000@0x8E680000
+secgrp=8M@0x90000000@1:offline:0x90000000
+secgrp=8M@0x90800000@1:offline:0x90800000
+secgrp=8M@0x91000000@1:offline:0x91000000
+secgrp=8M@0x91800000@1:offline:0x91800000
+secgrp=8M@0x92000000@1:offline:0x92000000
+secgrp=8M@0x92800000@1:offline:0x92800000
+secgrp=8M@0x93000000@1:offline:0x93000000
+secgrp=8M@0x93800000@1:offline:0x93800000
+secgrp=8M@0x94000000@1:offline:0x94000000
+secgrp=8M@0x94800000@1:offline:0x94800000
+secgrp=8M@0x95000000@1:offline:0x95000000
+secgrp=8M@0x95800000@1:offline:0x95800000
+secgrp=8M@0x96000000@1:offline:0x96000000
+secgrp=8M@0x96800000@1:offline:0x96800000
+secgrp=8M@0x97000000@1:offline:0x97000000
+secgrp=8M@0x97800000@1:offline:0x97800000
+secgrp=8M@0x98000000@1:offline:0x98000000
+secgrp=8M@0x98800000@1:offline:0x98800000
+secgrp=8M@0x99000000@1:offline:0x99000000
+secgrp=8M@0x99800000@1:offline:0x99800000
+secgrp=8M@0x9a000000@1:offline:0x9a000000
+secgrp=8M@0x9a800000@1:offline:0x9a800000
+secgrp=8M@0x9b000000@1:offline:0x9b000000
+secgrp=8M@0x9b800000@1:offline:0x9b800000
+memrsv=576M@0x9C000000
+*

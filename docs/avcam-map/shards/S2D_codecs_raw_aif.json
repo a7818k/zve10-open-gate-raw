@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "domain": "2D",
+  "title": "Still/video encoders, RAW develop and AIF DMA",
+  "phase": 2,
+  "milestone": "M4",
+  "summary": "SFRS/SFRA encode statistics, IMLENCSTAT/IMLDECSTAT, RCRAW and 0xF3030000 cRAW2, the AIF DMA page and the ZIMA/DVENC movie path.",
+  "owner": "unassigned",
+  "status": "LOCATED",
+  "image": {
+    "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+    "base": "0x635c6000"
+  },
+  "questions": [
+    "What are the AIF descriptor rings and the page at 0xF3040000 used for during capture?",
+    "Which encoder/decoder ops (JPEG op=0x11, ECS op=0x1B, RC0 UYVY) does av-cam issue, and with which buffer descriptors?",
+    "What is the cRAW2 (0xF3030000) frame layout and completion protocol (ARW 2.3)?",
+    "What do SFRS/SFRA and IMLENCSTAT report, and who consumes the statistics?"
+  ],
+  "deliverable": "Codec and RAW frame contract with buffer ownership and completion, enough for a first still capture. Blocks M4.",
+  "scope": {
+    "commands": 0,
+    "tags": 17,
+    "mmio_pages": 3,
+    "abi": 0,
+    "functions": 95
+  },
+  "items": {
+    "commands": [],
+    "tags": [
+      {
+        "tag": "CODEC_DIAG",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String \"[CODEC_DIAG]: %s\" at 0x63e9ed15 in wrappers 0x6362f6a0 (indexed 0x6362f6a2, line 60) and 0x6362f700 (indexed 0x6362f702, line 42). E5003 replays both wrappers at 100% instruction coverage across suppressed (r2 in {0, 3}) and active (r2 = 1) levels in a UIPC-linked av-cam.bin + osal_uipc.ko Unicorn VM with zero synthesized callee returns: 0x63c144fa, 0x63abea24 (vsnprintf), 0x63d5acec -> 0x639d3af8 (osal_valloc_msg_wait + osal_snd_msg), 0x639d3d68 (singleton 0x6438569c with guard 0x64386fac = 1), and 0x63d5ad58 -> 0x639d3e04 (suppression byte 0x64386fa4 = 1) all execute as unmodified original code. Earlier location/decompilation: (E0788, E1914, E2703); promoted to SPEC_READY by UIPC-linked original-callee replay (E5003).",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "ENCHANDLER",
+        "strings": 4,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. All four [ENCHANDLER] formats (0x63f3f80c ImolaEncStop, 0x63f3f825 m_ch_id, 0x63f3f845 seq_id, 0x63f3f865 stop_parameter) are referenced only from 0x639b58fc, by a whole-image scan of data words, PIC LDR/ADD pairs and MOVW/MOVT pairs; its one caller is BL at 0x639cdd1a (scan of branch encodings, data words and PIC pairs). The function has no conditional branch. Four blocks each call 0x639d3d68 and pass its return (0x6438569c) as r0 to the logger 0x63d5ad58 (BL at 0x639b592a, 0x639b5950, 0x639b5978, 0x639b59a0). The other operands are r1=0x68, r2=2, r3=0 (first block) or 3, file string 0x63f3f7e4, lines 0x2c5..0x2c8, and the values byte r0+8, byte [r1] and byte [r1+1]. LDRB at 0x639b59a4/0x639b59a6/0x639b59a8 then load the same three bytes zero-extended into r0-r2 for the tail B.W 0x639d2fd0 at 0x639b59b0. E2716 replays 4 byte patterns and executes all 75 instructions 0x639b58fc..0x639b59b0 with no synthesized callee return: 0x639d3d68 runs on its guard-set path (guard word 0x64386fac = 1, constructed), and the logger runs as original code through its suppression branch (byte 0x64386fa4 = singleton+0x1908 = 1, constructed; BNE 0x639d3f24 at 0x639d3e22), the E0776 SFD_IN_A_SAMPLE method, so the code after each logger call runs after an original return. Each run stops at 0x639d2fd0 with the entry SP, the caller's LR and r4-r7 unchanged. Grade under the E2711-E2716 rule (E0776: no synthesized logger return, external callback or constructed callee result; code after a call counts only when a case without any synthesized return runs it). The LOCATED note cited E0715, which does not mention this tag. Not established: what 0x639d2fd0 does with the three bytes, what the logger prints when its suppression byte is clear, and the guard-clear path of 0x639d3d68.; E4032: on dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 the same tag token also heads a second, map-DB-invisible family - 181 newline-terminated formats with 235 sites in two functions, 0x639c5cb4 (201 sites, the IMOLA_ENC_START_PARAM field dump) and 0x639c8384 (34 sites, the parameter-change handler); every text ends 0x0a, so tools/research/avcam_image.py extract_strings never indexed it (0 same-text rows in the map DB). Ledgers: docs/avcam-map/enchandler-nl-site-ledger.jsonl (235 rows), enchandler-nl-consumers.jsonl (2 contracts), enchandler-nl-params.jsonl (234 field rows naming the encoder start parameter blocks). All 235 sites transfer bl 0x63d6c784 -> 0x639e2b60, a live formatter (not the 0x63c26e94 discard stub) that drops the record when logger+0x1908 is non-zero or a category-0x68 enable byte is zero; CodecType (message+0x88) selects three dump arms. The companion newline-terminated DEC band (63 sites, 5 functions) is in the same record, docs/avcam-map/dechandler-nl-*.jsonl.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "IMLDECSTAT",
+        "strings": 2,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater). Two strings: 0x63f4362a \"[IMLDECSTAT]can't free yc\" (in 0x639c1bc4 and 0x639c1f50) and 0x63f43b0c \"[IMLDECSTAT]receive fatal_error_callback\" (in 0x639c2fa8). E5003 replays all three functions (0x639c1bc4, 0x639c1f50, 0x639c2fa8) at 100% CFG instruction coverage in a UIPC-linked av-cam.bin + osal_uipc.ko VM across state [this+0x1888] in {0, 1, 2}, Imola sync RPC queue 0x0061003c (0x639d3a14, response magic 0x1111 at +6 and status 0 at +2), 0x639d3d68/0x63d5ad58 diagnostics, and state-machine transition 0x63d543f8 -> 0x639bf950 (0x12 -> 0x13) with zero non-UIPC service calls. Earlier note: JPEG decode op=0x11 (E0715, E5003). E4044: on dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 the same tag token also heads a map-DB-invisible family of newline-terminated formats - 156 formats / 177 LDR+ADD sites in 53 functions (0x639d00a8..0x639d673c); every text ends 0x0a, so tools/research/avcam_image.py extract_strings never indexed it (the 2 NUL-terminated same-token texts remain the E5003 family). All 177 sites transfer the live formatter 0x63d6c784 (172 direct bl, 5 through one local b join), none the 0x63c26e94 discard stub. Contract: category r1=0x68, format at [sp+0x10], file dec/imola_dec_state.cpp (0x63f5a7e3) at [sp+8], __LINE__ at [sp+0xc], header [sp]=5, sign-extended channel byte at [sp+4], varargs from [sp+0x14]. Ledgers: docs/avcam-map/imldecstat-nl-site-ledger.jsonl (177 rows), imldecstat-nl-consumers.jsonl (53 contracts), imldecstat-nl-params.jsonl (55 field rows). All 53 index entries are genuine prologues and no extent swallows a routine, so no entry/extent correction is needed. See E4044.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "IMLENCSTAT",
+        "strings": 26,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (artifacts/qemu-a6400/inputs-a/av-cam.bin; the tracked shard baseline 90d515cf is a different build not present in this checkout), Thumb disassembly via capstone 5.0.7 at base 0x635c6000, bodies read 2026-11-29. All 26 [IMLENCSTAT] strings are attributed on dd8f8d0c to 22 consumers by an independent full-image LDR/LDR.W+ADD-pc scan (33 pairs), all logged through 0x63d6c784. Reset/fatal/command: 0x639dca20 (reset stop, unconditional), 0x639dcd64 (queue-reset error, gated by a set flag and 0x639dadc4==0), 0x639dce40 (removech), 0x639dced4 (fatal callback), 0x639dcffc (config_create_ch_param matcher over a 168x0x28 array at 0x63e3b554: width/height unconditional, then overwrite/found/found->fixed/[dummy] found), 0x639dd52c (exec_sys_v tbh dispatcher: state_err when 0x639da3c4==0, check_result when 0x63d60846!=0). Encoder completion handlers: 0x639ddd0c OPEN, 0x639de074 CLOSE, 0x639de194 INITIALIZE, 0x639de2b4 FINALIZE, 0x639de3d4 START (tagged block only when 0x639d6c98!=0), 0x639deac8 and 0x639dec1c STOP (both emit the same string from different sites). Action/notify: 0x639dedc4 and 0x639def9c SET_QOS (immediate/static), 0x639df0b8 GOP mode, 0x639df2d8/0x639df3fc RESET, 0x639df51c RELEASE_PICTURE, 0x639df688 GET_ES (three gates: (r0&0x3000)!=0x3000, 0x63d68376!=0, and [0x63d67bac()+0x1c]==1 && 0x63d683a4!=0), 0x639dfaa8 ERROR_NOTIFY+result, 0x639dfb7c encode_picture_loop (ENCODE_PICTURE_COMP only when (ret 0x639c8384 & 0x3000)!=0x3000). Not established: the config array/context field layouts, the 0x3000 result class, the IMOLA codes, and the two STOP variants' reachability. (E1977) Earlier (90d515cf updater build, retained): ECS encode op=0x1B (E0715). E5009 re-censuses all 26/26 [IMLENCSTAT] strings directly on updater image 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e across all 22 functions (0x639cdcc4..0x639d0e20) and replays all 22/22 functions end-to-end in the 7-binary linked Unicorn VM (stub_hits == []) via real ImolaEnc grandparent constructor 0x639e0ce8 -> 0x63d5a574, noncache DMM shared memory ([0x644d1a40]+0x90 -> 0x10994400 -> 0x309944c0 -> 0x10995400 -> 0x30995400 via vmlinux.bin:arch_phys_to_noncache), and Imola doorbell MMIO 0xf3000000 (+0x20..+0x2c completion). E4043: on dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 the same tag token also heads a second, map-DB-invisible family of newline-terminated formats - 160 formats / 190 LDR+ADD sites in 36 functions (0x639dc77c..0x639e0cd4); every text ends 0x0a, so tools/research/avcam_image.py extract_strings never indexed it (the 26 NUL-terminated same-token texts remain the E5009 family). All 190 sites transfer the live shim 0x63d6c784 into 0x639e2b60 (185 direct bl, 5 through one local b join), none the 0x63c26e94 discard stub. Frame: [sp]=4, [sp+4] sign-extended channel byte, [sp+8] enc/imola_enc_state.cpp 0x63f5de56, [sp+0xc] __LINE__, [sp+0x10] format, varargs from [sp+0x14]; r1=0x68. Index corrections: 0x639e0cd6 -> true entry 0x639e0cd4 (1058 -> 1060 B, tail b.w 0x639e0cd4 at 0x639d6adc) and 0x639e08b0 1062 -> 1060 B; call_edge cannot see the 28 b.w thunks: 25 in 0x63d69476..0x63d69526 and 3 more at 0x63d6baf0/0x63d6baf6/0x63d6bb02. Ledgers: docs/avcam-map/imlencstat-nl-site-ledger.jsonl (190 rows) and imlencstat-nl-consumers.jsonl (36 contracts); no separate params table, each site's stack_args names the vararg producer. See E4043.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "RATECONTROL",
+        "strings": 26,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Earlier static analyses: (E0787, E1976). Whole-image PIC scan on 90d515cf... confirms all 26 [SFRA][RATECONTROL] strings sit in four functions (0x63a82740, 0x63a82ba4, 0x63a834a8, 0x63a835dc). E5006 replays all four functions in a 7-binary linked VM (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []): 0x63a82740 across keyCode in {0, invalid, 0x9c9c9c9c} with all 18 [OPTION] blocks enabled; 0x63a82ba4 storing compressRate [msg+0x10] -> [this+0x2b] and sending 0x2009/0x1100 UIPC reply via 0x63a859c4; 0x63a834a8 across all six threshold bands and signed clamps; and 0x63a835dc (ScalarInfraSequenceJpeg vtable 0x64500638) across all six completion branches (SUCCEEDED, SKIP retry>=max, SKIP [this+0x10]!=0, RETRY LIMIT, RETRY WORK SIZE OVER, ERROR SKIP) through live SDS/UIPC release 0x63a7d660 with zero synthesized callee returns.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "RC",
+        "strings": 12,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Core [RC] Resize/Copy/Fill/Distortion driver log family: 65 NUL-terminated [RC] format strings in 0x63f73926..0x63f74442, 63 referenced and 2 unreferenced (0x63f73a3f rcct_NormalizeStblzVec Error, 0x63f73a6c rcct_CheckSeamlessParamLR Error; no ldr+add pair, raw VA word, MOVW/MOVT, string_ref or string_pointer). 570 consumer sites in 142 functions, 0x63a1388c..0x63a27f5c: 568 direct BL, 1 tail B.W at 0x63a19c00 in 0x63a19bae, and 1 through the shared join 0x63a145ec -> b 0x63a14646 -> bl, all reaching the no-op sink 0x63c26e94 (push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr). Detailed format 0x63f73938 passes r1=error code, r2=function name, r3=source file, [sp]=line; 140 of 142 functions are named by their own r2 argument, across src/api_rc.cpp (40 functions/84 sites), src/RcDriver.cpp (31/204), src/RcResize.cpp (23/90), src/RcCalc.cpp (16/86), src/RcResizeDst.cpp (5/28), src/RcCalcDst.cpp (5/20), src/RcResizeCalc.cpp (3/15), src/RcNormalizeDist.cpp (2/8), src/RcCopy.cpp (2/6), src/RcResizeList.cpp (3/6), src/RcResizeV.cpp (3/6), src/RcFill.cpp (2/4), src/RcResizeH.cpp (2/4), src/RcResizeDstV.cpp (1/2), src/RcRequest.cpp (1/2), src/RcResourceMgr.cpp (1/3). The old note's 90d515cf range 0x63a05d6c..0x63a18588 / 48 functions does not apply to dd8f8d0c. Index gap: extract_strings drops every string containing a newline, so 59 of 65 core strings are absent from the string table, string_tag labels only 6, and string_ref mostly records the r2/r3 arguments, not the r0 [RC] format. The 2 [SFR][RC] and 4 [SFRA][RC] strings the index also tags RC are the SFR (E1978) and SFRA items, not claimed here. (E2184) E5009 re-censuses both all 12 indexed RC strings (10/12 live + 2 proven-dead 0x63f5c555, 0x63f5c582) and all 65 core NUL-terminated [RC] strings (63/65 live in 0x63f5c43c..0x63f5cf58) directly on updater image 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e across all 146 unique functions (0x63a048ac..0x63a7e6f0, including 6-byte split prologue 0x63a0ac24 -> 0x63a0ac2a), and replays all 146/146 functions end-to-end in the 7-binary linked Unicorn VM (stub_hits == []) against 40 KB RcDriver workspaces and live RcResourceMgr 0x63a18e98.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "RCH",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. ProcessOverExecute 0x638e4b84(h, v, state) replayed completely in 9 bounded Unicorn cases (E1967, shared with RCV): if h & state[0] (tst at 0x638e4b8e) it calls the formatter 0x6393ff0c with (\"FW: [RC LOG][RCH]ProcessOverExecute: current_bit[0x%x] request_bit[0x%x]\" 0x63f11673, state[0], h) at 0x638e4b98, then the V test, then stores state[0] |= h and state[1] |= v as bytes (0x638e4bb2, 0x638e4bb6). Boundary runs show the diagnostic is issued before any store; full runs model 0x6393ff0c as an AAPCS callee, and the grade does not rest on that model because the code after each call (0x638e4b9c, 0x638e4bac) is the code the no-overlap cases replay. One caller found, BL 0x63d359dc in 0x63d35998 (state = r6+0x6fb6); the string has only the PIC reference 0x638e4b92/0x638e4b96 by whole-image scan. Not established: the meaning of the H bits. Earlier location: [RC LOG] ProcessOverExecute H bits: 0x638e4b84 logs request bits already set in state[0] then ORs them in; sole caller 0x63d35998 (E0787)",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "RCV",
+        "strings": 2,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both RCV families replayed completely (E1967). (1) The V half of ProcessOverExecute 0x638e4b84: if v & state[1] (tst at 0x638e4b9e) it calls 0x6393ff0c with (\"FW: [RC LOG][RCV]...\" 0x63f116bc, state[1], v) at 0x638e4ba8 before the byte stores (9 cases shared with RCH). (2) The SDF message log starts at 0x636cb64c (ldr r3,[pc,#0x30] before the push at 0x636cb64e; one BL caller 0x636cb81c): code r2 == 0x0056000f or 0x00560013 selects \"[SDF][RCV]  MSG ID: %s REQ ID: %d\" (0x63ecb455), anything else \"[SDF][EXEC] MSG ID: %s REQ ID: %d\" (0x63ecb477); %s is lookup 0x636cb38c(msg halfword +2), %d is msg halfword +0xa, and b.w 0x63c154f4 returns 0. 20 full-function cases plus an exhaustive sweep of the lookup over all 65,536 halfword ids (38 named ids: 37 MSG_ID_SDF_* names and id 0x303 \"MSG_ID_DIST_RESIZE_APL\" (0x63ecb394), others \"Unknown Msg Id.\"). Not established: the meaning of the two SDF codes and of the V bits. Earlier location: Two families: [RC LOG] V bits in 0x638e4b84 (state[1]); [SDF][RCV] MSG ID/REQ ID log at 0x636cb664 in 0x636cb64e (E0787; E1967: the function starts at 0x636cb64c)",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "RC_Acquire",
+        "strings": 1,
+        "state": "UNMAPPED",
+        "notes": "Zero SQLite, 1-byte raw-word (+/-64 B), or 16/32-bit Thumb PIC references to 0x63ee51f2 ('[VEF][RC_Acquire] id:0x%X, Func:0x%X') found anywhere in av-cam.bin 90d515cf... (E0787, E1842, E5009)",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "RcvMPR",
+        "strings": 7,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Earlier static analyses: (E1842, E1974). Whole-image PIC scan on 90d515cf... confirms all 7 [RcvMPR] strings sit in sfmc_dec::sfmc_dec_state message handler 0x6366aa9c (indexed 0x6366aa9e, 1462 B). E5006 constructs the full sfmc_dec instance via parent constructor 0x6363b85c (sfmc_dec_state +0x2c via 0x63c335b0, sfmc_dec_timing +0x9c000 via 0x6366d0a4, vtable 0x644e7760) in a 7-binary linked VM (stub_hits == []) and replays 0x6366aa9c across codes {0x9999, 0x107, 0x1302, 0x9303}, bad-length 0x201 ([msg+0x24] != 0x220), and all 8 0x201 sub-commands (cid = 0..6 DEC_OPEN..DEC_NEXTTHM converting PAs via vmlinux.bin:arch_phys_to_noncache + cid = 7 Unknown cid) with zero synthesized callee returns.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "SEG",
+        "strings": 24,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Earlier static analyses: (E1842, E1976). Whole-image PIC + literal scan on 90d515cf... attributes 23 of 24 [TRK]: [SEG] strings to 0x63772e2c, 0x637730b0, unsplit 0x637730f0, 0x63773114, 0x6377326c, and 0x63773788, and proves 0x63eef831 ('[TRK]: [SEG] Message Alloc Error') unreferenced anywhere in av-cam.bin. E5006 replays all six routines in a 7-binary linked VM (stub_hits == []): 0x63772e2c (0 normal, 3 on 0x000b047e UIPC exhaustion), 0x637730b0, 0x637730f0, 0x63773114, 0x63773788, and 0x6377326c across all error gates (0xA CAM_MODE_CLOSE, 4 STATE ERROR, 0xB WORK MEMORY ERROR, 7 null/align/QVGA/QQVGA geometry, 6 DDL error) plus full DDL (0x009306cc) + DmmConfig.bin (unit 0x017b at PA 0x09916000) + SA activation (0x63d7d880, setting [0x6445e2e0] = 4).",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "SFR",
+        "strings": 34,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. ScalarInfra movie-encoder framework diagnostics between the SFRS/SFRA movie services and the codec drivers. (E1978) E5008 re-censuses all 34 [SFR] strings directly on updater image 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (32 live PIC references across 24 routines 0x63a7dbec..0x63a8e804 including split-vtable entries 0x63a8e4f8 for 0x63f643d0 and 0x63a8e758 for 0x63f64501, plus whole-image proof that 0x63f649d8 and 0x63f64a15 AudioPin*SendToAsyncTask have zero references) and replays all 24 routines end-to-end in the 7-binary linked VM (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []), including ScalarInfraAudioSequenceSysv methods (0x63a8765c..0x63a87e60 on singleton 0x63a866f4) and SDS async server loop 0x63a8e000 on UIPC queue 0x01670464.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "SFRA",
+        "strings": 107,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. (E1836, E1976) E5008 re-censuses all 107 [SFRA] strings directly on updater image 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e across all 50 functions (0x63a7d724..0x63a88758) and replays every function end-to-end in the 7-binary linked VM (stub_hits == []), including ScalarInfraAsyncMain 0x63a81cb4..0x63a820c4 (constructing all five ScalarInfra* .bss singletons on an 8 KB-aligned Linux thread stack 0x01f19f00 and executing both msg_type == 2 CMD and msg_type != 2 CMP/unknown loop iterations on UIPC queue 0x0167046a), DrvCallRc 0x63a7e6f0 (with RcResourceMgr 0x63a18e98 node), resource allocator 0x63a84f7c (live DMM sync 0x63a7d834 on 0x272/0x273), and init_SFR_YC_COMMON_HEADER 0x63a862ec against live SDS server 0x01670464.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "SFRS",
+        "strings": 209,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. All 209 [SFRS] strings (0x63f76bc3..0x63f7bf96) resolve to real LDR Rd,[pc,#imm] + ADD Rd,pc loads: 225 sites in 98 functions, i.e. 222 sites in 95 indexed extents plus 3 loads at the true entries 0x63a8eacc/0x63a8f024/0x63a95fdc of the split-prologue functions 0x63a8eace (ScalarInfraFuncCmdJpeg::SendComp, string 0x63f76fd7), 0x63a8f026 (ScalarInfraFuncCmdLiveView::SendComp, 0x63f7720b) and 0x63a95fde (ScalarInfraAudioManager::SendErrComp, 0x63f7986d). Every format pointer is consumed by the no-op sink 0x63c26e94 (push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr), which discards the arguments and returns 0. Families: UPM/DFS state machine 0x63a8de14/0x63a8deae/0x63a8def6/0x63a8dfb2/0x63aa01f4; FuncCmdJpeg 0x63a8eace/0x63a8eba2/0x63a8ecb6/0x63a8edf2 and FuncCmdLiveView 0x63a8f026/0x63a8f0e6/0x63a8f1aa/0x63a8f26e; PathCmd/SET_PATH 0x63a8f5c0/0x63a8f6dc/0x63a8fa6c/0x63a8fbec/0x63a8fc96..0x63a904f0/0x63a91d80/0x63a9483c; ScalarInfraAudioManager 0x63a956f4/0x63a95728/0x63a95782/0x63a9595a/0x63a959c4/0x63a95a44/0x63a95ad4/0x63a95b1c/0x63a95b88/0x63a95db0/0x63a95e94/0x63a95f34/0x63a95f7c/0x63a95fde/0x63a96056/0x63a960f6 and AudioSequence 0x63a96504; EFFECTMOVIEREC 0x63a97124/0x63a972de/0x63a97756/0x63a97a9e/0x63a97bbc/0x63a97efc/0x63a981d8/0x63a982ce; MOTIONSHOTVIDEO 0x63a9853e..0x63a99536; SUPERSTABLEMOVIE 0x63a9964c/0x63a996f4/0x63a99812/0x63a99ed6/0x63a9a5f4/0x63a9a706/0x63a9a93c/0x63a9aac6; PIN/Async 0x63a963f8/0x63a9d4c0/0x63a9d592/0x63a9d660/0x63a9d720/0x63a9e27a/0x63a9e368/0x63a9e39a/0x63a9e5f6/0x63a9ea96/0x63a9ecbe/0x63a9ed4a/0x63a9f286/0x63a9f522/0x63a9f9e2/0x63a9fa70/0x63a9fb4a and SA_CALC 0x63a9fe4a/0x63a9fed2; RC/mapper 0x63a8cbd0/0x63a8cc48. Index audit: 106 SFRS string_ref rows in 62 functions cover 102 strings; 104 via=base rows match a genuine pair, while the two via=direct rows 0x63aa1424/0x63aa14a4 -> 0x63f76e12 are interior-pointer data references (0x63f76e29 = 'ETRY', length 4) to 0x63ac7970/0x63aca81c, not format consumers; the index misses 107 strings and 36 consumer functions, and its literal_ref 0x004e3881 belongs to 0x63a95fde but is attributed to the overlapping 0x63a95f7c extent. Not established: the bodies of 0x63d96ee4/0x63d96f14/0x63aa2800/0x63ac7970/0x63aca81c, the meaning of the record constants, and the retail effect of the no-op sink. (E1979) E5009 re-censuses all 209/209 [SFRS] strings (0x63f5f6d9..0x63f64c80) directly on updater image 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e across all 98 functions (0x63a7dc9c..0x63a91638, including 2- and 4-byte pre-push virtual method prologues) and replays all 98/98 functions end-to-end in the 7-binary linked Unicorn VM (stub_hits == []) against live ScalarInfra singletons (0x63a81cb4, 0x63a87f68, 0x63a8d9d4, 0x63a866f4), live SDS/DMM handle 0xe0b00 (0x63a7d558), and RcResourceMgr 0x63a18e98.",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "SFR_ERR_NOTREADY",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f6152a \"[SFRA][SFR_ERR_NOTREADY] updateSaResult: context.saInfo.handle == 0x%04x\" in updateSaResult 0x63a88758 (S2D) and 0x63a84b64 (S9R). E5003 replays both 0x63a88758 and 0x63a84b64 at 100% CFG instruction coverage in a UIPC-linked av-cam.bin + osal_uipc.ko VM across not-ready (0xffff -> return 8 via original stub 0x63c154f4), ready-unheld (0x1234, held 0xffff -> return 0), and ready-held (0x1234, held 0x0001 -> 0x63a7d8b4 releasing via osal_valloc_msg_wait/osal_snd_sync_msg/osal_free_msg, 0x4c-byte copy via 0x63ab8098, source handle := 0xffff, and 0x63a8865c / 0x63a8470c returning 0) with zero synthesized callee returns. Earlier location/decompilation: (E0788, E1914, E1967, E5003).",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "SFRa",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Error helper 0x63a85488(err, file, line) replayed through return in 5 bounded Unicorn cases with the original stub: err 0 returns 0 at once (cbz at 0x63a85490, pop at 0x63a854a0); any nonzero err tail-calls 0x63c154f4 (b.w at 0x63a8549c) with r0 = \"[SFRa] ERROR!! (err=0x%08x, file=%s, line=%d)\" (0x63f616dd, PIC 0x63a85492/0x63a85496), r1 = err, r2 = file, r3 = line, and the stub (push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr) returns 0 to the caller with SP and r4 restored. Whole-image scan: the string has only that PIC reference; the entry has 40 BL sites and no pointer word, PIC ldr+add pc pair, MOVW/MOVT pair, B.W or B<cond>.W. Not established: the meaning of the err values at the 40 call sites. (E1967) Earlier location: Error-check helper 0x63a85488(err, file, line) of the SFRA service: it returns at once when err is 0 (cbz at 0x63a85490); otherwise it loads \"[SFRa] ERROR!! (err=0x%08x, file=%s, line=%d)\" (0x63f616dd; literal 0x004DC243 at 0x63a854a4, add r0,pc at 0x63a85496) and tail-calls 0x63c154f4 (b.w at 0x63a8549c) with err, file and line. 0x63c154f4 is push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr, so the message is dropped in this build. Callers: 40 BL sites in 15 functions in 0x63a81cb4..0x63a862ec, including the ScalarInfraAsyncMain loop 0x63a81cb4 with file \"ScalarInfraAsyncMain.cpp\" (0x63f6046e) at 0x63a81d52 (line 0x66), 0x63a81d68 (0x69), 0x63a81d8a (0x6F) and 0x63a8207c (0xF5). Not established: the meaning of the err values passed at each site. [SFRa] ERROR helper 0x63a85488 (err, file, line): when err != 0 tail-calls stub 0x63c154f4 with the string (PIC site 0x63a85496); 40 BL sites from 15 callers in the SFRA scalar infra 0x63a81cb4..0x63a862ec (E0788) String 0x63f616dd referenced via exact PIC ldr+add pc at 0x63a85496 in 0x63a85488. (E1914)",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "tag": "rcraw_spatial_equal",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater). Sole string 0x63eecf23 \"[NSX_OPD]: [rcraw_spatial_equal]Invalid idx:%d\" at PIC site 0x637679dc in 0x63767774 (called from S2D 0x637686c4 and 0x63b3bd1e). E5003 replays 0x637686c4 (100% CFG coverage across mode +0x42 in {0, 1, 2, 5}, packing (h | w<<16) to 0xf30317c8) and 0x63767774 in a UIPC-linked av-cam.bin + osal_uipc.ko VM: valid 640x480 / 6000x4000 inputs and idx=3 return 0 cleanly, while 19200x4080 (lr=60, sl=17, fp=1024 -> r7=16 > 0xf) emits the 0x637679d8 Invalid idx diagnostic over UIPC via 0x637645e0 -> 0x637644a4 (and reveals that slot 16 overflows the 16-entry [sp+0x08..0x107] table into [sp+0x10a]=0). Earlier notes: (E0622-E0635, E5003).",
+        "auto": {
+          "domain": "2D"
+        }
+      }
+    ],
+    "mmio": [
+      {
+        "page": "0xf3030000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater). ARW 2.3 cRAW2 hardware encoder register page: whole-image scan finds 51 genuine MMIO literal-pool words in 0x63778e20..0x63779314 (+0x000, +0x030, +0x080, +0x100, +0x110, +0x140, +0x150, +0x200, +0x210, +0x300, +0x310, +0x400, +0x410, +0x500, +0x510, +0x600) plus 3 Thumb-2 bl.w instruction pairs in .text (0x63a7e170, 0x63a7e278, 0x63a7e58c). E5003 replays leaf accessors 0x63778e14..0x6377930c, 7-channel W1C/mask clear 0x63cd5d80 (+4 := 0xff, +8 := 0 across +0x100..+0x600), and ISR/status dispatcher 0x637790f0 (100% CFG coverage across bit 28 0x10000000, bit 29 0x20000000, clear, and callback paths) in Unicorn with zero non-UIPC calls, cross-checked against live hardware dump E2291 (craw2_f3030) and QEMU capture (E0715, E0739, E0789, E5003).",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "page": "0xf3031000",
+        "literal_loads": 81,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater). RCRAW / IDT hardware register and 512-word table page (0xf3031000..0xf30317fc, 52 distinct register addresses across 60 indexed functions): live camera capture E2291 (craw2_idt_f3031) records 25 live-changing words between MSC and Live View (+0x178: 0x1991f800 -> 0xfe4ce000; +0x1a0..+0x1fc: 24 coefficient/window words). E5003 replays 512-word LUT zeroer/reader 0x637792e8/0x63779300 and S2D routines 0x63778d40 (0x63778d42), 0x637686c4 (+0x7c8 writer), 0x63769dfc, 0x63769f0c, 0x63b3ef40 (+0x5c8 clear), 0x63b3ef7c (+0x5b4 clear), 0x63b3f0b8 (0x63b3f0be, 6-way tbb), and 0x63b3f22c (7-way tbb) at 100% CFG coverage in a UIPC-linked VM with zero non-UIPC calls, alongside E0623/E0628/E0629/E0789/E0796. (E5003)",
+        "auto": {
+          "domain": "2D"
+        }
+      },
+      {
+        "page": "0xf3040000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. PRC register block driven by Camera::Prc (RTTI \"N6Camera3PrcE\" at 0x63ef18a5, vtable 0x644fab80, constructor 0x637793b8, static instance 0x641e33bc built by 0x6377964c): whole-image scan confirms 20 literal-pool words (16x 0xf3040100 at 0x63779688..0x63779758 and 4x 0xf3040000 at 0x637797c4..0x637797f4; zero MOVT #0xf304). E5003 replays static constructor 0x6377964c (to tail-call 0x63ab27c4), all 20 register accessors 0x63779680..0x637797f0 (+0x000/+0x004/+0x008 low nibble, +0x100, +0x108 bits 0/16, +0x110 bit 0, +0x11c, +0x120 bits 9:0/23:16, +0x124..+0x13c), Stop 0x637794a0 (handle mismatch -> 3; match -> +0x100 := 0, poll +0x110 == 0, poll +0x004 == 0, clock 0x11 disable via 0x639f22c4 -> 0), and IntSrc 0x637795ec (100% CFG coverage across NULL callback, bits 1/2 callback, and unsupported bit logging \"FW: IntSrc(%d) is not supported\" via osal_uipc.ko 0x6393ff0c on queue 0x8f013a) with zero non-UIPC service calls. Earlier static/QEMU notes: (E0761, E0788); stale false-positive tail note removed and promoted to SPEC_READY (E5003).",
+        "auto": {
+          "domain": "2D"
+        }
+      }
+    ],
+    "abi": []
+  },
+  "functions": {
+    "total": 95,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 95,
+    "entry_points": [
+      "0x63b306fc",
+      "0x63b3f0be",
+      "0x63b3f22c",
+      "0x63b31f4a",
+      "0x63b32724",
+      "0x63b3c194",
+      "0x63b2b6f4",
+      "0x63b30e5c",
+      "0x63b31188",
+      "0x63b332d8",
+      "0x63b392b6",
+      "0x63b3c264"
+    ]
+  },
+  "notes": []
+}

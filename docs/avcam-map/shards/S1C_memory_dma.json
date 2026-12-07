@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "domain": "1C",
+  "title": "DMM memory map, cache and DMA coherency",
+  "phase": 1,
+  "milestone": "M1",
+  "summary": "DDR-A/DDR-B use from DmmConfig.bin, the work DMA at 0xF0102000, the 0xF30A fill engine and the cache maintenance that keeps Linux and av-cam coherent.",
+  "owner": "unassigned",
+  "status": "DECOMPILED",
+  "image": {
+    "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+    "base": "0x635c6000"
+  },
+  "questions": [
+    "Which physical DRAM extents does av-cam own versus borrow from Linux, and how is DmmConfig.bin interpreted at run time?",
+    "What is the work-DMA descriptor/start/stop/busy contract (E0640), and which transfers use it rather than a PL080 channel?",
+    "What does the 0xF30A fill engine do, and how does a guest observe completion?",
+    "Where are the cache clean/invalidate points around shared buffers?"
+  ],
+  "deliverable": "Memory and DMA contract: extents, descriptors, completion and coherency rules, with the minimal set needed for boot (M1).",
+  "scope": {
+    "commands": 0,
+    "tags": 3,
+    "mmio_pages": 4,
+    "abi": 0,
+    "functions": 336
+  },
+  "items": {
+    "commands": [],
+    "tags": [
+      {
+        "tag": "MemAreaMSDebug_MiniRAW",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Located by E1912: string 0x63f0efd7 (\"FW: [MemAreaMSDebug_MiniRAW]IMAGE_SIZE_INFO: id[0x%02x], Size[%d,%d]\") in function 0x638dd778. E2703 replayed 0x638dd778 with synthesized callee returns; E4008 links unmodified av-cam.bin + dmm.ko (DmmConfig.bin, 592 units) + utimer.ko + osal_uipc.ko + liro.ko + backup.ko (CX62600_UC2.bin) and replays all 54/54 instructions and 5/5 conditional branches of 0x638dd778 with stub_hits == []. Real callees executed: 0x63d358c0 -> 0x6393f1dc(1) (returns 1 iff u8[0x64430587] == 9), 0x638dd0e4(id) (matches 0x64491361 + 0xf0..0xf5), 0x63d3679a -> 0x63940978 Captuer_MemOpen via dmm_direct_call opcode 5 on DMM unit 0x1df handle 0x0404 (PA = 0x1a000000, 48 MiB; 0xffff -> 0xfffffffc error 0x63f0edcb), 0x638dd178 -> 0x6393f984 UIPC dump request on 0x012802f1 with pooled reply-queue ACK on 0x00b56083 emitting 0x63f0efd7, and 0x63d367f0 -> 0x63940ad0 Captuer_MemClose opcode 6. (E1912, E2703, E4008)",
+        "auto": {
+          "domain": "1C"
+        }
+      },
+      {
+        "tag": "MemAreaMSDebug_RAW",
+        "strings": 2,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Located by E1912 and partially replayed in E2725; E4008 replays 0x638dd294 end-to-end from entry to ret_base (225/231 instructions) in the 6-binary DMM-linked Sony VM with stub_hits == []. Direct path (u8[0x64491457] == 0) opens real DMM handle 0x0404 (PA = 0x1a000000), exercises id == 0x66 override, stack_arg 0/1, and encType 0/1/2/4 (including VFP 0.5 packed byte-count scaling), sends the UIPC dump on 0x012802f1 with ACK on 0x00b56083, logs 0x63f0eefe (\"FW: [MemAreaMSDebug_RAW]IMAGE_SIZE_INFO: ...\"), closes handle 0x0404 via 0x63d367f0, and cleans up via 0x638e7cf0. Decompression path (u8[0x64491457] == 1) initializes CamCore (0x6375576c), shares DMM unit 0x292 handle 0x0403 (PA = 0xfe0a4000, size = 0x51e00) via 0x638e78dc -> 0x63d36734, executes 0x638e6e90 -> 0x638e7974 -> 0x63cbab98 -> 0x63755b5c AIF RDC start, liro.ko set_flg/twai_flg(0x16) via 0x638dba50, and 0x63d37fa0 CamCore release, emitting both 0x63f0ee9d (\"FW: [MemAreaMSDebug_RAW]Raw decomp inputImage: ...\") and 0x63f0eefe, plus error paths (0x63f0edcb, 0x63f0ee35, 0x638e78dc share failure, and 0x638e7830 10-retry allocation failure). (E1912, E2725, E4008)",
+        "auto": {
+          "domain": "1C"
+        }
+      },
+      {
+        "tag": "MemAreaMSDebug_YC",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Located by E1912: string 0x63f0ef6b (\"FW: [MemAreaMSDebug_YC]IMAGE_SIZE_INFO: id[0x%02x], canvasSize[%d,%d], validOffset[%d,%d], validSize[%d,%d]\") in S1C function 0x638dd51c. E2703 replayed 0x638dd51c with synthesized callee returns; E4008 replays all 54/54 instructions and 4/4 conditional branches of 0x638dd51c in the 6-binary DMM-linked Sony VM with stub_hits == [] across mode!=9 early exit, Captuer_MemOpen invalid-handle 0xffff error (0x63f0edac), stack_arg == 0 using real DMM extent byte size [sp+0x24] = 0x03000000 from handle 0x0404, and stack_arg == 1 (w*h)<<1 with real UIPC ACK on 0x00b56083 emitting 0x63f0ef6b before closing handle 0x0404 via 0x63d367f0. (E1912, E2703, E4008)",
+        "auto": {
+          "domain": "1C"
+        }
+      }
+    ],
+    "mmio": [
+      {
+        "page": "0xf0102000",
+        "literal_loads": 21,
+        "state": "SPEC_READY",
+        "notes": "Work DMA start/stop/busy contract (E0640, E0641, E0644); pbl_dmac unit 0, driver channels 0..7, PL080 channel layout +0x100+ch*0x20 (E1820). Boot channel-6 copy and runtime pbl_dmac open/set_func/set_start/IRQ replayed in E1907 and E1917; policy-GO live snapshots recorded in E2291; remaining unstubbed channel splitter 0x63d79f0c, status reader 0x63a5a094, progress readers 0x63a5a0d0/0x63a5a0f8, per-channel clear 0x63a59e70 (+0x08/+0x10), and descriptor builder 0x63a10ae0 (S1C row 0x63a10ae6) replayed in Unicorn with zero synthesized callee returns (E4002).",
+        "auto": {
+          "domain": "1C"
+        }
+      },
+      {
+        "page": "0xf0103000",
+        "literal_loads": 7,
+        "state": "SPEC_READY",
+        "notes": "pbl_dmac unit 1, driver channels 8..15 (split 0x63d79f0c); PL080 layout: IntTCClear +0x008, IntErrClr +0x010, channel SrcAddr/DestAddr/LLI/Control/Configuration at +0x100+ch*0x20 (E1820). Runtime pbl_dmac channels 8..15 replayed in E1917, policy-GO live snapshots recorded in E2291, and unstubbed channel splitter 0x63d79f0c, status reader 0x63a5a094, progress readers 0x63a5a0d0/0x63a5a0f8, per-channel clear 0x63a59e70, and descriptor builder 0x63a10ae0 (ch 8..15 -> 0xf0103000) replayed in Unicorn with zero synthesized callee returns (E4002).",
+        "auto": {
+          "domain": "1C"
+        }
+      },
+      {
+        "page": "0xf30a1000",
+        "literal_loads": 10,
+        "state": "SPEC_READY",
+        "notes": "Memory-fill engine (E0642): base +0x12A0, length +0x12A4, fill words +0x12AC/B4/BC/C4, control +0x1280 0x20 then 0x21, busy +0x1284 bit 31; entry(pre) 0x635DC810 proven in E1840, E1850, E1907, E1918 and policy-GO live-view deltas (+0x21c=0x0b0b, +0x29c=0x7b0b) recorded in E2291. Sole runtime driver path (0x63e2374c rows 41 -> 0xf30a1200 flag=0 and 42 -> 0xf30a1280 flag=1 via pure table-driver functions 0x639af9dc, 0x639afaa4, 0x639afad8, 0x639afb20 covering +0x00, +0x08 nibble 0/1, +0x200/+0x280 control, +0x284 bit-31 busy guard, +0x20c/+0x28c, +0x220/+0x2a0 sentinel/PA, +0x224/+0x2a4 length, and posted-write readback into 0x643681a4) replayed in Unicorn with zero synthesized callee returns (E4002).",
+        "auto": {
+          "domain": "1C"
+        }
+      },
+      {
+        "page": "0xf30ad000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "0xF30A AXI bus-monitor / QoS performance-counter unit 5 (0x63e2e494[5] = 0xf30ad000, 0x50-byte register block; located in E1840/E1850 via dump caller 0x639eff08 -> 0x639efe88). All 8 pure original-code register-driver functions (0x639efd0c +0x38..+0x4c window=0x02297f80 init, 0x639efd58 +0x18/+0x24..+0x34 threshold config, 0x639efda4 +0x08, 0x639efdcc/0x639efde0/0x63d66972 +0x00, 0x639efe08 +0x10/+0x1c/+0x20 start/stop, 0x639efe44/0x63d669ac +0x0c status, 0x639efe5c/0x63d669b0 +0x48, posted-write sink 0x6438d63c) plus self-check 0x63d66976(5) replayed in Unicorn with zero synthesized callee returns (E4002).",
+        "auto": {
+          "domain": "1C"
+        }
+      }
+    ],
+    "abi": []
+  },
+  "functions": {
+    "total": 336,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 176,
+    "spec_ready": 160,
+    "entry_points": [
+      "0x63be0f34",
+      "0x63bdec24",
+      "0x63bdeb9c",
+      "0x63bde3dc",
+      "0x63bdd540",
+      "0x63bdcd84",
+      "0x63bdc9a8",
+      "0x63be1334",
+      "0x635dc810",
+      "0x639d3e04",
+      "0x637becd4",
+      "0x63850178"
+    ]
+  },
+  "notes": [
+    "E1966 and docs/avcam-map/leaf-functions.jsonl list leaf function 0x636845ec graded SPEC_READY by exhaustive path derivation and Unicorn replay.",
+    "E4002 proves all 4 S1C hardware MMIO pages (0xf0102000, 0xf0103000, 0xf30a1000, 0xf30ad000) and 9 additional pure S1C leaf functions (0x6377d318, 0x637acadc, 0x63979b36, 0x63a10ae6, 0x63a53b08, 0x63ad3b6e, 0x63b868d2, 0x63bbe93e, 0x63bc0d8c; spec_ready=10) with 100% instruction coverage and zero synthesized callee returns in tests/test_avcam_s2_s1c_mmio_and_leaves.py.",
+    "E4008 closes all 3/3 (100%) S1C diagnostic tags (MemAreaMSDebug_MiniRAW 0x638dd778, MemAreaMSDebug_RAW 0x638dd294, MemAreaMSDebug_YC 0x638dd51c -> SPEC_READY) via 6-binary DMM-linked Sony Unicorn replay (dmm.ko + DmmConfig.bin + utimer.ko + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []), promotes 93 S1C functions to SPEC_READY (84 LinkedHarnessV2 incl. 0x63a5a124 and the 6 setting-functions.jsonl rows + 8 call-DAG + 0x638dd51c; spec_ready: 10 -> 103), and promotes 76 S1C functions to DECOMPILED (75 LinkedHarnessV2 incl. 0x63a5a846 + 0x63940ad0; decompiled: 7 -> 77, located: 6 -> 4, unmapped: 313 -> 152) in tests/test_avcam_s2_s1c_dmm_linked_tags_and_contracts.py.",
+    "E4012 eliminates all remaining S1C UNMAPPED (121 -> 0) and LOCATED (4 -> 0) functions (0 + 0 + 176 + 160 == 336), promoting 57 S1C functions to SPEC_READY (103 -> 160: 46 LinkedHarnessV4 incl. all 12 E2845 single-object accessors + 7 paired static accessors 0x63667678, 0x6367b864, 0x6367b8f0, 0x63683268, 0x636832f4, 0x639cad1c, 0x639cada8 closing 19/19 E2850 accessors + all 4 LOCATED pbl_dmac 16-channel dumpers 0x63a5a218, 0x63a5a2ac, 0x63a5a38c, 0x63a5a46c) and 105 S1C functions to DECOMPILED (108 -> 176: 56 LinkedHarnessV4 replayed + 6 6-binary DMM replayed incl. 0x63be0f34 + 43 CFG/frame/field/callee decoded) in tests/test_avcam_s2_s1c_zero_unmapped_closure.py."
+  ]
+}

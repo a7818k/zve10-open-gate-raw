@@ -1,0 +1,92 @@
+{
+  "schema": "libobj-denominators-v1",
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "image_bytes": 20860436,
+  "abi_count": 10,
+  "export_count": 1853,
+  "import_count": 1919,
+  "tag_count": 1548,
+  "function_count": 60213,
+  "domains": {
+    "O1A": {
+      "filename": "O1A_elf_abi_defroot.json",
+      "abi_items": 5,
+      "exports": 22,
+      "imports": 95,
+      "tags": 10,
+      "functions": 22
+    },
+    "O1B": {
+      "filename": "O1B_ux_viewbase_input.json",
+      "abi_items": 1,
+      "exports": 409,
+      "imports": 0,
+      "tags": 13,
+      "functions": 407
+    },
+    "O1C": {
+      "filename": "O1C_gen_widgets_menus.json",
+      "abi_items": 1,
+      "exports": 472,
+      "imports": 0,
+      "tags": 36,
+      "functions": 472
+    },
+    "O2A": {
+      "filename": "O2A_model_camera_media.json",
+      "abi_items": 1,
+      "exports": 188,
+      "imports": 0,
+      "tags": 19,
+      "functions": 188
+    },
+    "O2B": {
+      "filename": "O2B_movie_encoder_mpracsr.json",
+      "abi_items": 1,
+      "exports": 14,
+      "imports": 442,
+      "tags": 9,
+      "functions": 14
+    },
+    "O2C": {
+      "filename": "O2C_effect_decoder_still.json",
+      "abi_items": 0,
+      "exports": 21,
+      "imports": 0,
+      "tags": 61,
+      "functions": 21
+    },
+    "O2D": {
+      "filename": "O2D_renderer_display.json",
+      "abi_items": 1,
+      "exports": 35,
+      "imports": 59,
+      "tags": 7,
+      "functions": 35
+    },
+    "O2E": {
+      "filename": "O2E_audio_speaker_mixer.json",
+      "abi_items": 0,
+      "exports": 14,
+      "imports": 2,
+      "tags": 12,
+      "functions": 14
+    },
+    "O2F": {
+      "filename": "O2F_usb_ptp_network.json",
+      "abi_items": 0,
+      "exports": 48,
+      "imports": 74,
+      "tags": 18,
+      "functions": 48
+    },
+    "O9R": {
+      "filename": "O9R_residue.json",
+      "abi_items": 0,
+      "exports": 630,
+      "imports": 1247,
+      "tags": 1363,
+      "functions": 58992
+    }
+  }
+}

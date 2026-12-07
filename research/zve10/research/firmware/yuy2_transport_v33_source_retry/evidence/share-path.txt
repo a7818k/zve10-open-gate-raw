@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+dmm_ctrl_AllocUnitShareHdlr
+[disassembly stripped] 0x000062e4..0x000063a0 (48 instructions)
+dmm_unit_ctrl_Share
+[disassembly stripped] 0x0000884c..0x000088e8 (40 instructions)

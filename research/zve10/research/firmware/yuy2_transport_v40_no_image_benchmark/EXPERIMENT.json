@@ -1,0 +1,32 @@
+{
+  "id": "yuy2_transport_v40_no_image_benchmark",
+  "reviewed_on": "2026-11-18",
+  "status": "historical",
+  "source_inputs": [
+    {
+      "path": "research/firmware/yuy2_transport_v40_no_image_benchmark/README.md",
+      "sha256": "71466a5cc041958e295c782a01300dc620ba23b7f0ea1a6c1d434a10f90d22b5",
+      "hash_mode": "lf-normalized"
+    },
+    {
+      "path": "research/firmware/yuy2_transport_v40_no_image_benchmark/package.py",
+      "sha256": "dd637014540a890c906d8ed6bf26bfb16082ec062d5e58e1c8e614f2e0ae0c7e",
+      "hash_mode": "lf-normalized"
+    }
+  ],
+  "firmware_hashes": [],
+  "firmware_inputs": "Source/recipe SHA-256 values identify the instructions below. Camera input identity is historical where explicitly recorded; otherwise it remains unresolved. Read the recipe guards before reproducing.",
+  "reproduction": {
+    "command": null,
+    "working_directory": ".",
+    "unresolved": "No complete checkout-portable invocation has been established. Inspect the source/recipe and supply its required local inputs.",
+    "scope": "Historical recipe or offline verifier. Replace placeholders and inspect dependencies before execution. No hardware reproduction performed during housekeeping."
+  },
+  "hardware_result": "Hardware result has not been independently revalidated during housekeeping. Consult the recorded report and current status.",
+  "rollback": "Rollback was not revalidated during housekeeping. Use a matching per-body baseline and the recovery scope in docs/ACCESS_AND_TOOLS.md.",
+  "evidence": [
+    "research/firmware/yuy2_transport_v40_no_image_benchmark/README.md",
+    "research/firmware/yuy2_transport_v40_no_image_benchmark/package.py",
+    "docs/CURRENT_STATUS.md"
+  ]
+}

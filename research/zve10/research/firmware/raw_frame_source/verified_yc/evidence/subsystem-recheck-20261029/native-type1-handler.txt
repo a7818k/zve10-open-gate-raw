@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+RANGE 0x6f71e8
+[disassembly stripped] 0x006f71e8..0x006f72f2 (96 instructions)
+  direct_calls: 0x006fbdf8

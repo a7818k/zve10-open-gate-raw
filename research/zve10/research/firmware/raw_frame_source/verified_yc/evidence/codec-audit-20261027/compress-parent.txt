@@ -1,0 +1,12 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x636ea2c0..0x636ea2de (15 instructions)
+  direct_calls: 0x636e9c04
+636ea2e0: udf        #0x50
+[disassembly stripped] 0x636ea2e2..0x636ea2fe (14 instructions)
+  direct_calls: 0x636e9c1c
+636ea300: udf        #0x26
+[disassembly stripped] 0x636ea302..0x636ea31e (14 instructions)
+  direct_calls: 0x636e9c04
+636ea320: udf        #0x10
+[disassembly stripped] 0x636ea322..0x636ea3fe (98 instructions)
+  direct_calls: 0x636e9c04, 0x636e9c1c, 0x63c5fe48, 0x63cc3b0c, 0x63cc3b96, 0x63cc3bf4

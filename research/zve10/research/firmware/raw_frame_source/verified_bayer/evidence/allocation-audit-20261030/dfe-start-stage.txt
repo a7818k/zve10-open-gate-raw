@@ -1,0 +1,37 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x638f4fa8..0x638f56ac (644 instructions)
+  direct_calls: 0x636e9210, 0x637714c4, 0x63775488, 0x637aac18, 0x637aaca8, 0x637aaf84, 0x637b5100, 0x637b5904, 0x638d0288, 0x638d02a8, 0x63906dbc, 0x63906f78, 0x63907474, 0x63909338, 0x639093e8, 0x6390b8fc, 0x6391218c, 0x63914d0c, 0x63914d48, 0x63922108, 0x6396f8c4, 0x63c06b78, 0x63c07144, 0x63d103a0, 0x63d2a6e2, 0x63d2a718, 0x63d2a758, 0x63d2a890, 0x63d7937a, 0x63d86f64, 0x63d86f70, 0x63d86f74, 0x63d86f7c, 0x63d8a0d8, 0x63d8a0f8, 0x63d8a124, 0x63d8a154, 0x63d8a168, 0x63d8a1f4, 0x63d8a7d6, 0x63d8bace, 0x63da252e
+  annotated_refs: [638f56b0]=00d43150 | [638f56b4]=0068b879 | [638f56b8]=0069c3c0 | [638f56bc]=0068b880 | [638f56c0]=00004b04 | [638f56c4]=0068b85c | [638f56c8]=0068b854 | [638f56cc]=0068b85e | [638f56d0]=0068b872 | [638f56d4]=0068b88a | [638f56d8]=0068b88c | [638f56dc]=0068b88e | [638f56e0]=0068b894 | [638f56e4]=0068b896 | [638f56e8]=0068b89c | [638f56ec]=0068b8a5 | [638f56f0]=0068b6b4 | [638f56f4]=0069c0bc | [638f56f8]=006852d0 | [638f56fc]=0068b1d0 | [638f5700]=0068b505 | [638f5704]=0068b4e7 | [638f56ac]=ffff0000 | [638f5708]=0068b4ce | [638f570c]=0068b3ff
+638f56ae: .byte     0xff, 0xff
+[disassembly stripped] 0x638f56b0..0x638f56b2 (2 instructions)
+638f56b4: .byte     0x79, 0xb8
+[disassembly stripped] 0x638f56b6..0x638f56ba (3 instructions)
+638f56bc: .byte     0x80, 0xb8
+[disassembly stripped] 0x638f56be..0x638f56c2 (3 instructions)
+  annotated_refs: [638f56d4]=0068b88a
+638f56c4: .byte     0x5c, 0xb8
+[disassembly stripped] 0x638f56c6..0x638f56c6 (1 instructions)
+638f56c8: .byte     0x54, 0xb8
+[disassembly stripped] 0x638f56ca..0x638f56ca (1 instructions)
+638f56cc: .byte     0x5e, 0xb8
+[disassembly stripped] 0x638f56ce..0x638f56ce (1 instructions)
+638f56d0: .byte     0x72, 0xb8
+[disassembly stripped] 0x638f56d2..0x638f56d2 (1 instructions)
+638f56d4: .byte     0x8a, 0xb8
+[disassembly stripped] 0x638f56d6..0x638f56d6 (1 instructions)
+638f56d8: .byte     0x8c, 0xb8
+[disassembly stripped] 0x638f56da..0x638f56da (1 instructions)
+638f56dc: .byte     0x8e, 0xb8
+[disassembly stripped] 0x638f56de..0x638f56de (1 instructions)
+638f56e0: .byte     0x94, 0xb8
+[disassembly stripped] 0x638f56e2..0x638f56e2 (1 instructions)
+638f56e4: .byte     0x96, 0xb8
+[disassembly stripped] 0x638f56e6..0x638f56e6 (1 instructions)
+638f56e8: .byte     0x9c, 0xb8
+[disassembly stripped] 0x638f56ea..0x638f56ea (1 instructions)
+638f56ec: .byte     0xa5, 0xb8
+[disassembly stripped] 0x638f56ee..0x638f56ee (1 instructions)
+638f56f0: .byte     0xb4, 0xb6
+[disassembly stripped] 0x638f56f2..0x638f6476 (1255 instructions)
+  direct_calls: 0x637714c4, 0x637aac18, 0x637b5784, 0x637b65d8, 0x638cf404, 0x638d146c, 0x63906810, 0x63906dbc, 0x639079a0, 0x63909148, 0x63909338, 0x639093e8, 0x63909c9c, 0x63909e48, 0x6390a014, 0x6390a270, 0x6390b93c, 0x6390d704, 0x6390f25c, 0x6390f2ec, 0x63912138, 0x63912568, 0x639125bc, 0x6391486c, 0x63914d48, 0x63914db8, 0x639158d0, 0x6396f8c4, 0x63c28720, 0x63d059fe, 0x63d06fe6, 0x63d0735e, 0x63d08fa6, 0x63d0a462, 0x63d0c78e, 0x63d2a77a, 0x63d2e4a6, 0x63d7337a, 0x63d7390a, 0x63d73974, 0x63d73996, 0x63d73ba0, 0x63d7937a, 0x63d86f64, 0x63d86f70, 0x63d86f74, 0x63d86f7c, 0x63d86f8e, 0x63d89162, 0x63d892a4, 0x63d89754, 0x63d89dd2, 0x63d89df2, 0x63d8bb1e, 0x63d8bbae, 0x63d8bc4a, 0x63d94468, 0x63d9999c, 0x63da252e, 0x63de2ba4, 0x63e2636e, 0x63e2640a
+  annotated_refs: [638f61d4]=0068b33c | [638f61d8]=0068b21f | [638f61dc]=0068b22f | [638f61e0]=0068b20f | [638f61e4]=0068b1e2 | [638f61e8]=000005dc | [638f61ec]=0000a1ec | [638f61f0]=0000738c | [638f61f4]=0000a8d8 | [638f61f8]=0068b076 | [638f61fc]=00684c62 | [638f6200]=0068ab62 | [638f6204]=0068b030 | [638f6208]=00000314 | [638f620c]=0000127c | [638f6210]=00005e84 | [638f6214]=00684b76 | [638f6218]=0068aa76 | [638f621c]=0000669c | [638f6220]=0000a0c8 | [638f6224]=0068aec9 | [638f6228]=006774e9 | [638f622c]=0068a908 | [638f6230]=0068aafc | [638f6234]=0067747b | [638f6238]=0068a89a | [638f623c]=0068adb4 | [638f6240]=0068ad9a | [638f6244]=00684942 | [638f6248]=0068a842 | [638f624c]=0068ad6a | [638f6250]=0068ad54 | [638f6254]=0068acff | [638f6258]=0068ad04 | [638f625c]=0068abf4 | [638f6260]=00004b04 | [638f6264]=0068ac39 | [638f6388]=f0904648 | [638f63f0]=ea453515 | [638f6350]=0113f24f | [638f6274]=a8102105 | [638f6478]=0068a7f0

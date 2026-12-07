@@ -1,0 +1,20 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63b975a0..0x63b97616 (46 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x63aeb338, 0x63b97580
+  annotated_refs: [63b97614]=008f013a | [63b97618]=fffffc00
+63b97618: .byte     0x00, 0xfc
+63b9761a: vshll.u32 q10, d2, #0x1f
+[disassembly stripped] 0x63b9761e..0x63b977aa (169 instructions)
+  direct_calls: 0x635df64c, 0x635df668, 0x635df710, 0x635df72c, 0x6396f8c4, 0x63ae83ec, 0x63aea28c, 0x63b97468, 0x63b97580, 0x63b9758c
+  annotated_refs: [63b9766c]=00aa0af2 | [63b97670]=0040391f | [63b97674]=000063d0 | [63b97678]=00000818 | [63b9767c]=003dac25 | [63b976b4]=00aa0a92 | [63b976b8]=000063d0 | [63b976bc]=00007c8c | [63b976c0]=003dad83 | [63b977b0]=00aa0a4e | [63b977b4]=000063d0 | [63b977a4]=008f013a | [63b977b8]=00991804 | [63b977a8]=008f0313 | [63b977ac]=fffffc00 | [63b977bc]=00002040 | [63b977c0]=00005f7c | [63b977c4]=00454745 | [63b977c8]=008d23d0 | [63b977cc]=008d23c6
+63b977ac: .byte     0x00, 0xfc
+63b977ae: vtbx.8    d16, {d15, d16, d17}, d14
+[disassembly stripped] 0x63b977b2..0x63b977c2 (9 instructions)
+63b977c4: bxns      r8
+[disassembly stripped] 0x63b977c6..0x63b97802 (25 instructions)
+  direct_calls: 0x63ae8ad0, 0x63aea25c, 0x63aea28c
+  annotated_refs: [63b97800]=00991744 | [63b97804]=0045470e
+63b97804: bxns      r1
+[disassembly stripped] 0x63b97806..0x63b9782c (17 instructions)
+  annotated_refs: [63b97810]=00991f16 | [63b978a4]=00aa0902
+63b9782e: .byte     0xdf, 0xe8

@@ -1,0 +1,27 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63851900..0x638519a6 (75 instructions)
+  direct_calls: 0x635df8ec
+  annotated_refs: [6385190c]=008fe23a | [6385191c]=008fe22a | [6385192c]=008fe21a | [6385193c]=008fe20a | [6385194c]=008fe1fa | [6385195c]=008fe1ea | [6385196c]=008fe1da | [638519a0]=00de67a4 | [638519a4]=0000085c | [638519a8]=00d6fe08 | [638519ac]=00629e0c
+638519a8: mcr2      p0, #0, r0, c8, c6, #6
+[disassembly stripped] 0x638519ac..0x638519f2 (26 instructions)
+  direct_calls: 0x63d947fe
+  annotated_refs: [638519f4]=00b2ed7e | [638519f8]=00b2ed58
+638519f4: ldcl      p0, c0, [lr, #-0x2c8]!
+638519f8: ldcl      p0, c0, [r8, #-0x2c8]
+[disassembly stripped] 0x638519fc..0x63851a7a (47 instructions)
+  direct_calls: 0x6384f3d4, 0x63d63610, 0x63d947fe, 0x63d94848
+  annotated_refs: [63851a74]=00de6714 | [63851a78]=00003e70 | [63851a7c]=00cbf672 | [63851a80]=00b2ed0c | [63851a84]=00b2ecdc
+63851a7c: .byte     0x72, 0xf6
+[disassembly stripped] 0x63851a7e..0x63851a7e (1 instructions)
+63851a80: stc       p0, c0, [ip, #-0x2c8]
+63851a84: ldcl      p0, c0, [ip], {0xb2}
+[disassembly stripped] 0x63851a88..0x63851aa8 (15 instructions)
+  direct_calls: 0x63d2ea82
+  annotated_refs: [63851aac]=00b2eca8 | [63851ab0]=00de6688 | [63851ab4]=00004300 | [63851ab8]=00004918
+63851aac: stc       p0, c0, [r8], #0x2c8
+[disassembly stripped] 0x63851ab0..0x63851afa (30 instructions)
+  direct_calls: 0x63890b98, 0x63890bb8
+  annotated_refs: [63851b1c]=3011f833 | [63851afc]=00d6fccc
+63851afc: stc2l     p0, c0, [ip], {0xd6}
+[disassembly stripped] 0x63851b00..0x63851b1c (13 instructions)
+  annotated_refs: [63851b2c]=0066356c

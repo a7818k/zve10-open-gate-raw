@@ -1,0 +1,1 @@
+Linux version 3.0.27_nl-rt106 (<builder>@<sony build host>) (gcc version 4.5.1 (20131208 (Sony CE Linux 8.2.1.9)) ) #1 SMP PREEMPT RT Fri Feb 19 01:52:50 JST 2016

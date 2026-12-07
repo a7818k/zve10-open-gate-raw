@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="844" viewBox="0 0 920 844" role="img" aria-labelledby="title desc">
+<title id="title">Automated Test Suite Growth — 2026-10-18 to 2026-11-30 (4,616 passing)</title>
+<desc id="desc">Daily cumulative test suite growth across 35 days from 204 tests on 2026-10-18 to 4,616 tests on 2026-11-30. Bounded offline and hardware checks, not a firmware compatibility percentage.</desc>
+<defs>
+  <linearGradient id="tg-area-grad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2ea043" stop-opacity="0.42" />
+    <stop offset="55%" stop-color="#1f6feb" stop-opacity="0.16" />
+    <stop offset="100%" stop-color="#0d1117" stop-opacity="0.02" />
+  </linearGradient>
+  <linearGradient id="tg-line-grad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#58a6ff" />
+    <stop offset="45%" stop-color="#39c5cf" />
+    <stop offset="80%" stop-color="#3fb950" />
+    <stop offset="100%" stop-color="#bc8cff" />
+  </linearGradient>
+  <linearGradient id="tg-bar-blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#58a6ff" />
+    <stop offset="100%" stop-color="#1f6feb" stop-opacity="0.45" />
+  </linearGradient>
+  <linearGradient id="tg-bar-amber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0883e" />
+    <stop offset="100%" stop-color="#d29922" stop-opacity="0.45" />
+  </linearGradient>
+  <linearGradient id="tg-bar-emerald" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#56d364" />
+    <stop offset="100%" stop-color="#2ea043" stop-opacity="0.45" />
+  </linearGradient>
+  <linearGradient id="tg-bar-peak" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#bc8cff" />
+    <stop offset="100%" stop-color="#8957e5" stop-opacity="0.50" />
+  </linearGradient>
+  <linearGradient id="tg-card-bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#1c232d" />
+    <stop offset="100%" stop-color="#141921" />
+  </linearGradient>
+  <pattern id="tg-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#21262d" stroke-width="0.6" opacity="0.55" />
+  </pattern>
+  <filter id="tg-glow" x="-12%" y="-12%" width="124%" height="124%">
+    <feGaussianBlur stdDeviation="2.4" result="blur" />
+    <feMerge>
+      <feMergeNode in="blur" />
+      <feMergeNode in="SourceGraphic" />
+    </feMerge>
+  </filter>
+  <radialGradient id="tg-ambient-green" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#2ea043" stop-opacity="0.16" />
+    <stop offset="100%" stop-color="#2ea043" stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="tg-ambient-blue" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.15" />
+    <stop offset="100%" stop-color="#1f6feb" stop-opacity="0" />
+  </radialGradient>
+  <clipPath id="tg-canvas-clip">
+    <rect width="920" height="844" rx="16" />
+  </clipPath>
+</defs>
+<rect width="920" height="844" rx="16" fill="#0d1117" />
+<g clip-path="url(#tg-canvas-clip)">
+  <ellipse cx="740" cy="110" rx="240" ry="120" fill="url(#tg-ambient-green)" />
+  <ellipse cx="220" cy="370" rx="260" ry="150" fill="url(#tg-ambient-blue)" />
+</g>
+<g>
+<text x="24" y="38" fill="#f0f6fc" font-size="19" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Automated Test Suite Growth &amp; Daily Velocity</text>
+<text x="24" y="54" fill="#9da7b3" font-size="8.8" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Daily cumulative offline checks &amp; net additions · 2026-10-18 to 2026-11-30 (35 days · deterministic suite)</text>
+<rect x="694.352" y="22" width="201.648" height="24" rx="12" fill="#1c222b" stroke="#30363d" stroke-width="1" />
+<circle cx="707.352" cy="34" r="6.5" fill="#3fb950" opacity="0.2" />
+<circle cx="707.352" cy="34" r="3.5" fill="#3fb950" />
+<text x="885" y="37.5" fill="#f0f6fc" font-size="10" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2026-11-30 | 4,616 PASSING</text>
+<rect x="24" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
+<rect x="25" y="71" width="162" height="3" rx="1.5" fill="#3fb950" />
+<text x="36" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">CURRENT SUITE</text>
+<text x="36" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">4,616</text>
+<text x="36" y="129" fill="#3fb950" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">+1410 today · E9315</text>
+<rect x="201" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
+<rect x="202" y="71" width="162" height="3" rx="1.5" fill="#39c5cf" />
+<text x="213" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">NET EXPANSION</text>
+<text x="213" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+4,412</text>
+<text x="213" y="129" fill="#39c5cf" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">204 -&gt; 4,616 (35d)</text>
+<rect x="378" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
+<rect x="379" y="71" width="162" height="3" rx="1.5" fill="#bc8cff" />
+<text x="390" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">PEAK DAY SURGE</text>
+<text x="390" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+1410</text>
+<text x="390" y="129" fill="#bc8cff" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">2026-11-30 · E9315</text>
+<rect x="555" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
+<rect x="556" y="71" width="162" height="3" rx="1.5" fill="#f0883e" />
+<text x="567" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">7-DAY VELOCITY</text>
+<text x="567" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+2,721</text>
+<text x="567" y="129" fill="#f0883e" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">avg +388.7/d · Nov 08-14</text>
+<rect x="732" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
+<rect x="733" y="71" width="162" height="3" rx="1.5" fill="#58a6ff" />
+<text x="744" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">ACTIVE CADENCE</text>
+<text x="744" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">27 / 35d</text>
+<text x="744" y="129" fill="#58a6ff" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">E9315 evidence track</text>
+<rect x="24" y="154" width="872" height="376" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+<text x="40" y="176" fill="#f0f6fc" font-size="12" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Cumulative Test Trajectory &amp; Daily Additions</text>
+<text x="40" y="192" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Smooth monotone curve (left axis) · daily net delta bars (lower band) · 3 project phases</text>
+<line x1="550" y1="173" x2="565" y2="173" stroke="#3fb950" stroke-width="2.5" />
+<circle cx="557.5" cy="173" r="2.6" fill="#3fb950" />
+<text x="570" y="176" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Cumulative</text>
+<rect x="628" y="168.5" width="8" height="8" rx="2" fill="#58a6ff" />
+<text x="640" y="176" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+1..39</text>
+<rect x="679.76" y="168.5" width="8" height="8" rx="2" fill="#f0883e" />
+<text x="691.76" y="176" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+40..149</text>
+<rect x="741.44" y="168.5" width="8" height="8" rx="2" fill="#3fb950" />
+<text x="753.44" y="176" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+150..299</text>
+<rect x="808.08" y="168.5" width="8" height="8" rx="2" fill="#bc8cff" />
+<text x="820.08" y="176" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+300+</text>
+<rect x="70" y="206" width="806" height="264" rx="6" fill="url(#tg-grid)" stroke="#30363d" stroke-width="1" />
+<rect x="70" y="206" width="414.514" height="264" rx="0" fill="#1f6feb" opacity="0.045" />
+<rect x="70" y="206" width="414.514" height="22" rx="0" fill="#1f6feb" opacity="0.08" />
+<text x="277.257" y="220" fill="#9da7b3" font-size="7.6" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">PHASE I · CORE LOADER, FS &amp; GLES</text>
+<rect x="484.514" y="206" width="138.171" height="264" rx="0" fill="#39c5cf" opacity="0.045" />
+<rect x="484.514" y="206" width="138.171" height="22" rx="0" fill="#39c5cf" opacity="0.08" />
+<line x1="484.514" y1="206" x2="484.514" y2="470" stroke="#30363d" stroke-width="1" stroke-dasharray="3 3" />
+<text x="553.6" y="220" fill="#9da7b3" font-size="7.6" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">PHASE II · DEBUGGER &amp; UVC</text>
+<rect x="622.686" y="206" width="253.314" height="264" rx="0" fill="#8957e5" opacity="0.045" />
+<rect x="622.686" y="206" width="253.314" height="22" rx="0" fill="#8957e5" opacity="0.08" />
+<line x1="622.686" y1="206" x2="622.686" y2="470" stroke="#30363d" stroke-width="1" stroke-dasharray="3 3" />
+<text x="749.343" y="220" fill="#9da7b3" font-size="7.6" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">PHASE III · KERNEL BOOT</text>
+<line x1="70" y1="470" x2="876" y2="470" stroke="#30363d" stroke-width="1" opacity="0.85" />
+<text x="62" y="473" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">0</text>
+<line x1="70" y1="451.538" x2="876" y2="451.538" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="454.538" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">400</text>
+<line x1="70" y1="433.077" x2="876" y2="433.077" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="436.077" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">800</text>
+<line x1="70" y1="414.615" x2="876" y2="414.615" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="417.615" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,200</text>
+<line x1="70" y1="396.154" x2="876" y2="396.154" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="399.154" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,600</text>
+<line x1="70" y1="377.692" x2="876" y2="377.692" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="380.692" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,000</text>
+<line x1="70" y1="359.231" x2="876" y2="359.231" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="362.231" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,400</text>
+<line x1="70" y1="340.769" x2="876" y2="340.769" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="343.769" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,800</text>
+<line x1="70" y1="322.308" x2="876" y2="322.308" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="325.308" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">3,200</text>
+<line x1="70" y1="303.846" x2="876" y2="303.846" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="306.846" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">3,600</text>
+<line x1="70" y1="285.385" x2="876" y2="285.385" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="288.385" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,000</text>
+<line x1="70" y1="266.923" x2="876" y2="266.923" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="269.923" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,400</text>
+<line x1="70" y1="248.462" x2="876" y2="248.462" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="251.462" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,800</text>
+<line x1="70" y1="230" x2="876" y2="230" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="233" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">5,200</text>
+<rect x="73.5143" y="457.557" width="16" height="12.4426" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<rect x="96.5429" y="462.254" width="16" height="7.7461" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="119.571" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="142.6" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
+<rect x="165.629" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
+<rect x="188.657" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
+<rect x="211.686" y="464.877" width="16" height="5.1234" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="234.714" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
+<rect x="257.743" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
+<rect x="280.771" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="303.8" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="326.829" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="349.857" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
+<rect x="372.886" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
+<rect x="395.914" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
+<rect x="418.943" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="441.971" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="465" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="488.029" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="511.057" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="534.086" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="557.114" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="580.143" y="459.448" width="16" height="10.5518" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<rect x="603.171" y="463.718" width="16" height="6.28227" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<text x="611.171" y="458.718" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+103</text>
+<rect x="626.2" y="443.712" width="16" height="26.2879" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
+<text x="634.2" y="438.712" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+431</text>
+<rect x="649.229" y="457.923" width="16" height="12.0766" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<text x="657.229" y="452.923" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+198</text>
+<rect x="672.257" y="456.765" width="16" height="13.2355" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<text x="680.257" y="451.765" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+217</text>
+<rect x="695.286" y="459.753" width="16" height="10.2468" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<text x="703.286" y="454.753" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+168</text>
+<rect x="718.314" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="741.343" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
+<rect x="764.371" y="464.694" width="16" height="5.30638" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="787.4" y="463.962" width="16" height="6.0383" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="810.429" y="420.718" width="16" height="49.2823" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
+<text x="818.429" y="415.718" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+808</text>
+<rect x="833.457" y="451.275" width="16" height="18.7248" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
+<text x="841.457" y="446.275" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+307</text>
+<rect x="856.486" y="384" width="16" height="86" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
+<path d="M 81.51 460.58 C 89.19 458.63, 96.87 455.49, 104.54 454.72 C 112.22 453.96, 119.90 453.29, 127.57 453.29 C 135.25 453.29, 142.92 453.29, 150.60 453.29 C 158.28 453.29, 165.95 453.29, 173.63 453.29 C 181.30 453.29, 188.98 453.29, 196.66 453.29 C 204.33 453.29, 212.01 449.42, 219.69 449.42 C 227.36 449.42, 235.04 449.42, 242.71 449.42 C 250.39 449.42, 258.07 449.42, 265.74 449.42 C 273.42 449.42, 281.10 448.58, 288.77 448.40 C 296.45 448.22, 304.12 448.17, 311.80 448.03 C 319.48 447.89, 327.15 447.57, 334.83 447.57 C 342.50 447.57, 350.18 447.57, 357.86 447.57 C 365.53 447.57, 373.21 447.57, 380.89 447.57 C 388.56 447.57, 396.24 447.57, 403.91 447.57 C 411.59 447.57, 419.27 447.16, 426.94 447.02 C 434.62 446.87, 442.30 446.85, 449.97 446.65 C 457.65 446.44, 465.32 445.14, 473.00 444.80 C 480.68 444.46, 488.35 444.22, 496.03 444.11 C 503.70 443.99, 511.38 444.01, 519.06 443.88 C 526.73 443.74, 534.41 442.51, 542.09 442.35 C 549.76 442.20, 557.44 442.26, 565.11 442.08 C 572.79 441.90, 580.47 436.08, 588.14 434.09 C 595.82 432.11, 603.50 431.90, 611.17 429.34 C 618.85 426.78, 626.52 413.62, 634.20 409.45 C 641.88 405.27, 649.55 403.49, 657.23 400.31 C 664.90 397.12, 672.58 393.21, 680.26 390.29 C 687.93 387.38, 695.61 382.77, 703.29 382.54 C 710.96 382.30, 718.64 382.22, 726.31 382.17 C 733.99 382.12, 741.67 382.14, 749.34 382.08 C 757.02 382.02, 764.70 379.49, 772.37 378.06 C 780.05 376.64, 787.72 376.21, 795.40 373.49 C 803.08 370.78, 810.75 343.05, 818.43 336.20 C 826.10 329.35, 833.78 329.79, 841.46 322.03 C 849.13 314.27, 856.81 278.65, 864.49 256.95 L 864.49 470.00 L 81.51 470.00 Z" fill="url(#tg-area-grad)" />
+<path d="M 81.51 460.58 C 89.19 458.63, 96.87 455.49, 104.54 454.72 C 112.22 453.96, 119.90 453.29, 127.57 453.29 C 135.25 453.29, 142.92 453.29, 150.60 453.29 C 158.28 453.29, 165.95 453.29, 173.63 453.29 C 181.30 453.29, 188.98 453.29, 196.66 453.29 C 204.33 453.29, 212.01 449.42, 219.69 449.42 C 227.36 449.42, 235.04 449.42, 242.71 449.42 C 250.39 449.42, 258.07 449.42, 265.74 449.42 C 273.42 449.42, 281.10 448.58, 288.77 448.40 C 296.45 448.22, 304.12 448.17, 311.80 448.03 C 319.48 447.89, 327.15 447.57, 334.83 447.57 C 342.50 447.57, 350.18 447.57, 357.86 447.57 C 365.53 447.57, 373.21 447.57, 380.89 447.57 C 388.56 447.57, 396.24 447.57, 403.91 447.57 C 411.59 447.57, 419.27 447.16, 426.94 447.02 C 434.62 446.87, 442.30 446.85, 449.97 446.65 C 457.65 446.44, 465.32 445.14, 473.00 444.80 C 480.68 444.46, 488.35 444.22, 496.03 444.11 C 503.70 443.99, 511.38 444.01, 519.06 443.88 C 526.73 443.74, 534.41 442.51, 542.09 442.35 C 549.76 442.20, 557.44 442.26, 565.11 442.08 C 572.79 441.90, 580.47 436.08, 588.14 434.09 C 595.82 432.11, 603.50 431.90, 611.17 429.34 C 618.85 426.78, 626.52 413.62, 634.20 409.45 C 641.88 405.27, 649.55 403.49, 657.23 400.31 C 664.90 397.12, 672.58 393.21, 680.26 390.29 C 687.93 387.38, 695.61 382.77, 703.29 382.54 C 710.96 382.30, 718.64 382.22, 726.31 382.17 C 733.99 382.12, 741.67 382.14, 749.34 382.08 C 757.02 382.02, 764.70 379.49, 772.37 378.06 C 780.05 376.64, 787.72 376.21, 795.40 373.49 C 803.08 370.78, 810.75 343.05, 818.43 336.20 C 826.10 329.35, 833.78 329.79, 841.46 322.03 C 849.13 314.27, 856.81 278.65, 864.49 256.95" fill="none" stroke="url(#tg-line-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tg-glow)" />
+<circle cx="81.5143" cy="460.585" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="104.543" cy="454.723" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="127.571" cy="453.292" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="150.6" cy="453.292" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="173.629" cy="453.292" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="196.657" cy="453.292" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="219.686" cy="449.415" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="242.714" cy="449.415" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="265.743" cy="449.415" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="288.771" cy="448.4" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="311.8" cy="448.031" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="334.829" cy="447.569" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="357.857" cy="447.569" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="380.886" cy="447.569" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="403.914" cy="447.569" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="426.943" cy="447.015" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="449.971" cy="446.646" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="473" cy="444.8" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="496.029" cy="444.108" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="519.057" cy="443.877" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="542.086" cy="442.354" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="565.114" cy="442.077" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="588.143" cy="434.092" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="611.171" cy="429.338" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="634.2" cy="409.446" r="3.8" fill="#bc8cff" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="657.229" cy="400.308" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="680.257" cy="390.292" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="703.286" cy="382.538" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="726.314" cy="382.169" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="749.343" cy="382.077" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="772.371" cy="378.062" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="795.4" cy="373.492" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="818.429" cy="336.2" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="841.457" cy="322.031" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="864.486" cy="256.954" r="9" fill="#3fb950" opacity="0.22" />
+<circle cx="864.486" cy="256.954" r="4.8" fill="#3fb950" stroke="#0d1117" stroke-width="2" />
+<text x="81.5143" y="435.585" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">204</text>
+<text x="219.686" y="437.415" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">446</text>
+<text x="426.943" y="435.015" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">498</text>
+<text x="542.086" y="430.354" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">599</text>
+<text x="588.143" y="422.092" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">778</text>
+<text x="616.2" y="411.446" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,312</text>
+<line x1="629.2" y1="409.446" x2="619.2" y2="409.446" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
+<text x="639.229" y="396.308" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,510</text>
+<line x1="652.229" y1="400.308" x2="642.229" y2="394.308" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
+<text x="662.257" y="383.292" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,727</text>
+<line x1="675.257" y1="390.292" x2="665.257" y2="381.292" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
+<rect x="802.486" y="243.954" width="48" height="18" rx="5" fill="#2ea043" stroke="#3fb950" stroke-width="1" />
+<text x="826.486" y="256.154" fill="#ffffff" font-size="8.8" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">4,616</text>
+<line x1="392.4" y1="470" x2="392.4" y2="496" stroke="#30363d" stroke-width="1" />
+<line x1="81.5143" y1="470" x2="81.5143" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="81.5143" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">18</text>
+<line x1="104.543" y1="470" x2="104.543" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="104.543" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">19</text>
+<line x1="127.571" y1="470" x2="127.571" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="127.571" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">20</text>
+<line x1="150.6" y1="470" x2="150.6" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="150.6" y="485" fill="#8b949e" font-size="7.8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">21</text>
+<line x1="173.629" y1="470" x2="173.629" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="173.629" y="485" fill="#8b949e" font-size="7.8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">22</text>
+<line x1="196.657" y1="470" x2="196.657" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="196.657" y="485" fill="#8b949e" font-size="7.8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">23</text>
+<line x1="219.686" y1="470" x2="219.686" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="219.686" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">24</text>
+<line x1="242.714" y1="470" x2="242.714" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="242.714" y="485" fill="#8b949e" font-size="7.8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">25</text>
+<line x1="265.743" y1="470" x2="265.743" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="265.743" y="485" fill="#8b949e" font-size="7.8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">26</text>
+<line x1="288.771" y1="470" x2="288.771" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="288.771" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">27</text>
+<line x1="311.8" y1="470" x2="311.8" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="311.8" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">28</text>
+<line x1="334.829" y1="470" x2="334.829" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="334.829" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">29</text>
+<line x1="357.857" y1="470" x2="357.857" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="357.857" y="485" fill="#8b949e" font-size="7.8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">30</text>
+<line x1="380.886" y1="470" x2="380.886" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="380.886" y="485" fill="#8b949e" font-size="7.8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">31</text>
+<line x1="403.914" y1="470" x2="403.914" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="403.914" y="485" fill="#8b949e" font-size="7.8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">01</text>
+<line x1="426.943" y1="470" x2="426.943" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="426.943" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">02</text>
+<line x1="449.971" y1="470" x2="449.971" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="449.971" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">03</text>
+<line x1="473" y1="470" x2="473" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="473" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">04</text>
+<line x1="496.029" y1="470" x2="496.029" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="496.029" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">05</text>
+<line x1="519.057" y1="470" x2="519.057" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="519.057" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">06</text>
+<line x1="542.086" y1="470" x2="542.086" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="542.086" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">07</text>
+<line x1="565.114" y1="470" x2="565.114" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="565.114" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">08</text>
+<line x1="588.143" y1="470" x2="588.143" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="588.143" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">09</text>
+<line x1="611.171" y1="470" x2="611.171" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="611.171" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">10</text>
+<line x1="634.2" y1="470" x2="634.2" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="634.2" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">11</text>
+<line x1="657.229" y1="470" x2="657.229" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="657.229" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">12</text>
+<line x1="680.257" y1="470" x2="680.257" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="680.257" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">13</text>
+<line x1="703.286" y1="470" x2="703.286" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="703.286" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">14</text>
+<line x1="726.314" y1="470" x2="726.314" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="726.314" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">15</text>
+<line x1="749.343" y1="470" x2="749.343" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="749.343" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">16</text>
+<line x1="772.371" y1="470" x2="772.371" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="772.371" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">17</text>
+<line x1="795.4" y1="470" x2="795.4" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="795.4" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">18</text>
+<line x1="818.429" y1="470" x2="818.429" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="818.429" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">28</text>
+<line x1="841.457" y1="470" x2="841.457" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="841.457" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">29</text>
+<line x1="864.486" y1="470" x2="864.486" y2="474" stroke="#30363d" stroke-width="1" />
+<text x="864.486" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">30</text>
+<text x="231.2" y="500" fill="#8b949e" font-size="8" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">OCTOBER 2026</text>
+<text x="553.6" y="500" fill="#8b949e" font-size="8" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">NOVEMBER 2026</text>
+<rect x="24" y="546" width="872" height="256" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+<text x="40" y="568" fill="#f0f6fc" font-size="12" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Complete 28-Day Chronological Ledger</text>
+<text x="40" y="584" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Every day since project start (2026-10-18) · cumulative total, daily net delta (+), and anchor evidence</text>
+<rect x="588" y="559" width="9" height="9" rx="2" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<text x="601" y="567" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+0</text>
+<rect x="620.92" y="559" width="9" height="9" rx="2" fill="#58a6ff" />
+<text x="633.92" y="567" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+1..39</text>
+<rect x="673.68" y="559" width="9" height="9" rx="2" fill="#f0883e" />
+<text x="686.68" y="567" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+40..149</text>
+<rect x="736.36" y="559" width="9" height="9" rx="2" fill="#3fb950" />
+<text x="749.36" y="567" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+150..299</text>
+<rect x="804" y="559" width="9" height="9" rx="2" fill="#bc8cff" />
+<text x="817" y="567" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+300+</text>
+<rect x="40" y="595" width="26" height="12" rx="3" fill="#3fb950" />
+<rect x="70" y="595" width="26" height="12" rx="3" fill="#f0883e" />
+<rect x="100" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="130" y="595" width="26" height="12" rx="3" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<rect x="160" y="595" width="26" height="12" rx="3" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<rect x="190" y="595" width="26" height="12" rx="3" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<rect x="220" y="595" width="26" height="12" rx="3" fill="#f0883e" />
+<rect x="250" y="595" width="26" height="12" rx="3" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<rect x="280" y="595" width="26" height="12" rx="3" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<rect x="310" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="340" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="370" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="400" y="595" width="26" height="12" rx="3" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<rect x="430" y="595" width="26" height="12" rx="3" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<rect x="460" y="595" width="26" height="12" rx="3" fill="#21262d" stroke="#30363d" stroke-width="1" />
+<rect x="490" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="520" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="550" y="595" width="26" height="12" rx="3" fill="#f0883e" />
+<rect x="580" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="610" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="640" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="670" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="700" y="595" width="26" height="12" rx="3" fill="#3fb950" />
+<rect x="730" y="595" width="26" height="12" rx="3" fill="#f0883e" />
+<rect x="760" y="595" width="26" height="12" rx="3" fill="#bc8cff" />
+<rect x="790" y="595" width="26" height="12" rx="3" fill="#3fb950" />
+<rect x="820" y="595" width="26" height="12" rx="3" fill="#3fb950" />
+<rect x="850" y="595" width="26" height="12" rx="3" fill="#3fb950" />
+<rect x="880" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="910" y="595" width="26" height="12" rx="3" fill="#58a6ff" />
+<rect x="940" y="595" width="26" height="12" rx="3" fill="#f0883e" />
+<rect x="970" y="595" width="26" height="12" rx="3" fill="#f0883e" />
+<rect x="1000" y="595" width="26" height="12" rx="3" fill="#bc8cff" />
+<rect x="1030" y="595" width="26" height="12" rx="3" fill="#bc8cff" />
+<rect x="1060" y="595" width="26" height="12" rx="3" fill="#bc8cff" />
+<rect x="40" y="617" width="201" height="18" rx="4" fill="#21262d" />
+<text x="48" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">DATE</text>
+<text x="132" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">TOTAL</text>
+<text x="184" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+DAY</text>
+<text x="233" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">REF</text>
+<text x="48" y="650" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 18</text>
+<text x="132" y="650" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">204</text>
+<text x="184" y="650" fill="#3fb950" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+204</text>
+<text x="233" y="650" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0022</text>
+<rect x="40" y="657" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="48" y="670" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 19</text>
+<text x="132" y="670" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">331</text>
+<text x="184" y="670" fill="#f0883e" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+127</text>
+<text x="233" y="670" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0041</text>
+<text x="48" y="690" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 20</text>
+<text x="132" y="690" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">362</text>
+<text x="184" y="690" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+31</text>
+<text x="233" y="690" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0058</text>
+<rect x="40" y="697" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="48" y="710" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 21</text>
+<text x="132" y="710" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">362</text>
+<text x="184" y="710" fill="#8b949e" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+0</text>
+<text x="233" y="710" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0058</text>
+<text x="48" y="730" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 22</text>
+<text x="132" y="730" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">362</text>
+<text x="184" y="730" fill="#8b949e" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+0</text>
+<text x="233" y="730" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0058</text>
+<rect x="40" y="737" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="48" y="750" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 23</text>
+<text x="132" y="750" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">362</text>
+<text x="184" y="750" fill="#8b949e" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+0</text>
+<text x="233" y="750" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0058</text>
+<text x="48" y="770" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 24</text>
+<text x="132" y="770" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">446</text>
+<text x="184" y="770" fill="#f0883e" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+84</text>
+<text x="233" y="770" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0066</text>
+<rect x="253" y="617" width="201" height="18" rx="4" fill="#21262d" />
+<text x="261" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">DATE</text>
+<text x="345" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">TOTAL</text>
+<text x="397" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+DAY</text>
+<text x="446" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">REF</text>
+<text x="261" y="650" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 25</text>
+<text x="345" y="650" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">446</text>
+<text x="397" y="650" fill="#8b949e" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+0</text>
+<text x="446" y="650" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0066</text>
+<rect x="253" y="657" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="261" y="670" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 26</text>
+<text x="345" y="670" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">446</text>
+<text x="397" y="670" fill="#8b949e" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+0</text>
+<text x="446" y="670" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0066</text>
+<text x="261" y="690" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 27</text>
+<text x="345" y="690" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">468</text>
+<text x="397" y="690" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+22</text>
+<text x="446" y="690" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0067</text>
+<rect x="253" y="697" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="261" y="710" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 28</text>
+<text x="345" y="710" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">476</text>
+<text x="397" y="710" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+8</text>
+<text x="446" y="710" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0068</text>
+<text x="261" y="730" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 29</text>
+<text x="345" y="730" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">486</text>
+<text x="397" y="730" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+10</text>
+<text x="446" y="730" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0070</text>
+<rect x="253" y="737" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="261" y="750" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 30</text>
+<text x="345" y="750" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">486</text>
+<text x="397" y="750" fill="#8b949e" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+0</text>
+<text x="446" y="750" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0070</text>
+<text x="261" y="770" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Oct 31</text>
+<text x="345" y="770" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">486</text>
+<text x="397" y="770" fill="#8b949e" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+0</text>
+<text x="446" y="770" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0070</text>
+<rect x="466" y="617" width="201" height="18" rx="4" fill="#21262d" />
+<text x="474" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">DATE</text>
+<text x="558" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">TOTAL</text>
+<text x="610" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+DAY</text>
+<text x="659" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">REF</text>
+<text x="474" y="650" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 01</text>
+<text x="558" y="650" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">486</text>
+<text x="610" y="650" fill="#8b949e" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+0</text>
+<text x="659" y="650" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0070</text>
+<rect x="466" y="657" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="474" y="670" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 02</text>
+<text x="558" y="670" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">498</text>
+<text x="610" y="670" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+12</text>
+<text x="659" y="670" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0071</text>
+<text x="474" y="690" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 03</text>
+<text x="558" y="690" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">506</text>
+<text x="610" y="690" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+8</text>
+<text x="659" y="690" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0072</text>
+<rect x="466" y="697" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="474" y="710" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 04</text>
+<text x="558" y="710" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">546</text>
+<text x="610" y="710" fill="#f0883e" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+40</text>
+<text x="659" y="710" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0082</text>
+<text x="474" y="730" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 05</text>
+<text x="558" y="730" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">561</text>
+<text x="610" y="730" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+15</text>
+<text x="659" y="730" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0095</text>
+<rect x="466" y="737" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="474" y="750" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 06</text>
+<text x="558" y="750" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">566</text>
+<text x="610" y="750" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+5</text>
+<text x="659" y="750" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0116</text>
+<text x="474" y="770" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 07</text>
+<text x="558" y="770" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">599</text>
+<text x="610" y="770" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+33</text>
+<text x="659" y="770" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0150</text>
+<rect x="679" y="617" width="201" height="18" rx="4" fill="#21262d" />
+<text x="687" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">DATE</text>
+<text x="771" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">TOTAL</text>
+<text x="823" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+DAY</text>
+<text x="872" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">REF</text>
+<text x="687" y="650" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 08</text>
+<text x="771" y="650" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">605</text>
+<text x="823" y="650" fill="#58a6ff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+6</text>
+<text x="872" y="650" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0204</text>
+<rect x="679" y="657" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="687" y="670" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 09</text>
+<text x="771" y="670" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">778</text>
+<text x="823" y="670" fill="#3fb950" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+173</text>
+<text x="872" y="670" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0298</text>
+<text x="687" y="690" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 10</text>
+<text x="771" y="690" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">881</text>
+<text x="823" y="690" fill="#f0883e" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+103</text>
+<text x="872" y="690" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0314</text>
+<rect x="679" y="697" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="687" y="710" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 11</text>
+<text x="771" y="710" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,312</text>
+<text x="823" y="710" fill="#bc8cff" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+431</text>
+<text x="872" y="710" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0369</text>
+<text x="687" y="730" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 12</text>
+<text x="771" y="730" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,510</text>
+<text x="823" y="730" fill="#3fb950" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+198</text>
+<text x="872" y="730" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0440</text>
+<rect x="679" y="737" width="201" height="19" rx="3" fill="#1c222b" opacity="0.7" />
+<text x="687" y="750" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 13</text>
+<text x="771" y="750" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,727</text>
+<text x="823" y="750" fill="#3fb950" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+217</text>
+<text x="872" y="750" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0500</text>
+<text x="687" y="770" fill="#c9d1d9" font-size="8.2" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="start">Nov 14</text>
+<text x="771" y="770" fill="#f0f6fc" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,895</text>
+<text x="823" y="770" fill="#3fb950" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+168</text>
+<text x="872" y="770" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0510</text>
+<text x="24" y="822" fill="#9da7b3" font-size="8.6" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Source: tools/research/a6400_status_data.py (DAILY_TEST_HISTORY) · Git history &amp; docs/evidence/E0001-E0510</text>
+<text x="896" y="822" fill="#9da7b3" font-size="8.6" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">Deterministic stdlib SVG · 4,616 total tests</text>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+{"item":"_ZN12GEN_Calendar15getIndexFmCntIDENS_9contentIDE","entry":"0x003e094c","size":80,"grade":"SPEC_READY","returns":45,"allocation_stops":0,"stubbed_calls":0}
+{"item":"_ZN12GEN_Calendar13calcDayOfWeekEi","entry":"0x003e0a40","size":36,"grade":"SPEC_READY","returns":44,"allocation_stops":0,"stubbed_calls":0}
+{"item":"_ZN12GEN_Calendar18calcDateFromItemIDEh","entry":"0x003e0a7c","size":50,"grade":"SPEC_READY","returns":2058,"allocation_stops":0,"stubbed_calls":0}
+{"item":"_ZN12GEN_Calendar19onHighlightEnterKeyEj","entry":"0x003e0b22","size":170,"grade":"DECOMPILED","returns":9,"allocation_stops":3,"stubbed_calls":0}
+{"item":"_ZN12GEN_Calendar14calcCoordinateEj","entry":"0x003e0c9c","size":124,"grade":"SPEC_READY","returns":44,"allocation_stops":0,"stubbed_calls":0}
+{"item":"_ZN12GEN_Calendar15setItemStepLineEtt","entry":"0x003e0e60","size":152,"grade":"SPEC_READY","returns":6,"allocation_stops":0,"stubbed_calls":0}

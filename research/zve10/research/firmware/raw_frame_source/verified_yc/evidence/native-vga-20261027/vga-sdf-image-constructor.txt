@@ -1,0 +1,2 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63ca431a..0x63ca4382 (42 instructions)

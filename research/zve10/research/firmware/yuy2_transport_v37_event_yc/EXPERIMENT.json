@@ -1,0 +1,32 @@
+{
+  "id": "yuy2_transport_v37_event_yc",
+  "reviewed_on": "2026-11-18",
+  "status": "failed",
+  "source_inputs": [
+    {
+      "path": "research/firmware/yuy2_transport_v37_event_yc/README.md",
+      "sha256": "1c35719646d658fcd88f3bf734e6e7b29378341e090c7dc05b5a400a1b00c427",
+      "hash_mode": "lf-normalized"
+    },
+    {
+      "path": "research/firmware/yuy2_transport_v37_event_yc/package.py",
+      "sha256": "22274738f698b74fae4022cd2faf8bc39e8ef0e89fa4c158bc67ec778234dbb4",
+      "hash_mode": "lf-normalized"
+    }
+  ],
+  "firmware_hashes": [],
+  "firmware_inputs": "Source/recipe SHA-256 values identify the instructions below. Camera input identity is historical where explicitly recorded; otherwise it remains unresolved. Read the recipe guards before reproducing.",
+  "reproduction": {
+    "command": null,
+    "working_directory": ".",
+    "unresolved": "No complete checkout-portable invocation has been established. Inspect the source/recipe and supply its required local inputs.",
+    "scope": "Historical recipe or offline verifier. Replace placeholders and inspect dependencies before execution. No hardware reproduction performed during housekeeping."
+  },
+  "hardware_result": "Historical report records zero frames; descriptor rejected before resize.",
+  "rollback": "Rollback was not revalidated during housekeeping. Use a matching per-body baseline and the recovery scope in docs/ACCESS_AND_TOOLS.md.",
+  "evidence": [
+    "research/firmware/yuy2_transport_v37_event_yc/README.md",
+    "research/firmware/yuy2_transport_v37_event_yc/package.py",
+    "docs/CURRENT_STATUS.md"
+  ]
+}

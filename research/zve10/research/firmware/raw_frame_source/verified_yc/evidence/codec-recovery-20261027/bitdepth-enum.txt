@@ -1,0 +1,3 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63a06dfc..0x63a06e96 (76 instructions)
+  annotated_refs: literal@63a06e30=005b8b12 | literal@63a06e34=005b8b1d | literal@63a06e38=005b8b20 | literal@63a06e3c=005b8b23 | literal@63a06e40=00513541 | literal@63a06e44=005b8afc | literal@63a06e64=005b8afb | literal@63a06e68=0051350b | literal@63a06e6c=005b8af9 | literal@63a06e8c=005b8aed | literal@63a06e90=005134e5 | literal@63a06e94=005b8af2

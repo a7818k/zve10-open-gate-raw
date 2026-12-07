@@ -1,0 +1,450 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN7FeaCore17SetRecOUCrankInfoEPN5MprIf12OUCrankParamEm @0x542840
+[disassembly stripped] 0x00542840..0x005428c2 (53 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore7RecStopEPN5MprIf14RecTargetParamEmb @0x543ba0
+[disassembly stripped] 0x00543ba0..0x00543de2 (217 instructions)
+  direct_calls: 0x003f57c8, 0x0052cf70, 0x00549aa8, 0x00549b08, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0, 0x00899964, 0x008b389c
+00543de4: vqadd.u32 d0, d18, d26 
+[disassembly stripped] 0x00543de8..0x00543dee (4 instructions)
+
+_ZN7FeaCore13ClearDpofFileEmN3MPR8DpofTypeEm @0x534228
+[disassembly stripped] 0x00534228..0x0053432e (101 instructions)
+  direct_calls: 0x0052b568, 0x0052ce98, 0x005531b4, 0x005531e8, 0x00554316, 0x0072d7e8, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore18AddMarkForMovieRecEN3MPR8MarkTypeENS0_11TriggerTypeE @0x536aa0
+[disassembly stripped] 0x00536aa0..0x00536ae8 (31 instructions)
+  direct_calls: 0x003f5c90, 0x00549b08, 0x00896f10
+
+_ZN7FeaCore16GetExifCarryDataEPN5MprIf23GetExifCarryDataInParamE @0x5407c4
+[disassembly stripped] 0x005407c4..0x005407d6 (8 instructions)
+
+_ZN7FeaCore11EncodeStillEPN3MPR10RegionInfoENS0_5T_LTMENS0_8SQualityEmmmPNS0_17StillMetaAreaInfoEPNS0_7JpgInfoE @0x54b3f8
+[disassembly stripped] 0x0054b3f8..0x0054b4b6 (74 instructions)
+  direct_calls: 0x00898c34, 0x00898ca0, 0x0089ee14
+
+_ZN7FeaCore24PlayStillSingleByAddressEmPN5MprIf24StillDecodeCtrlByAddressEN3MPR12RotateDegreeENS3_15StillColorSpaceES5_ @0x540454
+[disassembly stripped] 0x00540454..0x005405ba (121 instructions)
+  direct_calls: 0x0019ebf2, 0x00364354, 0x003643ec, 0x00896f10, 0x00898ca0, 0x0089edfc
+
+_ZN7FeaCore19SetSubStreamRecInfoEPN5MprIf17SubStreamRecParamEm @0x5428c4
+[disassembly stripped] 0x005428c4..0x005429b2 (94 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore16DvdIPicRecModeInEN3MPR11IPicRecTypeENS0_7VAspectENS0_8DateCodeE @0x535604
+[disassembly stripped] 0x00535604..0x0053565a (36 instructions)
+  direct_calls: 0x003af274, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore35SetParamColorFormatAndVideoBitDepthEPN5MprIf17Evt_ChgStreamAttrEN3MPR11ColorFormatENS3_13VideoBitDepthE @0x52d596
+[disassembly stripped] 0x0052d596..0x0052d5a2 (5 instructions)
+
+_ZN7FeaCore20SetRecLoopRecRestartEPN5MprIf19LoopRecRestartParamEm @0x5443c8
+[disassembly stripped] 0x005443c8..0x005444a2 (82 instructions)
+  direct_calls: 0x00549b08, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00898c34
+
+_ZN7FeaCore17EditClipInPlayingEPN5MprIf22EditClipInPlayingParamE @0x53e28c
+[disassembly stripped] 0x0053e28c..0x0053e326 (63 instructions)
+  direct_calls: 0x003c45ea, 0x00897bb0, 0x00897c10, 0x00897de8, 0x00898114, 0x00898ca0
+
+_ZN7FeaCore17PrepareRelayMediaEPN5MprIf16RelayTargetParamEm @0x542bf8
+[disassembly stripped] 0x00542bf8..0x00542f8e (318 instructions)
+  direct_calls: 0x0019ebf2, 0x003f5950, 0x003f68dc, 0x00403d0c, 0x0052cf70, 0x00549b08, 0x005537a2, 0x005537c2, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0, 0x00899964, 0x008b389c
+00542f90: vqadd.u32 d0, d18, d26 
+[disassembly stripped] 0x00542f94..0x00542fd2 (22 instructions)
+  direct_calls: 0x00553184
+
+_ZN7FeaCore7EncOpenEPN5MprIf12EncOpenParamE @0x544cfc
+[disassembly stripped] 0x00544cfc..0x00544d42 (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089eec8
+
+_ZN7FeaCore14SetRecDateCodeEPN5MprIf13DateCodeParamEm @0x54247c
+[disassembly stripped] 0x0054247c..0x00542562 (88 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore15SetStillCamInfoEbPN3MPR7CamInfoE @0x54b124
+[disassembly stripped] 0x0054b124..0x0054b19a (43 instructions)
+  direct_calls: 0x0019ebf2, 0x0019fb54, 0x0054aefa
+
+_ZN7FeaCore11PreRecStartEPN5MprIf16PreRecStartParamE @0x5444a4
+[disassembly stripped] 0x005444a4..0x00544522 (52 instructions)
+  direct_calls: 0x0019fb54, 0x00898ca0, 0x0089eef8
+
+_ZN7FeaCore12GetFrameRateEN3MPR9FrameRateENS0_8ScanModeE @0x549bbc
+[disassembly stripped] 0x00549bbc..0x00549bd6 (14 instructions)
+
+_ZN7FeaCore7RestoreEmmN3MPR11SalvageTypeE @0x54d7dc
+[disassembly stripped] 0x0054d7dc..0x0054d88e (71 instructions)
+  direct_calls: 0x0052b568, 0x0052ce98, 0x0055000c, 0x005501d0, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore14GetResumePointEPN3MPR8RSMPointE @0x53dd50
+[disassembly stripped] 0x0053dd50..0x0053dd7e (20 instructions)
+  direct_calls: 0x003c4546, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore19SetRecAriMnfiHiDataEPN5MprIf9MnfiParamEm @0x54272c
+[disassembly stripped] 0x0054272c..0x005427b2 (54 instructions)
+  direct_calls: 0x0019fb54, 0x00549b08
+
+_ZN7FeaCore10DrawPixelsEmmN3MPR9ColorModeE @0x530e60
+[disassembly stripped] 0x00530e60..0x00530f5a (110 instructions)
+  direct_calls: 0x00364b6c, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore13AudioDecCloseEPN5MprIf18AudioDecCloseParamE @0x53e400
+[disassembly stripped] 0x0053e400..0x0053e446 (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089ee98
+
+_ZN7FeaCore16SetRecDefinitionEPN5MprIf16VResolutionParamEm @0x5422f4
+[disassembly stripped] 0x005422f4..0x00542386 (59 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore8EncCloseEPN5MprIf13EncCloseParamE @0x544dd4
+[disassembly stripped] 0x00544dd4..0x00544e1a (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089eeec
+
+_ZN7FeaCore8RecStartEPN5MprIf14RecTargetParamEm @0x543324
+[disassembly stripped] 0x00543324..0x005435f6 (269 instructions)
+  direct_calls: 0x00549b08, 0x00553184, 0x005534c4, 0x0071ce98, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00898114, 0x00898c34, 0x008e7488
+005435f8: .byte     0x00, 0xfc 
+[disassembly stripped] 0x005435fa..0x00543b6e (483 instructions)
+  direct_calls: 0x0019fb54, 0x0028025c, 0x003f56d0, 0x003f572c, 0x004143d0, 0x0052ce98, 0x0052cf70, 0x00549aa8, 0x00549b08, 0x00549b32, 0x00549bbc, 0x0054ab3c, 0x0054af28, 0x005537a2, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0, 0x00899964, 0x0089c2d4, 0x008b389c
+00543b70: vqadd.u32 d0, d18, d26 
+[disassembly stripped] 0x00543b74..0x00543b7e (6 instructions)
+
+_ZN7FeaCore15SetPreLoadStillEmN11pub_EntryId16ContentConditionENS0_7EntryIdEmN3MPR9StillTypeE @0x53ffb0
+[disassembly stripped] 0x0053ffb0..0x0054014e (154 instructions)
+  direct_calls: 0x0019d984, 0x00260e30, 0x00260e3e, 0x003e40dc, 0x003e41ec, 0x0053f7ec, 0x005531b4, 0x005531e8, 0x005535ae, 0x005535ce, 0x00553802, 0x00553822, 0x00896f10, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore18PlayHighlightMovieEmN11pub_EntryId7EntryIdEPN5MprIf22PlayHighlightMovieCtrlE @0x53799c
+[disassembly stripped] 0x0053799c..0x00537a3a (62 instructions)
+  direct_calls: 0x005370e0, 0x00537140, 0x0053b0e8, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore7EncStopEPN5MprIf12EncStopParamE @0x544d8c
+[disassembly stripped] 0x00544d8c..0x00544dd2 (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089eee0
+
+_ZN7FeaCore4CopyEmN3MPR11ContentTypeEPN11pub_EntryId7EntryIdEmS3_m @0x533128
+[disassembly stripped] 0x00533128..0x005332b2 (153 instructions)
+  direct_calls: 0x0052b568, 0x0052ce98, 0x005531b4, 0x005531e8, 0x00553bf0, 0x0072d7e8, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore16DvdFinalizeStartEbN3MPR8MenuTypeE @0x5355ac
+[disassembly stripped] 0x005355ac..0x00535602 (36 instructions)
+  direct_calls: 0x003af240, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore7ProtectEmN3MPR11ContentTypeEPN11pub_EntryId7EntryIdEmPbm @0x5335a8
+[disassembly stripped] 0x005335a8..0x005337a2 (193 instructions)
+  direct_calls: 0x002dc8ba, 0x002dc8c6, 0x0052b568, 0x0052ce98, 0x005531b4, 0x005531e8, 0x00553eec, 0x0072d7e8, 0x007ed2e4, 0x007ed408, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore15ResumePlayMovieEmPN3MPR8RSMPointEPN5MprIf13PlayMovieCtrlE @0x53df98
+[disassembly stripped] 0x0053df98..0x0053dfce (24 instructions)
+  direct_calls: 0x00898ca0
+
+_ZN7FeaCore7SalvageEmmN3MPR11SalvageTypeE @0x54d728
+[disassembly stripped] 0x0054d728..0x0054d7da (71 instructions)
+  direct_calls: 0x0052b568, 0x0052ce98, 0x0055000c, 0x005501d0, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore26IsMainContentInMP4ProxyRecEN5MprIf13EnterRecParamE @0x52d4d8
+[disassembly stripped] 0x0052d4d8..0x0052d50e (22 instructions)
+
+_ZN7FeaCore11PostRecStopEPN5MprIf16PostRecStopParamE @0x544524
+[disassembly stripped] 0x00544524..0x0054458a (43 instructions)
+  direct_calls: 0x00898ca0, 0x0089ef04
+
+_ZN7FeaCore10DvdIPicRecEN11pub_EntryId7EntryIdEPN3MPR7CamInfoEPhPNS2_5T_LTME @0x53565c
+[disassembly stripped] 0x0053565c..0x005356da (53 instructions)
+  direct_calls: 0x003af2b4, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore13SetRegionInfoEPN3MPR10RegionInfoEPm @0x530ba4
+[disassembly stripped] 0x00530ba4..0x00530c0e (47 instructions)
+  direct_calls: 0x00364724, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00896f10, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore8EncStartEPN5MprIf14RecTargetParamEm @0x54458c
+[disassembly stripped] 0x0054458c..0x005449d6 (389 instructions)
+  direct_calls: 0x0019ebf2, 0x0019fb54, 0x0028025c, 0x003f5e50, 0x003f5ea8, 0x004143d0, 0x0052cf70, 0x00549aa8, 0x00549b08, 0x00549b32, 0x00549bbc, 0x00553184, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0, 0x00899964, 0x0089c2d4, 0x008b389c
+005449d8: vqadd.u32 d0, d18, d26 
+[disassembly stripped] 0x005449dc..0x005449e2 (4 instructions)
+
+_ZN7FeaCore4MoveEmN3MPR11ContentTypeEPN11pub_EntryId7EntryIdEmS3_m @0x5332d8
+[disassembly stripped] 0x005332d8..0x00533446 (141 instructions)
+  direct_calls: 0x0052b568, 0x0052ce98, 0x005531b4, 0x005531e8, 0x00553e7c, 0x0072d7e8, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore15SetRecAudioTypeEPN5MprIf14AudioTypeParamEm @0x5421e4
+[disassembly stripped] 0x005421e4..0x00542262 (51 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore16SetCacheRecParamEPN5MprIf13CacheRecParamEm @0x5429b4
+[disassembly stripped] 0x005429b4..0x00542a32 (51 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore12SetRecSourceEPN5MprIf14RecSourceParamEm @0x542388
+[disassembly stripped] 0x00542388..0x0054247a (94 instructions)
+  direct_calls: 0x0019ebf2, 0x0019fb54, 0x00549b08
+
+_ZN7FeaCore6DeleteEmN3MPR11ContentTypeEPN11pub_EntryId7EntryIdEmPmmmb @0x532ed0
+[disassembly stripped] 0x00532ed0..0x00533102 (216 instructions)
+  direct_calls: 0x002dc8ba, 0x002dc8c6, 0x0052b568, 0x0052ce98, 0x005531b4, 0x005531e8, 0x00553df2, 0x0072d7e8, 0x007ed2e4, 0x007ed408, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore19MakeWriteStillImageEPN5MprIf20WriteStillImageParamEPN3MPR9StillInfoE @0x54be70
+[disassembly stripped] 0x0054be70..0x0054be86 (10 instructions)
+
+_ZN7FeaCore24SetRecFaceDetectionParamEPN5MprIf15FaceDetectParamEm @0x542604
+[disassembly stripped] 0x00542604..0x00542682 (52 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore19SetRecVideoBitDepthEPN5MprIf14VBitdepthParamEm @0x5420dc
+[disassembly stripped] 0x005420dc..0x0054215e (53 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore16EnterHighlightPbEmmN3MPR8PlayModeEmPNS0_10VMuteColorEmNS0_11MoviePbTypeE @0x537cb0
+[disassembly stripped] 0x00537cb0..0x00537d9e (96 instructions)
+  direct_calls: 0x0052b568, 0x0052bac8, 0x00536ed8, 0x005370e0, 0x00537140, 0x0053ab2c, 0x00898c34, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore13WriteDpofFileEmN3MPR8DpofTypeEPN7pubDpof13DpofEntryInfoEmS4_mNS0_20DpofDatePrintSettingEm @0x5340a0
+[disassembly stripped] 0x005340a0..0x00534226 (155 instructions)
+  direct_calls: 0x0052b568, 0x0052ce98, 0x005531b4, 0x005531e8, 0x005542d8, 0x0072d7e8, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore9CloseClipEPN5MprIf14CloseClipParamEm @0x543df0
+[disassembly stripped] 0x00543df0..0x00543ee6 (96 instructions)
+  direct_calls: 0x003f5880, 0x0052cf70, 0x007ed2e4, 0x007ed408, 0x00898114, 0x00898c34, 0x00899964
+
+_ZN7FeaCore24SetRecLoopFragmentNumberEPN5MprIf23LoopFragmentNumberParamEm @0x544210
+[disassembly stripped] 0x00544210..0x005442ea (82 instructions)
+  direct_calls: 0x00549b08, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00898c34
+
+_ZN7FeaCore21GetHighlightSceneInfoEPN3MPR18HighlightSceneInfoE @0x536830
+[disassembly stripped] 0x00536830..0x005368e6 (75 instructions)
+  direct_calls: 0x0019ebf2, 0x004ca99c, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore17SetRecMediaTargetEPN5MprIf13RecMediaParamEm @0x542a34
+[disassembly stripped] 0x00542a34..0x00542ae4 (72 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore13AudioDecStartEPN5MprIf18AudioDecStartParamE @0x53e370
+[disassembly stripped] 0x0053e370..0x0053e3b6 (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089ee74
+
+_ZN7FeaCore18SetDubbingDateCodeEN3MPR8DateCodeE @0x531a0c
+[disassembly stripped] 0x00531a0c..0x00531a36 (19 instructions)
+  direct_calls: 0x004efa34, 0x00898ca0
+
+_ZN7FeaCore19EditClipInRecordingEPN5MprIf24EditClipInRecordingParamE @0x543ee8
+[disassembly stripped] 0x00543ee8..0x00544006 (116 instructions)
+  direct_calls: 0x003f5d80, 0x0052cf70, 0x007ed2e4, 0x00897bb0, 0x00897c10, 0x00897de8, 0x00898114, 0x00898c34
+00544008: .byte     0x00, 0xc9 
+[disassembly stripped] 0x0054400a..0x0054400e (3 instructions)
+
+_ZN7FeaCore12AudioDecOpenEPN5MprIf17AudioDecOpenParamE @0x53e328
+[disassembly stripped] 0x0053e328..0x0053e36e (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089ee68
+
+_ZN7FeaCore25SetEvtStillRecRemainParamEPN5MprIf16EvtStillRecParamEm @0x542684
+[disassembly stripped] 0x00542684..0x0054272a (63 instructions)
+  direct_calls: 0x00549b08, 0x0055395a
+
+_ZN7FeaCore32SetParamEvMovieThumDecToEvtParamEN3MPR6VCodecENS0_11ColorFormatENS0_13VideoBitDepthEPN5MprIf17Evt_PlayThumbnailE @0x53d228
+[disassembly stripped] 0x0053d228..0x0053d234 (7 instructions)
+
+_ZN7FeaCore16PlayHighlightBgmEN11pub_EntryId7EntryIdEPN5MprIf20PlayHighlightBgmCtrlE @0x537794
+[disassembly stripped] 0x00537794..0x0053782a (58 instructions)
+  direct_calls: 0x005370e0, 0x00537140, 0x0053b528, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore10WriteStillEPN5MprIf15WriteStillParamEPN3MPR9StillInfoEm @0x54b4b8
+[disassembly stripped] 0x0054b4b8..0x0054b9be (492 instructions)
+  direct_calls: 0x0019d984, 0x003c4500, 0x0042d8aa, 0x0042d8b8, 0x0052ce98, 0x0052cf70, 0x00549aa8, 0x0054ab3c, 0x0054aefa, 0x0054af28, 0x00553184, 0x00553708, 0x00553728, 0x00553932, 0x00896f10, 0x00898114, 0x00898c34, 0x00898c78, 0x00898ca0, 0x0089cbc8
+
+_ZN7FeaCore15SetStillGpsInfoEbPN3MPR7GpsInfoE @0x54b1a0
+[disassembly stripped] 0x0054b1a0..0x0054b21a (45 instructions)
+  direct_calls: 0x0019ebf2, 0x0019fb54, 0x0054aefa
+
+_ZN7FeaCore13GetRegionInfoEmPN3MPR10RegionInfoE @0x530c10
+[disassembly stripped] 0x00530c10..0x00530c76 (45 instructions)
+  direct_calls: 0x00364680, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00896f10, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore11SetExifInfoEbPN3MPR10BufferAreaE @0x54b21c
+[disassembly stripped] 0x0054b21c..0x0054b2b2 (56 instructions)
+  direct_calls: 0x0019ebf2, 0x0054aefa, 0x00898c34
+
+_ZN7FeaCore18IsContentTypeMovieEN3MPR11ContentTypeE @0x52d444
+[disassembly stripped] 0x0052d444..0x0052d4d2 (57 instructions)
+0052d4d4: .byte     0x00, 0xfc 
+[disassembly stripped] 0x0052d4d6..0x0052d4d6 (1 instructions)
+
+_ZN7FeaCore14GetResumePointEPN3MPR8RSMPointEPNS0_7EntryIdE @0x53dd80
+[disassembly stripped] 0x0053dd80..0x0053ddc2 (28 instructions)
+  direct_calls: 0x003c4546, 0x00896f10, 0x00897844, 0x00898ca0
+
+_ZN7FeaCore15EditEssenceMarkEmN11pub_EntryId16ContentConditionENS0_7EntryIdENS0_15EssenceMarkTypeEN3MPR19EssenceMarkEditTypeE @0x534330
+[disassembly stripped] 0x00534330..0x005343e6 (67 instructions)
+  direct_calls: 0x0019d984, 0x005531b4, 0x005531e8, 0x00554340, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore9PlayMovieEmN11pub_EntryId7EntryIdEPN3MPR8RSMPointEPNS_13PlayMovieCtrlE @0x53ddc4
+[disassembly stripped] 0x0053ddc4..0x0053df6a (144 instructions)
+  direct_calls: 0x0019fb54, 0x003c4038, 0x00553394, 0x00553748, 0x00553768, 0x00553882, 0x005538c6, 0x00896f10, 0x00898c78, 0x00898ca0
+0053df6c: sev        
+[disassembly stripped] 0x0053df6e..0x0053df7a (7 instructions)
+
+_ZN7FeaCore31SetRecSimultRecInternalStopModeEPN5MprIf30SimultRecInternalStopModeParamE @0x542bd2
+[disassembly stripped] 0x00542bd2..0x00542bf4 (16 instructions)
+
+_ZN7FeaCore7EncStopEPN5MprIf14RecTargetParamEmb @0x5449e4
+[disassembly stripped] 0x005449e4..0x00544bb2 (171 instructions)
+  direct_calls: 0x003f5f44, 0x0052cf70, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0, 0x00899964, 0x008b389c
+00544bb4: vqadd.u32 d0, d18, d26 
+[disassembly stripped] 0x00544bb8..0x00544bbe (4 instructions)
+
+_ZN7FeaCore13DirectProtectEmN3MPR11ContentTypeEPN11pub_EntryId7EntryIdEmPbmbPNS0_10BufferAreaE @0x5337c8
+[disassembly stripped] 0x005337c8..0x005338fa (123 instructions)
+  direct_calls: 0x0052ce98, 0x005531b4, 0x005531e8, 0x00553eec, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore45SetColorFormatAndVideoBitDepthToEnterRecParamEPN11RecorderDef13EnterRecParamEN3MPR11ContentTypeENS3_11ColorFormatENS3_13VideoBitDepthE @0x54917e
+[disassembly stripped] 0x0054917e..0x005491a0 (13 instructions)
+
+_ZN7FeaCore10CopyRegionEmPmS0_N3MPR12TransferTypeE @0x530cdc
+[disassembly stripped] 0x00530cdc..0x00530e5e (160 instructions)
+  direct_calls: 0x00364ae8, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore12ChangeRatingEmN3MPR11ContentTypeEPN11pub_EntryId7EntryIdEmPambPNS0_10BufferAreaES7_ @0x5338fc
+[disassembly stripped] 0x005338fc..0x00533a3a (128 instructions)
+  direct_calls: 0x0052ce98, 0x005531b4, 0x005531e8, 0x00553f58, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore14ModifyExifInfoEmN11pub_EntryId7EntryIdEmPvmPN3MPR7GpsInfoEPNS3_15ExifSrcInfoAreaE @0x533a3c
+[disassembly stripped] 0x00533a3c..0x00533b22 (91 instructions)
+  direct_calls: 0x0052ce98, 0x005531b4, 0x005531e8, 0x00553fa0, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore17SetRecColorFormatEPN5MprIf17VColorformatParamEm @0x542058
+[disassembly stripped] 0x00542058..0x005420da (53 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore21NoticeRecExternalInfoEPN5MprIf26NoticeRecExternalInfoParamE @0x544010
+[disassembly stripped] 0x00544010..0x00544102 (100 instructions)
+  direct_calls: 0x0019ebf2, 0x0019fb54, 0x003f5ffc, 0x0052cf70, 0x007ed2e4, 0x00898114, 0x00898c34
+
+_ZN7FeaCore13ChangePbSpeedEN3MPR9PlaySpeedE @0x53e048
+[disassembly stripped] 0x0053e048..0x0053e09e (36 instructions)
+  direct_calls: 0x003c443c, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore16SetRecTvScanModeEPN5MprIf11TvScanParamEm @0x5427b4
+[disassembly stripped] 0x005427b4..0x0054283e (58 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore14NewDubbingListEmmmmmmN3MPR11DubbingTypeEbNS0_14FileSystemTypeEPNS0_15DownConRecParamE @0x531590
+[disassembly stripped] 0x00531590..0x00531656 (78 instructions)
+  direct_calls: 0x004ef928, 0x004f02c8, 0x004f12e0, 0x0053151c, 0x00898ca0
+
+_ZN7FeaCore14PlayStillImageEmPN5MprIf21PlayStillImageInParamEPNS0_22PlayStillImageOutParamE @0x5406ee
+[disassembly stripped] 0x005406ee..0x005407c2 (78 instructions)
+  direct_calls: 0x00364354, 0x003643ec, 0x00896f10, 0x0089ee38
+
+_ZN7FeaCore15AddMarkForMovieEN3MPR8MarkTypeENS0_11TriggerTypeEPNS0_8RSMPointEb @0x536aec
+[disassembly stripped] 0x00536aec..0x00536bba (83 instructions)
+  direct_calls: 0x005531b4, 0x005531e8, 0x0055425e, 0x00896f10, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore14BeginAviRepairEmN3MPR10RepairTypeEm @0x54d424
+[disassembly stripped] 0x0054d424..0x0054d4ba (59 instructions)
+  direct_calls: 0x0052b568, 0x0054f458, 0x0054fb2c, 0x00898ca0, 0x00907924, 0x0090a048
+0054d4bc: .byte     0xde, 0xfb 
+[disassembly stripped] 0x0054d4be..0x0054d4c2 (3 instructions)
+
+_ZN7FeaCore14PlayStillMultiEmPmPN11pub_EntryId7EntryIdEPN5MprIf13PlayStillCtrlE @0x5405bc
+[disassembly stripped] 0x005405bc..0x005406ba (100 instructions)
+  direct_calls: 0x003e3f10, 0x005534a2, 0x005536ae, 0x005536ce, 0x00896f10, 0x00898c78, 0x00898ca0
+
+_ZN7FeaCore19SetRecLimitTimeInfoEPN3MPR16RecLimitTimeInfoE @0x542ae6
+[disassembly stripped] 0x00542ae6..0x00542b0c (17 instructions)
+  direct_calls: 0x0019d984
+
+_ZN7FeaCore17CheckDpofContentsEmN3MPR8DpofTypeEN11pub_EntryId7EntryIdEm @0x533f64
+[disassembly stripped] 0x00533f64..0x0053409e (121 instructions)
+  direct_calls: 0x0052b568, 0x0052ce98, 0x005531b4, 0x005531e8, 0x00554290, 0x0072d7e8, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore20ChangeHighlightEntryEN11pub_EntryId7EntryIdEN3MPR9PlaySpeedE @0x53782c
+[disassembly stripped] 0x0053782c..0x005378ba (55 instructions)
+  direct_calls: 0x005370e0, 0x00537140, 0x0053b400, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore22ChangeHighlightPbSpeedEN3MPR9PlaySpeedE @0x53792c
+[disassembly stripped] 0x0053792c..0x0053799a (46 instructions)
+  direct_calls: 0x005370e0, 0x00537140, 0x0053b26c, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore15SetRecXvYccInfoEPN5MprIf10XvYccParamEm @0x542564
+[disassembly stripped] 0x00542564..0x00542602 (65 instructions)
+  direct_calls: 0x0019fb54, 0x00549b08
+
+_ZN7FeaCore17DvdIPicRecModeOutEN3MPR8CallTypeE @0x5356dc
+[disassembly stripped] 0x005356dc..0x00535732 (36 instructions)
+  direct_calls: 0x003af304, 0x00896f10, 0x00898ca0
+
+_ZN7FeaCore12SetRecTargetEPN5MprIf14RecTargetParamEm @0x542b0e
+[disassembly stripped] 0x00542b0e..0x00542bd0 (81 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore10DrawPixelsEmN3MPR9ColorModeEm @0x530f5c
+[disassembly stripped] 0x00530f5c..0x0053103a (97 instructions)
+  direct_calls: 0x00364830, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00896f10, 0x00898c34, 0x00898ca0
+
+_ZN7FeaCore33SetParamEvDbJpegThumDecToEvtParamEN3MPR11ContentTypeENS0_11ColorFormatENS0_13VideoBitDepthEPN5MprIf20Evt_PlayAviThumbnailE @0x53d3f0
+[disassembly stripped] 0x0053d3f0..0x0053d40c (11 instructions)
+
+_ZN7FeaCore15ParseStillImageEPN5MprIf22ParseStillImageInParamEPNS0_23ParseStillImageOutParamE @0x5406d6
+[disassembly stripped] 0x005406d6..0x005406ec (10 instructions)
+
+_ZN7FeaCore15PlayStillSingleEmN11pub_EntryId7EntryIdEmPN5MprIf13PlayStillCtrlEPN3MPR10BufferAreaEbPNS5_14RawDevelopInfoE @0x540180
+[disassembly stripped] 0x00540180..0x00540316 (143 instructions)
+  direct_calls: 0x003e3638, 0x005534a2, 0x005536ae, 0x005536ce, 0x00896f10, 0x00898c78, 0x00898ca0
+
+_ZN7FeaCore6DivideEmN3MPR11ContentTypeEN11pub_EntryId7EntryIdEPNS0_8RSMPointEm @0x53346c
+[disassembly stripped] 0x0053346c..0x005335a6 (118 instructions)
+  direct_calls: 0x0052b568, 0x005531b4, 0x005531e8, 0x00553e52, 0x0072d7e8, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore19AudioDecChangeSpeedEPN5MprIf24AudioDecChangeSpeedParamE @0x53e448
+[disassembly stripped] 0x0053e448..0x0053e48e (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089ee80
+
+_ZN7FeaCore15ReadStillSingleEN11pub_EntryId7EntryIdEmPN5MprIf13ReadStillCtrlEPN3MPR10BufferAreaE @0x540338
+[disassembly stripped] 0x00540338..0x00540432 (96 instructions)
+  direct_calls: 0x003e3c2c, 0x005534a2, 0x005536ae, 0x005536ce, 0x00896f10, 0x00898c78, 0x00898ca0
+
+_ZN7FeaCore15ClearRelayMediaEPN5MprIf16RelayTargetParamEm @0x542fd8
+[disassembly stripped] 0x00542fd8..0x00543272 (240 instructions)
+  direct_calls: 0x003f5a1c, 0x00403d0c, 0x0052cf70, 0x00549b08, 0x00553184, 0x005537c2, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0, 0x00899964, 0x008b389c
+00543274: vqadd.u32 d0, d18, d26 
+[disassembly stripped] 0x00543278..0x0054327e (4 instructions)
+
+_ZN7FeaCore20EnterGetClipPathInfoEmmN3MPR11ContentTypeES1_b @0x531150
+[disassembly stripped] 0x00531150..0x00531166 (11 instructions)
+  direct_calls: 0x00898ca0
+
+_ZN7FeaCore8EncStartEPN5MprIf13EncStartParamE @0x544d44
+[disassembly stripped] 0x00544d44..0x00544d8a (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089eed4
+
+_ZN7FeaCore19ChangeRotationAngleEmN11pub_EntryId7EntryIdEN3MPR13RelativeAngleEm @0x532900
+[disassembly stripped] 0x00532900..0x00532a42 (124 instructions)
+  direct_calls: 0x0052b568, 0x0052ce98, 0x005531b4, 0x005531e8, 0x00553c60, 0x0072d7e8, 0x00896f10, 0x00898ca0, 0x00907924, 0x0090a048
+
+_ZN7FeaCore13SetRecQualityEPN5MprIf13VQualityParamEm @0x542160
+[disassembly stripped] 0x00542160..0x005421e2 (53 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore17SetRecLoopRecModeEPN5MprIf16LoopRecModeParamEm @0x544138
+[disassembly stripped] 0x00544138..0x0054420e (84 instructions)
+  direct_calls: 0x00549b08, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898c34
+
+_ZN7FeaCore12SetRecAspectEPN5MprIf12VAspectParamEm @0x542264
+[disassembly stripped] 0x00542264..0x005422f2 (58 instructions)
+  direct_calls: 0x00549b08
+
+_ZN7FeaCore19CreateEnterRecParamEPN5MprIf13EnterRecParamEP4MMgrS4_PN11RecorderDef13EnterRecParamE @0x547984
+[disassembly stripped] 0x00547984..0x00547a84 (91 instructions)
+  direct_calls: 0x0019d984, 0x00549bbc
+
+_ZN7FeaCore20SetRecAutoDivideTimeEPN5MprIf19AutoDivideTimeParamEm @0x5442ec
+[disassembly stripped] 0x005442ec..0x005443c6 (82 instructions)
+  direct_calls: 0x00549b08, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00898c34
+
+_ZN7FeaCore14NewDubbingListEmmmmmN3MPR11DubbingTypeEbbbb @0x531658
+[disassembly stripped] 0x00531658..0x0053172a (83 instructions)
+  direct_calls: 0x004ef928, 0x004f02c8, 0x004f12e0, 0x00531550, 0x00898ca0
+
+_ZN7FeaCore12AudioDecStopEPN5MprIf17AudioDecStopParamE @0x53e3b8
+[disassembly stripped] 0x0053e3b8..0x0053e3fe (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089ee8c

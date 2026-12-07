@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "domain": "2E",
+  "title": "Display, EVF/LCD, HDMI, CEC and audio",
+  "phase": 2,
+  "milestone": "M3",
+  "summary": "VPH/SYSV frame clock and scanout, panel and EVF paths, HDMI TX, CEC, AudioIp and the SYSND/AIP audio routing.",
+  "owner": "unassigned",
+  "status": "COMPLETE",
+  "image": {
+    "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+    "base": "0x635c6000"
+  },
+  "questions": [
+    "What is the SYSV/VPH frame-clock contract (start, period, phase bit), and how does scanout read OSD A/B buffers?",
+    "How are the rear LCD and EVF panels powered and configured, and what is the panel-vsync path?",
+    "What does the HDMI TX init sequence require (EDID/HPD/TMDS), and what does CEC share with it?",
+    "How are AudioIp DMA rings and [AIP]/[SYSND] message families driven?"
+  ],
+  "deliverable": "Display/audio contract: frame clock, buffer formats, panel enable, and the minimum for OSD + live view on the rear panel (M3).",
+  "scope": {
+    "commands": 0,
+    "tags": 10,
+    "mmio_pages": 26,
+    "abi": 0,
+    "functions": 50
+  },
+  "items": {
+    "commands": [],
+    "tags": [
+      {
+        "tag": "AIP",
+        "strings": 10,
+        "state": "SPEC_READY",
+        "notes": "5-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko with TPIDRURO TCB, zero synthesized callee returns, stub_hits == []) executes all 9 functions owning all 10/10 [AIP] strings end-to-end: 0x635d1438 VFP fader, 0x639ed7f8 LPS 3-pointer arch_va_to_phys packer, 0x639ed8d4 dly_tsk + 1..255 wrap counter, 0x639edac8, 0x639eead8, 0x639eeccc arch_phys_to_noncache(0x14001000)->0x74001000 shared-data initializer, 0x639ef428, 0x639efb9c, and 0x639efc18 (E6007; builds on E6005).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "AVIO",
+        "strings": 92,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and 4-binary linked Unicorn replay at base 0x635c6000 (E1843, E1969, E6005). Audio I/O driver stack Glee (92 strings 0x63e98fea..0x63e9a74f across glee_drv, GleeInput, GleeOutput, GleePower, Glee and glee_reg in 0x6361de00..0x636272ea). Method table 0x644e5dac holds GetErr 0x636223e9, Initialize 0x63622489, BootExit 0x63622591, ProcVsync 0x636226e1 and ProcCommand 0x63622101; glee_reg dump 0x63627060..0x636272ea and ProcCommand cmd 0x29 replayed in E1969, and Glee::Initialize 0x63622488 replayed through 0x63c154f4, 0x636296d8 and one-shot guard 0x6445cf57 up to 0x63622506 in 4-binary linked Unicorn (DECOMPILED: 0x63c11ae6/0x63c11dce and downstream codec bus remain open; E6005). E6009 promotes AVIO to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `[tasks+8]=threads`, `TPIDRURO`, relocated `.data` vtables `0x644e5d68..0x644e5de0`) across all 47 referencing `[AVIO]` functions (`0x6361ddfc..0x63623a08` across Glee, GleeInput, GleeOutput, GleePower, and glee_drv), with zero-reference proof for 34 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "EVF",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "Local PS byte contract. Thumb setter 0x63a9d328 stores the low byte of r0 at 0x644995f6, forwards full original r0 in r1 with the format at 0x63f69b21, and tail-calls 0x63c154f4. The packaged printer uses a balanced stack and returns zero. Getter 0x63a9d318 loads the same byte unsigned. Eight return checks include 0x12345678 and 0xffffffff. No physical EVF effects were tested. (E0776) Previously located: EVF vs rear-LCD layout selection (E0536-E0542, E0651)",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "PNL",
+        "strings": 37,
+        "state": "SPEC_READY",
+        "notes": "All 37/37 [PNL] strings resolve to 11 functions (0x63a95b3c, 0x63a95d18, 0x63a99144, 0x63a9b084, 0x63a9b1ec, 0x63a9b7a0, 0x63a9bacc, 0x63a9bd44, 0x63a9bdec, 0x63a9c400, 0x63aa023a), all replayed end-to-end with zero unlinked service stubs (stub_hits == []) across inactive ([0x644d2fc0+0x10]==0), cb == NULL ([0x644d2eb4+8]==0), and active cb != NULL completion-callback paths in 5-binary linked Unicorn (E6007; builds on E0571-E0574, E0651, E6005).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "PNLEVF",
+        "strings": 2,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both string sites replayed. Dispatcher 0x63a9ecd8 (Phase 0 lists 0x63a9ecdc) stores the low bytes of r1 and r2 at 0x644995e1/0x644995e2 (STRB 0x63a9ece0/0x63a9ece2); r0 = 0 tail-calls 0x63a9ebe8(0x644992e8, 2, 0x644995e1), 1 tail-calls 0x63a9ea9c(0x644995ea, 2, 0x644995e1), 2 passes the 128 bytes at 0x6449954e to the stub logger 0x63c154f4 with format 0x63f69c69 (loop 0x63a9ed08..0x63a9ed1a), any other value returns unchanged. ADJ parser 0x635d4628 compares u16 block+0x18 with 0x302 at 0x635d4682, reports 0x63f68ab0 on mismatch (LDR/BL 0x635d4686/0x635d4688) and continues identically; command byte 0x10 (TBH index 0xf) reaches ADJ_CMD_AVBB_PANELEVF_TEST_SIO_SEND and the only call to the dispatcher found (BL 0x635d5134; code-region BL/BLX/B.W/B<cond>.W, data-word and PIC scans, E1969) with block bytes +0x1c..+0x1e. 14 Unicorn runs, 7 from the parser entry. The tail callees are boundaries. The other 51 TBH indices are other ADJ commands that read neither block+0x18 nor the PNLEVF strings (E1969 scans) and are not replayed. Not established: what 0x63a9ebe8 and 0x63a9ea9c do, who sends the ADJ command with byte 0x10, and the rest of the parser. (E1969) Previously located: Panel/EVF selection (E0536-E0542, E0651).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "SYSND",
+        "strings": 13,
+        "state": "SPEC_READY",
+        "notes": "Whole-image PIC scan resolves 11/13 [SYSND] strings across 5 [ADF][SYSND] functions (0x63614ff8, 0x636151dc, 0x636154d4, 0x63615720, 0x6361630c; 0x63f568e8 and 0x63f56920 have zero code/PIC refs); all 5 functions execute end-to-end with zero unlinked stubs (stub_hits == []) in 5-binary linked Unicorn with vmlinux.bin arch_phys_to_cache linked at slot +0x2e4 (E6007; builds on E6005).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "SYSV",
+        "strings": 28,
+        "state": "SPEC_READY",
+        "notes": "SYSV frame clock and phase bit (E0529, E0535) E6009 promotes SYSV to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, SRAM `0xFE000000` mapped, `.data` vtable `0x64500928`) across all 8 referencing functions (`0x636d8348` worker across `TBH` `0..3` + `cmd=3` shutdown on `0x00c20219`, plus `0x63a8765c..0x63a87e60`), with zero-reference proof for 14 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "SndINF",
+        "strings": 18,
+        "state": "SPEC_READY",
+        "notes": "Whole-image PIC scan resolves all 18/18 [SndINF] strings across 21 functions (13 [IMLENCSTAT][SndINF]VIDEO_ENC_* in 0x639cefb0..0x639d0e20 and 5 [A ENC CTRL][SndINF]AUDIO_ENC_* in 0x639dc6a8..0x639dc988). All 5 [A ENC CTRL][SndINF] functions replayed in 4-binary linked Unicorn (0x639dc90c SPEC_READY; 0x639dc834, 0x639dc8a0 and 0x639dc988 end-to-end with zero unlinked stubs; 0x639dc6a8 bounded; DECOMPILED at tag level pending [IMLENCSTAT] object setup; E6005). E6009 promotes SndINF to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, sub-constructor `0x63d5a064`, `.data` observer vtable `0x644e72d0`) across all 7 referencing functions (`0x639cefb0`, `0x639d0068`, `0x639d0240`, `0x639d035c`, `0x639d0e20`, `0x639dc6a8`, `0x639dc90c`), with zero-reference proof for 12 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "SndRMC",
+        "strings": 16,
+        "state": "SPEC_READY",
+        "notes": "Whole-image PIC scan resolves all 16/16 [SndRMC] strings across 16 functions (0x63650e64..0x63664114), and all 16/16 execute end-to-end with zero unlinked service stubs (stub_hits == []) in 5-binary linked Unicorn (closing 0x6365c7c4 AUDIO_DEC_PAUSE_DECODE, 0x6365d09c AUDIO_DEC_DISCARD_SAMPLE, and 0x6365d304 AUDIO_DEC_RESUME_DECODE alongside the 13 functions from E6001/E6005; E6007).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "tag": "Sysv",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Processing-time diagnostic in 0x636d8844, located by E1915. E2701 replays both tag blocks in original code. When byte 0x6445d286 is nonzero (LDRB 0x636d889c, CBZ 0x636d889e), BL 0x636d88a6 stores a start sample at [sp+0x10] through 0x636d8624, which copies the u64 at request +0x18 after the thunk 0x635dd420 (r0 0x00910042). After the message poll the same byte (LDRB 0x636d88cc) gates an end sample (BL 0x636d88d6); SUBS/SBC 0x636d88e4/0x636d88e6 form diff = end - start modulo 2^64, and STRD 0x636d88f6 replaces the u64 at 0x640b9248 only when diff exceeds it (unsigned). BL 0x636d890a to the original stub 0x63c154f4 receives r0 0x63ecfc31, r1 0x640b9248, r2:r3 diff and [sp] the updated maximum; BL 0x635dd228 and b 0x636d887c follow. 27 cases. The thunks 0x635dd20c, 0x635dd228 and 0x635dd420 are faked returns, so the grade is DECOMPILED, not SPEC_READY (E2701). Not established: the time unit, the targets of descriptor slots 0x15c/0x160/0x1dc, and what the two samples bracket. E6009 promotes Sysv to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`) of `0x636d8844 -> 0x636d8912` across task startup (`0x635dd324`, `0x635dd308`), OSAL queue `0x00c2019f` message dequeue (`liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo`), handler `0x636d8678`, `osal_free_msg`, and 64-bit elapsed max-delta report (`0x636d88d2..0x636d890e`).",
+        "auto": {
+          "domain": "2E"
+        }
+      }
+    ],
+    "mmio": [
+      {
+        "page": "0xf3400000",
+        "literal_loads": 47,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6003). Offset accessors 0x63d66a44, 0x63d66a4c and 0x63d66a62 start with sub.w r0, r0, #0xcc00000 (r0 = 0xF3400000 + offset) and branch to posted-write helper 0x639f04c4 (str r1, [r0], then readback into *0x645ac92c = 0x6438d644); 0x63d66a3c does the same subtraction and loads through 0x63d66a38; 0 MOVT #0xF340 sites in image. Bounded Unicorn original-code replay (E6003, zero synthesized callee returns) executes all 86 inputs (cases 0..0x54 + out-of-range 0x55) of the pbl_clkctl TBH switch 0x639f2de8 across both chip-revision branches ([0x64555f60] == 0x50000 and default) and all 5 CXD90045 PLL blocks (0xF2A01000, 0xF2A11000/2000, 0xF2A21000/2000; refining E1843 on case 1 0x639f2e9e: +0x010 = 0x1000, not 0x400, and +0x210 = 0x10), plus ORIL entry(pre) writer 0x635dc708(0xF3400060, 0x15) and pbl_htp_set_sg/get_sg wrappers 0x63d67058/0x63d67054 on 0xF3400000 + 0 (SA DSP clock writers 0x63a6c6f0/0x63a6c728 and 0xF348/0xF358 clock/reset 0x63d6a282/0x63d6a2c0 also verified in E2815, E6001). Earlier QEMU label: SUGI_CLK (E0535, E0757).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3402000",
+        "literal_loads": 16,
+        "state": "SPEC_READY",
+        "notes": "SYSV master frame clock and configuration block (E0529, E0535, E0778, E2291, E6003). Whole-image literal and MOVT #0xF340 (0 hits) scans plus live-camera captures (live-mmio-msc.jsonl +0x004=0x100, +0x01c=0x7, +0x020=0x1, +0x02c=0x0002bfe6; Live View diffs at +0x028, +0x03c, +0x094, +0x098 in E2291) and bounded Unicorn 2.1.4 original-code replay (E6003, zero synthesized callee returns) verify: offset-bank SYSV wrappers 0x63d6705c..0x63d671a0 (+0x010 &3, +0x014/+0x018 12-bit, +0x01C &7 matching live 0x7, +0x020 &1 matching live 0x1, +0x024 &1), +0x02C/+0x030 sign-magnitude 21-bit + bit-31 enable codecs (0x63d670f8/0x63d67124/0x63d67142 reproducing live +0x02C = 0x0002BFE6 and negative 0x9002BFE6), +0x144 bits-5:0 = 0x21 RMW 0x639eddb8 (E0778), and all 10 SA-SYSV writers 0x63a6c760..0x63a6c7cc (+0x120..+0x17C, E2815).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3405000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6002). Whole-image literal and MOVT scans confirm 0x639f1280 (0xF3405000) is the sole real literal load (0x63abd958 = 0xF34050A0 is a mid-instruction straddle; 0 MOVT #0xF340 sites). Wrapper 0x63d67018 moves r0 to r1, sets r0 = 0x5000 and branches to 0x63d66a44 (sub.w r0, r0, #0xcc00000 -> posted-write helper 0x639f04c4, writing [0xF3405000] and storing the readback word to *0x645ac92c = 0x6438d644). Debug record 0x64555d44 {\"31\", \"pbl_fcs_trigger_mode\" (0x63f58031), 0x639f126d}: handler 0x639f126c writes 3 via 0x63d67018 and passes (0xF3405000, 1) to formatter 0x639f052c. Non-debug callers of 0x63d67018: 0x638e8da0 (writes 3 when *0x6433067c == 2 else 1) and 0x63d38378 (tail-branches with 1). Replayed as original code in Unicorn with zero synthesized returns (E6002). Not established: register bit layout beyond values 1 and 3.",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3408000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6002). Whole-image literal and MOVT scans confirm 0x639f1268 (0xF3408000) is the sole real literal load (0x637e5888 and 0x63952a7c are mid-instruction straddles; 0 MOVT #0xF340 sites). Wrapper 0x63d6702a writes its argument to 0xF3408000 via 0x63d66a44 -> 0x639f04c4 (posted readback to 0x6438d644); wrapper 0x63d67022 reads 0xF3408000 via 0x63d66a3c -> 0x63d66a38. Debug record 0x64555d5c (\"pbl_intbndl_set\", 0x639f1250) writes 0xFFFFFFFF and passes (0xF3408000, 1) to 0x639f052c; record 0x64555d50 (\"pbl_intbndl_get\", 0x63d66aea) calls 0x63d67022 and returns 0. Replayed as original code in Unicorn with zero synthesized returns (E6002). Not established: bit meanings of intbndl.",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3420000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "AudioIp DMA rings (E0700). Setters read (E2075): +0x000/+0x004/+0x008..+0x010, +0x400 bit 0, +0x410 bits 16/24 read, +0x800 = 1 and +0x810 = 1 (0x639e4780/0x639e4774), +0xC00 = 1, +0xC10/+0xC14 fields, +0xC20..+0xC54 (+0xC50 = 6 in init 0x639e8b78, matching E0529); plus 0x639e9e64 (+0xC00 bit 0, +0xC50 bits 0..3; E2810 literal scan + E6002 MOVT #0xF342 scan: 0 hits). All setters/getters in 0x639e442a, 0x639e5980..0x639e5d64, 0x639e9e64 and pre-message boot init 0x639e8b78 replayed as original code in Unicorn with zero synthesized callee returns (E6002).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3421000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "AudioIp DMA rings / system-sound player (E0700). Register setters/getters in 0x639e9e64 (E2810): +0xC00/+0xC04/+0xC0C/+0xC18 = arg, +0xC08/+0xC2C bit 0, +0xC30 bits 0..7, +0xC60 bits 0/16, reads +0xC14, +0xC1C&3, +0xC34&7; plus per-channel accessors 0x639e466c/0x639e467c on 0xF3421000 + ch*0x400 + off (E2075). Whole-image literal + MOVT #0xF342 scan (0 hits) and bounded Unicorn original-code replay across 0x639e9e64 (including UPDATE_SP -> 0x63d639cc) and 0x639e466c/0x639e467c (ch 0..3) with zero synthesized callee returns (E6002).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3422000",
+        "literal_loads": 76,
+        "state": "SPEC_READY",
+        "notes": "AudioIp DMA rings / DSP filter block (E0700). Configuration writer 0x639e4e44 (E2030, E6002): ~150 registers from 9-word record at 0x6438932c and adj block at *0x64389320, incl. signed bank A (9 regs, 0x63e2b570) and bank B (11 regs, 0x63e2b418), +0x000 = 0 and +0x004 = 0x83 (corrected by Unicorn replay in E6002 at 0x639e5350..0x639e5358). Remaining writers 0x639e442a, 0x639e488e (VFP curve 0x639e4888/0x639e4820 + adj setter 0x639e4c58), 0x639e4d7e, 0x639e54ce, 0x639e5980..0x639e5d64 (+0x400..+0x444 = 0xF30C000C in 0x639e5d18) and 0x639e9e64 (+0xC00 bit 4, +0xC08 bit 0) all replayed as original code in Unicorn with VFP enabled and zero synthesized callee returns; 0 MOVT #0xF342 sites (E2810, E6002).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3423000",
+        "literal_loads": 7,
+        "state": "SPEC_READY",
+        "notes": "AudioIp DMA rings / IIR block (E0700). Setters in 0x639e442a (E2075): +0x000 byte and +0x00C..+0x05C 21 halfwords from table (0x639e454c), +0x004/+0x008 = 0/1, +0xC00..+0xC28 = argument; and in 0x639e9e64 (E2810): +0x400 11-field packer 0x639ea300 (defaults 0x639ea428), +0x800..+0x83C bits 0..13, +0x900/+0x904/+0x908 fields, +0xC0C/+0xC14/+0xC20 bit 0. Whole-image literal + MOVT #0xF342 scan (0 hits) and bounded Unicorn original-code replay across all setters/getters and boot init 0x639e8b78 with zero synthesized callee returns (E6002).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3428000",
+        "literal_loads": 24,
+        "state": "SPEC_READY",
+        "notes": "ABB RSW routing switch (E1980, E6000): whole-image literal and Thumb-2 MOVT scans over av-cam.bin (SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e) confirm all 24 aligned 0xF3428xxx words lie at 0x639e933c..0x639e94e0 with zero MOVT #0xF342 sites. Bounded Unicorn 2.1.4 original-code replay (E6000, zero synthesized callee returns, 100% instruction coverage across 2E spans 0x639e92f8/0x639e9468/0x639e94c8, 0x63d63504..0x63d635fe and 0x639e92b4) verifies: 21 per-register stubs 0x639e9334..0x639e945c (+0x100..+0x118, +0x200, +0x300, +0x480, +0x580, +0x600..+0x614, +0x700..+0x708, +0x900); table-driven +0x000 packer 0x639e92f0 -> 0x639e93e8 (packaged 0x63e2b824 entry 577 key 0x0069021d offset +0x2cc, reproducing live camera word +0x000 = 0x00001000 in live-mmio-msc.jsonl E2291); 27 one-hot output selects +0x800..+0x868 checked against 0x63e2b5c4 (0x639e9468, cleared by 0x639e94c8, guard refusal logged via original stub 0x63c154f4); and both 0x645544cc presets applied by 0x639e92b4. Earlier QEMU label: AudioIp DMA rings (E0700).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3440000",
+        "literal_loads": 8,
+        "state": "SPEC_READY",
+        "notes": "VPH master control and packed lookup tables (E1807, E2291, E6003). Whole-image literal and MOVT #0xF344 (0 hits) scans plus live-camera captures (live-mmio-msc.jsonl +0x000=0x101, +0x004=0x101, +0x028=0x111; E2291) and bounded Unicorn 2.1.4 original-code replay (E6003, zero synthesized callee returns) execute all 1,210 VPH register-bank leaf accessors in 0x63a23678..0x63a288fe alongside 128-entry packed-halfword table readbacks 0x63d786c6 (+0x600) and 0x63d78728 (+0xB00) (E1807).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3441000",
+        "literal_loads": 5,
+        "state": "SPEC_READY",
+        "notes": "VPH scanout/OSD channel descriptor page 0xF3441000..0xF3441E5C (E0715, E0755, E1787, E6003). Whole-image literal and MOVT #0xF344 (0 hits) scans show all channel register setters/getters reside in the 1,210-leaf VPH register bank 0x63a23678..0x63a288fe plus OSD stride RMW callers 0x63a47ffa/0x63a48028 on 0xF3441348/0xF34413C8 (E1787). All 1,210 VPH leaf functions replayed end-to-end as original code in Unicorn with zero synthesized callee returns and verified stack balance (E6003).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3442000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6003). Unit 10 of pbl_dcd (base table 0x63e2e494 / 0x63e2e4d4 entry 10 = 0xF3442000; 0 MOVT #0xF344 hits). All 8 pure-MMIO accessors 0x639efd0c..0x639efe5c replayed as original code in Unicorn with zero synthesized callee returns (E6003): init 0x639efd0c (+0x38=1, +0x3C=0, +0x40=3, +0x44=4, +0x48=0, +0x4C=0x02297F80), descriptor writer 0x639efd58 (sets +0x48=1 for units 10..13 then +0x18/+0x24/+0x28/+0x2C/+0x30/+0x34), +0x08 mask 0x639efda4, +0x00 get/clr 0x639efdcc/0x639efde0, +0x1C/+0x20/+0x10 enable/disable 0x639efe08, +0x0C!=0 status 0x639efe44, and +0x48 filter 0x639efe5c; +0x004 is also read by diagnostic gate 0x63a2b4d8 (E1807).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3443000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6003). Unit 11 of pbl_dcd (base table 0x63e2e494 / 0x63e2e4d4 entry 11 = 0xF3443000; 0 MOVT #0xF344 hits; direct +0x004 read in 0x63a2b4d8). All 8 pure-MMIO accessors 0x639efd0c..0x639efe5c replayed end-to-end on unit 11 in Unicorn with zero synthesized callee returns, confirming +0x38..+0x4C init, +0x48=1 unit-10..13 branch in 0x639efd58, +0x00/+0x08/+0x0C/+0x10/+0x1C/+0x20/+0x48 R/W contracts (E6003).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3445000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "VPH sub-block and 3x33-halfword 11-bit packed table page 0xF3445000..0xF34454E0 (E1807, E6003). Whole-image literal and MOVT #0xF344 (0 hits) scans show all register and table accesses reside in the 1,210-leaf VPH bank 0x63a23678..0x63a288fe plus 0x63d79612 (+0x400, +0x450, +0x4A0). All 1,210 VPH leaf functions and 0x63d79612 replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6003).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3480000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E6001). Whole-image literal and MOVT scans confirm 0x63a038cc (0xF3480000) in constructor 0x63a0388c is the sole literal load in the image (0 MOVT #0xF348 hits). 0x63a0388c(obj, cfg) calls 0x63d69750 (ldr r0, [r0]; bx lr) and selects obj[8] = 0xF3480000, obj[0xC] = 0xF34000D0, obj[0x10] = 0xF34002D0 when *cfg != 1 (vs 0xF3580000 when *cfg == 1). Outer wrapper 0x63d6ab6c and the 34-method register bank at 0x63d6a266..0x63d6a81c access +0x010 (status read, bit 0 busy) and 31 posted-write registers (+0x000, +0x004, +0x010, +0x014, +0x018, +0x040..+0x060, +0x100..+0x148, +0x158..+0x168, each reading back into obj[4]) plus clock/reset sequences 0x63d6a282/0x63d6a2c0 on obj[0xC]/obj[0x10]. All 36 routines replayed as original code in Unicorn with zero synthesized returns (E6001). Not established: the hardware IP name.",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf34a0000",
+        "literal_loads": 6,
+        "state": "SPEC_READY",
+        "notes": "SA DSP core register block. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater), Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Confirmed: a bank of 40 leaf accessors at 0x63a6c804..0x63a6d27c selects the base from the core index in r0 (1->0xF34B0000, 2->0xF34C0000, 3->0xF35C0000, 4->0xF35D0000, any other value->0xF34A0000; e.g. selector at 0x63a6c804..0x63a6c826, literal pool 0x63a6c834..0x63a6c844). Accessed offsets: +0x000 bit0 RMW (0x63a6c804); +0x004 bit0 read (0x63a6c848) and RMW (0x63a6c888); +0x008 write (0x63a6c8cc); +0x00C byte0 RMW (0x63a6c908), byte2 RMW (0x63a6c97c), word write (0x63a6c9f0); +0x01C bits1:0 RMW (0x63a6ca2c); +0x030 write (0x63a6ca70); +0x080 u8 read (0x63a6caac); +0x084 read (0x63a6caec); +0x088 read (0x63a6cb2c); +0x0F0+4*(n&3) read (0x63a6cb6c); +0x100/+0x104/+0x108/+0x140/+0x144/+0x148 u8 reads with byte0 RMW on +0x104/+0x108/+0x144/+0x148, word arrays +0x110[4] (read 0x63a6ccf8, write 0x63a6cd3c), +0x120[4], +0x150[4] (read 0x63a6cf10, write 0x63a6cf54), +0x160[4], +0x180 read (base+0x100 literals, 0x63a6cbb0..0x63a6d01c); +0x200/+0x204/+0x208 u8 reads with byte0 RMW on +0x204/+0x208, +0x210[4] (write 0x63a6d1ac), +0x220[4], +0x280 read (base+0x200 literals, 0x63a6d020..0x63a6d27c). ID check at 0x63a6fdcc reads +0x0F0..+0x0FC of cores 0..4 via 0x63a6cb6c (calls 0x63a6fe2a..0x63a6fef8), stores them at 0x643a0428/0x643a0418/0x643a03f4/0x643a0438/0x643a0404, compares each 16 bytes with a constant and stores a mismatch byte (0 when all match) through the pointer at 0x645abbdc (0x63a6ffdc..0x63a6ffe0). Not established: the meaning of any register other than the ID words; GO/IRQ semantics (E0532 records +0x004 as GO from a5000 notes, not verified here). Same five-base layout as E0699 on a different av-cam build (SHA dd8f8d0c...), whose addresses do not apply to this image. Core index 0 (default case); expected ID \"ZMA0V1.0SA5_V1.0\" at 0x63f5f3b6 (compare 0x63a6ff4e..0x63a6ff6a). Bank read in full and every loader of this page found by whole-image literal + MOVT scans lies in index spans 0x63a6c62c/0x63a6cd3e/0x63a6cf56/0x63a6d1ae (E2815, E6000); all 890 instructions of the 39 accessors and 0x63a6fdcc replayed as original code in Unicorn across 2,814 runs with zero synthesized callee returns (E6000).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf34b0000",
+        "literal_loads": 6,
+        "state": "SPEC_READY",
+        "notes": "SA DSP core register block. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater), Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Confirmed: a bank of 40 leaf accessors at 0x63a6c804..0x63a6d27c selects the base from the core index in r0 (1->0xF34B0000, 2->0xF34C0000, 3->0xF35C0000, 4->0xF35D0000, any other value->0xF34A0000; e.g. selector at 0x63a6c804..0x63a6c826, literal pool 0x63a6c834..0x63a6c844). Accessed offsets: +0x000 bit0 RMW (0x63a6c804); +0x004 bit0 read (0x63a6c848) and RMW (0x63a6c888); +0x008 write (0x63a6c8cc); +0x00C byte0 RMW (0x63a6c908), byte2 RMW (0x63a6c97c), word write (0x63a6c9f0); +0x01C bits1:0 RMW (0x63a6ca2c); +0x030 write (0x63a6ca70); +0x080 u8 read (0x63a6caac); +0x084 read (0x63a6caec); +0x088 read (0x63a6cb2c); +0x0F0+4*(n&3) read (0x63a6cb6c); +0x100/+0x104/+0x108/+0x140/+0x144/+0x148 u8 reads with byte0 RMW on +0x104/+0x108/+0x144/+0x148, word arrays +0x110[4] (read 0x63a6ccf8, write 0x63a6cd3c), +0x120[4], +0x150[4] (read 0x63a6cf10, write 0x63a6cf54), +0x160[4], +0x180 read (base+0x100 literals, 0x63a6cbb0..0x63a6d01c); +0x200/+0x204/+0x208 u8 reads with byte0 RMW on +0x204/+0x208, +0x210[4] (write 0x63a6d1ac), +0x220[4], +0x280 read (base+0x200 literals, 0x63a6d020..0x63a6d27c). ID check at 0x63a6fdcc reads +0x0F0..+0x0FC of cores 0..4 via 0x63a6cb6c (calls 0x63a6fe2a..0x63a6fef8), stores them at 0x643a0428/0x643a0418/0x643a03f4/0x643a0438/0x643a0404, compares each 16 bytes with a constant and stores a mismatch byte (0 when all match) through the pointer at 0x645abbdc (0x63a6ffdc..0x63a6ffe0). Not established: the meaning of any register other than the ID words; GO/IRQ semantics (E0532 records +0x004 as GO from a5000 notes, not verified here). Same five-base layout as E0699 on a different av-cam build (SHA dd8f8d0c...), whose addresses do not apply to this image. Core index 1; expected ID \"ZMA1V1.0SA5_V1.0\" at 0x63f5f3e9 (compare 0x63a6ff6c..0x63a6ff86). Bank read in full and every loader of this page found by whole-image literal + MOVT scans lies in index spans 0x63a6c62c/0x63a6cd3e/0x63a6cf56/0x63a6d1ae (E2815, E6000); all 890 instructions of the 39 accessors and 0x63a6fdcc replayed as original code in Unicorn across 2,814 runs with zero synthesized callee returns (E6000).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf34c0000",
+        "literal_loads": 6,
+        "state": "SPEC_READY",
+        "notes": "SA DSP core register block. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater), Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Confirmed: a bank of 40 leaf accessors at 0x63a6c804..0x63a6d27c selects the base from the core index in r0 (1->0xF34B0000, 2->0xF34C0000, 3->0xF35C0000, 4->0xF35D0000, any other value->0xF34A0000; e.g. selector at 0x63a6c804..0x63a6c826, literal pool 0x63a6c834..0x63a6c844). Accessed offsets: +0x000 bit0 RMW (0x63a6c804); +0x004 bit0 read (0x63a6c848) and RMW (0x63a6c888); +0x008 write (0x63a6c8cc); +0x00C byte0 RMW (0x63a6c908), byte2 RMW (0x63a6c97c), word write (0x63a6c9f0); +0x01C bits1:0 RMW (0x63a6ca2c); +0x030 write (0x63a6ca70); +0x080 u8 read (0x63a6caac); +0x084 read (0x63a6caec); +0x088 read (0x63a6cb2c); +0x0F0+4*(n&3) read (0x63a6cb6c); +0x100/+0x104/+0x108/+0x140/+0x144/+0x148 u8 reads with byte0 RMW on +0x104/+0x108/+0x144/+0x148, word arrays +0x110[4] (read 0x63a6ccf8, write 0x63a6cd3c), +0x120[4], +0x150[4] (read 0x63a6cf10, write 0x63a6cf54), +0x160[4], +0x180 read (base+0x100 literals, 0x63a6cbb0..0x63a6d01c); +0x200/+0x204/+0x208 u8 reads with byte0 RMW on +0x204/+0x208, +0x210[4] (write 0x63a6d1ac), +0x220[4], +0x280 read (base+0x200 literals, 0x63a6d020..0x63a6d27c). ID check at 0x63a6fdcc reads +0x0F0..+0x0FC of cores 0..4 via 0x63a6cb6c (calls 0x63a6fe2a..0x63a6fef8), stores them at 0x643a0428/0x643a0418/0x643a03f4/0x643a0438/0x643a0404, compares each 16 bytes with a constant and stores a mismatch byte (0 when all match) through the pointer at 0x645abbdc (0x63a6ffdc..0x63a6ffe0). Not established: the meaning of any register other than the ID words; GO/IRQ semantics (E0532 records +0x004 as GO from a5000 notes, not verified here). Same five-base layout as E0699 on a different av-cam build (SHA dd8f8d0c...), whose addresses do not apply to this image. Core index 2; expected ID \"SA0_V1.0SA5_V1.0\" at 0x63f5f3c7 (compare 0x63a6ff88..0x63a6ffa2). Bank read in full and every loader of this page found by whole-image literal + MOVT scans lies in index spans 0x63a6c62c/0x63a6cd3e/0x63a6cf56/0x63a6d1ae (E2815, E6000); all 890 instructions of the 39 accessors and 0x63a6fdcc replayed as original code in Unicorn across 2,814 runs with zero synthesized callee returns (E6000).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3502000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "DST_HV register block (E6003). av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000. Constructed at runtime by 0x63a10a20(obj, 0x63e2e9b0) (obj[1] = 0xF3500000, obj[2] = 0x00002000; 0 MOVT #0xF350 sites) and driven by the shared inner DST posted-write/RMW leaf bank 0x63d6e45a..0x63d6ea2e (+0x00 strt, +0x08 status[31:24], +0x0C, +0x14, +0x18, +0x1C, +0x20, +0x24, +0x28 in, +0x2C out, +0x34, +0x44, +0x50, +0x54, +0xA0 in_cnt, +0xA8 out_cnt; also dumped by 0x63757048 as \"FW: DST_HV\", 0x63ee944a). Constructor and all 18 inner leaf methods replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6003).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3503000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "DST_H register block (E6003). av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000. Constructed at runtime by 0x63a0fc5c(obj, 0x63e2ebf0) (obj[0x22] = 0xF3500000, obj[5] = 0x00003000; 0 MOVT #0xF350 sites) and driven by the shared inner DST posted-write/RMW leaf bank 0x63d6e45a..0x63d6ea2e (+0x00 strt, +0x08 status[31:24], +0x0C, +0x14, +0x18, +0x1C, +0x20, +0x24, +0x28 in, +0x2C out, +0x34, +0x44, +0x50, +0x54, +0xA0 in_cnt, +0xA8 out_cnt; also dumped by 0x63757048 as \"FW: DST_H\", 0x63ee9491). Constructor and all 18 inner leaf methods replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6003).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3506000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "DST_V register block (E6003). av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000. Constructed at runtime by 0x63a0fe2c(obj, 0x63e2eb1c) (obj[0x22] = 0xF3500000, obj[5] = 0x00006000; 0 MOVT #0xF350 sites) and driven by the shared inner DST posted-write/RMW leaf bank 0x63d6e45a..0x63d6ea2e (+0x00 strt, +0x08 status[31:24], +0x0C, +0x14, +0x18, +0x1C, +0x20, +0x24, +0x28 in, +0x2C out, +0x34, +0x44, +0x50, +0x54, +0xA0 in_cnt, +0xA8 out_cnt; also dumped by 0x63757048 as \"FW: DST_V\", 0x63ee94d8). Constructor and all 18 inner leaf methods replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6003).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3580000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E6001). Whole-image literal and MOVT scans confirm 0x63a038c0 (0xF3580000) in constructor 0x63a0388c is the sole real literal load (0x63a140bc = 0xF3580B06 is a mid-instruction BL straddle; 0 MOVT #0xF358 hits). Selected when *cfg == 1 via 0x63d69750 (obj[8] = 0xF3580000, obj[0xC] = 0xF34004C0, obj[0x10] = 0xF34006C0) and driven by the identical 34-method posted-write/status/clock-reset bank at 0x63d6a266..0x63d6a81c (+0x000, +0x004, +0x010, +0x014, +0x018, +0x040..+0x060, +0x100..+0x148, +0x158..+0x168), replayed in full as original code with zero synthesized returns (E6001). Not established: the hardware IP name.",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf35c0000",
+        "literal_loads": 6,
+        "state": "SPEC_READY",
+        "notes": "SA DSP core register block. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater), Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Confirmed: a bank of 40 leaf accessors at 0x63a6c804..0x63a6d27c selects the base from the core index in r0 (1->0xF34B0000, 2->0xF34C0000, 3->0xF35C0000, 4->0xF35D0000, any other value->0xF34A0000; e.g. selector at 0x63a6c804..0x63a6c826, literal pool 0x63a6c834..0x63a6c844). Accessed offsets: +0x000 bit0 RMW (0x63a6c804); +0x004 bit0 read (0x63a6c848) and RMW (0x63a6c888); +0x008 write (0x63a6c8cc); +0x00C byte0 RMW (0x63a6c908), byte2 RMW (0x63a6c97c), word write (0x63a6c9f0); +0x01C bits1:0 RMW (0x63a6ca2c); +0x030 write (0x63a6ca70); +0x080 u8 read (0x63a6caac); +0x084 read (0x63a6caec); +0x088 read (0x63a6cb2c); +0x0F0+4*(n&3) read (0x63a6cb6c); +0x100/+0x104/+0x108/+0x140/+0x144/+0x148 u8 reads with byte0 RMW on +0x104/+0x108/+0x144/+0x148, word arrays +0x110[4] (read 0x63a6ccf8, write 0x63a6cd3c), +0x120[4], +0x150[4] (read 0x63a6cf10, write 0x63a6cf54), +0x160[4], +0x180 read (base+0x100 literals, 0x63a6cbb0..0x63a6d01c); +0x200/+0x204/+0x208 u8 reads with byte0 RMW on +0x204/+0x208, +0x210[4] (write 0x63a6d1ac), +0x220[4], +0x280 read (base+0x200 literals, 0x63a6d020..0x63a6d27c). ID check at 0x63a6fdcc reads +0x0F0..+0x0FC of cores 0..4 via 0x63a6cb6c (calls 0x63a6fe2a..0x63a6fef8), stores them at 0x643a0428/0x643a0418/0x643a03f4/0x643a0438/0x643a0404, compares each 16 bytes with a constant and stores a mismatch byte (0 when all match) through the pointer at 0x645abbdc (0x63a6ffdc..0x63a6ffe0). Not established: the meaning of any register other than the ID words; GO/IRQ semantics (E0532 records +0x004 as GO from a5000 notes, not verified here). Same five-base layout as E0699 on a different av-cam build (SHA dd8f8d0c...), whose addresses do not apply to this image. Core index 3; expected ID \"SA1_V1.0SA5_V1.0\" at 0x63f5f3d8 (compare 0x63a6ffa4..0x63a6ffbe). Bank read in full and every loader of this page found by whole-image literal + MOVT scans lies in index spans 0x63a6c62c/0x63a6cd3e/0x63a6cf56/0x63a6d1ae (E2815, E6000); all 890 instructions of the 39 accessors and 0x63a6fdcc replayed as original code in Unicorn across 2,814 runs with zero synthesized callee returns (E6000).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf35d0000",
+        "literal_loads": 6,
+        "state": "SPEC_READY",
+        "notes": "SA DSP core register block. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater), Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Confirmed: a bank of 40 leaf accessors at 0x63a6c804..0x63a6d27c selects the base from the core index in r0 (1->0xF34B0000, 2->0xF34C0000, 3->0xF35C0000, 4->0xF35D0000, any other value->0xF34A0000; e.g. selector at 0x63a6c804..0x63a6c826, literal pool 0x63a6c834..0x63a6c844). Accessed offsets: +0x000 bit0 RMW (0x63a6c804); +0x004 bit0 read (0x63a6c848) and RMW (0x63a6c888); +0x008 write (0x63a6c8cc); +0x00C byte0 RMW (0x63a6c908), byte2 RMW (0x63a6c97c), word write (0x63a6c9f0); +0x01C bits1:0 RMW (0x63a6ca2c); +0x030 write (0x63a6ca70); +0x080 u8 read (0x63a6caac); +0x084 read (0x63a6caec); +0x088 read (0x63a6cb2c); +0x0F0+4*(n&3) read (0x63a6cb6c); +0x100/+0x104/+0x108/+0x140/+0x144/+0x148 u8 reads with byte0 RMW on +0x104/+0x108/+0x144/+0x148, word arrays +0x110[4] (read 0x63a6ccf8, write 0x63a6cd3c), +0x120[4], +0x150[4] (read 0x63a6cf10, write 0x63a6cf54), +0x160[4], +0x180 read (base+0x100 literals, 0x63a6cbb0..0x63a6d01c); +0x200/+0x204/+0x208 u8 reads with byte0 RMW on +0x204/+0x208, +0x210[4] (write 0x63a6d1ac), +0x220[4], +0x280 read (base+0x200 literals, 0x63a6d020..0x63a6d27c). ID check at 0x63a6fdcc reads +0x0F0..+0x0FC of cores 0..4 via 0x63a6cb6c (calls 0x63a6fe2a..0x63a6fef8), stores them at 0x643a0428/0x643a0418/0x643a03f4/0x643a0438/0x643a0404, compares each 16 bytes with a constant and stores a mismatch byte (0 when all match) through the pointer at 0x645abbdc (0x63a6ffdc..0x63a6ffe0). Not established: the meaning of any register other than the ID words; GO/IRQ semantics (E0532 records +0x004 as GO from a5000 notes, not verified here). Same five-base layout as E0699 on a different av-cam build (SHA dd8f8d0c...), whose addresses do not apply to this image. Core index 4; expected ID \"SA1_V1.0SA5_V1.0\" at 0x63f5f3fa, byte-identical to core 3's constant (compare 0x63a6ffc0..0x63a6ffda). Bank read in full and every loader of this page found by whole-image literal + MOVT scans lies in index spans 0x63a6c62c/0x63a6cd3e/0x63a6cf56/0x63a6d1ae (E2815, E6000); all 890 instructions of the 39 accessors and 0x63a6fdcc replayed as original code in Unicorn across 2,814 runs with zero synthesized callee returns (E6000).",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3c04000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E6001). Seven-unit register block with sub-blocks at +0x100, +0x200, +0x300, +0x400 and +0x500. Whole-image literal and MOVT scans confirm 0 MOVT #0xF3C0 sites and confirm all 69 real sub-block literal loads lie in the 69 leaf accessors at 0x63afa8e4..0x63afad20 (sub-blocks +0x300/+0x400/+0x500/+0x100: +0x0 bits 12/8/4/0, +0x4 bits 12/8/1:0, +0x8 halfwords 31:16 and 15:0, +0xC bit 0; sub-block +0x200: +0x0 bits 12/8/6/5/4/0, +0x4 bits 14/13/12/8/6/5/4/2/1:0, word stores +0x8..+0x1C and +0x24..+0x2C, +0x20 bits 18/17/16/4:0, +0x30 bit 0). Bounded Unicorn replay (E6001, zero synthesized returns) executes boot init 0x63afaff0 (storing {0, 3, 4, 5, 0xFF, 0xFF, 5, 6} at 0x643b6498 and running all 69 leaf accessors), unit mapper 0x63afad30, and TBH dispatcher 0x63afada4 plus wrappers 0x63d97508/0x63d9751a/0x63d9752c across all 7 hardware units 0..6 and modes 0..6 through original 64-bit unsigned divider 0x63d974da -> 0x63ac4100 -> 0x635d9b28 (d = 0xDE8 clamped to 0xFFFF on units 0..3; d = 0x1BC clamped to 0x3FFFF on units 4..6). Not established: physical unit targets and time base of a/b.",
+        "auto": {
+          "domain": "2E"
+        }
+      },
+      {
+        "page": "0xf3c08000",
+        "literal_loads": 5,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6001). Three-channel motor/actuator speed-and-brake controller: whole-image scan finds 0 MOVT #0xF3C0 sites, 16 code literals at 0x6383a910..0x638547a0, 3 ubfx straddles, and 4 .data debug-symbol descriptors at 0x645361c8..0x64536204 naming +0x0EC = ch2_CPUBrake (0x63f00143), +0x06C = ch2_speed1 (0x63f00150), +0x080 = ch2_speed2 (0x63f0015b) and +0x094 = ch2_speed3 (0x63f00166) (stride 0x34 from ch0 +0x04/+0x18/+0x2C and ch1 +0x38/+0x4C/+0x60). Bounded Unicorn replay (E6001, zero synthesized returns) executes 100% of instructions across 2E spans 0x6383a84c, 0x6383afd6 (0x6383a84c..0x6383b3c8: 6-byte channel-map validator 0x6383a84c -> 0x64591353, TBB lookup 0x6383a8a8, +0x00 bit 0/1 setters 0x6383a914/0x6383a904, +0xEC bit 4/5/6 setter 0x6383a924, 3-channel record writer 0x6383a960, speed writer 0x6383af20, shared writer 0x6383af54, status reader 0x6383afd4, +0x1E0 poll-and-read 0x6383b220, two-channel writers 0x6383b298/+0x270..+0x278 and 0x6383b338/+0x280..+0x29C, and +0x2A0..+0x2BC writer 0x6383b37c) and 2E span 0x63851ab4 (0x63851ab0..0x63851c16, including +0x2A0 bit-0 RMW at 0x63851bb0; 0x63845ac4 reads +0x250..+0x260 and 0x6385476c updates +0x2A0/+0x2B4/+0x2BC). Not established: physical motor assignment for channels 0 and 1.",
+        "auto": {
+          "domain": "2E"
+        }
+      }
+    ],
+    "abi": []
+  },
+  "functions": {
+    "total": 50,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 50,
+    "entry_points": [
+      "0x639e4e44",
+      "0x639e92f8",
+      "0x63a6c62c",
+      "0x639f1576",
+      "0x639e488e",
+      "0x639e5982",
+      "0x63a2b4d8",
+      "0x63a6cf56",
+      "0x639e442a",
+      "0x639e9e64",
+      "0x63a0388c",
+      "0x639e4d7e"
+    ]
+  },
+  "notes": [
+    "E6009: 5-binary linked Unicorn execution closes the final 4 S2E tags (AVIO, SYSV, SndINF, Sysv -> 10/10 = 100% SPEC_READY) and final 3 S2E functions (0x6360fb9a, 0x636d8844, 0x639dc6a8 -> 50/50 = 100% SPEC_READY), bringing S2E_display_audio.json to 100.00% maturity across all 10 tags, 26 MMIO pages, and 50 functions."
+  ]
+}

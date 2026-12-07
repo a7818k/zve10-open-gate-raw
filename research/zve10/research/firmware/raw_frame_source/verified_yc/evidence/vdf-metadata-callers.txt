@@ -1,0 +1,13 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+CALL 0x6374c58c
+[disassembly stripped] 0x6374c528..0x6374c59a (47 instructions)
+  direct_calls: 0x6374ae88, 0x63ae8ad0, 0x63c5fe48, 0x63ce259a, 0x63cf547c
+
+CALL 0x6374c5b6
+[disassembly stripped] 0x6374c552..0x6374c5c8 (45 instructions)
+  direct_calls: 0x63718110, 0x637489d4, 0x6374ae88, 0x63ae8ad0, 0x63c5fe48, 0x63ce259a, 0x63cf547c
+
+CALL 0x6374c8c6
+[disassembly stripped] 0x6374c862..0x6374c8d6 (46 instructions)
+  direct_calls: 0x63718110, 0x6374ae88, 0x63ae8ad0, 0x63ce259a, 0x63ce3f64, 0x63ce3fcc

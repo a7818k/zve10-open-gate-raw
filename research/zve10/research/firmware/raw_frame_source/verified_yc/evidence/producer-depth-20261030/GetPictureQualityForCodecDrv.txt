@@ -1,0 +1,7 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN10MprLibCore28GetPictureQualityForCodecDrvEN3MPR8VQualityEPh @0x8a43d8
+[disassembly stripped] 0x008a43d8..0x008a4436 (47 instructions)
+
+_ZN10MprLibCore28GetPictureQualityForCodecDrvEN3MPR8VQualityENS0_11ColorFormatENS0_13VideoBitDepthEPh @0x8a4438
+[disassembly stripped] 0x008a4438..0x008a4674 (285 instructions)

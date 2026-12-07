@@ -1,0 +1,9 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN17OBJAVBBCBASECLASS15DataflowInfraCh11allocOsalIdEPjNS0_21OSALID_AUTO_FREE_MODEE 0x35375
+[disassembly stripped] 0x00035374..0x0003543e (75 instructions)
+  direct_calls: 0x0002a230, 0x0002add4, 0x0002b104, 0x0002b2ac, 0x0002bdb4, 0x0002c6e0, 0x0002c804, 0x0002c9a8, 0x0002ca54, 0x0002cbc4
+
+_ZN17OBJAVBBCBASECLASS15DataflowInfraCh17rcvAsyncGlobalMsgEPvtjj 0x33e3d
+[disassembly stripped] 0x00033e3c..0x00033efa (69 instructions)
+  direct_calls: 0x00029ee4, 0x00029f54, 0x0002a0c4, 0x0002a6c0, 0x0002aa44, 0x0002aa5c, 0x0002add4, 0x0002b004, 0x0002b53c, 0x0002c86c, 0x0002cbc4

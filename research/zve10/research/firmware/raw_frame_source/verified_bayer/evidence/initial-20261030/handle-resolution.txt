@@ -1,0 +1,7 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63b31b14..0x63b31bce (79 instructions)
+  direct_calls: 0x6396f8c4, 0x63970228, 0x63c48e0c
+  annotated_refs: [63b31b5c]=004ad3c3 | [63b31b60]=004ae96d | [63b31b64]=004ad3ba | [63b31b68]=004ae951 | [63b31bc4]=004ad39e | [63b31bc8]=004ae8f1 | [63b31bcc]=004ad350 | [63b31bd0]=004ae8c9
+63b31bd0: .byte     0xc9, 0xe8
+[disassembly stripped] 0x63b31bd2..0x63b31c0e (27 instructions)
+  direct_calls: 0x63d20228, 0x63d20260, 0x63df15da, 0x63df19e2

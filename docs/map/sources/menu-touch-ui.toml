@@ -1,0 +1,319 @@
+# Knowledge-map source: Menu model and touch UI.
+# See docs/map/README.md for the schema. Claims cite evidence records; the record
+# index on the generated page is extracted from the files themselves.
+
+[meta]
+area = "menu-touch-ui"
+title = "Menu model and touch UI"
+scope = """
+Camera menu tree, WidgetSystem, original selection/activation, resource and sprite captures, menu .uxc containers, the touch prototypes up to the live MTF2 touch mod, the event ids that physical buttons, command dials and touch push to the UI, and the menu language setting (backup 0x01070076, libObj LkmLanguage)."""
+evidence_span = "see record index"
+reviewed = "2026-12-01"
+records = [
+  "notes/a6400-menu-inventory.md",
+  "E0085-E0089",
+  "E0093",
+  "E0094",
+  "E0095:mouse",
+  "E0096:menu",
+  "E0097:real-menu",
+  "E0098-E0109",
+  "E0111-E0131",
+  "E0511-E0520",
+  "E0522:mods",
+  "E0523",
+  "E2764",
+  "E0812:zve10",
+  "E9319:viewunified2",
+  "E9377",
+  "E9558:viewunified2",
+  "E9400",
+  "E9401:viewunified2",
+  "external-a6400-key-codes-retail-200/*",
+  "external-camera-ui-language-retail-200/*",
+]
+
+[[entity]]
+id = "ui.widget-system"
+kind = "process"
+name = "WidgetSystem, menu model and selection"
+summary = "Native WidgetSystem singleton and layer list, the camera menu model, original selection/activation routes and the controller refresh contract."
+
+[[entity]]
+id = "ui.resource-manager"
+kind = "process"
+name = "ResourceManager, sprites and bitmaps"
+summary = "Resource accounting, fastbin-linked coupled captures (V4..V12), sprite element arrays, packed resource indices and BitmapImpl round trips."
+
+[[entity]]
+id = "ui.uxc-menu"
+kind = "process"
+name = "ViewSettingMenu and .uxc menu containers"
+aliases = ["uxc", "CmnViewSettingNode", "Mode 67"]
+inventory = ["firmware.elf:nflasha15_unpacked/lib/viewUnified2.so"]
+summary = "Offline ViewSettingMenu/CmnViewSettingNode architecture, the uxc container format, the reconstructed node tree and the complete menu tree for mode 67 (ILCE-6400)."
+
+[[entity]]
+id = "mod.mtf2-touch"
+kind = "module"
+name = "MTF2 full-menu touch mod"
+aliases = ["menu_touch_full.c", "PAS_MenuListTab"]
+summary = "Dual-hook touch mod (tools/native_camera/menu_touch_full.c) giving tabs, page dots, rows and tap-to-enter on the main menu."
+
+[[claim]]
+id = "C01"
+entities = ["ui.widget-system"]
+status = "verified-physical"
+text = "Early touch hooks false-matched and were disabled; live touch returned ENODEV and the first physical menu-touch tests were negative."
+evidence = ["E0085", "E0086", "E0089", "E0093"]
+
+[[claim]]
+id = "C02"
+entities = ["ui.widget-system"]
+status = "verified-physical"
+text = "The native WidgetSystem singleton and layer list were observed; a physical menu test reaches WidgetSystem mouse records and the actual menu tree and mouse-handler boundary."
+evidence = ["E0094", "E0095:mouse", "E0096:menu", "E0097:real-menu"]
+
+[[claim]]
+id = "C03"
+entities = ["ui.widget-system"]
+status = "verified-offline"
+text = "The camera menu model and original selection execute on captured state; menu binding, refresh, action route, widget lookup and world geometry were recovered, and row hit checks are separate from selection controls."
+evidence = ["E0099", "E0100", "E0103", "E0104", "E0106", "E0108"]
+
+[[claim]]
+id = "C04"
+entities = ["ui.resource-manager"]
+status = "verified-offline"
+text = "Original activation reaches thread and resource-management contracts; coupled captures V4..V12 bound the fastbin chain, sprite references, packed indices and BitmapImpl round trips."
+evidence = ["E0109", "E0115", "E0118", "E0122", "E0124", "E0125", "E0126"]
+
+[[claim]]
+id = "C05"
+entities = ["ui.widget-system"]
+status = "verified-physical"
+text = "A natural touch UI thread and release coordinates were observed; coupled physical touch maps to row 6, with native bindings, popup guards and the refresh ABI."
+evidence = ["E0127", "E0128", "E0130", "E0131"]
+
+[[claim]]
+id = "C06"
+entities = ["ui.uxc-menu"]
+status = "verified-offline"
+text = "The ViewSettingMenu/CmnViewSettingNode binary layout, the uxc container format and string resolution give a complete menu tree for mode 67 (ILCE-6400) with runtime limits and modification contracts."
+evidence = ["E0511", "E0512", "E0514", "E0515"]
+
+[[claim]]
+id = "C07"
+entities = ["mod.mtf2-touch", "ui.uxc-menu"]
+status = "verified-offline"
+text = "PAS_MenuListTab's vtable and object layout (tab/row/page widget arrays) give the offline touch baseline and a full main-menu touch prototype."
+evidence = ["E0516", "E0517", "E0518"]
+
+[[claim]]
+id = "C08"
+entities = ["mod.mtf2-touch"]
+status = "verified-physical"
+text = "The MTF2 full-menu touch mod was verified live on an ILCE-6400 in RAM-only deployment (op=1), without flash writes; v1 touch was validated and v2 added swipe and popup support."
+evidence = ["E0519", "E0520"]
+
+[[claim]]
+id = "C09"
+entities = ["ui.uxc-menu"]
+status = "verified-offline"
+text = "The Mods tab icon comes from a uxd image container; Mod Loader OK-key routing on tab 7 was diagnosed."
+evidence = ["E0522:mods", "E0523"]
+
+[[claim]]
+id = "C10"
+entities = ["ui.widget-system", "mod.mtf2-touch"]
+status = "verified-physical"
+text = "Live module maps gave a guarded native touch candidate; a camera ELF touch symbol enabled guarded deployment."
+evidence = ["E0087", "E0088"]
+
+[[claim]]
+id = "C11"
+entities = ["ui.widget-system"]
+status = "verified-physical"
+text = "The original cursor read contract, a selection-state observer, a live menu controller with original selection-synchronization replay and the controller observer's coverage limit were recorded."
+evidence = ["E0098", "E0101", "E0102"]
+
+[[claim]]
+id = "C12"
+entities = ["ui.widget-system"]
+status = "verified-physical"
+text = "The active layout was captured (first incomplete, then by binary recursive capture); the retained model matches the active menu and rows associate natively."
+evidence = ["E0105", "E0107"]
+
+[[claim]]
+id = "C13"
+entities = ["ui.resource-manager"]
+status = "verified-physical"
+text = "Resource accounting and original free showed a lifetime mismatch; active-menu references were confirmed, and coupled captures needed a shared freeze: V5 row entry and allocator boundary, a same-freeze fastbin-linked capture, the V6 prefix and payload header, V7 original allocation and rebind, ResourceManager/image accessor and the V9 sprite index."
+evidence = ["E0111", "E0112", "E0113", "E0114", "E0116", "E0117", "E0119", "E0120", "E0121", "E0123"]
+
+[[claim]]
+id = "C14"
+entities = ["ui.widget-system"]
+status = "verified-offline"
+text = "Coordinate controls and a separate refresh path were prepared ahead of the coupled touch capture."
+evidence = ["E0129"]
+
+[[claim]]
+id = "C15"
+entities = ["mod.mtf2-touch"]
+status = "verified-offline"
+text = "Menu Touch Full's mode lookup (MT_WGT_INH_MODE) names Widget::calcFinalMode in the ILCE-6400A port and an unnamed libObj.so function in the ILCE-6400 ports, but on 8.2.5.7, 8.2.6.0 and ILCE-6400A 1.01 calcFinalMode is a four-instruction wrapper that tail-branches to that unnamed function: both ports run the same code."
+evidence = ["E2764"]
+
+[[frontier]]
+id = "F01"
+title = "Menu Touch Full child lookup: getSubItemByIndex (ILCE-6400A port) vs getSubItemBySRNum (ILCE-6400 ports)"
+state = "open"
+entities = ["mod.mtf2-touch"]
+evidence = ["E2764", "E0099"]
+next = "MT_NODE_IDX_CHILD is CautionConfig.so +0x7C6BA7 (getSubItemByIndex -> vtable +0x34 getIdByIndex) for TARGET_ILCE6400A and +0x7C6BC7 (getSubItemBySRNum -> vtable +0x38 getIdBySRNum) for both ILCE-6400 targets; the ILCE-6400 choice ran live (C08). Decide which the mod needs on each body, or show that SR number equals position for every node the mod walks (tab, page, rows)."
+
+[[entity]]
+id = "ui.libobj-osd-overlay"
+kind = "function"
+name = "libObj.so GEN_CacheInsImg / GraphicsImage / WidgetBase OSD contract"
+aliases = ["GEN_CacheInsImg", "GraphicsImage::sys_getInternalObject", "WidgetBase::onAnimate", "PAS_MenuListTab", "PAS_MenuListPopup", "viewUnified2.so"]
+summary = "Cross-body libObj.so RGBA4444 sprite/image struct offsets and viewUnified*.so menu-list libraries."
+
+[[claim]]
+id = "C16"
+entities = ["ui.libobj-osd-overlay"]
+status = "verified-offline"
+text = "Across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01, libObj.so exports GEN_CacheInsImg::GEN_CacheInsImg() (144 B, contains 04f5ae76 = add.w r6, r4, #0x15c), ux::core::GraphicsImage::sys_getInternalObject(void*) (52 B, contains a069 = ldr r0, [r4, #0x18]), and ux::wgtsys::WidgetBase::onAnimate() (6 B, 80b500af80bd) with identical sizes and struct-offset encodings at body-specific VMAs (0x001527DD / 0x00403BB5 / 0x001435FD, 0x0064114D / 0x006422E1 / 0x00602291, 0x0062C8AB / 0x0060666B / 0x005ED743). PAS_MenuListTab and PAS_MenuListPopup reside only in viewUnified2.so on ILCE-6400 2.00 and ILCE-6400A 1.01, whereas ZV-E10 2.03 spans viewUnified2.so, viewUnified3.so, and viewUnified4.so."
+evidence = ["E0812:zve10"]
+
+[[claim]]
+id = "C17"
+entities = ["ui.uxc-menu"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, the camera layout factory at 0x3AA6DC binds eight Movie REC _169 IDs to converters. viewmovierecpatch.uxc contains the left and right Fn IDs. The MovieRecView widget-update path uses isPanelAspect16_9 for widget positioning. Layout selection by panel setting remains open."
+evidence = ["E9377"]
+
+[[entity]]
+id = "ui.input-event-ids"
+kind = "field"
+name = "Physical control event ids at EventManager::push (ILCE-6400 8.2.5.7)"
+aliases = ["0x15010112", "0x150102b2", "0x15010322", "0x150100f2", "0x15010242", "0x150102a2", "0x1507003a", "0x1507003b", "0x1507004a", "0x1507004b", "0x17005004", "0x17005005", "0x15070320", "KEY_TACT_FN", "KEY_TACT_CUSTOM", "KEY_TACT_DELETE", "KEY_OTHER_WHEEL", "KEY_OTHER_WHEEL2", "KEY_REMOTE_FORMAT", "0x1A00002E"]
+related = ["ui.widget-system"]
+summary = "Event ids pushed for the buttons, the two command dials and the touch panel of a physical ILCE-6400 on 8.2.5.7, and the libObj.so key-name table and viewUnified2.so key lists that give each id's base."
+
+[[claim]]
+id = "C18"
+entities = ["ui.input-event-ids"]
+status = "verified-physical"
+text = "On a physical ILCE-6400 8.2.5.7, a RAM-only pass-through logger on EventManager::push (libObj.so 0x842598) logged press = base + 2 and release = base + 1 for 13 buttons: Up 0x15010062, Down 0x15010072, Left 0x15010092, Right 0x15010082, Centre 0x15010052, MENU 0x15010102, Fn 0x15010112, AEL (lever at AEL) 0x15010132, C1 0x150102b2 + 0x15010322, C2 0x150100f2, Playback 0x150100e2, half press 0x15010022 + 0x15010242 + 0x150102a2, full press 0x15010032. Each base is the viewUnified2.so key-list base of the button's KEY_TACT_* code (bases are shared with LANC, CEC, multi-terminal or vertical-grip codes; one id per distinct base). For AEL the match is by name: E0573 routes the physical button through 0x15010340 and a viewUnified2.so branch. This confirms the QEMU ids of E9256, E0573, E9276 and E0650 on a real body; 0x150100f2 is C2 here."
+evidence = ["doc:external-a6400-key-codes-retail-200/README.md", "E0573", "E0650"]
+
+[[claim]]
+id = "C19"
+entities = ["ui.input-event-ids"]
+status = "verified-physical"
+text = "On the same body, the top command dial pushed 0x1507003a (7 lines) then 0x1507003b (6) when turned one way then the other, and the rear control wheel 0x1507004a (at least 22) then 0x1507004b (at least 24), one id per direction; every logged 0x1507003a/0x1507003b/0x1507004a came with 0x15070320 on the same thread. With E8512's callback_dial_signed_speed (base + 0xa for a positive delta, + 0xb otherwise) the bases are 0x15070030 and 0x15070040; of viewUnified2.so's three wheel lists, the one at 0x9536A0 maps KEY_OTHER_WHEEL2 to 0x15070030 and KEY_OTHER_WHEEL to 0x15070040."
+evidence = ["doc:external-a6400-key-codes-retail-200/README.md", "E8512"]
+
+[[claim]]
+id = "C20"
+entities = ["ui.input-event-ids", "ui.widget-system"]
+status = "verified-physical"
+text = "On the same body, each touch pushed 0x15070320 then 0x17005004 at touch-down and 0x15070320 then 0x17005005 at lift (7 downs, 6 lifts; neither id elsewhere in four logs), showing which of the two codes E8512 decodes in callback_tp is the touch-down. WidgetSystem pointer record 0 (sys_getInstance at libObj.so 0x5F0DA8; getMousePosInFramebuffer reads +0x4A8/+0x4AA) gave points within x 60-601, y 46-454, consistent with a 640 x 480 space. The logger first saw the state word set at an event 9-45 ms after 0x17005004 and first saw it clear at an event 2-160 ms after 0x17005005; at each lift the +0x4AC pair read 0x7FFF first, then the state word read 0, then the +0x4A8 pair read 0x7FFF at an event 1-13 ms later, consistent with the E8540 layout and E0128's release trace."
+evidence = ["doc:external-a6400-key-codes-retail-200/README.md", "E8512", "E8540", "E0094", "E0128"]
+
+[[claim]]
+id = "C21"
+entities = ["ui.input-event-ids"]
+status = "verified-offline"
+text = "libObj.so 8.2.5.7 (60ffd2b0) holds 620 {local code, name} pairs at file 0x13E18CC-0x13E2C2B, and viewUnified2.so (1e2867b6) holds {local code, event base, 0x7FFFFFFE} key-list entries (306 with a 0x15 base); the captured 8.2.6.0 viewUnified2.so (fa534aa2) gives the same base for every code checked. Most bases are shared by several codes. Joined, they give 0x15010010 to KEY_TACT_POWER, KEY_BLUETOOTH_LOWENERGY_POWER and SLIKEY_SLI_POWER_OFF (E9256's lever id 0x15010012 is base + 2; which code fires is not established), 0x15010120 to KEY_TACT_AF_MF, 0x15010040 to KEY_TACT_STARTSTOP, 0x15070050 to KEY_POS_MODE_DIAL, 0x150102d0 to KEY_LENS_ZOOM_RING and 0x150700c0 to KEY_DIGITALLEVEL_ANGLE; a second arrow list (0x9534D4-0x9534F8) swaps Up/Down and Left/Right. In the 8.2.5.7 and captured 8.2.6.0 (e88b7e0f) libObj.so tables, local code 0x7095 is KEY_TACT_FN and 0x7096 is KEY_TACT_PREVIEW, not KEY_TACT_FN as E0084 states."
+evidence = ["doc:external-a6400-key-codes-retail-200/README.md", "E0084"]
+
+[[claim]]
+id = "C22"
+entities = ["ui.input-event-ids"]
+status = "inference"
+text = "From the tables and the logs: 0x15070050 events (9 written lines in two run-2 windows, 9 inside a run-3 burst) are probably the mode dial; 0x150102d0 (84 events while the contributor zoomed the lens) is probably the lens zoom ring; the 100 ms id 0x150700c0 is probably the level sensor; with E0825's QEMU sign (+24 for a clockwise wheel notch) 0x1507004a would be a clockwise rear-wheel notch. None of these was identified as a gesture on the camera."
+evidence = ["doc:external-a6400-key-codes-retail-200/README.md", "E0825:keypad", "E8512"]
+
+[[frontier]]
+id = "F02"
+title = "ILCE-6400 dial direction, notches per event, mode dial and zoom ring ids"
+state = "open"
+entities = ["ui.input-event-ids"]
+evidence = ["doc:external-a6400-key-codes-retail-200/README.md", "E8512"]
+next = "Repeat the pass-through log on EventManager::push while reading the event's ParamList (key 0x1b = absolute delta, E8512): turn each command dial a counted number of notches clockwise, then counter-clockwise, slowly and then fast; turn the mode dial one detent; zoom the lens one way; hold MENU; move the AF/MF-AEL lever. Read which of 0x1507003a/0x1507004a is clockwise, whether one event can carry more than one notch, and whether 0x15070050 and 0x150102d0 follow those gestures alone."
+
+[[hazard]]
+id = "H01"
+title = "Sending remote key 0x1A00002E (KEY_REMOTE_FORMAT)"
+effect = "The libObj.so key-name table pairs 0x1A00002E with KEY_REMOTE_FORMAT, one code below KEY_REMOTE_STEP_FOCUS_NEAR/FAR (0x1A00002F/0x1A000030), so an off-by-one in a remote-key experiment could, by its name, request a card format. Its effect was never tested and its consumer was not located; E0820 already keeps index 0x2E out of the Remote Keypad table."
+rule = "Never send, post, inject or map 0x1A00002E (remote index 0x2E), and check every 0x1A key against the libObj.so name table before sending it; never sweep the 0x1A range."
+evidence = ["doc:external-a6400-key-codes-retail-200/README.md", "E0820:qemu-pc-remote"]
+
+[[entity]]
+id = "ui.camera-language"
+kind = "field"
+name = "Camera UI language (backup 0x01070076, LkmLanguage)"
+aliases = ["0x01070076", "LkmLanguage", "LkmLanguageIF::GetMode", "LkmLanguageIF::SetMode", "LkmLanguageIF::Create", "SetupLanguage", "isSetLangEnglish"]
+related = ["ui.uxc-menu"]
+summary = "The menu language setting: one backup byte holding Sony's language number 0..35, kept in RAM by libObj's LkmLanguage object and returned by LkmLanguageIF::GetMode(); offline read contract for RAM-only mods on ILCE-6400 2.00 (8.2.5.7, 8.2.6.0) and ILCE-6400A 1.01 (8.2.7.6)."
+
+[[claim]]
+id = "C23"
+entities = ["ui.camera-language"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 (8.2.5.7, 8.2.6.0) and ILCE-6400A 1.01 (8.2.7.6) the menu language is the one-byte backup id 0x01070076: at UI start viewUnified2.so reads it (8.2.5.7 +0x31B1B6) and passes it to LkmLanguageIF::Create, which builds libObj's LkmLanguage object once and stores its pointer in libObj .bss (+0x13EF2AC on 8.2.5.7, +0x13EFBEC on 8.2.6.0, +0x13CDBFC on ILCE-6400A). The object keeps the value at +0xC and the previous value at +0x10. In each build only Create stores that pointer (all PC-relative references searched), and no code that clears it was found. The LkmBase constructor also registers the object with an Lkm manager."
+evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
+
+[[claim]]
+id = "C24"
+entities = ["ui.camera-language"]
+status = "verified-offline"
+text = "LkmLanguageIF::GetMode() (libObj +0x40F55C on 8.2.5.7, +0x40F4E4 on 8.2.6.0, +0x14F6C8 on ILCE-6400A; FNV-1a 32 of its 32 bytes 0x07FE6ACC, 0x5DE2295D, 0x8CC0FDB7) loads the pointer and returns -1 when it is zero, otherwise the word at +0xC; it takes no argument, calls nothing and stores nothing. Its 32 bytes include the literal that places the pointer. Sony's Language menu element reads the value through the only GetMode call in viewUnified2.so (+0x45188A on 8.2.5.7 and 8.2.6.0)."
+evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
+
+[[claim]]
+id = "C25"
+entities = ["ui.camera-language"]
+status = "verified-offline"
+text = "The value is Sony's language number 0..35: 0 English, 1 Japanese, 2 French, 3 German, 4 Spanish, 5 Italian, 6 Portuguese, 7 Simplified Chinese, 8 Traditional Chinese, 9 Arabic, 10 Korean, 11 Dutch, 12 Russian, 13 Thai, 14 Persian, 15 Hungarian, 16 Czech, 17 Polish, 18 Swedish, 19 Norwegian, 20 Turkish, 21 Greek, 22 Romanian, 23 Malay, 24 Indonesian, 25 Finnish, 26 Croatian, 27 Danish, 28 Bulgarian, 29 Vietnamese, 30 Ukrainian, 31 Brazilian Portuguese, 32 French (Canada), 35 Hindi; 33 and 34 have no menu item. Every row is tied three ways: viewUnified2's tbb conversion to the menu value of a CautionConfig SetupLanguage property list (with its label in string_english.uxc), LangToData resource ids equal to that list's prop_id 22, and (8.2.5.7) the ModeToData index into global.xdb's string-file list. The tables are identical in the three builds."
+evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
+
+[[claim]]
+id = "C26"
+entities = ["ui.camera-language"]
+status = "verified-offline"
+text = "Sony code that writes the stored setting: the Language menu set path (viewUnified2 +0x451A2C: menu value to language number, LkmLanguageIF::SetMode, Bkup_Write(0x01070076)); two unnamed libObj functions with no caller found (+0x40F60C copies backup id 0x0107092F; +0x40F748 writes 0 when the requested language is 7 or 8 and other conditions hold, then calls Create); and, on 8.2.5.7, viewUnified6.so +0x3AE80 (copies 0x0107092F; the file also imports Bkup_Reset and Bkup_ResetId, not traced). In RAM, every path found into the object enters the shared body +0x3E6B54, which stores the new value at +0xC and the old one at +0x10 with single 32-bit stores: LkmLanguageIF::SetMode (called only from the set path and a reload path, viewUnified2 +0x3B4B3C), the unnamed libObj +0x40F59C through +0x4122AC (no caller found), and the virtual method +0x3E6B6C at vtable +0x14. The LkmBase constructor registers the object with a manager (+0x4196BE) whose dispatch was not traced; the vtable holds a deleting destructor with no direct caller found."
+evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
+
+[[claim]]
+id = "C27"
+entities = ["ui.camera-language"]
+status = "inference"
+text = "A RAM-only mod can read the language without side effects: find libObj.so's file-offset-0 mapping in /proc/self/maps, match the 32-byte GetMode pin of its build and the 8 getter bytes 80b500afc06880bd (else stop), then call GetMode or read the pointer and its +0xC word with two aligned 32-bit loads, treating a zero pointer, -1, 33, 34 and values above 35 as unknown. It must not call SetMode, Create, the object's virtual methods, +0x40F59C or +0x4122AC, or write backup id 0x01070076. The safety argument rests on every path found storing +0xC with one 32-bit store, on Create storing the pointer after the constructor, and on no code found that clears the pointer or deletes the object; the Lkm manager's dispatch was not traced."
+evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
+
+[[claim]]
+id = "C28"
+entities = ["ui.camera-language"]
+status = "open"
+text = "On a running body, the value read through GetMode equals the language shown in Setup > Language and follows a change made in that menu. No camera has been read."
+evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
+
+[[frontier]]
+id = "F03"
+title = "First camera read of the UI language, then optional reporting by WiFiSync"
+state = "not-started"
+entities = ["ui.camera-language"]
+evidence = ["doc:external-camera-ui-language-retail-200/README.md"]
+next = "On one ILCE-6400 (8.2.5.7 or 8.2.6.0), from a RAM-only mod already loaded by Mod Loader v2, log the matched build row, the pointer and the GetMode value once after start; compare with Setup > Language, change the language in the menu and read again (C28). Then, optionally, WiFiSync could report the raw number in /status so the phone app can show text in the camera's language; not designed here."
+
+[[claim]]
+id = "C29"
+entities = ["ui.uxc-menu"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, the ACT_HLG consumers gate on FeatureManager+0x131 == 4, compare gamma against 0xE, call the GEN_Icon image helper and setDispState, test getRecViewFromDial(false) against mask 0x00180080 (bits 7, 19, 20), and accept backup gamma bytes 13..16; the MovieRecView bodies dispatch on [this+0x1D8] through TBB tables, store 0x2F576C at [this+0x3E4], and call isPanelAspect16_9 for positioning. The eight layout constructors share the 10,656 B exidx row 0x3A7D24, so the layout ABI remains LOCATED."
+evidence = ["E9558:viewunified2"]
+

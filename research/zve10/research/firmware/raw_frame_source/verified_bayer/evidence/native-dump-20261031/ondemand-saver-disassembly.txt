@@ -1,0 +1,148 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+====================================================================================================
+_ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver14file_write_exeEjjPc  vaddr=0x184c  size=150
+====================================================================================================
+[disassembly stripped] 0x0000184c..0x000018de (53 instructions)
+  annotated_refs: -> memcpy | -> Fsys_Write
+
+--- literal pool tail of function ---
+  0x000018ac  0x0014f8da  
+  0x000018b0  0x46224639  
+  0x000018b4  0xed12f7ff  
+  0x000018b8  0xe0004680  
+  0x000018bc  0x464046a0  
+  0x000018c0  0xfe28f7ff  
+  0x000018c4  0x0f00f1b8  
+  0x000018c8  0xf242bfa4  
+  0x000018cc  0xfb087810  
+  0x000018d0  0x46404805  
+  0x000018d4  0x67e2f507  
+  0x000018d8  0x5700f507  
+  0x000018dc  0xe8bd46bd  
+  0x000018e0  0xe92d87f0  
+====================================================================================================
+_ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver10fsys_writeEPN6Camera11UTIL_MS_MGR31cam_util_ms_mgr_snd_msg_payloadE  vaddr=0x1af4  size=408
+====================================================================================================
+[disassembly stripped] 0x00001af4..0x00001c8a (154 instructions)
+  annotated_refs: -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver27cam_ondemand_get_media_infoEv | =0x0000030a | -> memcpy | =0x0000033f | =0x0000033e | =0x0000033d | =0x000002fc | =0x000002e8 | =0x000002d4 | -> snprintf | -> Fsys_Open | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver8set_mmapEPjPPcmm | -> malloc | -> Fsys_WriteAndFlush | -> free | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver18calc_file_div_infoEmPjS1_ | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver14file_write_exeEjjPc | -> Fsys_Close | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver10set_munmapEPcm
+
+--- literal pool tail of function ---
+  0x00001c54  0xdb040f00  
+  0x00001c58  0x0601f1d6  
+  0x00001c5c  0x2600bf38  
+  0x00001c60  0x2600e000  
+  0x00001c64  0xf1074630  
+  0x00001c68  0x46bd0798  
+  0x00001c6c  0x87f0e8bd  
+  0x00001c70  0x0000030a  
+  0x00001c74  0x0000033f  
+  0x00001c78  0x0000033e  
+  0x00001c7c  0x0000033d  
+  0x00001c80  0x000002fc  
+  0x00001c84  0x000002e8  
+  0x00001c88  0x000002d4  
+====================================================================================================
+_ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver22fsys_write_phys_directEPN6Camera11UTIL_MS_MGR31cam_util_ms_mgr_snd_msg_payloadE  vaddr=0x19d0  size=292
+====================================================================================================
+[disassembly stripped] 0x000019d0..0x00001af2 (109 instructions)
+  annotated_refs: -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver27cam_ondemand_get_media_infoEv | =0x00000473 | -> memcpy | =0x00000472 | =0x00000471 | =0x00000408 | =0x00000424 | =0x00000410 | =0x000003fc | -> snprintf | -> Fsys_WriteDirectFile
+
+--- literal pool tail of function ---
+  0x00001abc  0x0398f107  
+  0x00001ac0  0xebc8f7ff  
+  0x00001ac4  0x0001f1d0  
+  0x00001ac8  0x2000bf38  
+  0x00001acc  0xf107e7ff  
+  0x00001ad0  0x46bd07ac  
+  0x00001ad4  0xbf00bdf0  
+  0x00001ad8  0x00000473  
+  0x00001adc  0x00000472  
+  0x00001ae0  0x00000471  
+  0x00001ae4  0x00000408  
+  0x00001ae8  0x00000424  
+  0x00001aec  0x00000410  
+  0x00001af0  0x000003fc  
+====================================================================================================
+_ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver8set_mmapEPjPPcmm  vaddr=0x16c8  size=100
+====================================================================================================
+[disassembly stripped] 0x000016c8..0x0000172a (38 instructions)
+  annotated_refs: =0x00000737 | -> open | -> getpagesize | -> __aeabi_uidivmod | -> mmap
+
+--- literal pool tail of function ---
+  0x000016f4  0xede0f7ff  
+  0x000016f8  0x20002201  
+  0x000016fc  0x69336029  
+  0x00001700  0xebc19300  
+  0x00001704  0x44490308  
+  0x00001708  0x46139301  
+  0x0000170c  0xed0cf7ff  
+  0x00001710  0x68286020  
+  0x00001714  0xfefef7ff  
+  0x00001718  0xf1076820  
+  0x0000171c  0x46bd0704  
+  0x00001720  0x43f0e8bd  
+  0x00001724  0xbef6f7ff  
+  0x00001728  0x00000737  
+====================================================================================================
+_ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver7snd_msgEjjb  vaddr=0x18e2  size=140
+====================================================================================================
+[disassembly stripped] 0x000018e2..0x0000196a (57 instructions)
+  annotated_refs: -> osal_valloc_msg_wait | -> osal_snd_msg
+
+--- literal pool tail of function ---
+  0x00001936  0x8860fe0f  
+  0x0000193a  0xf7ff8921  
+  0x0000193e  0x89e0fdfa  
+  0x00001942  0xf7ff8b21  
+  0x00001946  0x4629fdf6  
+  0x0000194a  0xf7ff8b60  
+  0x0000194e  0x6860fdf2  
+  0x00001952  0xfddff7ff  
+  0x00001956  0xf7ff6960  
+  0x0000195a  0x4640fddc  
+  0x0000195e  0xf7ff6879  
+  0x00001962  0xf107ec7e  
+  0x00001966  0x46bd0708  
+  0x0000196a  0x81f0e8bd  
+====================================================================================================
+_ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver6threadEPv  vaddr=0x1c8c  size=322
+====================================================================================================
+[disassembly stripped] 0x00001c8c..0x00001dca (130 instructions)
+  annotated_refs: -> osal_rcv_msg_tmo | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver11linux_writeEPN6Camera11UTIL_MS_MGR31cam_util_ms_mgr_snd_msg_payloadE | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver10fsys_writeEPN6Camera11UTIL_MS_MGR31cam_util_ms_mgr_snd_msg_payloadE | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver22fsys_write_phys_directEPN6Camera11UTIL_MS_MGR31cam_util_ms_mgr_snd_msg_payloadE | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver7snd_msgEjjb | -> osal_free_msg | -> osal_exit_thread
+
+--- literal pool tail of function ---
+  0x00001d98  0xfbddf7ff  
+  0x00001d9c  0xf7ff4630  
+  0x00001da0  0xe779fbb9  
+  0x00001da4  0x46486879  
+  0x00001da8  0xeaeef7ff  
+  0x00001dac  0x200222ff  
+  0x00001db0  0x46132106  
+  0x00001db4  0xfbcff7ff  
+  0x00001db8  0xf43f2e00  
+  0x00001dbc  0xf7ffaf6d  
+  0x00001dc0  0x2000ea68  
+  0x00001dc4  0x070cf107  
+  0x00001dc8  0xe8bd46bd  
+  0x00001dcc  0x000083f0  
+====================================================================================================
+_ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver11linux_writeEPN6Camera11UTIL_MS_MGR31cam_util_ms_mgr_snd_msg_payloadE  vaddr=0x174c  size=200
+====================================================================================================
+[disassembly stripped] 0x0000174c..0x00001812 (78 instructions)
+  annotated_refs: =0x000006f8 | =0x000006aa 'osal_snd_sync_direct' | -> snprintf | =0x00080042 | -> open | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver8set_mmapEPjPPcmm | -> write | -> fsync | -> close | -> _ZN18CAM_ONDEMAND_SAVER18cam_ondemand_saver10set_munmapEPcm
+
+--- literal pool tail of function ---
+  0x000017dc  0xf7ff4680  
+  0x000017e0  0x4628fe99  
+  0x000017e4  0x68a26d39  
+  0x000017e8  0xecd2f7ff  
+  0x000017ec  0x0f00f1b9  
+  0x000017f0  0xf1d8d103  
+  0x000017f4  0xbf380601  
+  0x000017f8  0x46302600  
+  0x000017fc  0x075cf107  
+  0x00001800  0xe8bd46bd  
+  0x00001804  0xbf0083f0  
+  0x00001808  0x00080042  
+  0x0000180c  0x000006f8  
+  0x00001810  0x000006aa  'osal_snd_sync_direct'

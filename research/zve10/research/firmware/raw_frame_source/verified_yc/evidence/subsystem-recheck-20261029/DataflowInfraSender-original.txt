@@ -1,0 +1,43 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN19DataflowInfraSender8TransErrE8OSAL_ERR @0x22a94
+[disassembly stripped] 0x00022a94..0x00022ab6 (15 instructions)
+
+_ZN19DataflowInfraSender9SendASyncEjP18DataflowInfraMsgEx @0x22d50
+[disassembly stripped] 0x00022d50..0x00022e06 (76 instructions)
+  direct_calls: 0x00020310, 0x0002035c, 0x00020398, 0x000203a8, 0x00020408, 0x00020448, 0x000207b4, 0x00022a3c
+
+_ZN19DataflowInfraSender22SendASyncWithTransDataEjP16DataflowInfraMsgt @0x22c7c
+[disassembly stripped] 0x00022c7c..0x00022d4e (81 instructions)
+  direct_calls: 0x000200d0, 0x00020310, 0x0002035c, 0x00020398, 0x000203a8, 0x00020408, 0x00020448, 0x00020524, 0x00020784, 0x000207b4, 0x00022a3c
+
+_ZN19DataflowInfraSender9SendASyncEjP16DataflowInfraMsg @0x22e08
+[disassembly stripped] 0x00022e08..0x00022eae (69 instructions)
+  direct_calls: 0x00020310, 0x0002035c, 0x00020398, 0x000203a8, 0x00020408, 0x00020448, 0x000207b4, 0x00022a3c
+
+_ZN19DataflowInfraSenderD0Ev @0x22a64
+[disassembly stripped] 0x00022a64..0x00022a76 (8 instructions)
+  direct_calls: 0x00020174, 0x0002050c
+
+_ZN19DataflowInfraSenderD1Ev @0x22a48
+[disassembly stripped] 0x00022a48..0x00022a5a (10 instructions)
+00022a5c: vhadd.s16 d0, d8, d0 
+[disassembly stripped] 0x00022a60..0x00022a62 (2 instructions)
+
+_ZN19DataflowInfraSender8SendSyncEjP16DataflowInfraMsg @0x22abc
+[disassembly stripped] 0x00022abc..0x00022bba (104 instructions)
+  direct_calls: 0x00020310, 0x0002035c, 0x00020398, 0x000203a8, 0x00020448, 0x00020778, 0x000207b4, 0x00022a3c
+
+_ZN19DataflowInfraSenderC1Ev @0x22a78
+[disassembly stripped] 0x00022a78..0x00022a8a (10 instructions)
+00022a8c: cdp       p0, #0xe, c0, c8, c0, #0 
+[disassembly stripped] 0x00022a90..0x00022a92 (2 instructions)
+
+_ZN16DataflowInfraPinC2EPN19DefDataflowInfraPin12PIN_PROPERTYEP19DataflowInfraSender @0x21abc
+[disassembly stripped] 0x00021abc..0x00021af6 (30 instructions)
+00021af8: cdp2      p0, #0xa, c0, c0, c0, #0 
+[disassembly stripped] 0x00021afc..0x00021afe (2 instructions)
+
+_ZN19DataflowInfraSender28SendASyncWithTransDataByAddrEjP16DataflowInfraMsgmm @0x22bbc
+[disassembly stripped] 0x00022bbc..0x00022c7a (74 instructions)
+  direct_calls: 0x00020310, 0x0002035c, 0x00020398, 0x000203a8, 0x00020408, 0x00020448, 0x00020478, 0x000207b4, 0x00022a3c

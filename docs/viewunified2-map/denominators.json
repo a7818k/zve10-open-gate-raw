@@ -1,0 +1,92 @@
+{
+  "schema": "viewunified2-denominators-v1",
+  "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
+  "image_bytes": 11530552,
+  "abi_count": 10,
+  "export_count": 1951,
+  "import_count": 1639,
+  "tag_count": 42,
+  "function_count": 31062,
+  "domains": {
+    "V1A": {
+      "filename": "V1A_elf_abi_viewbase.json",
+      "abi_items": 5,
+      "exports": 177,
+      "imports": 22,
+      "tags": 4,
+      "functions": 177
+    },
+    "V1B": {
+      "filename": "V1B_ux_widgets_pas.json",
+      "abi_items": 0,
+      "exports": 223,
+      "imports": 947,
+      "tags": 1,
+      "functions": 223
+    },
+    "V1C": {
+      "filename": "V1C_menus_fn_settings.json",
+      "abi_items": 1,
+      "exports": 249,
+      "imports": 423,
+      "tags": 0,
+      "functions": 247
+    },
+    "V2A": {
+      "filename": "V2A_panel_aspect_disp.json",
+      "abi_items": 1,
+      "exports": 181,
+      "imports": 2,
+      "tags": 2,
+      "functions": 181
+    },
+    "V2B": {
+      "filename": "V2B_movie_rec_hlg_audio.json",
+      "abi_items": 1,
+      "exports": 60,
+      "imports": 1,
+      "tags": 4,
+      "functions": 60
+    },
+    "V2C": {
+      "filename": "V2C_still_drive_wb_iso.json",
+      "abi_items": 0,
+      "exports": 57,
+      "imports": 0,
+      "tags": 8,
+      "functions": 57
+    },
+    "V2D": {
+      "filename": "V2D_focus_af_magnify.json",
+      "abi_items": 1,
+      "exports": 163,
+      "imports": 0,
+      "tags": 1,
+      "functions": 163
+    },
+    "V2E": {
+      "filename": "V2E_playback_index_rating.json",
+      "abi_items": 1,
+      "exports": 170,
+      "imports": 0,
+      "tags": 2,
+      "functions": 170
+    },
+    "V2F": {
+      "filename": "V2F_network_bt_remote.json",
+      "abi_items": 0,
+      "exports": 72,
+      "imports": 3,
+      "tags": 1,
+      "functions": 72
+    },
+    "V9R": {
+      "filename": "V9R_residue.json",
+      "abi_items": 0,
+      "exports": 599,
+      "imports": 241,
+      "tags": 19,
+      "functions": 29712
+    }
+  }
+}

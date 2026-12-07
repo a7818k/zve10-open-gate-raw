@@ -1,0 +1,10 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN13_MSG_PIN_SENDC1Ev @0x219ae
+[disassembly stripped] 0x000219ae..0x000219e2 (25 instructions)
+
+_ZN23_MSG_PIN_SEND_WITH_DATAC1Ev @0x21a14
+[disassembly stripped] 0x00021a14..0x00021a48 (25 instructions)
+
+_ZN18_MSG_PIN_SEND_COMPC1Ev @0x219e4
+[disassembly stripped] 0x000219e4..0x00021a12 (22 instructions)

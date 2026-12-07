@@ -1,0 +1,2 @@
+{"item":"ModelCameraToInstance","grade":"DECOMPILED","entry":"0x004d32e0","allocation_size":25652,"allocation_stop":"0x000fd974","primary_vtable":"0x01341af0","context_offset":32}
+{"item":"model-camera-state","grade":"DECOMPILED","delivery":"0x008411a4","selector":"0x004a52ec","selector_returns":48,"admitted_logger_stops":4,"rejected_delivery_returns":3,"missing_receiver_returns":1,"state_store":"0x00842fd8","state_store_witnesses":3,"action_1_boundary":"0x004a72a4","logger_stop":"0x000ffdbc"}

@@ -1,0 +1,467 @@
+{
+  "schema": "libmpr-shard-v1",
+  "domain": "M2C",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "AVCHD, M2PS & MPEG-2 recording",
+  "description": "AvchdChpList, FinAvcHd, M2PS, MMgrAvcHdIfoAcsr, AVCHD pipelines.",
+  "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
+  "abi_items": [],
+  "exports": [
+    {
+      "symbol": "_ZN16DubPlayRecToM2ps20GetFilterConfigParamEN9FltConfig14DefinitionTypeEN3MPR10DeviceTypeEmbmPNS0_10MovieWriteE",
+      "vaddr": "0x00385744",
+      "size": 56,
+      "cpp_class": "DubPlayRecToM2ps",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FinAvcHd17ExecFinalizeStartEbN3MPR8MenuTypeE",
+      "vaddr": "0x0038fe40",
+      "size": 528,
+      "cpp_class": "FinAvcHd",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN12AvchdChpList18DubbingPostProcessEN3MPR5ErrCdEmb",
+      "vaddr": "0x004c8264",
+      "size": 384,
+      "cpp_class": "AvchdChpList",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN12AvchdChpList24UpdateDubbingEndPositionEN3MPR5ErrCdEm",
+      "vaddr": "0x004c83e4",
+      "size": 120,
+      "cpp_class": "AvchdChpList",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN11M2psChpList18DubbingPostProcessEN3MPR5ErrCdEmb",
+      "vaddr": "0x004d6540",
+      "size": 276,
+      "cpp_class": "M2psChpList",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN11M2psChpList24UpdateDubbingEndPositionEN3MPR5ErrCdEm",
+      "vaddr": "0x004d6654",
+      "size": 120,
+      "cpp_class": "M2psChpList",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN7AviMMgr26SetAvcHdDubbingParamToDiscEN3MPR9MediaTypeEPN4MMgr22DubbingMediaParametersE",
+      "vaddr": "0x00765ae8",
+      "size": 332,
+      "cpp_class": "AviMMgr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN7AviMMgr20SetM2psNumberingModeEN3MPR9NumberingE",
+      "vaddr": "0x00768ca4",
+      "size": 392,
+      "cpp_class": "AviMMgr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN7AviMMgr22GetRepairAvcHdExecTimeEN3MPR10RepairTypeEPmS2_S2_",
+      "vaddr": "0x00776c78",
+      "size": 688,
+      "cpp_class": "AviMMgr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN4MMgr26SetAvcHdDubbingParamToDiscEN3MPR9MediaTypeEPNS_22DubbingMediaParametersE",
+      "vaddr": "0x00798c88",
+      "size": 12,
+      "cpp_class": "MMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN9AviMMgrIf20SetM2psNumberingModeEN3MPR9NumberingE",
+      "vaddr": "0x007a7a54",
+      "size": 56,
+      "cpp_class": "AviMMgrIf",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MMgrIf20SetM2psNumberingModeEN3MPR9NumberingE",
+      "vaddr": "0x007ade74",
+      "size": 8,
+      "cpp_class": "MMgrIf",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN6MMgrIf20SetAvcHdPlayListTypeEN3MPR17AvcHdPlayListTypeE",
+      "vaddr": "0x007ae1ae",
+      "size": 8,
+      "cpp_class": "MMgrIf",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr15GetGpsBasicInfoERKN11pub_EntryId7EntryIdEPbPN3MPR12GpsBasicInfoE",
+      "vaddr": "0x007af408",
+      "size": 80,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr13GetFolderDateERKN11pub_EntryId7EntryIdEPN3MPR5T_LTME",
+      "vaddr": "0x007af63c",
+      "size": 104,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr12UpdateParamsEN3MPR8TvSystemEPc",
+      "vaddr": "0x007af810",
+      "size": 38,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr19GetFolderCreateDateEPN11pub_EntryId7EntryIdEPN3MPR5T_LTME",
+      "vaddr": "0x007b001c",
+      "size": 200,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr13DivideChapterEPN3MPR8RSMPointEPN11pub_EntryId7EntryIdES5_",
+      "vaddr": "0x007b00e4",
+      "size": 152,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr21GetContentExtentCountEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEPm",
+      "vaddr": "0x007b0450",
+      "size": 196,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr16GetContentExtentEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEmmPcS6_",
+      "vaddr": "0x007b0514",
+      "size": 256,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr21GetVideoResolutionSubEN11pub_EntryId8CategoryEPN3MPR20AvcHdVideoResolutionE",
+      "vaddr": "0x007b1698",
+      "size": 180,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr18GetVideoResolutionEN11pub_EntryId8CategoryEPN3MPR20AvcHdVideoResolutionE",
+      "vaddr": "0x007b174c",
+      "size": 152,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr25ConvertCharCodeMprToAvcHdEN3MPR8CharCodeE",
+      "vaddr": "0x007b1978",
+      "size": 64,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN16MMgrAvcHdIfoAcsr18GetContentPropertyEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEmmPNS3_15ContentPropertyE",
+      "vaddr": "0x007b1bb0",
+      "size": 852,
+      "cpp_class": "MMgrAvcHdIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN15MMgrM2psIfoAcsr15GetGpsBasicInfoERKN11pub_EntryId7EntryIdEPbPN3MPR12GpsBasicInfoE",
+      "vaddr": "0x007b995c",
+      "size": 80,
+      "cpp_class": "MMgrM2psIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN15MMgrM2psIfoAcsr13GetFolderDateERKN11pub_EntryId7EntryIdEPN3MPR5T_LTME",
+      "vaddr": "0x007b9bbc",
+      "size": 104,
+      "cpp_class": "MMgrM2psIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN15MMgrM2psIfoAcsr12UpdateParamsEN3MPR8TvSystemEPc",
+      "vaddr": "0x007b9ca4",
+      "size": 38,
+      "cpp_class": "MMgrM2psIfoAcsr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN15MMgrM2psIfoAcsr19GetFolderCreateDateEPN11pub_EntryId7EntryIdEPN3MPR5T_LTME",
+      "vaddr": "0x007ba3b0",
+      "size": 200,
+      "cpp_class": "MMgrM2psIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN15MMgrM2psIfoAcsr13DivideChapterEPN3MPR8RSMPointEPN11pub_EntryId7EntryIdES5_",
+      "vaddr": "0x007ba478",
+      "size": 160,
+      "cpp_class": "MMgrM2psIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN15MMgrM2psIfoAcsr18GetContentPropertyEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEmmPNS3_15ContentPropertyE",
+      "vaddr": "0x007ba6ec",
+      "size": 588,
+      "cpp_class": "MMgrM2psIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN15MMgrM2psIfoAcsr21GetContentExtentCountEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEPm",
+      "vaddr": "0x007ba938",
+      "size": 196,
+      "cpp_class": "MMgrM2psIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN15MMgrM2psIfoAcsr16GetContentExtentEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEmmPcS6_",
+      "vaddr": "0x007ba9fc",
+      "size": 256,
+      "cpp_class": "MMgrM2psIfoAcsr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MsmAvi15SetM2psTvSystemEN3MPR8TvSystemE",
+      "vaddr": "0x008a6fc8",
+      "size": 32,
+      "cpp_class": "MsmAvi",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MsmAvi16SetAvcHdTvSystemEN3MPR8TvSystemE",
+      "vaddr": "0x008a6fe8",
+      "size": 32,
+      "cpp_class": "MsmAvi",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MsmIf16SetAvcHdTvSystemEN3MPR8TvSystemE",
+      "vaddr": "0x008a98a4",
+      "size": 6,
+      "cpp_class": "MsmIf",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN5MsmIf15SetM2psTvSystemEN3MPR8TvSystemE",
+      "vaddr": "0x008a98aa",
+      "size": 6,
+      "cpp_class": "MsmIf",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN27M2psContentCopyBufferFilterC1Ev",
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "tags": [
+    {
+      "tag": "AVCHD",
+      "occurrences": 1,
+      "sample_vaddr": "0x00a5f349",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M2PS",
+      "occurrences": 144,
+      "sample_vaddr": "0x00a0e1d8",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "M2PSIFO",
+      "occurrences": 3,
+      "sample_vaddr": "0x00ac2a8c",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PlayMovieFtCtrlM2ps",
+      "occurrences": 1,
+      "sample_vaddr": "0x009cf84e",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 36,
+    "unmapped": 0,
+    "located": 29,
+    "decompiled": 2,
+    "spec_ready": 5,
+    "sample_entries": [
+      {
+        "vaddr": "0x00385744",
+        "name": "_ZN16DubPlayRecToM2ps20GetFilterConfigParamEN9FltConfig14DefinitionTypeEN3MPR10DeviceTypeEmbmPNS0_10MovieWriteE"
+      },
+      {
+        "vaddr": "0x0038fe40",
+        "name": "_ZN8FinAvcHd17ExecFinalizeStartEbN3MPR8MenuTypeE"
+      },
+      {
+        "vaddr": "0x004c8264",
+        "name": "_ZN12AvchdChpList18DubbingPostProcessEN3MPR5ErrCdEmb"
+      },
+      {
+        "vaddr": "0x004c83e4",
+        "name": "_ZN12AvchdChpList24UpdateDubbingEndPositionEN3MPR5ErrCdEm"
+      },
+      {
+        "vaddr": "0x004d6540",
+        "name": "_ZN11M2psChpList18DubbingPostProcessEN3MPR5ErrCdEmb"
+      },
+      {
+        "vaddr": "0x004d6654",
+        "name": "_ZN11M2psChpList24UpdateDubbingEndPositionEN3MPR5ErrCdEm"
+      },
+      {
+        "vaddr": "0x00765ae8",
+        "name": "_ZN7AviMMgr26SetAvcHdDubbingParamToDiscEN3MPR9MediaTypeEPN4MMgr22DubbingMediaParametersE"
+      },
+      {
+        "vaddr": "0x00768ca4",
+        "name": "_ZN7AviMMgr20SetM2psNumberingModeEN3MPR9NumberingE"
+      },
+      {
+        "vaddr": "0x00776c78",
+        "name": "_ZN7AviMMgr22GetRepairAvcHdExecTimeEN3MPR10RepairTypeEPmS2_S2_"
+      },
+      {
+        "vaddr": "0x00798c88",
+        "name": "_ZN4MMgr26SetAvcHdDubbingParamToDiscEN3MPR9MediaTypeEPNS_22DubbingMediaParametersE"
+      },
+      {
+        "vaddr": "0x007a7a54",
+        "name": "_ZN9AviMMgrIf20SetM2psNumberingModeEN3MPR9NumberingE"
+      },
+      {
+        "vaddr": "0x007ade74",
+        "name": "_ZN6MMgrIf20SetM2psNumberingModeEN3MPR9NumberingE"
+      },
+      {
+        "vaddr": "0x007ae1ae",
+        "name": "_ZN6MMgrIf20SetAvcHdPlayListTypeEN3MPR17AvcHdPlayListTypeE"
+      },
+      {
+        "vaddr": "0x007af408",
+        "name": "_ZN16MMgrAvcHdIfoAcsr15GetGpsBasicInfoERKN11pub_EntryId7EntryIdEPbPN3MPR12GpsBasicInfoE"
+      },
+      {
+        "vaddr": "0x007af63c",
+        "name": "_ZN16MMgrAvcHdIfoAcsr13GetFolderDateERKN11pub_EntryId7EntryIdEPN3MPR5T_LTME"
+      },
+      {
+        "vaddr": "0x007af810",
+        "name": "_ZN16MMgrAvcHdIfoAcsr12UpdateParamsEN3MPR8TvSystemEPc"
+      },
+      {
+        "vaddr": "0x007b001c",
+        "name": "_ZN16MMgrAvcHdIfoAcsr19GetFolderCreateDateEPN11pub_EntryId7EntryIdEPN3MPR5T_LTME"
+      },
+      {
+        "vaddr": "0x007b00e4",
+        "name": "_ZN16MMgrAvcHdIfoAcsr13DivideChapterEPN3MPR8RSMPointEPN11pub_EntryId7EntryIdES5_"
+      },
+      {
+        "vaddr": "0x007b0450",
+        "name": "_ZN16MMgrAvcHdIfoAcsr21GetContentExtentCountEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEPm"
+      },
+      {
+        "vaddr": "0x007b0514",
+        "name": "_ZN16MMgrAvcHdIfoAcsr16GetContentExtentEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEmmPcS6_"
+      },
+      {
+        "vaddr": "0x007b1698",
+        "name": "_ZN16MMgrAvcHdIfoAcsr21GetVideoResolutionSubEN11pub_EntryId8CategoryEPN3MPR20AvcHdVideoResolutionE"
+      },
+      {
+        "vaddr": "0x007b174c",
+        "name": "_ZN16MMgrAvcHdIfoAcsr18GetVideoResolutionEN11pub_EntryId8CategoryEPN3MPR20AvcHdVideoResolutionE"
+      },
+      {
+        "vaddr": "0x007b1978",
+        "name": "_ZN16MMgrAvcHdIfoAcsr25ConvertCharCodeMprToAvcHdEN3MPR8CharCodeE"
+      },
+      {
+        "vaddr": "0x007b1bb0",
+        "name": "_ZN16MMgrAvcHdIfoAcsr18GetContentPropertyEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEmmPNS3_15ContentPropertyE"
+      },
+      {
+        "vaddr": "0x007b995c",
+        "name": "_ZN15MMgrM2psIfoAcsr15GetGpsBasicInfoERKN11pub_EntryId7EntryIdEPbPN3MPR12GpsBasicInfoE"
+      }
+    ],
+    "states": {}
+  }
+}

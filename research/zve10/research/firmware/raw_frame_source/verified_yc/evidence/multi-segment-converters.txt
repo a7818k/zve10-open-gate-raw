@@ -1,0 +1,13 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+# Multi-Segment SSYC Geometry Helpers (av-cam.bin base 0x635c6000)
+# 0x63cebf24: Extract segment slice into 60-byte ImageSizeInfo
+# 0x63cebfbe: Split single ImageSizeInfo into 2-segment MultipleSegmentImageInfo
+# 0x63cec0d8: Merge dual segments back into single ImageSizeInfo by summing widths
+
+=== 0x63cebf24 (Extract Segment Slice) (0x63cebf24 .. 0x63cebfbe) ===
+[disassembly stripped] 0x63cebf24..0x63cebfbc (67 instructions)
+=== 0x63cebfbe (Split Single Image into 2 Segments) (0x63cebfbe .. 0x63cec0d8) ===
+[disassembly stripped] 0x63cebfbe..0x63cec0d4 (116 instructions)
+  direct_calls: 0x63712f28, 0x63712f58, 0x63ce259a, 0x63de2ba4
+=== 0x63cec0d8 (Merge Dual Segments into Single Image) (0x63cec0d8 .. 0x63cec176) ===
+[disassembly stripped] 0x63cec0d8..0x63cec174 (64 instructions)

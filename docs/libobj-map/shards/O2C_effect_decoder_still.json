@@ -1,0 +1,868 @@
+{
+  "schema": "libobj-shard-v1",
+  "domain": "O2C",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "ObjEffect, InfAVEFCT, InfDecoder & Still",
+  "description": "ObjEffect, InfAVEFCT, InfDecoder, ModelStillRec & image effects.",
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "abi_items": [],
+  "exports": [
+    {
+      "symbol": "CameraStillDate_init",
+      "vaddr": "0x001ef504",
+      "size": 16,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ModelBeautyEffectToInstance",
+      "vaddr": "0x003b879c",
+      "size": 46,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ModelEffectSlowPbToInstance",
+      "vaddr": "0x0054a338",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ModelStillIntervalRecToInstance",
+      "vaddr": "0x006cb6c8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ModelStillRecToInstance",
+      "vaddr": "0x006f79ec",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ObjStillRecorder_Init",
+      "vaddr": "0x00991590",
+      "size": 16,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ObjStillRecorder_Exit",
+      "vaddr": "0x009915a0",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjStillRecorder_Create",
+      "vaddr": "0x009915ac",
+      "size": 38,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ObjStillRecorder_Destroy",
+      "vaddr": "0x009915d2",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ObjStillRecorder_RegisterCommand",
+      "vaddr": "0x009915e0",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjStillRecorder_UnregisterCommand",
+      "vaddr": "0x009915ec",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN13UtilStillSize18GetStillTargetSizeEbNS_8RectSizeEPiS1_S1_b",
+      "vaddr": "0x0099923c",
+      "size": 36,
+      "cpp_class": "UtilStillSize",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "_ZN13UtilStillSize14CheckStillSizeEPN12MprCtrlStill15_StillSizeTableEN9DefStruct10CameraModeENS_8RectSizeEPbPNS_10SizeStatusE",
+      "vaddr": "0x00d67a5c",
+      "size": 374,
+      "cpp_class": "UtilStillSize",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "InfraStillPool_RegisterCommand",
+      "vaddr": "0x00df58b8",
+      "size": 8,
+      "cpp_class": "<C/other>",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "InfraStillPool_UnregisterCommand",
+      "vaddr": "0x00df58c0",
+      "size": 8,
+      "cpp_class": "<C/other>",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "InfraStillPool_Init",
+      "vaddr": "0x00df59f4",
+      "size": 68,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "InfraStillPool_Exit",
+      "vaddr": "0x00df5aa8",
+      "size": 52,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjEffect_Create",
+      "vaddr": "0x00e2a418",
+      "size": 76,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ObjEffect_Destroy",
+      "vaddr": "0x00e2a464",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
+    },
+    {
+      "symbol": "ObjEffect_RegisterCommand",
+      "vaddr": "0x00e2a4d2",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjEffect_UnregisterCommand",
+      "vaddr": "0x00e2a4de",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    }
+  ],
+  "imports": [],
+  "tags": [
+    {
+      "tag": "CBID_CLEAR_STILL_CACHE",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106f9cf",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CBID_ENCODE_STILL",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106f85b",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CBID_FLUSH_WRITE_STILL",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106f6e0",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CBID_WRITE_STILL",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106f4d4",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CalcStillRemainDual",
+      "occurrences": 2,
+      "sample_vaddr": "0x01025114",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CalcStillRemainMargin",
+      "occurrences": 3,
+      "sample_vaddr": "0x01024a41",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CalcStillRemainNormal",
+      "occurrences": 2,
+      "sample_vaddr": "0x0102537c",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CallbackPointStillPool",
+      "occurrences": 1,
+      "sample_vaddr": "0x010358aa",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "EnterStillPb",
+      "occurrences": 2,
+      "sample_vaddr": "0x0104d1b8",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "ExitStillPb",
+      "occurrences": 1,
+      "sample_vaddr": "0x0104d1f9",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "FLUSH_WRITE_STILL_CMP",
+      "occurrences": 1,
+      "sample_vaddr": "0x01070966",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "FlushWriteStillCmp",
+      "occurrences": 1,
+      "sample_vaddr": "0x010709b3",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "GetStillRemain",
+      "occurrences": 13,
+      "sample_vaddr": "0x0101bc47",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8504"
+      ]
+    },
+    {
+      "tag": "GetStillRemainInWriting",
+      "occurrences": 2,
+      "sample_vaddr": "0x01025495",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "GetStillRemainQuality",
+      "occurrences": 2,
+      "sample_vaddr": "0x0102138e",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "InfAVEFCT",
+      "occurrences": 337,
+      "sample_vaddr": "0x00eec6d5",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "InfDecoder",
+      "occurrences": 725,
+      "sample_vaddr": "0x00ebe7cc",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "InfStillEncoder",
+      "occurrences": 235,
+      "sample_vaddr": "0x00ed53ff",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "InfraStillDecoder",
+      "occurrences": 2,
+      "sample_vaddr": "0x00efbf52",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "InfraStillEncoder",
+      "occurrences": 2,
+      "sample_vaddr": "0x00f6af18",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "InfraStillPool",
+      "occurrences": 1,
+      "sample_vaddr": "0x011750d6",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MSGID_WRITE_STILL_CALL",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106fc18",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "ObjEffect",
+      "occurrences": 3382,
+      "sample_vaddr": "0x00e39d0b",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "ObjStillRecorder",
+      "occurrences": 18,
+      "sample_vaddr": "0x01066b9c",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "ObjStillRecorderMediaMgr",
+      "occurrences": 1,
+      "sample_vaddr": "0x010728f8",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "ParseStillDataPinCommand",
+      "occurrences": 4,
+      "sample_vaddr": "0x01068966",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "ParseStillImage",
+      "occurrences": 4,
+      "sample_vaddr": "0x01057938",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PlayStillImage",
+      "occurrences": 2,
+      "sample_vaddr": "0x01057bb1",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PlayStillSingle",
+      "occurrences": 2,
+      "sample_vaddr": "0x0104ed94",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PlayStillSingleOnMemory",
+      "occurrences": 4,
+      "sample_vaddr": "0x0104ebba",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PriWriteStill",
+      "occurrences": 2,
+      "sample_vaddr": "0x01070a5c",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "RECMODE_STILL_CAPTURE",
+      "occurrences": 1,
+      "sample_vaddr": "0x01066e77",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8547"
+      ]
+    },
+    {
+      "tag": "STILL",
+      "occurrences": 2,
+      "sample_vaddr": "0x01004eb4",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "STILL_ASPECT_16_9",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106d140",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8547"
+      ]
+    },
+    {
+      "tag": "STILL_ASPECT_3_2",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106d0ca",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8547"
+      ]
+    },
+    {
+      "tag": "STILL_ASPECT_4_3",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106d105",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8547"
+      ]
+    },
+    {
+      "tag": "STILL_DEC_ERROR",
+      "occurrences": 1,
+      "sample_vaddr": "0x00efa38a",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "STILL_PI_COMP",
+      "occurrences": 1,
+      "sample_vaddr": "0x00efe265",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "STILL_SIZE_L",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106cfbe",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8547"
+      ]
+    },
+    {
+      "tag": "STILL_SIZE_M",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106cff5",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8547"
+      ]
+    },
+    {
+      "tag": "STILL_SIZE_S",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106d02c",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8547"
+      ]
+    },
+    {
+      "tag": "STILL_SIZE_VGA",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106d063",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8547"
+      ]
+    },
+    {
+      "tag": "SeqStillDecLoop",
+      "occurrences": 1,
+      "sample_vaddr": "0x00f02ae3",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "SetStillSizeInfo",
+      "occurrences": 10,
+      "sample_vaddr": "0x01072427",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillAspect",
+      "occurrences": 1,
+      "sample_vaddr": "0x0101ce81",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "tag": "StillConverter",
+      "occurrences": 32,
+      "sample_vaddr": "0x01072eef",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillDec",
+      "occurrences": 2,
+      "sample_vaddr": "0x00f0016e",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillDecLoop",
+      "occurrences": 5,
+      "sample_vaddr": "0x00f029c4",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillDecPause",
+      "occurrences": 3,
+      "sample_vaddr": "0x00efa27c",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillDecRestart",
+      "occurrences": 3,
+      "sample_vaddr": "0x00efda59",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillDecStart",
+      "occurrences": 5,
+      "sample_vaddr": "0x00efeb9d",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillDecStop",
+      "occurrences": 3,
+      "sample_vaddr": "0x00eff085",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillDecoder",
+      "occurrences": 58,
+      "sample_vaddr": "0x00efb874",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillEncoder",
+      "occurrences": 47,
+      "sample_vaddr": "0x00f6af9d",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillMode",
+      "occurrences": 1,
+      "sample_vaddr": "0x0102d4ce",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "StillPool",
+      "occurrences": 23,
+      "sample_vaddr": "0x0105a7cb",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8505"
+      ]
+    },
+    {
+      "tag": "StillSize",
+      "occurrences": 1,
+      "sample_vaddr": "0x0101ce81",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "tag": "StillStreamEnd",
+      "occurrences": 4,
+      "sample_vaddr": "0x00efc835",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "UpdateStillTmpRemain",
+      "occurrences": 2,
+      "sample_vaddr": "0x01021409",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "WriteStill",
+      "occurrences": 3,
+      "sample_vaddr": "0x01070730",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "WriteStillCmp",
+      "occurrences": 1,
+      "sample_vaddr": "0x01070644",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 21,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 19,
+    "spec_ready": 2,
+    "sample_entries": [
+      {
+        "vaddr": "0x001ef504",
+        "name": "CameraStillDate_init"
+      },
+      {
+        "vaddr": "0x003b879c",
+        "name": "ModelBeautyEffectToInstance"
+      },
+      {
+        "vaddr": "0x0054a338",
+        "name": "ModelEffectSlowPbToInstance"
+      },
+      {
+        "vaddr": "0x006cb6c8",
+        "name": "ModelStillIntervalRecToInstance"
+      },
+      {
+        "vaddr": "0x006f79ec",
+        "name": "ModelStillRecToInstance"
+      },
+      {
+        "vaddr": "0x00991590",
+        "name": "ObjStillRecorder_Init"
+      },
+      {
+        "vaddr": "0x009915a0",
+        "name": "ObjStillRecorder_Exit"
+      },
+      {
+        "vaddr": "0x009915ac",
+        "name": "ObjStillRecorder_Create"
+      },
+      {
+        "vaddr": "0x009915d2",
+        "name": "ObjStillRecorder_Destroy"
+      },
+      {
+        "vaddr": "0x009915e0",
+        "name": "ObjStillRecorder_RegisterCommand"
+      },
+      {
+        "vaddr": "0x009915ec",
+        "name": "ObjStillRecorder_UnregisterCommand"
+      },
+      {
+        "vaddr": "0x0099923c",
+        "name": "_ZN13UtilStillSize18GetStillTargetSizeEbNS_8RectSizeEPiS1_S1_b"
+      },
+      {
+        "vaddr": "0x00d67a5c",
+        "name": "_ZN13UtilStillSize14CheckStillSizeEPN12MprCtrlStill15_StillSizeTableEN9DefStruct10CameraModeENS_8RectSizeEPbPNS_10SizeStatusE"
+      },
+      {
+        "vaddr": "0x00df58b8",
+        "name": "InfraStillPool_RegisterCommand"
+      },
+      {
+        "vaddr": "0x00df58c0",
+        "name": "InfraStillPool_UnregisterCommand"
+      },
+      {
+        "vaddr": "0x00df59f4",
+        "name": "InfraStillPool_Init"
+      },
+      {
+        "vaddr": "0x00df5aa8",
+        "name": "InfraStillPool_Exit"
+      },
+      {
+        "vaddr": "0x00e2a418",
+        "name": "ObjEffect_Create"
+      },
+      {
+        "vaddr": "0x00e2a464",
+        "name": "ObjEffect_Destroy"
+      },
+      {
+        "vaddr": "0x00e2a4d2",
+        "name": "ObjEffect_RegisterCommand"
+      },
+      {
+        "vaddr": "0x00e2a4de",
+        "name": "ObjEffect_UnregisterCommand"
+      }
+    ],
+    "states": {}
+  }
+}

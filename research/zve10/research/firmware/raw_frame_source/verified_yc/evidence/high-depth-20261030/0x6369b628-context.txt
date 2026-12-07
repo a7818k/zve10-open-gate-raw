@@ -1,0 +1,4 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6369b5f0..0x6369b66e (51 instructions)
+  direct_calls: 0x6364c35c, 0x6364c374, 0x6364dbd8, 0x63a062f0, 0x63de2ba4
+  annotated_refs: [6369b64c]=0088b9de | [6369b65c]=00087ff0 | [6369b6c0]=00087ff0

@@ -1,0 +1,84 @@
+name: Update viewUnified2.so Discord Status Image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/viewunified2-map/shards/**'
+      - 'docs/viewunified2-map/denominators.json'
+      - 'tools/research/render_viewunified2_status.py'
+      - 'tools/research/viewunified2_dashboard.py'
+      - '.github/workflows/update-viewunified2-discord-status.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-assets
+  cancel-in-progress: false
+
+jobs:
+  update-discord:
+    name: Refresh viewUnified2.so SVG & Post to Discord
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.2"
+
+      - name: Validate shards and render fresh viewunified2-status.svg
+        run: |
+          python -m tools.research.viewunified2_dashboard --check --out docs/viewunified2-map
+          python -m tools.research.render_viewunified2_status --write --out /tmp/viewunified2-status.svg
+
+      - name: Publish viewunified2-status.svg to status-assets branch
+        run: |
+          set -euo pipefail
+          STAGE=$(mktemp -d)
+          cp /tmp/viewunified2-status.svg "$STAGE/viewunified2-status.svg"
+          cd "$STAGE"
+          git init -b status-assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add viewunified2-status.svg
+          git commit -m "chore(viewunified2): publish viewUnified2.so status svg"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin status-assets:refs/heads/status-assets
+
+      - name: Convert SVG to PNG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          rsvg-convert -z 2 /tmp/viewunified2-status.svg -o /tmp/viewunified2-status.png
+
+      - name: Update or post Discord message
+        env:
+          WEBHOOK_URL: ${{ secrets.VIEWUNIFIED2_DISCORD_WEBHOOK_URL }}
+          MESSAGE_ID: ${{ secrets.VIEWUNIFIED2_DISCORD_MESSAGE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WEBHOOK_URL}" ]; then
+            echo "::error::VIEWUNIFIED2_DISCORD_WEBHOOK_URL secret is not set."
+            exit 1
+          fi
+
+          WEBHOOK_URL="${WEBHOOK_URL%/}"
+          TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
+          PAYLOAD="{\"content\":\"**viewUnified2.so Status** (updated: ${TIMESTAMP})\",\"attachments\":[{\"id\":0,\"filename\":\"viewunified2-status.png\"}]}"
+
+          if [ -n "${MESSAGE_ID}" ]; then
+            curl --fail-with-body -sS -X PATCH "${WEBHOOK_URL}/messages/${MESSAGE_ID}" \
+              -F "payload_json=${PAYLOAD}" \
+              -F "files[0]=@/tmp/viewunified2-status.png;type=image/png"
+          else
+            RESPONSE=$(curl --fail-with-body -sS -X POST "${WEBHOOK_URL}?wait=true" \
+              -F "payload_json=${PAYLOAD}" \
+              -F "files[0]=@/tmp/viewunified2-status.png;type=image/png")
+            echo "Posted new Discord message. Set VIEWUNIFIED2_DISCORD_MESSAGE_ID to:"
+            python3 -c 'import json, sys; print(json.loads(sys.argv[1]).get("id", ""))' "$RESPONSE"
+          fi

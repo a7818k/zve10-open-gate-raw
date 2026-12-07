@@ -1,0 +1,85 @@
+{
+  "schema": "dfeout-denominators-v1",
+  "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+  "image_bytes": 16674456,
+  "oril_base": "0x635c6000",
+  "contracts_count": 21,
+  "pages_count": 29,
+  "registers_count": 592,
+  "functions_count": 66,
+  "strings_count": 477,
+  "domains": {
+    "O1A": {
+      "filename": "O1A_dfetop_irq_status.json",
+      "contracts": 3,
+      "pages": 5,
+      "registers": 44,
+      "functions": 6,
+      "strings": 157
+    },
+    "O1B": {
+      "filename": "O1B_sensor_timing.json",
+      "contracts": 3,
+      "pages": 5,
+      "registers": 215,
+      "functions": 5,
+      "strings": 39
+    },
+    "O1C": {
+      "filename": "O1C_receiver_framing.json",
+      "contracts": 2,
+      "pages": 2,
+      "registers": 73,
+      "functions": 4,
+      "strings": 78
+    },
+    "O2A": {
+      "filename": "O2A_formatter_core.json",
+      "contracts": 2,
+      "pages": 6,
+      "registers": 168,
+      "functions": 5,
+      "strings": 23
+    },
+    "O2B": {
+      "filename": "O2B_formatter_output_mwrap.json",
+      "contracts": 3,
+      "pages": 2,
+      "registers": 80,
+      "functions": 25,
+      "strings": 13
+    },
+    "O2C": {
+      "filename": "O2C_rdcw0_aif_dma.json",
+      "contracts": 3,
+      "pages": 5,
+      "registers": 0,
+      "functions": 5,
+      "strings": 97
+    },
+    "O2D": {
+      "filename": "O2D_iif_mif_handoff.json",
+      "contracts": 2,
+      "pages": 4,
+      "registers": 12,
+      "functions": 16,
+      "strings": 10
+    },
+    "O2E": {
+      "filename": "O2E_preview_arming_sequence.json",
+      "contracts": 3,
+      "pages": 0,
+      "registers": 0,
+      "functions": 0,
+      "strings": 60
+    },
+    "O9R": {
+      "filename": "O9R_residue.json",
+      "contracts": 0,
+      "pages": 0,
+      "registers": 0,
+      "functions": 0,
+      "strings": 0
+    }
+  }
+}

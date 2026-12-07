@@ -1,0 +1,32 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+# VDF DMM IPC Command Wrappers (av-cam.bin base 0x635c6000)
+# 0x6371f6cc: DMM Command 1 (Alloc unit, copies phys addr to [obj+0x0c])
+# 0x6371f60c: DMM Command 2 (Share unit across queues)
+# 0x6371f7ac: DMM Command 4 (Immediate Free, sync=-1) / Command 13 (Delayed Sync Free)
+# 0x6371f540: DMM Command 5 (Open handle mapping, resolves phys addr to [obj+0x0c])
+# 0x6371f4a0: DMM Command 6 (Close handle mapping)
+
+=== VDF DMM Wrapper Family (0x6371f4a0 .. 0x6371f8f8) ===
+[disassembly stripped] 0x6371f4a0..0x6371f532 (60 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580
+  annotated_refs: [0x6371f530] = 0x0061003c | [0x6371f538] = 0x0082d97f | [0x6371f53c] = 0x0082d978 | [0x6371f534] = 0xdee0eee4
+  0x6371f534: e4eee0de cdp        p14, #0xe, c13, c4, c0, #7
+[disassembly stripped] 0x6371f538..0x6371f5fe (80 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580
+  annotated_refs: [0x6371f5fc] = 0x0061003c | [0x6371f604] = 0x0082d8c3 | [0x6371f608] = 0x0082d8bc | [0x6371f600] = 0xdee0eee6
+  0x6371f600: e6eee0de cdp        p14, #0xe, c13, c6, c0, #7
+[disassembly stripped] 0x6371f604..0x6371f6be (74 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580
+  annotated_refs: [0x6371f6bc] = 0x0061003c | [0x6371f6c4] = 0x0082d817 | [0x6371f6c8] = 0x0082d810 | [0x6371f6c0] = 0xdee0eee7
+  0x6371f6c0: e7eee0de cdp        p14, #0xe, c13, c7, c0, #7
+[disassembly stripped] 0x6371f6c4..0x6371f79e (87 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6574
+  annotated_refs: [0x6371f79c] = 0x0061003c | [0x6371f7a4] = 0x0082d76f | [0x6371f7a8] = 0x0082d76b | [0x6371f7a0] = 0xdee0eee2
+  0x6371f7a0: e2eee0de cdp        p14, #0xe, c13, c2, c0, #7
+[disassembly stripped] 0x6371f7a4..0x6371f806 (37 instructions)
+  direct_calls: 0x635df710, 0x636f2f4c, 0x63747f80
+  annotated_refs: [0x6371f8fc] = 0x0061003c
+  0x6371f808: 57fa83f7 uxtab      r7, r7, r3
+[disassembly stripped] 0x6371f80c..0x6371f8f6 (100 instructions)
+  direct_calls: 0x635df668, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63ce2c10, 0x63ce3594, 0x63ce6574
+  annotated_refs: [0x6371f904] = 0x0082d6a1 | [0x6371f8fc] = 0x0061003c | [0x6371f908] = 0x0082d69c | [0x6371f900] = 0xdee0eee5 | [0x6371f90c] = 0x0082d633 | [0x6371f910] = 0x0082d62e

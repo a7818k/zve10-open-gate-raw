@@ -1,0 +1,6 @@
+{"item":"PARAMID_IS_CNT_LOADED","grade":"DECOMPILED","selector":"0x41","model_handler":"0x005d176c","case_pc":"0x0037186c","output_alloc_stop":"0x00371916","query_runs":36,"disabled_returns":1}
+{"item":"PARAMID_IS_FAKE_MEDIA","grade":"DECOMPILED","selector":"0x42","model_handler":"0x005d176c","case_pc":"0x00371932","output_alloc_stop":"0x00371996","query_runs":37,"disabled_returns":1}
+{"item":"PARAMID_CURRENT_MEDIA_DV","grade":"DECOMPILED","list_key":"0x104","list_type":11,"absent_log":"0x005d290e","present_log":"0x005d28f4"}
+{"item":"_ZN13PrmNumberList3GETEPK9ParamListm","grade":"DECOMPILED","entry":"0x0041db90","returns":4,"fixture":"linear list"}
+{"item":"_ZN13PrmNumberList9getNumberEj","grade":"SPEC_READY","entry":"0x0041dbae","returns":4,"fixture":"four valid array indices"}
+{"item":"ModelMediaToInstance","grade":"DECOMPILED","entry":"0x005d14c8","size":352,"ctor":"0x005d1424","primary_vptr":"0x01347e78","query_slot":"0x48","query_target":"0x005d176c","init_gate_store":"0x005d163e","enable_store":"0x0036e94c","disable_store":"0x0036e92c"}

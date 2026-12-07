@@ -1,0 +1,8 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x000008c8..0x00000ac4 (128 instructions)
+00000ac8: .byte     0x00, 0xfc, 0xff, 0xff 
+[disassembly stripped] 0x00000acc..0x00000acc (1 instructions)
+00000ad0: addseq    r0, r1, r2, asr #32 
+[disassembly stripped] 0x00000ad4..0x00000d60 (164 instructions)
+00000d64: sbcslo    r2, r2, r3 
+[disassembly stripped] 0x00000d68..0x000010ec (226 instructions)

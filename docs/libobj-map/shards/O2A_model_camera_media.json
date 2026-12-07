@@ -1,0 +1,1945 @@
+{
+  "schema": "libobj-shard-v1",
+  "domain": "O2A",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "ModelCamera, M_MEDIA, M_REPAIR & InfBase",
+  "description": "ModelCamera, M_MEDIA, M_REPAIR, InfBase, system state & mode management.",
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "abi_items": [
+    {
+      "id": "model-camera-state",
+      "state": "LOCATED",
+      "description": "ModelCamera / M_MEDIA readiness and mode transition contract",
+      "evidence": [
+        "E0795:O2A:carrier",
+        "E8509:O2A:model-camera"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "unimodel_init",
+      "vaddr": "0x00104ab0",
+      "size": 6,
+      "cpp_class": "<C/other>",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "unimodel_exit",
+      "vaddr": "0x00104ab6",
+      "size": 6,
+      "cpp_class": "<C/other>",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "InfraMediaConfig_Init",
+      "vaddr": "0x0011f8f8",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "InfraMediaConfig_Exit",
+      "vaddr": "0x0011f928",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "InfraMediaConfig_Suspend",
+      "vaddr": "0x0011f958",
+      "size": 28,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "InfraMediaConfig_Resume",
+      "vaddr": "0x0011f974",
+      "size": 28,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "InfraAdjMedia_Init",
+      "vaddr": "0x0014f61c",
+      "size": 44,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "InfraAdjMedia_Exit",
+      "vaddr": "0x0014f648",
+      "size": 40,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "CameraBackground_act",
+      "vaddr": "0x0019bfd4",
+      "size": 20,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "CameraBackground_init",
+      "vaddr": "0x0019c164",
+      "size": 20,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "CameraBackground_inact",
+      "vaddr": "0x0019c5a0",
+      "size": 20,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "initializeModelConfig",
+      "vaddr": "0x0038e608",
+      "size": 28,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "terminateModelConfig",
+      "vaddr": "0x0038e624",
+      "size": 24,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "getModelConfig",
+      "vaddr": "0x0038e63c",
+      "size": 16,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "initializeModelTree",
+      "vaddr": "0x0039cc98",
+      "size": 28,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "terminateModelTree",
+      "vaddr": "0x0039ccb4",
+      "size": 24,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "getModelTree",
+      "vaddr": "0x0039cccc",
+      "size": 16,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "Model3dPbToInstance",
+      "vaddr": "0x003aa958",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelAccyInfoToInstance",
+      "vaddr": "0x003ae284",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelAutoPowerOffToInstance",
+      "vaddr": "0x003b28ac",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelAxisCalibrationToInstance",
+      "vaddr": "0x003b41f4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelBeepToInstance",
+      "vaddr": "0x003b9ca8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "_ZN22CameraProfileServiceIf8activateEbh",
+      "vaddr": "0x003ca8ac",
+      "size": 12,
+      "cpp_class": "CameraProfileServiceIf",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN22CameraProfileServiceIf10get_statusEPi",
+      "vaddr": "0x003ca8b8",
+      "size": 12,
+      "cpp_class": "CameraProfileServiceIf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN22CameraProfileServiceIf12get_listInfoEhPNS_8ListInfoE",
+      "vaddr": "0x003ca8e8",
+      "size": 12,
+      "cpp_class": "CameraProfileServiceIf",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN22CameraProfileServiceIf19write_data_byFileIdEhRKNS_17CameraProfileData17FormatInformationEPKvj",
+      "vaddr": "0x003ca978",
+      "size": 12,
+      "cpp_class": "CameraProfileServiceIf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN22CameraProfileServiceIf18read_data_byFileIdEhPNS_17CameraProfileData17FormatInformationEPvj",
+      "vaddr": "0x003ca984",
+      "size": 12,
+      "cpp_class": "CameraProfileServiceIf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7LkmBase19requestModelExecuteEPKcmP9ParamList",
+      "vaddr": "0x003e5134",
+      "size": 14,
+      "cpp_class": "LkmBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZNK8ViewBase29WriteViewBlogDataGetModelInfoEPKcsiiiii",
+      "vaddr": "0x003ed144",
+      "size": 72,
+      "cpp_class": "K8ViewBase29WriteViewBlogDataGetModelInfoEPKcsiiiii",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN13viewManagerIf12getModelInfoEPKciP9ParamListPKS2_",
+      "vaddr": "0x003f2a10",
+      "size": 92,
+      "cpp_class": "viewManagerIf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN13viewManagerIf19requestModelExecuteEPKcmP9ParamList",
+      "vaddr": "0x003f2aa8",
+      "size": 68,
+      "cpp_class": "viewManagerIf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN9LkmBeepIF12ModelExecuteEPKciP9ParamList",
+      "vaddr": "0x003f2c74",
+      "size": 56,
+      "cpp_class": "LkmBeepIF",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ModelBigImagePbToInstance",
+      "vaddr": "0x0041f19c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelBootToInstance",
+      "vaddr": "0x00422c68",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelBootEEToInstance",
+      "vaddr": "0x0042319c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelBootEE3DToInstance",
+      "vaddr": "0x00423960",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelBrowseLineoutToInstance",
+      "vaddr": "0x00423c38",
+      "size": 46,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelBrowseRepairToInstance",
+      "vaddr": "0x00424908",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelBrowserToInstance",
+      "vaddr": "0x00429b5c",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
+    },
+    {
+      "symbol": "ModelCalendarToInstance",
+      "vaddr": "0x0042fdb8",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelCameraToInstance",
+      "vaddr": "0x004d32e0",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelCautionToInstance",
+      "vaddr": "0x004e722c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelCecToInstance",
+      "vaddr": "0x004efa2c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelCleaningToInstance",
+      "vaddr": "0x004f04dc",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelClockToInstance",
+      "vaddr": "0x004f1e5c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelClusterToInstance",
+      "vaddr": "0x004f5b08",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelClusterIndexToInstance",
+      "vaddr": "0x004f74d8",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelCompassCalibrateToInstance",
+      "vaddr": "0x004fc0ec",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelContShotsPbToInstance",
+      "vaddr": "0x004fcecc",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelContentPositionToInstance",
+      "vaddr": "0x004fefb4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelCopyToInstance",
+      "vaddr": "0x004ff200",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelCopyDiffExtDvdToInstance",
+      "vaddr": "0x00502304",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelCopyDiffExtStorageToInstance",
+      "vaddr": "0x00518ad8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelCopySelectToInstance",
+      "vaddr": "0x0051afe4",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelCopySelectExtDvdToInstance",
+      "vaddr": "0x0051eca0",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelCreateAppStructureToInstance",
+      "vaddr": "0x00520f9c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelCreateFolderToInstance",
+      "vaddr": "0x00521c18",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelDaNeutralToInstance",
+      "vaddr": "0x005228f8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelDeleteToInstance",
+      "vaddr": "0x00522c1c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelDeleteFolderToInstance",
+      "vaddr": "0x0052646c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelDemoPbToInstance",
+      "vaddr": "0x0052907c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelDivideToInstance",
+      "vaddr": "0x00537f2c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
+    },
+    {
+      "symbol": "ModelDlnaPbToInstance",
+      "vaddr": "0x00538e58",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelDlnaServerToInstance",
+      "vaddr": "0x00539588",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelDlnaSinglePbToInstance",
+      "vaddr": "0x005416f8",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelDlnaSlideshowToInstance",
+      "vaddr": "0x00542190",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelDlnaUploaderToInstance",
+      "vaddr": "0x00545f44",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelDpofPrintToInstance",
+      "vaddr": "0x00546d90",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelEeStreamingToInstance",
+      "vaddr": "0x00549cf4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelExternalInputToInstance",
+      "vaddr": "0x00550a2c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFirmupExtDvdToInstance",
+      "vaddr": "0x00551b78",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFocusToInstance",
+      "vaddr": "0x00553050",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFocusRevisionToInstance",
+      "vaddr": "0x00554144",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFolderToInstance",
+      "vaddr": "0x00555adc",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFormatToInstance",
+      "vaddr": "0x00556990",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFtpConnectToInstance",
+      "vaddr": "0x0055a4ac",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFtpSelectToInstance",
+      "vaddr": "0x0055b188",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFtpSettingToInstance",
+      "vaddr": "0x0055ca7c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFtpTransferToInstance",
+      "vaddr": "0x00583620",
+      "size": 46,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFuncChkExtDvdToInstance",
+      "vaddr": "0x0058493c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelFuncChkExtStorageToInstance",
+      "vaddr": "0x00584eac",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelGenlockToInstance",
+      "vaddr": "0x00585898",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelGeoToInstance",
+      "vaddr": "0x00588c94",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelGpsTrackingToInstance",
+      "vaddr": "0x0058b044",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelGroupingBrowseToInstance",
+      "vaddr": "0x0058d32c",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelHandoverToInstance",
+      "vaddr": "0x0058d834",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelHighlightToInstance",
+      "vaddr": "0x0058f0ac",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelHighlightPointEditToInstance",
+      "vaddr": "0x005b047c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelHighlightSaveToInstance",
+      "vaddr": "0x005b1664",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelHistogramToInstance",
+      "vaddr": "0x005b303c",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelIndexPbToInstance",
+      "vaddr": "0x005b86b8",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelIndivRecognitionToInstance",
+      "vaddr": "0x005b988c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelIndivRecognitionCapToInstance",
+      "vaddr": "0x005baa54",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelIndivRecognitionEditToInstance",
+      "vaddr": "0x005bf00c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelInfoCacheToInstance",
+      "vaddr": "0x005c03b8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelInhWrapperToInstance",
+      "vaddr": "0x005c084c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelIptcToInstance",
+      "vaddr": "0x005c1bd8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelJetMassToInstance",
+      "vaddr": "0x005cba5c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelLedToInstance",
+      "vaddr": "0x005cc8c0",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelLensFWToInstance",
+      "vaddr": "0x005cd0f4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelLensVersionToInstance",
+      "vaddr": "0x005cd380",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelLiveViewTransferToInstance",
+      "vaddr": "0x005cd820",
+      "size": 46,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMediaToInstance",
+      "vaddr": "0x005d14c8",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMediaBgmToInstance",
+      "vaddr": "0x005d999c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMediaExtDvdToInstance",
+      "vaddr": "0x005db1a0",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMediaExtStorageToInstance",
+      "vaddr": "0x005dbca4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMediaFinalizeToInstance",
+      "vaddr": "0x00606d14",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMediaIptcToInstance",
+      "vaddr": "0x00607298",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMediaOpEdToInstance",
+      "vaddr": "0x006079ac",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMediaPmbpToInstance",
+      "vaddr": "0x00607bd0",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMicToInstance",
+      "vaddr": "0x00609548",
+      "size": 46,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMixPbToInstance",
+      "vaddr": "0x0061744c",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelMvPbToInstance",
+      "vaddr": "0x0063a170",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelNeutralToInstance",
+      "vaddr": "0x0065b778",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelPaintToInstance",
+      "vaddr": "0x00668260",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelPanoramaPbToInstance",
+      "vaddr": "0x00669dd8",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelPbCapToInstance",
+      "vaddr": "0x0066b434",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelPbZoomToInstance",
+      "vaddr": "0x0066c798",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelPostViewTransferToInstance",
+      "vaddr": "0x0066eb34",
+      "size": 46,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelPowerToInstance",
+      "vaddr": "0x00671908",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelProtectToInstance",
+      "vaddr": "0x00672ef4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRecPbMixToInstance",
+      "vaddr": "0x006756d4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRecPbNeutralToInstance",
+      "vaddr": "0x00675afc",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRecRemainInfoToInstance",
+      "vaddr": "0x00675f88",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRedEyeToInstance",
+      "vaddr": "0x0067bfb0",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRemoteToInstance",
+      "vaddr": "0x00684c74",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRemoteAsyncToInstance",
+      "vaddr": "0x0068c2a8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRemoteClientToInstance",
+      "vaddr": "0x006a3fa0",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRepairToInstance",
+      "vaddr": "0x006a9564",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRetouchArtFilterToInstance",
+      "vaddr": "0x006ace94",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRichSlideShowToInstance",
+      "vaddr": "0x006af430",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRootToInstance",
+      "vaddr": "0x006b4534",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelRotateToInstance",
+      "vaddr": "0x006b5c5c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelSalvageToInstance",
+      "vaddr": "0x006b92e4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelScenarioClearToInstance",
+      "vaddr": "0x006bd8e8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelScrollSinglePbToInstance",
+      "vaddr": "0x006c08a0",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelSelectEditToInstance",
+      "vaddr": "0x006c12a8",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelSelectFolderToInstance",
+      "vaddr": "0x006c3cb0",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelSinglePbToInstance",
+      "vaddr": "0x006c7034",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelSircsToInstance",
+      "vaddr": "0x006c72a4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelSlideshowToInstance",
+      "vaddr": "0x006c7be8",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelTouchPanelToInstance",
+      "vaddr": "0x00714b24",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelTpCalibrateToInstance",
+      "vaddr": "0x00715554",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelTrimmingToInstance",
+      "vaddr": "0x00715c3c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelUserUpdateToInstance",
+      "vaddr": "0x0071eb0c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelWaterDepthToInstance",
+      "vaddr": "0x007212d4",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelYuvAutoMuteToInstance",
+      "vaddr": "0x00728be0",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelYuvMuteToInstance",
+      "vaddr": "0x00729218",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ModelYuvSelectToInstance",
+      "vaddr": "0x0072a274",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN4View15setModelRequestEb",
+      "vaddr": "0x00840d94",
+      "size": 8,
+      "cpp_class": "View",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN4View15hasModelControlEv",
+      "vaddr": "0x00840d9c",
+      "size": 18,
+      "cpp_class": "View",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN4View18compareModelStatusEi",
+      "vaddr": "0x00840dae",
+      "size": 18,
+      "cpp_class": "View",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN4View12requestModelEi",
+      "vaddr": "0x00840dc0",
+      "size": 18,
+      "cpp_class": "View",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN4View12getModelInfoEiiP9ParamListPKS0_",
+      "vaddr": "0x00840dda",
+      "size": 14,
+      "cpp_class": "View",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN14ModelIdSoTable11getInstanceEv",
+      "vaddr": "0x00840f74",
+      "size": 88,
+      "cpp_class": "ModelIdSoTable",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN22AbstractUtilityManager30createRequestModelExecuteEventEimP9ParamList",
+      "vaddr": "0x008430ac",
+      "size": 108,
+      "cpp_class": "AbstractUtilityManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN11ViewManager12getModelInfoEiiP9ParamListPKS0_",
+      "vaddr": "0x008448f4",
+      "size": 14,
+      "cpp_class": "ViewManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN9ModelTree11getInstanceEv",
+      "vaddr": "0x00846e7c",
+      "size": 88,
+      "cpp_class": "ModelTree",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8507"
+      ]
+    },
+    {
+      "symbol": "_ZN12ModelManager9pushEventEP5Event",
+      "vaddr": "0x0084826c",
+      "size": 16,
+      "cpp_class": "ModelManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8506"
+      ]
+    },
+    {
+      "symbol": "_ZN12ModelManager11checkStatusEi",
+      "vaddr": "0x008482be",
+      "size": 18,
+      "cpp_class": "ModelManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN12ModelManager13releaseStatusEi",
+      "vaddr": "0x008488e0",
+      "size": 42,
+      "cpp_class": "ModelManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8506"
+      ]
+    },
+    {
+      "symbol": "_ZN12ModelManager13acquireStatusEi",
+      "vaddr": "0x0084890a",
+      "size": 46,
+      "cpp_class": "ModelManager",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8506"
+      ]
+    },
+    {
+      "symbol": "_ZN9InfraLanc17ChangeModelStatusEii",
+      "vaddr": "0x008692ec",
+      "size": 56,
+      "cpp_class": "InfraLanc",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "InfraMediaPwrMgr_init",
+      "vaddr": "0x008d6044",
+      "size": 112,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "InfraMediaPwrMgr_exit",
+      "vaddr": "0x008d60b4",
+      "size": 96,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "InfraMediaPwrMgr_sus",
+      "vaddr": "0x008d6114",
+      "size": 60,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "InfraMediaPwrMgr_res",
+      "vaddr": "0x008d6150",
+      "size": 60,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "InfraMediaPwrMgr_inact",
+      "vaddr": "0x008d618c",
+      "size": 108,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "InfraMediaPwrMgr_act",
+      "vaddr": "0x008d61f8",
+      "size": 108,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjMedia_Init",
+      "vaddr": "0x009c7a38",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjMedia_Exit",
+      "vaddr": "0x009c7a44",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjMedia_Create",
+      "vaddr": "0x009c7a50",
+      "size": 42,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjMedia_Destroy",
+      "vaddr": "0x009c7a7a",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjMedia_RegisterCommand",
+      "vaddr": "0x009c7a88",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjMedia_UnregisterCommand",
+      "vaddr": "0x009c7a94",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjCamera_Create",
+      "vaddr": "0x00a5e7dc",
+      "size": 44,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjCamera_Destroy",
+      "vaddr": "0x00a5e808",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MprCnv13Exchg_CamInfoEPN3MPR7CamInfoEPN9DefStruct7CamInfoE",
+      "vaddr": "0x00d64fa0",
+      "size": 432,
+      "cpp_class": "MprCnv",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN6MprCnv13Exchg_CamInfoEPN9DefStruct7CamInfoEPN3MPR7CamInfoE",
+      "vaddr": "0x00d65150",
+      "size": 330,
+      "cpp_class": "MprCnv",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN18MediaConfigWrapper16GetRsrcInhOffsetEjPj",
+      "vaddr": "0x00d65dc0",
+      "size": 220,
+      "cpp_class": "MediaConfigWrapper",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN18MediaConfigWrapper13GetRsrcAcsrIdENS_8RsrcTypeEjPN7DefRsrc8AcsrId_tE",
+      "vaddr": "0x00d65e9c",
+      "size": 160,
+      "cpp_class": "MediaConfigWrapper",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN18MediaConfigWrapper12GetMediaInfoEjPNS_15MediaConfigInfoE",
+      "vaddr": "0x00d65f58",
+      "size": 328,
+      "cpp_class": "MediaConfigWrapper",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN18MediaConfigWrapper13GetDeviceTypeEj",
+      "vaddr": "0x00d660a0",
+      "size": 208,
+      "cpp_class": "MediaConfigWrapper",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN10UpmWrapper27SetBatterryCalcInfoForMediaEbNS_13MediaCalcInfoE",
+      "vaddr": "0x00d66fe4",
+      "size": 84,
+      "cpp_class": "UpmWrapper",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjCameraAgent_Create",
+      "vaddr": "0x00d794e0",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjCameraAgent_Destroy",
+      "vaddr": "0x00d79504",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjMediaServer_Destroy",
+      "vaddr": "0x00d83ecc",
+      "size": 40,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "ObjMediaServer_Create",
+      "vaddr": "0x00d85600",
+      "size": 188,
+      "cpp_class": "<C/other>",
+      "state": "LOCATED",
+      "evidence": []
+    }
+  ],
+  "imports": [],
+  "tags": [
+    {
+      "tag": "CAMERA",
+      "occurrences": 1,
+      "sample_vaddr": "0x010740b8",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "CAMERA_MODE_BIGIMAGE",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106cc90",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8508"
+      ]
+    },
+    {
+      "tag": "CAMERA_MODE_GOLFSHOT",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106cd0b",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8508"
+      ]
+    },
+    {
+      "tag": "CAMERA_MODE_MOVIE",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106cccf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8508"
+      ]
+    },
+    {
+      "tag": "CAMERA_MODE_PANORAMA",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106cc51",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8508"
+      ]
+    },
+    {
+      "tag": "CAMERA_MODE_STILL",
+      "occurrences": 1,
+      "sample_vaddr": "0x0106cc15",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8508"
+      ]
+    },
+    {
+      "tag": "CAMPRF_SRV",
+      "occurrences": 7,
+      "sample_vaddr": "0x00f24002",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "InfBase",
+      "occurrences": 422,
+      "sample_vaddr": "0x00eabf15",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "MSGID_CAM_INFO_EVT",
+      "occurrences": 1,
+      "sample_vaddr": "0x01052638",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_MEDIA",
+      "occurrences": 466,
+      "sample_vaddr": "0x00f9d1f7",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "M_MEDIA_EXT_DVD",
+      "occurrences": 38,
+      "sample_vaddr": "0x00fa3ff0",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_MEDIA_EXT_STORAGE",
+      "occurrences": 7,
+      "sample_vaddr": "0x00fa4803",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_MEDIA_FINALIZE",
+      "occurrences": 9,
+      "sample_vaddr": "0x00fa6ff0",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_MEDIA_IPTC",
+      "occurrences": 9,
+      "sample_vaddr": "0x00fa7231",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_MEDIA_PMBP",
+      "occurrences": 9,
+      "sample_vaddr": "0x00fa7424",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_REPAIR",
+      "occurrences": 244,
+      "sample_vaddr": "0x00fbce99",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "MakeCamInfoEvt",
+      "occurrences": 1,
+      "sample_vaddr": "0x010595bb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "SendEvtCamInfo",
+      "occurrences": 1,
+      "sample_vaddr": "0x0104e9c4",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "workYcAMem",
+      "occurrences": 1,
+      "sample_vaddr": "0x00e45b1f",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 188,
+    "unmapped": 0,
+    "located": 120,
+    "decompiled": 64,
+    "spec_ready": 4,
+    "sample_entries": [
+      {
+        "vaddr": "0x00104ab0",
+        "name": "unimodel_init"
+      },
+      {
+        "vaddr": "0x00104ab6",
+        "name": "unimodel_exit"
+      },
+      {
+        "vaddr": "0x0011f8f8",
+        "name": "InfraMediaConfig_Init"
+      },
+      {
+        "vaddr": "0x0011f928",
+        "name": "InfraMediaConfig_Exit"
+      },
+      {
+        "vaddr": "0x0011f958",
+        "name": "InfraMediaConfig_Suspend"
+      },
+      {
+        "vaddr": "0x0011f974",
+        "name": "InfraMediaConfig_Resume"
+      },
+      {
+        "vaddr": "0x0014f61c",
+        "name": "InfraAdjMedia_Init"
+      },
+      {
+        "vaddr": "0x0014f648",
+        "name": "InfraAdjMedia_Exit"
+      },
+      {
+        "vaddr": "0x0019bfd4",
+        "name": "CameraBackground_act"
+      },
+      {
+        "vaddr": "0x0019c164",
+        "name": "CameraBackground_init"
+      },
+      {
+        "vaddr": "0x0019c5a0",
+        "name": "CameraBackground_inact"
+      },
+      {
+        "vaddr": "0x0038e608",
+        "name": "initializeModelConfig"
+      },
+      {
+        "vaddr": "0x0038e624",
+        "name": "terminateModelConfig"
+      },
+      {
+        "vaddr": "0x0038e63c",
+        "name": "getModelConfig"
+      },
+      {
+        "vaddr": "0x0039cc98",
+        "name": "initializeModelTree"
+      },
+      {
+        "vaddr": "0x0039ccb4",
+        "name": "terminateModelTree"
+      },
+      {
+        "vaddr": "0x0039cccc",
+        "name": "getModelTree"
+      },
+      {
+        "vaddr": "0x003aa958",
+        "name": "Model3dPbToInstance"
+      },
+      {
+        "vaddr": "0x003ae284",
+        "name": "ModelAccyInfoToInstance"
+      },
+      {
+        "vaddr": "0x003b28ac",
+        "name": "ModelAutoPowerOffToInstance"
+      },
+      {
+        "vaddr": "0x003b41f4",
+        "name": "ModelAxisCalibrationToInstance"
+      },
+      {
+        "vaddr": "0x003b9ca8",
+        "name": "ModelBeepToInstance"
+      },
+      {
+        "vaddr": "0x003ca8ac",
+        "name": "_ZN22CameraProfileServiceIf8activateEbh"
+      },
+      {
+        "vaddr": "0x003ca8b8",
+        "name": "_ZN22CameraProfileServiceIf10get_statusEPi"
+      },
+      {
+        "vaddr": "0x003ca8e8",
+        "name": "_ZN22CameraProfileServiceIf12get_listInfoEhPNS_8ListInfoE"
+      }
+    ],
+    "states": {}
+  }
+}

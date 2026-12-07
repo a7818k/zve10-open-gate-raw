@@ -1,0 +1,32 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63b3120c..0x63b3128e (56 instructions)
+  direct_calls: 0x6396f8c4, 0x63970380, 0x63970678, 0x63ae8ad0, 0x63c48e0c
+  annotated_refs: [63b31280]=00174f60 | [63b31284]=00450bd7 | [63b31288]=004af240 | [63b3128c]=004ad8c6 | [63b31290]=004af1fe | [63b31404]=f2a0a805
+63b31290: .byte     0xfe, 0xf1
+[disassembly stripped] 0x63b31292..0x63b3134a (70 instructions)
+  direct_calls: 0x6396f8c4, 0x63ae8ad0
+  annotated_refs: [63b31348]=004ad896 | [63b3134c]=004af186 | [63b31350]=004ad898 | [63b31354]=004af16c | [63b31344]=80000477
+63b3134c: .byte     0x86, 0xf1
+[disassembly stripped] 0x63b3134e..0x63b3146a (122 instructions)
+  direct_calls: 0x6396f8c4, 0x63dd22ec, 0x63df170e, 0x63df17da
+  annotated_refs: [63b313d4]=004ad804 | [63b313d8]=004af060 | [63b313dc]=004ad7e6 | [63b313e0]=004af024 | [63b31420]=004ad7b8 | [63b31424]=004af04b | [63b31468]=004ad7b0 | [63b3146c]=004aef32 | [63b31470]=004ad7d0 | [63b31474]=004aef1c
+63b3146c: .byte     0x32, 0xef
+[disassembly stripped] 0x63b3146e..0x63b31472 (3 instructions)
+63b31474: vhadd.s16 q0, q6, q5
+[disassembly stripped] 0x63b31478..0x63b314ca (35 instructions)
+  direct_calls: 0x635df6a0, 0x635df72c, 0x6396f8c4, 0x63b31428
+  annotated_refs: [63b314c8]=004ad7a4 | [63b314cc]=004aefb5
+63b314cc: .byte     0xb5, 0xef
+[disassembly stripped] 0x63b314ce..0x63b31512 (30 instructions)
+  direct_calls: 0x635df6a0, 0x635df72c, 0x6396f8c4, 0x63b31428
+  annotated_refs: [63b31510]=004ad750 | [63b31514]=004aefaa
+63b31514: vmla.i32  d0, d10, d10[0]
+[disassembly stripped] 0x63b31518..0x63b31572 (39 instructions)
+  direct_calls: 0x6396f8c4, 0x63b31294, 0x63b314d0, 0x63dd2340
+  annotated_refs: [63b31570]=004ad738 | [63b31574]=004aee77 | [63b31578]=004ad744 | [63b3157c]=004aee53
+63b31574: cdp       p0, #7, c0, c7, c10, #2
+[disassembly stripped] 0x63b31578..0x63b3157a (2 instructions)
+63b3157c: cdp       p0, #5, c0, c3, c10, #2
+[disassembly stripped] 0x63b31580..0x63b3160e (60 instructions)
+  direct_calls: 0x6396f8c4, 0x63b314d0, 0x63dd22b0, 0x63df16de
+  annotated_refs: [63b31618]=004ad5e2 | [63b3161c]=004aee76 | [63b31620]=004ad702 | [63b31624]=004aee46 | [63b31628]=004ad6aa | [63b3162c]=004aee18

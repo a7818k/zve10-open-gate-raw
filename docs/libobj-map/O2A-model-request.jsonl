@@ -1,0 +1,12 @@
+{"va":"0x003e5134","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"LkmBase::requestModelExecute: [this+8] -> 0x00418fec, [this+4] manager, factory + UtilityBase::pushEvent"}
+{"va":"0x003ed144","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"ViewBase::WriteViewBlogDataGetModelInfo: getView(), sxth, -> 0x00404e6e -> 0x00404cc8 blog 0xc record type 1"}
+{"va":"0x003f2a10","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"viewManagerIf::getModelInfo(name,int,out,in): clear, 0x0041c644, else *[0x13ef0c0] + IdGenerator::Get -> 0x008448f4"}
+{"va":"0x003f2aa8","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"viewManagerIf::requestModelExecute: *[0x13ef0c4], createRequestModelExecuteEvent, addParameter(6,0), push"}
+{"va":"0x00840d9c","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"View::hasModelControl: [this+0x24],[this+0x18] -> 0x00840d64 ==(view id, manager[0x5c])"}
+{"va":"0x00840dae","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"View::compareModelStatus(int): [this+0x24],[this+0x18] -> 0x008448d8 model-group status + blog 2"}
+{"va":"0x00840dc0","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"View::requestModel(int): [this+0x24],[this+0x18] -> 0x00844800 Event(0x11004002) param 0x18"}
+{"va":"0x00840dda","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"View::getModelInfo(int,int,ParamList*,ParamList const*): [this+0x24] -> PLT 0x000ff9c4 (defined 0x008448f4)"}
+{"va":"0x00840f74","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"ModelIdSoTable::getInstance: guard 0x01424d5c, object 0x01424d60, ctor 0x00840f50 (vptr 0x01355530, RTTI 14ModelIdSoTable), atexit dtor 0x00840eac"}
+{"va":"0x008430ac","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"AbstractUtilityManager::createRequestModelExecuteEvent: Event(0x11004003,2,0), setParamList, addParameter(7)/addParameter(8) PrmNumber 0x00345604"}
+{"va":"0x008448f4","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"ViewManager::getModelInfo: [this+0x18] -> 0x00849590 (E2748 chain, kind 0x10001..0x6ffff, slot +0x2c)"}
+{"va":"0x00846e7c","shard":"O2A","state":"DECOMPILED","evidence":["E8507"],"note":"ModelTree::getInstance: guard 0x01424ebc, object 0x014250b4, ctor 0x00846c10 (vptr 0x013556c8, RTTI 9ModelTree), atexit dtor 0x00846bc0"}

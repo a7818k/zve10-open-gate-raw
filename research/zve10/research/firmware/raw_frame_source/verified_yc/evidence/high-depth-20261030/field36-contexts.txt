@@ -1,0 +1,732 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x635cef84..0x635cefc2 (21 instructions)
+635cefc6: .byte     0x84, 0xf8
+
+[disassembly stripped] 0x635d10c6..0x635d1104 (24 instructions)
+  annotated_refs: [635d11fc]=000186a0
+635d1108: .byte     0x01, 0xfb
+
+[disassembly stripped] 0x635d2ee6..0x635d2f26 (23 instructions)
+  direct_calls: 0x63a77c20, 0x63a899a4
+635d2f28: .byte     0xb6, 0xf0
+
+[disassembly stripped] 0x635d2f62..0x635d2f86 (11 instructions)
+  direct_calls: 0x63a77ca4
+  annotated_refs: [635d3060]=00000000
+635d2f8a: vdiv.f64  d6, d6, d7
+[disassembly stripped] 0x635d2f8e..0x635d6632 (31 instructions)
+  direct_calls: 0x6351a71e, 0x63c5fe48
+  annotated_refs: [635d6854]=63fda91f | [635d6858]=63fda940 | [635d6834]=645eb9dc
+
+635d660a: vst3.16   {d4[1], d5[1], d6[1]}, [sb], sb
+[disassembly stripped] 0x635d660e..0x63651948 (220 instructions)
+  direct_calls: 0x633c044c, 0x635df80c, 0x63a062f0, 0x63ac9a88, 0x63c49ac2, 0x63c58f04, 0x63c58f18, 0x63c5fe48, 0x63daee88
+  annotated_refs: [635d6858]=63fda940 | [635d6834]=645eb9dc | [6361ed9c]=00bf0009 | [6361eda0]=01070026 | [6362c108]=00eb9958 | [6362c10c]=00eb991e | [6362c110]=00eb9927 | [6362c114]=00eb9930 | [6362c148]=00eb990c | [636519c8]=008c7e1a
+6365194a: .byte     0x0e, 0xf2
+
+[disassembly stripped] 0x63661bae..0x6368c98c (59 instructions)
+  direct_calls: 0x6368c8ec, 0x63daee88
+  annotated_refs: [63661c28]=008bb0ac | [6368ca04]=00897d81
+6368c98e: .byte     0x79, 0xf3
+
+[disassembly stripped] 0x6368e8e4..0x6368e924 (23 instructions)
+  direct_calls: 0x636893cc, 0x6368c474, 0x6368c6d4, 0x6368c768, 0x63c609c2
+6368e926: .byte     0xb5, 0xf8
+
+[disassembly stripped] 0x6369b608..0x636ab8a8 (80 instructions)
+  direct_calls: 0x6364c35c, 0x6364dbd8, 0x63a062f0, 0x63c602be, 0x63daee88, 0x63de2ba4
+  annotated_refs: [6369b64c]=0088b9de | [636a23a4]=00886752 | [636ab95c]=0087ed38 | [636ab960]=0087e004
+636ab8aa: .byte     0x40, 0xf2
+
+[disassembly stripped] 0x636ac6b4..0x636ac6f4 (25 instructions)
+  direct_calls: 0x636abc20, 0x63a062f0, 0x63c602be, 0x63daee88
+  annotated_refs: [636acddc]=0087e36e
+636ac6f6: .byte     0xcd, 0xf8
+
+[disassembly stripped] 0x6372ada6..0x63763306 (67 instructions)
+63763308: .byte     0x84, 0xf8
+
+[disassembly stripped] 0x6376e018..0x6376e058 (28 instructions)
+6376e05a: .byte     0x90, 0xf8
+
+[disassembly stripped] 0x63791f6c..0x63791fac (23 instructions)
+63791fae: .byte     0x96, 0xf8
+
+[disassembly stripped] 0x637aba26..0x637aba66 (27 instructions)
+  direct_calls: 0x637ad794, 0x63d23290
+  annotated_refs: [637abb6c]=007be67d | [637abb70]=007be684
+637aba68: .byte     0x77, 0xf1
+
+[disassembly stripped] 0x637aba92..0x637abad0 (24 instructions)
+  direct_calls: 0x637ad794, 0x63d23290, 0x63d232c0
+  annotated_refs: [637abb74]=007be63f
+637abad4: .byte     0x95, 0xf8
+
+[disassembly stripped] 0x637abab4..0x637c0310 (46 instructions)
+  direct_calls: 0x637ad794, 0x637ccc10, 0x63d23290
+  annotated_refs: [637abb74]=007be63f | [637abb78]=007be642
+637c0314: .byte     0x8d, 0xf8
+
+[disassembly stripped] 0x637c04fc..0x637c053c (23 instructions)
+  annotated_refs: [637c0738]=00001db0
+637c053e: .byte     0x94, 0xf8
+
+[disassembly stripped] 0x637c0bd0..0x637c4dde (74 instructions)
+  direct_calls: 0x637c6054, 0x637d517c, 0x637dd46c
+  annotated_refs: [637c0c14]=00d4beed | [637c0c18]=00d4bee9 | [637c0c1c]=00002780 | [637c0c20]=0000357c | [637c0c24]=00d4bebf | [637c0c28]=00d4beb9 | [637c4ed0]=000090d4 | [637c4eec]=000060d8
+637c4de0: .byte     0x99, 0xf8
+
+[disassembly stripped] 0x637c515e..0x637c519e (23 instructions)
+  direct_calls: 0x637d517c, 0x63d3bd00
+  annotated_refs: [637c532c]=00000cbc | [637c533c]=0000acd4
+637c51a0: .byte     0x9b, 0xf1
+
+[disassembly stripped] 0x637c51dc..0x637c6aee (75 instructions)
+  direct_calls: 0x637c46a4, 0x637c5630, 0x637c5cf0, 0x637cbeac, 0x637cdb98, 0x63d2e8fe, 0x63d30984, 0x63d3098c, 0x63d30bf4
+  annotated_refs: [637c5340]=00008490 | [637c69e4]=00df6d2e | [637c6ab8]=00d4606b | [637c7354]=00e71652 | [637c7358]=00000cbc | [637c735c]=00ab11ce | [637c7360]=00ab11b6
+
+637c7298: .byte     0x1c, 0xec
+[disassembly stripped] 0x637c729a..0x637c72d8 (25 instructions)
+  direct_calls: 0x637ce5b4
+  annotated_refs: [637c73cc]=00006cf0 | [637c7408]=00d4586f | [637c740c]=00d4585e | [637c7410]=00d45856 | [637c7414]=00d45844 | [637c7418]=00d45850
+637c72da: .byte     0xbd, 0xe8
+
+[disassembly stripped] 0x637c7afc..0x637c7d98 (91 instructions)
+  direct_calls: 0x637d8d1c, 0x638503d8, 0x638503fc, 0x63850960, 0x63ae8ad0, 0x63d60e66, 0x63d60e94
+  annotated_refs: [637c84fc]=0000470c
+637c7d9a: .byte     0xbc, 0xe8
+
+[disassembly stripped] 0x637c7e5c..0x637c7e9c (20 instructions)
+  direct_calls: 0x638503d8, 0x638503fc, 0x63ae8ad0, 0x63d60e94
+637c7e9e: .byte     0xbc, 0xe8
+
+[disassembly stripped] 0x637c7f5c..0x637c7f9e (24 instructions)
+  direct_calls: 0x637d8f08
+
+637c887c: .byte     0xeb, 0xfb
+[disassembly stripped] 0x637c887e..0x637c9070 (50 instructions)
+  direct_calls: 0x638062bc, 0x63850870
+  annotated_refs: [637c8ab4]=00000cbc | [637c8ab8]=00d44290 | [637c8abc]=00d44266 | [637c8ac0]=00002ed8 | [637c9854]=00002780
+637c9072: .byte     0x40, 0xf2
+
+[disassembly stripped] 0x637c91fc..0x637cadcc (135 instructions)
+  direct_calls: 0x637c2d94, 0x637c5548, 0x637c556c, 0x637c5588, 0x637c8c74, 0x637d0610, 0x637d062c, 0x637d553c, 0x637ec49c, 0x6380ebb0, 0x63850870, 0x63d2ec24, 0x63d3b4a0, 0x63d3c432, 0x63d3c84a
+  annotated_refs: [637c985c]=00d438f6 | [637c9858]=00000cbc | [637c9868]=00d43832 | [637c986c]=00d4381e | [637cb0fc]=00006cf0 | [637cb1c8]=00d41e44 | [637cb1ec]=00d41d68
+
+637d1576: .byte     0x08, 0xfc
+[disassembly stripped] 0x637d1578..0x637d1602 (61 instructions)
+  direct_calls: 0x637e02b8, 0x638508f0, 0x63850900, 0x63850b40, 0x63850b50, 0x63850b60, 0x63850b70, 0x63890764, 0x63891158
+  annotated_refs: [637d20a4]=000088e8 | [637d20a8]=00aa6a7e | [637d20ac]=00aa6a38
+637d1606: .byte     0x83, 0xf8
+
+[disassembly stripped] 0x637d15e6..0x637d1624 (19 instructions)
+  direct_calls: 0x637e02b8
+  annotated_refs: [637d20ac]=00aa6a38
+637d1628: .byte     0x85, 0xf8
+
+[disassembly stripped] 0x637d15fc..0x637d163c (20 instructions)
+  direct_calls: 0x63850b80, 0x63850b90
+  annotated_refs: [637d20b0]=00aa6a04
+637d163e: .byte     0x7f, 0xf0
+
+[disassembly stripped] 0x637d2a7e..0x637d2e40 (26 instructions)
+  direct_calls: 0x637b9e8c, 0x637cc370, 0x637cd998, 0x637d0550, 0x637ec108, 0x63d32ed6, 0x63d60746
+637d2e42: vpop      {d8}
+[disassembly stripped] 0x637d2e46..0x637d63c6 (97 instructions)
+  direct_calls: 0x635dbd3c, 0x637cc458, 0x637cfff8, 0x63d31d2e, 0x63d31d82
+  annotated_refs: [637d2e8c]=00e652cc | [637d2e90]=00000cbc | [637d2e94]=00aa51c4 | [637d2e98]=00aa51be | [637d3a28]=00aa5042 | [637d64ac]=00aa228c | [637d63d8]=00000cbc
+637d63c8: .byte     0xbd, 0xe8
+
+[disassembly stripped] 0x637d82e2..0x637d8322 (25 instructions)
+  direct_calls: 0x637d7244, 0x637d82c0, 0x637d82d0, 0x63d2ec80, 0x63d30988
+  annotated_refs: [637d8324]=00e5fe36 | [637d8328]=000067c0 | [637d832c]=00002ed8
+637d8324: .byte     0x36, 0xfe
+
+[disassembly stripped] 0x637d8cec..0x637dda70 (119 instructions)
+  direct_calls: 0x638073dc
+  annotated_refs: [637d8ff4]=f7ff200e | [637d8d14]=00e5f418 | [637d8d18]=000067c0 | [637d8d30]=00d33eb0 | [637d8d34]=00e5f3fa | [637d8d38]=00008f38 | [637db524]=00d3188e | [637db528]=00000cbc | [637dd5f4]=00a9bf0a | [637dd5f8]=00a9bef0 | [637ddab4]=00002780 | [637ddac4]=00a9ba8c | [637ddac8]=00a9ba6e | [637ddacc]=00a9ba62
+
+637ddf84: mcr       p0, #1, r0, c13, c2, #6
+[disassembly stripped] 0x637ddf88..0x637ddfc4 (28 instructions)
+  direct_calls: 0x63850870, 0x63d33038
+  annotated_refs: [637ddf90]=00a9b546 | [637ddf9c]=00a9b53a | [637ddfac]=00a9b52e | [637ddfe0]=00a9b516
+637ddfc6: .byte     0xb0, 0xf8
+
+[disassembly stripped] 0x637df75c..0x637e08f2 (99 instructions)
+  direct_calls: 0x637dd46c, 0x637df580, 0x637e0778, 0x637e2410, 0x637eaaf4, 0x63804668, 0x63d3bd00
+  annotated_refs: [637dfc98]=00d2d5b5 | [637e08e8]=40000d14
+637e08f4: .byte     0x4f, 0xf6
+
+[disassembly stripped] 0x637e25fe..0x637e6e78 (66 instructions)
+  direct_calls: 0x637cd818, 0x637ea544, 0x63850870, 0x638532cc, 0x63d36702, 0x63d36714, 0x63d36726, 0x63d3b916, 0x63d60b64
+  annotated_refs: [637e2668]=000067c0 | [637e266c]=000058a4 | [637e32a8]=0000096c
+637e6e7a: .byte     0x84, 0xf8
+
+[disassembly stripped] 0x637e7fa2..0x637e90a6 (113 instructions)
+  direct_calls: 0x637dd46c, 0x637de27c, 0x637e4ce4, 0x638031a8, 0x63811df4, 0x63811e0c, 0x63d54f10
+  annotated_refs: [637e92c0]=00d27298 | [637e9284]=00000cbc | [637e92c4]=00001af0 | [637e92f0]=00d27096 | [637e92f4]=00a91d50 | [637e92f8]=00d23ec0 | [637e925c]=00008e98
+637e90a8: .byte     0xd3, 0xf8
+
+[disassembly stripped] 0x637fe5ce..0x637fe5d2 (2 instructions)
+637fe5d4: vst1.8    {d16[5]}, [lr], r7
+[disassembly stripped] 0x637fe5d8..0x637fead6 (42 instructions)
+  direct_calls: 0x638ddbc4, 0x63d31be8
+  annotated_refs: [637fe64c]=00a7f930
+637feada: .byte     0x94, 0xf8
+
+[disassembly stripped] 0x637feb04..0x63801b14 (120 instructions)
+  direct_calls: 0x637d8024, 0x637ffa54, 0x63804668, 0x6380fea8, 0x63d2c784, 0x63d3243e, 0x63d33210, 0x63d36054, 0x63d3ac7c, 0x63d3b0e2
+  annotated_refs: [638004e4]=000067c0 | [638008c0]=00000cbc | [638008c4]=000090d4 | [63801724]=00002e60 | [63801c44]=00002e60 | [63801c40]=00000cbc
+
+63802c9c: .byte     0xd7, 0xf9
+[disassembly stripped] 0x63802c9e..0x638049f2 (124 instructions)
+  direct_calls: 0x63802848, 0x63804194, 0x63804218, 0x63804238, 0x63804258, 0x63804914, 0x63807228, 0x6382b040, 0x63d2f0f2, 0x63d31d82, 0x63d604c4, 0x63d60916, 0x63d6091a, 0x63d60926
+  annotated_refs: [63803bd8]=00003f20 | [63804644]=00000cbc | [63804648]=00a7dbee | [6380464c]=00003f20 | [638049e0]=00e33784 | [638049e4]=00000cbc | [638049f4]=00d0b7e3
+638049f4: .byte     0xe3, 0xb7
+[disassembly stripped] 0x638049f6..0x6380574c (30 instructions)
+  direct_calls: 0x637daa88, 0x637eaaf4, 0x6380603c
+  annotated_refs: [63804a18]=00e33720 | [63804a1c]=00004ec0 | [63805990]=00d0aaae | [63805994]=00d0aaa6 | [63805998]=000094a4 | [63805930]=0007e007
+63805750: .byte     0x5b, 0xf1
+
+[disassembly stripped] 0x63805714..0x638058a4 (98 instructions)
+  direct_calls: 0x637daa88, 0x637dd418, 0x637dd46c, 0x637dd4a4, 0x637eaaf4, 0x63803ce4, 0x6380603c, 0x638073e8, 0x63807400, 0x63d3243e, 0x63d32ed6, 0x63d604c0, 0x63d608ce
+  annotated_refs: [63805990]=00d0aaae | [63805994]=00d0aaa6 | [63805998]=000094a4 | [63805930]=0007e007 | [6380599c]=00002780 | [638059a0]=0000607c
+638058a8: .byte     0xcd, 0xf8
+
+[disassembly stripped] 0x6380615e..0x6382e000 (198 instructions)
+  direct_calls: 0x637bd7b4, 0x637bd80c, 0x637c2d7c, 0x637ccec0, 0x637d8668, 0x637d8684, 0x637dd324, 0x637dd448, 0x637ff028, 0x637ff888, 0x63804668, 0x6380cdf4, 0x63d304aa, 0x63d39faa, 0x63d3bce4, 0x63d3bcf2, 0x63d3bd00, 0x63d54b6c, 0x63d604a6, 0x63d634ea
+  annotated_refs: [638062a0]=00002494 | [6380a954]=00000cbc | [6380a9f0]=00004ec0 | [6380d118]=00e2b12c | [6380d11c]=0000357c | [6380d120]=000090d4 | [63811f28]=00000cbc | [63811fa4]=00000cbc | [63811fa8]=00a79378 | [63814ba4]=0000acd4 | [6381c7e8]=0000acd4
+6382e004: .byte     0x51, 0xf8
+
+[disassembly stripped] 0x63836b16..0x63837466 (64 instructions)
+  direct_calls: 0x63d526b0, 0x63d55876
+6383746a: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x638374c2..0x63845766 (99 instructions)
+  direct_calls: 0x63d526b0
+  annotated_refs: [638378d8]=00afe3ec
+63845768: .byte     0xd2, 0xf8
+
+[disassembly stripped] 0x63846724..0x6384d846 (55 instructions)
+  direct_calls: 0x63dcfe6a
+  annotated_refs: [6384d89c]=00b324f0
+6384d84a: .byte     0x84, 0xf8
+
+[disassembly stripped] 0x638512c4..0x63851302 (23 instructions)
+  direct_calls: 0x63857b7c, 0x63857b94
+  annotated_refs: [63851358]=00007058
+63851306: .byte     0xa2, 0xeb
+
+[disassembly stripped] 0x6385137e..0x63879626 (550 instructions)
+  direct_calls: 0x6385f32c, 0x6387490c, 0x6387497c, 0x63ae8ad0, 0x63d64b1a
+  annotated_refs: [638513d8]=00b2f396 | [638513dc]=00007058 | [638513e0]=00b2f366 | [638514b0]=008fe692 | [638514bc]=008fe686 | [638514d8]=008fe676 | [638514dc]=008fe66c | [638514f8]=008fe656 | [638514fc]=008fe64c | [63869b1c]=00008e4c | [63869b04]=0000792c | [6386daac]=00dca6a8 | [6386dab0]=00008e4c | [638722e8]=000097c0 | [638722f0]=00b193de | [638722f4]=00003548 | [638722f8]=00b193c4
+6387962a: .byte     0xad, 0xf8
+
+[disassembly stripped] 0x6387cec2..0x638a8206 (150 instructions)
+  direct_calls: 0x635dbae0, 0x6387c420, 0x6387c450, 0x63885b2c, 0x638a7df8, 0x63ae83ec
+  annotated_refs: [6387d28c]=00c98591 | [6387d290]=00c98579 | [6388878c]=00c8d3ed | [63888790]=00c8d3e5 | [63888794]=00c8d4ef | [63888798]=00c8d4df | [6388879c]=00c8d4c9 | [63890290]=00d390b4 | [63890294]=00da7ebe | [63890298]=00007058 | [638a521c]=00c7107b | [638a5220]=00bfd190
+638a8208: .byte     0xff, 0xf7
+
+[disassembly stripped] 0x638ac070..0x638ad8b4 (47 instructions)
+  direct_calls: 0x638a7df8, 0x638b5ef4
+  annotated_refs: [638ac328]=00bf635a
+638ad8b8: .byte     0xbb, 0xf1
+
+[disassembly stripped] 0x638b289e..0x638b3dda (49 instructions)
+  direct_calls: 0x638ae7b0, 0x638be3a0, 0x638be3ac
+638b3ddc: .byte     0x94, 0xf8
+
+[disassembly stripped] 0x638b3ea4..0x638b3ee6 (23 instructions)
+  direct_calls: 0x638b85e8
+
+638b3ed4: .byte     0x89, 0xfb
+[disassembly stripped] 0x638b3ed6..0x638c8fe6 (141 instructions)
+  direct_calls: 0x638b85e8, 0x638bbfcc
+  annotated_refs: [638b3f94]=00c62477 | [638be2fc]=00ae4dc6 | [638be300]=00c5c03f | [638be304]=00c5c035 | [638be308]=00007624 | [638be30c]=00ae4daa | [638be310]=00d0df68 | [638be314]=00ae4d9a | [638be318]=00d0df18 | [638c8ffc]=00d6f162 | [638c9000]=00002c60
+638c8fe8: .byte     0xb2, 0xeb
+
+[disassembly stripped] 0x638d44ae..0x638e0c72 (59 instructions)
+  direct_calls: 0x63d7a5d4, 0x63d7a5ec
+  annotated_refs: [638e0f5c]=b938b088
+
+638e1824: .byte     0x4f, 0xf8
+[disassembly stripped] 0x638e1826..0x63900f3e (180 instructions)
+  direct_calls: 0x638d25b0, 0x638d261c, 0x6396f8c4, 0x63ae83ec, 0x63d7a8e2, 0x63d7aa5a, 0x63d7e420, 0x63d7e4a4
+  annotated_refs: [638e18a8]=0068b999 | [638e18ac]=0069b6c8 | [638e40fc]=e085447a | [638e3f54]=00d543d2 | [638e3f58]=00002e54 | [638f983c]=00697d6b | [638f9838]=00560013 | [638f9840]=00685a39 | [638f9844]=00685a37
+63900f42: .byte     0x42, 0xea
+
+[disassembly stripped] 0x639080ac..0x639233b8 (51 instructions)
+  direct_calls: 0x637aac18, 0x63d2a620
+  annotated_refs: [63923404]=00005e50
+639233bc: .byte     0xff, 0xf7
+
+[disassembly stripped] 0x63923470..0x63968af2 (128 instructions)
+  direct_calls: 0x637aac18, 0x6396f8c4, 0x63970380, 0x63c286f0, 0x63d2a620, 0x63d9002c, 0x63d9254c
+  annotated_refs: [639234c8]=00005e50 | [6395bb80]=00a7de40 | [6395cc9c]=00635d4d | [639695cc]=00a72488
+63968af6: .byte     0x8d, 0xf8
+
+[disassembly stripped] 0x6396c9a0..0x6398c008 (119 instructions)
+  direct_calls: 0x63d9a1d2
+  annotated_refs: [6396d2a0]=f2801004 | [6396d2b0]=00000084 | [6396d2a4]=3ca00480
+6398c00c: .byte     0xb5, 0xf8
+
+[disassembly stripped] 0x6398dd74..0x6399011e (129 instructions)
+  direct_calls: 0x63ae83ec
+  annotated_refs: [6398f4a8]=00003f90 | [6398fc8c]=00003f90 | [63990140]=00003f90 | [63990144]=00004e44
+63990120: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63990d82..0x63999282 (265 instructions)
+  direct_calls: 0x638ce754, 0x63d7337a
+  annotated_refs: [63990eb4]=00003f90 | [639925c0]=00003f90 | [6399427c]=00003f90 | [63995b2c]=00003f90 | [63996f80]=00003f90 | [63998590]=00003f90
+63999284: .byte     0x83, 0xf8
+
+[disassembly stripped] 0x6399b5c4..0x639a08ce (122 instructions)
+  direct_calls: 0x63971774, 0x63971814, 0x6399f834, 0x639adff4, 0x63d96590
+  annotated_refs: [6399b704]=00006e90 | [639a14e8]=0000658c | [639a14ec]=00005340
+639a08d0: .byte     0xff, 0xf7
+
+[disassembly stripped] 0x639a08a4..0x639a2532 (160 instructions)
+  direct_calls: 0x63971814, 0x6399f834, 0x6399f8f4, 0x6399f9b0, 0x63d9657a
+  annotated_refs: [639a14f0]=0000888c | [639a257c]=0052cdd8
+639a2536: .byte     0xad, 0xf8
+
+[disassembly stripped] 0x639a251e..0x639a32b2 (83 instructions)
+  direct_calls: 0x63d06cee
+  annotated_refs: [639a257c]=0052cdd8 | [639a2580]=005ffd7f
+639a32b4: .byte     0x40, 0xf0
+
+[disassembly stripped] 0x639a40b6..0x639a8c96 (184 instructions)
+  direct_calls: 0x63971814
+  annotated_refs: [639a6ecc]=00006e90
+639a8c9a: .byte     0x05, 0xf5
+
+[disassembly stripped] 0x639a93fc..0x639a943c (25 instructions)
+639a943e: .byte     0x03, 0xf1
+
+[disassembly stripped] 0x639a9488..0x639aa10e (43 instructions)
+639aa112: .byte     0x83, 0xf8
+
+[disassembly stripped] 0x639aa130..0x639b0424 (80 instructions)
+  annotated_refs: [639aaf38]=00006e90
+
+639b0bdc: .byte     0xff, 0xff
+[disassembly stripped] 0x639b0bde..0x639b0bde (1 instructions)
+639b0be0: .byte     0x80, 0xff
+639b0be2: blxns     pc
+[disassembly stripped] 0x639b0be4..0x639b0be4 (1 instructions)
+639b0be8: .byte     0xff, 0xff
+[disassembly stripped] 0x639b0bea..0x639b1738 (45 instructions)
+  annotated_refs: [639b0c18]=00c87524 | [639b0c1c]=000063c4 | [639b0c20]=004d6296
+639b173a: .byte     0xb4, 0xf8
+
+[disassembly stripped] 0x639b7d78..0x639f4052 (165 instructions)
+  direct_calls: 0x63a062f0, 0x63daee88
+  annotated_refs: [639c6e50]=000010cc | [639d572c]=00003f90 | [639ec0d4]=005cbcc6
+639f4056: .byte     0x01, 0xf4
+
+[disassembly stripped] 0x639f40be..0x639f40fc (20 instructions)
+639f4100: .byte     0xb1, 0xf5
+
+[disassembly stripped] 0x639f4142..0x63a72cb6 (74 instructions)
+  direct_calls: 0x63a062f0, 0x63da6266, 0x63daee88
+  annotated_refs: [63a14de4]=005afad0 | [63a14de8]=005afae5
+63a72cb8: vhadd.u8  d0, d22, d26
+[disassembly stripped] 0x63a72cbc..0x63a72ce2 (19 instructions)
+  annotated_refs: [63a72ce0]=00ab02ba | [63a72ce4]=00aafeda | [63a72ce8]=00a4b436
+63a72ce4: cdp2      p0, #0xd, c0, c10, c10, #5
+[disassembly stripped] 0x63a72ce8..0x63a9a190 (99 instructions)
+  direct_calls: 0x63a97660, 0x63a9df24
+  annotated_refs: [63a72d0c]=00ab028e | [63a72d10]=00aafeae | [63a980b4]=00a8b5ea | [63a980b8]=009887ae
+63a9a194: .byte     0x94, 0xf8
+
+[disassembly stripped] 0x63a9a174..0x63aab56c (278 instructions)
+  direct_calls: 0x635dbae0, 0x63a9a048, 0x63a9e750, 0x63aa0e2c, 0x63aa39c8, 0x63aa49d8, 0x63aa4a00, 0x63aa52b8, 0x63aa5374, 0x63aa769c, 0x63aa76f0, 0x63aaec1c
+  annotated_refs: [63aa3cd0]=00a80935 | [63aa3cd4]=00a8092d | [63aa49b8]=00002b90 | [63aa52b0]=00b92e78 | [63aa52b4]=00005d9c | [63aa52dc]=00b92e60 | [63aa52e0]=00005d9c | [63aa52e4]=0097bfdc | [63aaad38]=0022d200 | [63aaad34]=00ffff00
+63aab570: .byte     0x96, 0xf9
+
+[disassembly stripped] 0x63aab594..0x63ab1420 (190 instructions)
+  direct_calls: 0x63aa49d8, 0x63aa4a00, 0x63aa51fc, 0x63aa52b8, 0x63aa5dc0, 0x63aa9b30, 0x63c48e0c, 0x63dd5b5c, 0x63dd5cac, 0x63dd677c
+  annotated_refs: [63aaf240]=0097791e | [63aaf5c4]=0097739c | [63aaf5c8]=0097751a | [63aaf5d4]=0097733e
+63ab1422: .byte     0xf3, 0xf7
+
+63ab144a: vst1.8    {d2[0]}, [sl], r3
+[disassembly stripped] 0x63ab144e..0x63ab14a6 (51 instructions)
+  direct_calls: 0x63aa0e2c, 0x63aa1044, 0x63aa129c, 0x63aa9b30
+63ab14a8: .byte     0x97, 0xf1
+
+[disassembly stripped] 0x63ac4f2c..0x63ac88a0 (108 instructions)
+  annotated_refs: [63ac88fc]=6456034c | [63ac8900]=6455fe08 | [63ac88f0]=6455fe88 | [63ac890c]=64560138 | [63ac8910]=6455fb28
+63ac88a4: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63ac9dd0..0x63ace5e6 (283 instructions)
+  direct_calls: 0x63ace244, 0x63de25c4, 0x63de263c
+  annotated_refs: [63ac9ed4]=f0000404 | [63ac9ed8]=645601b8 | [63ac9edc]=64560304 | [63aca144]=f0000404 | [63aca140]=645601b8 | [63ace384]=64560304 | [63ace388]=64526b76 | [63ace38c]=64526a5f | [63ace6a4]=6455fe88 | [63ace6a0]=64526a5f
+63ace5e8: .byte     0x02, 0xf8
+
+[disassembly stripped] 0x63ace5e4..0x63ace622 (20 instructions)
+  annotated_refs: [63ace6a0]=64526a5f
+63ace626: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63ace5fe..0x63ace63c (18 instructions)
+63ace640: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63ace618..0x63ace656 (18 instructions)
+  annotated_refs: [63ace6a4]=6455fe88
+63ace65a: .byte     0x92, 0xf8
+
+[disassembly stripped] 0x63ace636..0x63ace674 (18 instructions)
+  annotated_refs: [63ace6a4]=6455fe88
+63ace678: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63ace650..0x63ace740 (45 instructions)
+  direct_calls: 0x63ace390
+  annotated_refs: [63ace69c]=645267fa | [63ace6a0]=64526a5f | [63ace958]=645267fa | [63ace95c]=64526a5f
+63ace744: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63ace720..0x63ace850 (133 instructions)
+  direct_calls: 0x63aca5e4, 0x63aca5f4
+  annotated_refs: [63ace958]=645267fa | [63ace95c]=64526a5f | [63ace960]=64526930 | [63ace964]=64429ad8
+63ace854: .byte     0x92, 0xf8
+
+[disassembly stripped] 0x63ace834..0x63ace874 (23 instructions)
+  direct_calls: 0x63de2796
+63ace876: .byte     0x04, 0xeb
+
+[disassembly stripped] 0x63ace8dc..0x63ace91a (24 instructions)
+  annotated_refs: [63ace964]=64429ad8 | [63ace958]=645267fa
+63ace91e: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63ace8fa..0x63acea08 (118 instructions)
+  direct_calls: 0x63aca5e4, 0x63ace390
+  annotated_refs: [63ace95c]=64526a5f | [63acebf4]=645267fa | [63acebf8]=64526a5f
+63acea0c: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63ace9e8..0x63acea42 (49 instructions)
+  annotated_refs: [63acebf4]=645267fa | [63acebf8]=64526a5f
+63acea44: .byte     0x04, 0xeb
+
+[disassembly stripped] 0x63acea28..0x63acea66 (25 instructions)
+  annotated_refs: [63acebf4]=645267fa | [63acebf8]=64526a5f
+63acea6a: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63acea46..0x63aceae6 (47 instructions)
+  direct_calls: 0x63aca5e4
+  annotated_refs: [63acebf4]=645267fa | [63acebf8]=64526a5f
+63aceaea: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63aceac6..0x63aceb08 (23 instructions)
+  direct_calls: 0x63aca5e4
+
+63aceaf4: ldc2l     p6, c4, [r7, #-0xcc]!
+[disassembly stripped] 0x63aceaf8..0x63aceb8a (46 instructions)
+  annotated_refs: [63acebfc]=64526990 | [63acebf4]=645267fa | [63acebf8]=64526a5f
+63aceb8e: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63aceb6a..0x63acf384 (175 instructions)
+  direct_calls: 0x63aca5e4, 0x63ace390, 0x63acf034, 0x63ae8ad0
+  annotated_refs: [63acec00]=64526930 | [63acec68]=645269cd | [63aced7c]=645267fa | [63aced80]=64526a5f | [63aced84]=64560304 | [63aced88]=64429acc | [63aced90]=64526b76 | [63aced94]=64526a69 | [63acf504]=64429ad0
+63acf386: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63acf396..0x63acf3ee (46 instructions)
+  direct_calls: 0x63acf034, 0x63acf05c
+  annotated_refs: [63acf504]=64429ad0
+63acf3f0: .byte     0xd7, 0xf8
+
+[disassembly stripped] 0x63acf46a..0x63acf4a8 (20 instructions)
+  direct_calls: 0x63acf034
+  annotated_refs: [63acf500]=64526b76
+63acf4ac: .byte     0x00, 0xf8
+
+[disassembly stripped] 0x63ad0572..0x63ad06a4 (125 instructions)
+  direct_calls: 0x63acde34
+  annotated_refs: [63ad05f8]=64526a5f | [63ad07f0]=64526a5f
+63ad06a8: .byte     0x91, 0xf8
+
+[disassembly stripped] 0x63ad0688..0x63ad06ea (35 instructions)
+63ad06ee: .byte     0x91, 0xf8
+
+[disassembly stripped] 0x63ad06ce..0x63ad073c (44 instructions)
+  direct_calls: 0x63ace390
+  annotated_refs: [63ad07f0]=64526a5f | [63ad07f4]=645267fa | [63ad07f8]=64526b76 | [63ad07fc]=64526d4e | [63ad0800]=645603f0
+63ad0740: .byte     0xff, 0xf7
+
+[disassembly stripped] 0x63ad075c..0x63ad07d8 (42 instructions)
+  annotated_refs: [63ad07f0]=64526a5f | [63ad0804]=6455ffb8
+63ad07dc: .byte     0x04, 0xeb
+
+[disassembly stripped] 0x63ad07c0..0x63ad0802 (27 instructions)
+  annotated_refs: [63ad07f0]=64526a5f | [63ad0804]=6455ffb8
+
+63ad0804: .byte     0xb8, 0xff
+[disassembly stripped] 0x63ad0806..0x63ad0b0a (311 instructions)
+  direct_calls: 0x63ace244
+  annotated_refs: [63ad0b0c]=6455ffb8 | [63ad0b10]=64526b76 | [63ad0b14]=64526a5f | [63ad0b18]=645269d3 | [63ad0b1c]=645603f8 | [63ad0b28]=6455fe88 | [63ad0b2c]=645267fa | [63ad0b30]=645269cf
+63ad0b0c: .byte     0xb8, 0xff
+[disassembly stripped] 0x63ad0b0e..0x63ad0b26 (12 instructions)
+63ad0b28: mcr2      p4, #4, r6, c8, c5, #2
+[disassembly stripped] 0x63ad0b2c..0x63ad0d38 (162 instructions)
+  direct_calls: 0x63ace244, 0x63ace390
+  annotated_refs: [63ad0c40]=64526d4e | [63ad0c44]=645267fa | [63ad0c48]=64526a5f | [63ad0c4c]=64526b76 | [63ad0ee4]=64526b76 | [63ad0ee8]=64526a5f
+
+63ad0d40: .byte     0x81, 0xfa
+[disassembly stripped] 0x63ad0d42..0x63ad0e9a (69 instructions)
+  direct_calls: 0x63acce54, 0x63acdff8
+  annotated_refs: [63ad0ee4]=64526b76 | [63ad0eec]=64526aed | [63ad0ef0]=645603f8 | [63ad0f00]=6455fb28 | [63ad0ee8]=64526a5f
+63ad0e9c: .byte     0x92, 0xf8
+
+[disassembly stripped] 0x63ad0e76..0x63ad6d72 (134 instructions)
+  direct_calls: 0x63ad2a80, 0x63ad5d68, 0x63adfabc, 0x63adfbd4
+  annotated_refs: [63ad0ee8]=64526a5f | [63ad10a0]=6455fb28 | [63ad10a4]=64526773 | [63ad10a8]=645603f8 | [63ad339c]=63e35028 | [63ad33a0]=63e35060
+63ad6d74: .byte     0xca, 0xf1
+
+[disassembly stripped] 0x63ad72ae..0x63ad72ee (21 instructions)
+  direct_calls: 0x63ad2a80, 0x63ad60b4
+63ad72f0: .byte     0xca, 0xf1
+
+[disassembly stripped] 0x63ad94f0..0x63ad952e (20 instructions)
+  direct_calls: 0x63ad2a80, 0x63ad5d68
+63ad9532: .byte     0xff, 0xf7
+
+[disassembly stripped] 0x63ad9ecc..0x63ad9f0a (20 instructions)
+  direct_calls: 0x63ad2a80, 0x63ad60b4
+63ad9f0e: .byte     0xff, 0xf7
+
+[disassembly stripped] 0x63adfb9c..0x63af8b1c (75 instructions)
+  annotated_refs: [63adfcf4]=60236880 | [63adfe4c]=47886851 | [63adfd14]=63e35060
+
+63afc71c: vceq.i32  d31, d19, d13
+[disassembly stripped] 0x63afc720..0x63afee96 (40 instructions)
+  direct_calls: 0x63de6e28, 0x63de6e30
+  annotated_refs: [63aff218]=b5f8684a | [63aff138]=00b392b4
+63afee98: .byte     0x90, 0xf8
+
+[disassembly stripped] 0x63afef96..0x63b18064 (172 instructions)
+  direct_calls: 0x6396f8c4, 0x63d797ee
+  annotated_refs: [63aff13c]=004dd9de | [63aff140]=004dd9fb | [63aff144]=004dda19 | [63aff8e0]=00b38e80
+63b18066: .byte     0x83, 0xf8
+
+[disassembly stripped] 0x63b181ba..0x63b1881c (46 instructions)
+63b18820: .byte     0x95, 0xf8
+
+[disassembly stripped] 0x63b192de..0x63b1af0e (110 instructions)
+  direct_calls: 0x63b19454, 0x63de6cac, 0x63de84ae, 0x63debfe6
+63b1af12: .byte     0x84, 0xf8
+
+[disassembly stripped] 0x63b1b63a..0x63b1fbea (68 instructions)
+  direct_calls: 0x63b1b53c
+  annotated_refs: [63b1b69c]=00b1caa8
+63b1fbec: .byte     0xda, 0xf8
+
+[disassembly stripped] 0x63b1fc1a..0x63b75eb8 (193 instructions)
+  direct_calls: 0x63b4ca7c, 0x63e022b6, 0x63e022ce
+  annotated_refs: [63b1fd84]=00b184c8 | [63b1fd88]=00001af4 | [63b4dc1c]=00aea554 | [63b4dc20]=00008e0c
+63b75eba: .byte     0xad, 0xf8
+
+[disassembly stripped] 0x63b76464..0x63b79e2a (37 instructions)
+63b79e2e: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63b885d6..0x63b8a1a6 (38 instructions)
+  direct_calls: 0x63ae83ec, 0x63b92884, 0x63b936f4
+  annotated_refs: [63b8a1ec]=0000a500
+63b8a1aa: .byte     0x95, 0xf8
+
+[disassembly stripped] 0x63b8cb64..0x63b8db26 (37 instructions)
+63b8db28: .byte     0xa0, 0xf8
+
+[disassembly stripped] 0x63b8ef6a..0x63b90272 (43 instructions)
+  direct_calls: 0x63e1a792, 0x63e1a7fc
+  annotated_refs: [63b90510]=00003d5c
+63b90274: .byte     0x4c, 0xf0
+
+[disassembly stripped] 0x63b9282e..0x63bbd52c (169 instructions)
+  annotated_refs: [63b92860]=00aa58da | [63b92864]=00009a5c | [63b92868]=0000a500 | [63b92874]=008c6c22 | [63bb0710]=00a87a50 | [63bb0714]=0000a500 | [63bb0718]=00003ad4 | [63bb071c]=0000a9b8 | [63bb5da4]=0000a500 | [63bbdcac]=0000373c | [63bbdcb0]=00002610
+63bbd52e: .byte     0xb4, 0xf8
+
+[disassembly stripped] 0x63bbd780..0x63bbda0c (41 instructions)
+  annotated_refs: [63bbdcb0]=00002610
+63bbda0e: uxtah     r1, r2, r1
+[disassembly stripped] 0x63bbda12..0x63bbda12 (1 instructions)
+63bbda14: uxtah     r1, r2, r1
+[disassembly stripped] 0x63bbda18..0x63bbda18 (1 instructions)
+63bbda1c: uxtah     r1, r2, r1
+[disassembly stripped] 0x63bbda20..0x63bbda20 (1 instructions)
+
+63bbdb26: qsub      r8, sp, sl
+[disassembly stripped] 0x63bbdb2a..0x63bbdb64 (23 instructions)
+63bbdb68: .byte     0xbd, 0xf8
+
+[disassembly stripped] 0x63bc7342..0x63bdc7fe (73 instructions)
+63bdc802: .byte     0x92, 0xf8
+
+[disassembly stripped] 0x63bddb6c..0x63be54d2 (139 instructions)
+  direct_calls: 0x635dbae0, 0x63be8aec, 0x63e1af1a, 0x63e2852e, 0x63e2853a
+  annotated_refs: [63bdfb50]=0000a500 | [63be5474]=0000a6bc | [63be60a8]=00a52c86 | [63be60ac]=0000038c
+63be54d4: .byte     0x95, 0xf8
+
+[disassembly stripped] 0x63bee2c0..0x63bf7492 (159 instructions)
+  direct_calls: 0x63ae83ec, 0x63bef9c0, 0x63beff20, 0x63beffec, 0x63e1cfa6
+  annotated_refs: [63bf777c]=000006a0
+63bf7496: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63bf745c..0x63bf749a (21 instructions)
+  annotated_refs: [63bf777c]=000006a0
+63bf749e: .byte     0x1f, 0xfa
+
+63bf7506: vst2.16   {d4[3], d5[3]}, [sb:0x20], r1
+[disassembly stripped] 0x63bf750a..0x63bf75d2 (48 instructions)
+  annotated_refs: [63bf7784]=00006b1c
+63bf75d4: .byte     0x95, 0xf8
+
+[disassembly stripped] 0x63bf759a..0x63bf75da (24 instructions)
+63bf75dc: .byte     0x95, 0xf8
+
+[disassembly stripped] 0x63bfa9ea..0x63bfaa28 (20 instructions)
+63bfaa2c: .byte     0x95, 0xf8
+
+[disassembly stripped] 0x63bfb26a..0x63bfba24 (59 instructions)
+  annotated_refs: [63bfc18c]=0000a500
+63bfba26: .byte     0x94, 0xf8
+
+[disassembly stripped] 0x63c0120a..0x63c13f6e (71 instructions)
+  annotated_refs: [63c012d0]=00005eac | [63c14210]=00a24178
+63c13f70: .byte     0x40, 0xf0
+
+[disassembly stripped] 0x63c140c2..0x63c15da2 (108 instructions)
+  direct_calls: 0x63ae83ec
+  annotated_refs: [63c1421c]=00a23fde | [63c14500]=00949bf6 | [63c14504]=00949be0 | [63c15f8c]=00948627
+63c15da4: .byte     0x92, 0xf8
+
+[disassembly stripped] 0x63c15f0e..0x63c178ba (37 instructions)
+  direct_calls: 0x63c16f50, 0x63c16f9c, 0x63c16fe8
+63c178be: .byte     0x9d, 0xf8
+
+[disassembly stripped] 0x63c17be8..0x63c1925c (57 instructions)
+  direct_calls: 0x63c172c0
+63c1925e: .byte     0x40, 0xf0
+
+[disassembly stripped] 0x63c1999e..0x63c2b5d6 (37 instructions)
+63c2b5da: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63c2b5c2..0x63c2b600 (23 instructions)
+63c2b604: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63c2b640..0x63c2b754 (92 instructions)
+63c2b756: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63c2b768..0x63c2b7a6 (20 instructions)
+63c2b7aa: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63c2b79a..0x63c2b8da (92 instructions)
+  annotated_refs: [63c2b940]=00003c78
+63c2b8de: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63c2be34..0x63c3989a (75 instructions)
+  direct_calls: 0x63c32d2c, 0x63c32dd0, 0x63d14674
+  annotated_refs: [63c2c054]=58eb4bc5 | [63c2c2cc]=00a0c2c4 | [63c2c2d0]=00864c0a | [63c2c2d4]=00864bfa | [63c398a4]=000023f0 | [63c398a8]=00002964 | [63c398ac]=00006788 | [63c398b0]=00004088
+63c3989c: .byte     0xc4, 0xe8
+[disassembly stripped] 0x63c3989e..0x63c39eaa (29 instructions)
+  annotated_refs: [63c39eac]=0000472c
+63c39eac: bxns      r5
+[disassembly stripped] 0x63c39eae..0x63c3a54e (33 instructions)
+  annotated_refs: [63c39ef0]=009fe268 | [63c39ef4]=0000472c | [63c3a82c]=00001cb8
+63c3a550: .byte     0x96, 0xf8
+
+[disassembly stripped] 0x63c3a51e..0x63c3a55e (26 instructions)
+  annotated_refs: [63c3a82c]=00001cb8
+63c3a560: .byte     0x86, 0xf8
+
+[disassembly stripped] 0x63c3a528..0x63c3fa2e (99 instructions)
+  annotated_refs: [63c3a82c]=00001cb8 | [63c3e82c]=00000930 | [63c3e830]=00001cb8
+63c3fa30: .byte     0x98, 0xf8
+
+63c405a8: pld       [r2, #0x88d]
+[disassembly stripped] 0x63c405ac..0x63c4864e (93 instructions)
+  direct_calls: 0x63a93780, 0x63c43f84, 0x63c44020, 0x63c48178, 0x63dcf9ec, 0x63e2b250, 0x63e2b270, 0x63e2b276, 0x63e2b3e4, 0x63e2b3ea, 0x63e2b3fa, 0x63e2b6d6, 0x63e2b6f6, 0x63e2b6fc, 0x63e2b86a, 0x63e2b870, 0x63e2b880, 0x63e2c8f2
+  annotated_refs: [63c453b0]=00919baa | [63c453b4]=009f2f94 | [63c453b8]=00919b32 | [63c453bc]=00006aac | [63c48720]=00851a30 | [63c48714]=00000b1c
+63c48650: .byte     0xff, 0xf7
+
+[disassembly stripped] 0x63c56fe0..0x63c84408 (77 instructions)
+  direct_calls: 0x636893f8, 0x63c83ffa
+63c8440c: .byte     0xff, 0xf7
+
+[disassembly stripped] 0x63cae1bc..0x63cd61a8 (52 instructions)
+  direct_calls: 0x63ae83ec, 0x63ccf92e
+
+63cd6354: vmls.i16  d10, d13, d12
+[disassembly stripped] 0x63cd6358..0x63cd6394 (22 instructions)
+  direct_calls: 0x63ae83ec
+63cd6396: .byte     0xb2, 0xf1
+
+[disassembly stripped] 0x63cf7dc8..0x63d06684 (191 instructions)
+63d06686: .byte     0x90, 0xf8
+
+[disassembly stripped] 0x63d06d46..0x63d18be2 (45 instructions)
+  direct_calls: 0x63770ee0, 0x63770ef8, 0x63770f10, 0x63770f28, 0x63770f40, 0x63770f58, 0x63770f70, 0x63770f88
+
+63d18ca6: stc2l     p12, c8, [r8], #0x384
+[disassembly stripped] 0x63d18caa..0x63d2e0a8 (93 instructions)
+  direct_calls: 0x637e6030, 0x63d0a678, 0x63d1896a, 0x63d18996, 0x63d189c0, 0x63d189ec, 0x63d18a18, 0x63d33106
+63d2e0aa: .byte     0xd3, 0xf8
+
+[disassembly stripped] 0x63d30f18..0x63d49d28 (189 instructions)
+  direct_calls: 0x637b7eb0, 0x637d6734, 0x63d2f7d4, 0x63d31e30, 0x63d31f04, 0x63d3594c, 0x63d3a74a, 0x63d49a16
+63d49d2c: .byte     0xc4, 0xf8
+
+[disassembly stripped] 0x63d4e2d8..0x63d4f84e (58 instructions)
+  direct_calls: 0x6382b1dc
+
+63d50c92: ldc2      p5, c15, [r1, #0x1c]!
+[disassembly stripped] 0x63d50c96..0x63d57214 (40 instructions)
+  direct_calls: 0x63d50c3a
+63d57218: .byte     0x84, 0xf8
+
+[disassembly stripped] 0x63d572d8..0x63d6c4f8 (149 instructions)
+  direct_calls: 0x638832c0, 0x638a661c, 0x63d2f3c2, 0x63d4f7f6
+63d6c4fa: .byte     0x3a, 0xf7
+
+[disassembly stripped] 0x63d6c604..0x63d700c0 (87 instructions)
+  direct_calls: 0x638a661c, 0x638af284, 0x638bfc94, 0x63d639e8, 0x63d70a44
+63d700c2: .byte     0xdf, 0xe8
+
+[disassembly stripped] 0x63d7043a..0x63d7047a (21 instructions)
+  direct_calls: 0x638b9b68, 0x6410655e
+63d7047c: .byte     0x49, 0xf7
+
+[disassembly stripped] 0x63d7196e..0x63d743d0 (40 instructions)
+  direct_calls: 0x638ca010, 0x640c1a92
+63d743d2: .byte     0x93, 0xf8
+
+[disassembly stripped] 0x63d7a7ee..0x63d7a82e (25 instructions)
+63d7a830: .byte     0x90, 0xf8
+
+[disassembly stripped] 0x63d7a7fa..0x63d7a864 (78 instructions)
+63d7a866: .byte     0x00, 0xf1
+
+[disassembly stripped] 0x63d92678..0x63d973ea (81 instructions)
+  direct_calls: 0x63967580, 0x63bc7a3a, 0x63d95d72
+63d973ec: .byte     0x83, 0xf8
+
+[disassembly stripped] 0x63dab25e..0x63dc7b80 (46 instructions)
+63dc7b84: .byte     0xd5, 0xf8
+
+[disassembly stripped] 0x63dd4216..0x63dd4ab4 (80 instructions)
+  direct_calls: 0x63aa39c8, 0x63aa49d8, 0x63aa4a00
+63dd4ab8: .byte     0xcf, 0xf4
+
+[disassembly stripped] 0x63dd56ba..0x63df42e6 (237 instructions)
+  direct_calls: 0x63aa079c, 0x63aa07d8, 0x63aa39c8, 0x63aa3a40, 0x63aa5404, 0x63aa5418, 0x63aa542c, 0x63aa769c, 0x63aa9b30, 0x63dd352e, 0x63dd530c, 0x63dd6406, 0x63de87a4
+63df42ea: .byte     0x81, 0xf8
+
+[disassembly stripped] 0x63df43b0..0x63df683c (39 instructions)
+63df6840: .byte     0x80, 0xf8
+
+[disassembly stripped] 0x63dfa576..0x63e13e6c (81 instructions)
+  direct_calls: 0x63ae83ec, 0x63b92884, 0x63b928dc, 0x63df2718, 0x63df933e
+63e13e70: .byte     0x40, 0xf6
+
+[disassembly stripped] 0x63e1e7d6..0x63e2a23a (205 instructions)
+  direct_calls: 0x635dbae0
+63e2a23e: .byte     0x80, 0xf8
+
+[disassembly stripped] 0x63e2a5ca..0x63e2ab06 (57 instructions)
+  direct_calls: 0x63c43198, 0x63c431b0, 0x63c431c8, 0x63e2c54a, 0x63e2c556, 0x63e2c562

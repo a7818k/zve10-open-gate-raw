@@ -1,0 +1,8 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6371f7ac..0x6371f806 (33 instructions)
+  direct_calls: 0x635df710, 0x636f2f4c, 0x63747f80
+  annotated_refs: [6371f8fc]=0061003c
+6371f808: uxtab     r7, r7, r3
+[disassembly stripped] 0x6371f80c..0x6371f8ae (71 instructions)
+  direct_calls: 0x635df668, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63ce3594, 0x63ce6574
+  annotated_refs: [6371f904]=0082d6a1 | [6371f8fc]=0061003c | [6371f908]=0082d69c | [6371f900]=dee0eee5 | [6371f90c]=0082d633 | [6371f910]=0082d62e

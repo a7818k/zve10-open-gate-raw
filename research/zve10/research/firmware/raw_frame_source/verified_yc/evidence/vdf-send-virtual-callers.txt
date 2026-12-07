@@ -1,0 +1,49 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+VIRTUAL_SEND_SLOT 0x63718278
+[disassembly stripped] 0x6371822e..0x63718286 (34 instructions)
+  direct_calls: 0x63712f58, 0x63718110, 0x6371f4a0, 0x63c5fe48, 0x63ce49c8
+
+VIRTUAL_SEND_SLOT 0x63718536
+[disassembly stripped] 0x637184ec..0x63718540 (32 instructions)
+  direct_calls: 0x6371f4a0, 0x63ce2c10, 0x63ce3594
+
+VIRTUAL_SEND_SLOT 0x63718696
+[disassembly stripped] 0x6371864c..0x637186a4 (35 instructions)
+  direct_calls: 0x6371f4a0, 0x63ce2c10, 0x63ce3594
+
+VIRTUAL_SEND_SLOT 0x637223ba
+[disassembly stripped] 0x63722370..0x637223c6 (36 instructions)
+  direct_calls: 0x63740f30, 0x63ce2c10, 0x63ce3594
+
+VIRTUAL_SEND_SLOT 0x63722d9a
+[disassembly stripped] 0x63722d50..0x63722da8 (37 instructions)
+  direct_calls: 0x6371fd40, 0x63720644, 0x63722d28, 0x63ce8114, 0x63cf547c
+
+VIRTUAL_SEND_SLOT 0x6372acd2
+[disassembly stripped] 0x6372ac88..0x6372ace0 (36 instructions)
+  direct_calls: 0x63712f28, 0x63712f58, 0x63718110, 0x6371f4a0, 0x63ce2c10, 0x63ce3594, 0x63ce49c8
+
+VIRTUAL_SEND_SLOT 0x6372bc92
+[disassembly stripped] 0x6372bc48..0x6372bca0 (39 instructions)
+  direct_calls: 0x6372b590, 0x63ceb6e4, 0x63de0172
+
+VIRTUAL_SEND_SLOT 0x6374a476
+[disassembly stripped] 0x6374a42c..0x6374a484 (40 instructions)
+  direct_calls: 0x636f2f4c, 0x637426e0, 0x63de0172
+
+VIRTUAL_SEND_SLOT 0x6374aa58
+[disassembly stripped] 0x6374aa0e..0x6374aa64 (37 instructions)
+  direct_calls: 0x63ac4720
+
+VIRTUAL_SEND_SLOT 0x6374ac5c
+[disassembly stripped] 0x6374ac12..0x6374ac6a (35 instructions)
+  direct_calls: 0x63712f28, 0x63712f58, 0x6371f4a0, 0x63749b8c, 0x63ae83ec, 0x63c48e0c, 0x63ce259a
+
+VIRTUAL_SEND_SLOT 0x6374c5e0
+[disassembly stripped] 0x6374c596..0x6374c5ee (34 instructions)
+  direct_calls: 0x63718110, 0x637489d4, 0x6374ae88, 0x63ce259a
+
+VIRTUAL_SEND_SLOT 0x6374c91c
+[disassembly stripped] 0x6374c8d2..0x6374c92a (34 instructions)
+  direct_calls: 0x63718110, 0x6371f4a0, 0x637489d4, 0x63ce259a

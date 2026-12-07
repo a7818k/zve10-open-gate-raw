@@ -1,0 +1,8 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x638ef910..0x638efa5e (116 instructions)
+  direct_calls: 0x63775488, 0x638ce518, 0x638da14c, 0x638ef7a4, 0x6396f8c4, 0x63b31fec, 0x63b425d4, 0x63d06ec2, 0x63d0a462, 0x63d79948, 0x63d85fea, 0x63d8943e
+  annotated_refs: literal@638efbe4=00d487e4 | literal@638efbe8=006900d3 | literal@638efbec=0067d853 | literal@638efbf0=00690090
+638efa62: uxtah      sl, r0, sl
+[disassembly stripped] 0x638efa66..0x638efb62 (87 instructions)
+  direct_calls: 0x639088a0, 0x6396f8c4, 0x63b32078, 0x63b3218c, 0x63d85fea
+  annotated_refs: literal@638efbf4=0068ff80 | literal@638efbf8=006a15fa | literal@638efbfc=0068f940 | literal@638efc00=0068ff87 | literal@638efc04=0068ffa4 | literal@638efc08=0068ffc1 | literal@638efc0c=0068ffe0 | literal@638efc10=0068ffeb

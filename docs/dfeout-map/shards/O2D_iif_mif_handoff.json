@@ -1,0 +1,655 @@
+{
+  "schema": "dfeout-shard-v1",
+  "domain": "O2D",
+  "phase": 2,
+  "milestone": "O2",
+  "title": "IIF/MIF handoff into the ISP",
+  "description": "IIF0/IIF1 (0xF3120000/0xF3121000) and MIF0/MIF1 (0xF3122000/0xF3123000) input select, virtual channel and drive mode feeding the imaging pipeline.",
+  "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+  "contracts": [
+    {
+      "id": "iif-input-select-preview",
+      "description": "IIF0/IIF1 input select and timing used by stock preview (secondary CamPig front end)",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118",
+        "E8128",
+        "E8147"
+      ]
+    },
+    {
+      "id": "mif-handoff",
+      "description": "MIF0/MIF1 INSEL/virtual channel/drive values that accept the DFE output",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8118",
+        "E8128",
+        "E8135",
+        "E8155"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page": "0xf3120000",
+      "block": "IIF0",
+      "prior_evidence": [
+        "E5002"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "page": "0xf3121000",
+      "block": "IIF1",
+      "prior_evidence": [
+        "E5002",
+        "E1786"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "page": "0xf3122000",
+      "block": "MIF0",
+      "prior_evidence": [
+        "E5000"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "page": "0xf3123000",
+      "block": "MIF1",
+      "prior_evidence": [
+        "E5000"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    }
+  ],
+  "registers": [
+    {
+      "address": "0xf3120018",
+      "offset": "0x018",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf312001c",
+      "offset": "0x01c",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf3120028",
+      "offset": "0x028",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf3120038",
+      "offset": "0x038",
+      "reads": 1,
+      "writes": 2,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf312003c",
+      "offset": "0x03c",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf3120048",
+      "offset": "0x048",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf312004c",
+      "offset": "0x04c",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf3120314",
+      "offset": "0x314",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf3120414",
+      "offset": "0x414",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf3121214",
+      "offset": "0x214",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf3121314",
+      "offset": "0x314",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "address": "0xf3121414",
+      "offset": "0x414",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "va": "0x63756bc8",
+      "size": 240,
+      "origins": [
+        "scan-deref",
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 3,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 1,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8128"
+      ]
+    },
+    {
+      "va": "0x63756cb8",
+      "size": 568,
+      "origins": [
+        "scan-deref",
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000",
+        "0xf3121000"
+      ],
+      "reads": 0,
+      "writes": 5,
+      "bases": 6,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "va": "0x6375a090",
+      "size": 144,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "va": "0x6375a120",
+      "size": 176,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "va": "0x6375a1d0",
+      "size": 224,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "va": "0x6375a2b0",
+      "size": 324,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "va": "0x6375a9a6",
+      "size": 70,
+      "origins": [
+        "scan-deref",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 2,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "va": "0x6375af74",
+      "size": 62,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "va": "0x6375b03e",
+      "size": 288,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
+    },
+    {
+      "va": "0x6375b6d8",
+      "size": 886,
+      "origins": [
+        "scan-deref",
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000",
+        "0xf3121000"
+      ],
+      "reads": 2,
+      "writes": 2,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8128"
+      ]
+    },
+    {
+      "va": "0x6375bbbc",
+      "size": 54,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "va": "0x6375bcc8",
+      "size": 936,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 3,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124",
+        "E8128"
+      ]
+    },
+    {
+      "va": "0x6375c0a8",
+      "size": 496,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8128"
+      ]
+    },
+    {
+      "va": "0x6375c298",
+      "size": 48,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3120000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    },
+    {
+      "va": "0x6378adb4",
+      "size": 448,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3122000",
+        "0xf3123000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 2,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8128"
+      ]
+    },
+    {
+      "va": "0x6378af74",
+      "size": 122,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xf3122000",
+        "0xf3123000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 2,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "va": "0x63ee90e5",
+      "keyword": "iif",
+      "referencing_functions": [
+        "0x63756bc8"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee9173",
+      "keyword": "iif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eea666",
+      "keyword": "iif",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": [
+        "E8141"
+      ]
+    },
+    {
+      "va": "0x63eeb1e4",
+      "keyword": "campig",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63eeb24f",
+      "keyword": "campig",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63eeb277",
+      "keyword": "campig",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63ef58f6",
+      "keyword": "mif",
+      "referencing_functions": [
+        "0x6378adb4"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef5928",
+      "keyword": "mif",
+      "referencing_functions": [
+        "0x6378af74"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63ef5956",
+      "keyword": "mif",
+      "referencing_functions": [
+        "0x6378afee"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63ef7a7c",
+      "keyword": "mif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    }
+  ]
+}

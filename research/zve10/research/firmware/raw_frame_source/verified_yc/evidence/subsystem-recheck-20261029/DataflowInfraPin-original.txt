@@ -1,0 +1,73 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN16DataflowInfraPin12GetTargetPinEPN19DefDataflowInfraPin12PIN_PROPERTYE @0x220c8
+[disassembly stripped] 0x000220c8..0x000220f2 (17 instructions)
+  direct_calls: 0x00020310
+
+_ZN16DataflowInfraPinD0Ev @0x218e0
+[disassembly stripped] 0x000218e0..0x000218f2 (8 instructions)
+  direct_calls: 0x00020174, 0x00020240
+
+_ZN16DataflowInfraPin7ConnectEPK16_MSG_PIN_CONNECT @0x22158
+[disassembly stripped] 0x00022158..0x0002228a (102 instructions)
+  direct_calls: 0x00020128, 0x00020134, 0x0002024c, 0x00020258, 0x00020368, 0x00020454, 0x000204c0, 0x000204f4, 0x00020640
+
+_ZN16DataflowInfraPinD1Ev @0x218c4
+[disassembly stripped] 0x000218c4..0x000218de (14 instructions)
+
+_ZN16DataflowInfraPin17RequestDisconnectEPK27_MSG_PIN_REQUEST_DISCONNECTj @0x21ba4
+[disassembly stripped] 0x00021ba4..0x00021cae (95 instructions)
+  direct_calls: 0x00020060, 0x00020128, 0x00020134, 0x0002024c, 0x00020258, 0x00020310, 0x000204c0, 0x000204f4, 0x0002059c, 0x00020640
+
+_ZN16DataflowInfraPinC1Ev @0x21a9c
+[disassembly stripped] 0x00021a9c..0x00021ab2 (12 instructions)
+00021ab4: cdp2      p0, #0xc, c0, c4, c0, #0 
+[disassembly stripped] 0x00021ab8..0x00021aba (2 instructions)
+
+_ZN16DataflowInfraPin4SendEmtm @0x21e6c
+[disassembly stripped] 0x00021e6c..0x00021fc2 (114 instructions)
+  direct_calls: 0x00020128, 0x000201c8, 0x0002024c, 0x00020258, 0x00020310, 0x000204c0, 0x000204f4, 0x000205b4, 0x00020604, 0x00020640, 0x000206ac
+
+_ZN16DataflowInfraPin14DisconnectCompEPK24_MSG_PIN_DISCONNECT_COMP @0x21dc8
+[disassembly stripped] 0x00021dc8..0x00021e68 (63 instructions)
+  direct_calls: 0x00020128, 0x00020134, 0x0002024c, 0x00020258, 0x000204c0, 0x000204f4, 0x0002059c, 0x00020640
+
+_ZN16DataflowInfraPin14RequestConnectEPK24_MSG_PIN_REQUEST_CONNECTj @0x2228c
+[disassembly stripped] 0x0002228c..0x0002245a (159 instructions)
+  direct_calls: 0x00020128, 0x00020134, 0x000201b0, 0x0002024c, 0x00020258, 0x00020310, 0x00020368, 0x00020454, 0x000204c0, 0x000204f4, 0x00020640, 0x000207a8
+
+_ZN16DataflowInfraPin11ConnectCompEPK21_MSG_PIN_CONNECT_COMP @0x21b00
+[disassembly stripped] 0x00021b00..0x00021b9e (60 instructions)
+  direct_calls: 0x00020128, 0x00020134, 0x0002024c, 0x00020258, 0x000204c0, 0x000204f4, 0x00020640, 0x000207a8
+
+_ZN16DataflowInfraPin10DisconnectEPK19_MSG_PIN_DISCONNECT @0x21cb0
+[disassembly stripped] 0x00021cb0..0x00021dc6 (101 instructions)
+  direct_calls: 0x00020128, 0x00020134, 0x0002024c, 0x00020258, 0x000204c0, 0x000204f4, 0x000205cc, 0x00020640
+
+_ZN16DataflowInfraPin11GetPinStateEPN19DefDataflowInfraPin8PinStateE @0x22088
+[disassembly stripped] 0x00022088..0x00022090 (5 instructions)
+
+_ZN16DataflowInfraPin8SendCompEl @0x21fc4
+[disassembly stripped] 0x00021fc4..0x00022086 (68 instructions)
+  direct_calls: 0x00020128, 0x0002024c, 0x00020258, 0x00020310, 0x000204c0, 0x000204f4, 0x000205c0, 0x00020640
+
+_ZN16DataflowInfraPinC2EPN19DefDataflowInfraPin12PIN_PROPERTYEP19DataflowInfraSender @0x21abc
+[disassembly stripped] 0x00021abc..0x00021af6 (30 instructions)
+00021af8: cdp2      p0, #0xa, c0, c0, c0, #0 
+[disassembly stripped] 0x00021afc..0x00021afe (2 instructions)
+
+_ZN16DataflowInfraLog10Setlog_pinEjjPKN19DefDataflowInfraPin12PIN_PROPERTYES3_jj @0x20998
+[disassembly stripped] 0x00020998..0x000209d4 (23 instructions)
+  direct_calls: 0x000208c4
+
+_ZN16DataflowInfraPin10GetSelfPinEPN19DefDataflowInfraPin12PIN_PROPERTYE @0x22092
+[disassembly stripped] 0x00022092..0x000220c6 (22 instructions)
+  direct_calls: 0x00020134
+
+_ZN16DataflowInfraPin17CheckConnectParamEPKN19DefDataflowInfraPin12PIN_PROPERTYE @0x220f4
+[disassembly stripped] 0x000220f4..0x00022156 (42 instructions)
+  direct_calls: 0x00020310
+
+_ZN16DataflowInfraPin10SendByAddrEmmmm @0x2245c
+[disassembly stripped] 0x0002245c..0x00022546 (79 instructions)
+  direct_calls: 0x00020128, 0x0002024c, 0x00020258, 0x00020310, 0x000204c0, 0x00020610, 0x00020640, 0x000206ac

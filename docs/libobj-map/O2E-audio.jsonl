@@ -1,0 +1,10 @@
+{"va":"0x001c44bc","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ObjMixer_Create: new(0x94), ctor 0x001c6370 (ObjMixer), *out = p==0 ? 1 : 0"}
+{"va":"0x001c44e6","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ObjMixer_Destroy: if (this) this->vptr[1](this) (deleting dtor 0x001c569d)"}
+{"va":"0x002610b8","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ObjSpeaker_Create: new(0x330), ctor 0x00263f10 (ObjSpeaker), *out = p==0 ? 1 : 0"}
+{"va":"0x002610e4","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ObjSpeaker_Destroy: if (this) this->vptr[1](this) (deleting dtor 0x002627c9)"}
+{"va":"0x002941b4","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ObjSystemSound_Create(arg,out): new(0x240), ctor 0x00296bd0(this,arg), *out = p==0 ? 1 : 0"}
+{"va":"0x002941e4","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ObjSystemSound_Destroy: if (this) this->vptr[1](this) (deleting dtor 0x00295119)"}
+{"va":"0x003af6e4","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ModelAudioLevelMeterToInstance: new(0xc0), ctor 0x003af6a0 (ModelAudioLevelMeter); stores r1 at (this + [0x01339898] = 0x3c) + 0x20 and returns that subobject"}
+{"va":"0x006c8a44","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ModelSpeakerToInstance: new(0x98), ctor 0x006c8a1c (ModelSpeaker); stores r1 at this+0x20 and returns this"}
+{"va":"0x00d87c58","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ObjAudioProcessor_Create: new(0xa0), ctor 0x00d8a91c (ObjAudioProcessor), *out = p==0 ? 1 : 0"}
+{"va":"0x00d87c82","shard":"O2E","state":"DECOMPILED","evidence":["E8502"],"note":"ObjAudioProcessor_Destroy: if (this) this->vptr[1](this) (deleting dtor 0x00d89e1d)"}

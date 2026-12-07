@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "domain": "2F",
+  "title": "Peripherals, sub-micro, E-mount lens and touch",
+  "phase": 2,
+  "milestone": "M4",
+  "summary": "SIO channel 3 and the sub-micro link, E-mount BL lens protocol on UART1/PL080, GPIO/ADC keys, touch, USB/SDIO glue and SPI/PMIC windows.",
+  "owner": "unassigned",
+  "status": "DECOMPILED",
+  "image": {
+    "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+    "base": "0x635c6000"
+  },
+  "questions": [
+    "What are the SIO channel-3 and sub-micro link-buffer message formats, including the Slot A/B selection and the lens-rail latch?",
+    "What is the E-mount BL protocol state machine (UART1 + PL080 + P1.4) for focus, zoom and aperture?",
+    "How are GPIO/ADC keys and the touch IC reported into av-cam, and what debounce rules apply?",
+    "Which USB/SDIO/SPI/PMIC registers does av-cam touch, and which are Linux's?"
+  ],
+  "deliverable": "Peripheral contract for lens and sub-micro traffic, plus the key input path. Blocks M4.",
+  "scope": {
+    "commands": 0,
+    "tags": 23,
+    "mmio_pages": 22,
+    "abi": 0,
+    "functions": 94
+  },
+  "items": {
+    "commands": [],
+    "tags": [
+      {
+        "tag": "BL",
+        "strings": 120,
+        "state": "SPEC_READY",
+        "notes": "Sony E-mount BL lens protocol and motor sequencers (120 strings across 31 2F functions; E0648, E0700, E0718, E1808, E6006). Twelve 2F BL functions (0x6383857a, 0x638385be, 0x638561e8 0xF0..0x55 packet/checksum verifier, 0x63856950, 0x63859a4a, 0x63859b4a, 0x63859fa8, 0x6385a80c, 0x6385abd0, 0x6385baf2, 0x6385c8c4, 0x6385c954, 0x6385d170) proven SPEC_READY across all branches and 9 more (0x63857404..0x63860350) replayed with zero unlinked stubs in 5-binary linked Unicorn (kept DECOMPILED at tag level because 0x63857fa0/0x63859dfa/0x63859ef2 carry indirect blx r3 callbacks and 0x6385e3f8 is the 7.6 KB master state machine; E6006). E6008 promotes BL to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`) across all 36 referencing functions in av-cam.bin (`0x63838578..0x63860350`, including `0x6385e054` + continuation body `0x6385e444..0x638601f2`, `.data` vtable `0x644fc6a8`, `0x642fe7dc` slot table, and pre-push `0x6385c5c8`), with zero-reference proof for 45 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "BLSeq",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The one BLSeq string, \"LIF: [BLSeq] time out error %d\" at 0x63f0132e, is referenced only from LDR 0x63855554 / ADD 0x6385555a, found by a whole-image scan of data words, LDR-literal+ADD pc pairs and MOVW encodings. That site is in the 168-byte dispatcher 0x63855504 (Phase 0 starts it two bytes late at the PUSH 0x63855506; 0x63855504 follows the previous function's one-word pool 0x63855500). Its first instruction SUBS r3,r2,#6 makes the selector r2 - 6: r2 < 6 or r2 > 15 (unsigned) and r2 = 7/11/13 tail-call 0x63d12062; TBB 0x63855510 sends r2 = 6, 8, 9, 10, 12 and 14 through gates on object (r1) fields +8, +0xc, +0x47, +0x49, +0x4b, +0x4c and +0x59 to the return at 0x638555a4 or to tail calls 0x63855454, 0x63d1204a and 0x638553d4. r2 = 14 with byte +0x59 nonzero stores 1 to byte +0x5a (STRB 0x6385558a) before tail-calling 0x63855380. r2 = 15 calls the logger 0x6393ff0c (BL 0x6385555c) with the format and r1 = 0x3a9. Its continuation 0x63855560 is shared with r2 = 6/8/9. Caller: the Thumb pointer 0x63855505 is slot +8 (word 0x644fc548) of the vtable 0x644fc540, whose typeinfo 0x64538ef0 names N6Camera4Lens22BLSequencerState_FocusE (base N6Camera4Lens16BLSequencerStateE); no BL/BLX/B.W/B<cond>.W, PIC pair, other data word or Phase 0 edge reaches 0x63855504/0x63855506 (whole-image scans). A Unicorn replay of 6,048 cases from the true entry 0x63855504 runs every path as original code with no synthesized return (E2726). The LOCATED note cited E0700, which models the BL bus in QEMU and does not mention this string. Not established: which code calls vtable slot +8 and with which r2 values, the meaning of r1, r2 and the object fields, what the tail-call targets do, and any link to lens timing.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "BT",
+        "strings": 45,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and 7-binary linked Unicorn replay at base 0x635c6000 (E1843, E6006, E6010). Tracker sub-module ([TRK]: [BT] ..., 45 strings across 6 functions 0x6376ab44..0x6376bb20). Linking utimer.ko (10bf86d6..., OSAL sync queue 0x00910042) and dmm.ko (c5cb6257..., ORIL slot +704 dmm_direct_call 0x00726fd8) alongside kemco.txt memrsv=704M@0x14000000:uc (vmlinux.bin arch_phys_to_noncache(0x14080000) == 0x74080000 via 0x6376acd0/0x63c01d7c) executes all 6/6 BT functions (0x6376ab44, 0x6376abb4, 0x6376aeec, 0x6376af98 across all 12 sb_mode=0..3 x scale_mode=0..2 branches including ROI scaler 0x63cd3424, 0x6376b190 across sb_mode=0..2, and 0x6376bb20) with stub_hits == [] (E6010).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "Glee",
+        "strings": 10,
+        "state": "SPEC_READY",
+        "notes": "Glee audio controller (10 [AVIO][Glee] strings across ProcCommand 0x63622100, GetErr 0x636223e8, Initialize 0x63622488, BootExit 0x63622590, ProcVsync 0x636226e0; method table 0x644e5dac; E0784, E1843, E1969, E6006). ProcCommand cmd 0x29 replayed in E1969 and GetErr 0x636223e8 + Initialize 0x63622488 replayed in 5-binary linked Unicorn (DECOMPILED; E6006). E6008 promotes Glee to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `[tasks+8]=threads`, `TPIDRURO`, `.data` vtable `0x644e5db8`) across all 5 referencing functions (`0x63622100`, `0x636223e8`, `0x63622488`, `0x63622590`, `0x636226e0`), with zero-reference proof for 3 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "GleeInput",
+        "strings": 15,
+        "state": "SPEC_READY",
+        "notes": "Audio input settings ([AVIO][GleeInput] SetRefLevel/SetFreq/SetRecVolume/SetInput/ProcVsync, 15 strings across 8 functions 0x63621384..0x63621e10; E0784, E6006). SetFreq 0x63621990 replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn and SetInput 0x63621a00..0x63621b20 decoded (carries optional blx r3/r5 completion callbacks; DECOMPILED; E6006). E6008 promotes GleeInput to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `.data` vtable `0x644e5d68`) across all 8 referencing functions (`0x63621384..0x63621e10`), with zero-reference proof for 4 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "GleeOutput",
+        "strings": 15,
+        "state": "SPEC_READY",
+        "notes": "Audio output settings ([AVIO][GleeOutput] SetSpMute/SetSpSwap/SetOutput/SetVolume/ProcVsync, 15 strings across 8 functions 0x63622850..0x63623124; E0784, E6006). SetOutputParam 0x63622850 replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn and queue/TBB dispatcher 0x63622dc0..0x63622f60 decoded (DECOMPILED; E6006). E6008 promotes GleeOutput to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `.data` vtable `0x644e5dc8`, including level clamping `<= 15` vs `> 15`) across all 8 referencing functions (`0x63622850..0x63623124`), with zero-reference proof for 3 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "GleePower",
+        "strings": 19,
+        "state": "SPEC_READY",
+        "notes": "Audio power/flush ([AVIO][GleePower] msleep 0x63623334, CheckFlushComp 0x6362337c, FinalFlush 0x63623414, AfterInitialize 0x63623910, Initialize 0x63623978; 19 strings across 10 functions 0x63623334..0x63623a08; E0784, E1843, E6006). msleep 0x63623334 and CheckFlushComp 0x6362337c replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED; E6006). E6008 promotes GleePower to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `.data` vtable `0x644e5de0`) across all 10 referencing functions (`0x63623334..0x63623a08`), with zero-reference proof for 7 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "LensData0",
+        "strings": 1,
+        "state": "UNMAPPED",
+        "notes": "[LensData0] zero-site closure on av-cam.bin dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000; E4021). The pooled label at 0x63f11a1c (11 bytes + NUL, 12-byte row) is in .rodata 0x63ea6000..0x63f36000, inside the label block 0x63f11a02..0x63f11acb whose only referenced member is zpd_capture_sequence.cpp (0x63f11ab2; add r1, pc at 0x6381d414 and 0x6381d5f2). No instruction loads, computes or compares it: 0 PIC ldr+add(,pc) rows (109,599 scanned; control 0x63f11396 -> 0x63810dd2/0x63810dd4 passes), 0 of 180,460 ldr-literal encodings, 0 movw/movt with imm16 0x63f0/0x63f1 (24,825/943 present), 0 adr/add rd,pc within +-0x1000, 0 raw 4-byte words at every byte offset in LE and BE, 0 hits from a dataflow pass validated on 1,248 refs into the LC blob, 0 string_ref/string_pointer rows, and rea xrefs is empty (ev_2ed36672). The format therefore emits nowhere on this image: a dead pooled literal, not a separately loaded consumer. The 0x63efa513 text the previous note cited is a 90d515cf address and lands inside unrelated VF string data here. Nearest live lens-data consumer: command 0x40ab handler 0x63beecd0 stores message bytes +8..+0xb into 0x6442451c+0x150/+0x158/+0x160/+0x164 (object from accessor 0x63bf0554), and checker 0x63be87ec compares those four words and logs lens_distortion_data (0x63f979f6 at 0x63be880a), lens_shading_data (0x63be8820), lens_chroma_aberr_data (0x63be8836) and lens_pfr_data (0x63be884c) under CheckSetLensCorrectionData (0x63f9d72d); none of them passes 0x63f11a1c. drv_UpdateLensData (0x63f11396) is only a gated trace label at 0x63810dd4 inside 0x63810dc2, and the uc_LensData{0,1}Type[Req] descriptor array 0x64556780..0x64556890 is dead as well. Reproduced 2026-11-30: dossier, pairs_to, literal-word scan, movw/movt encoding scan, rea xrefs; the census counts are the earlier pass's. Stays UNMAPPED: a format that never emits is not promoted.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "LensData1",
+        "strings": 1,
+        "state": "UNMAPPED",
+        "notes": "[LensData1] zero-site closure on av-cam.bin dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000; E4021). The pooled label at 0x63f11a28 (11 bytes + NUL, 12-byte row) is in .rodata 0x63ea6000..0x63f36000, inside the label block 0x63f11a02..0x63f11acb whose only referenced member is zpd_capture_sequence.cpp (0x63f11ab2; add r1, pc at 0x6381d414 and 0x6381d5f2). No instruction loads, computes or compares it: 0 PIC ldr+add(,pc) rows (109,599 scanned; control 0x63f11396 -> 0x63810dd2/0x63810dd4 passes), 0 of 180,460 ldr-literal encodings, 0 movw/movt with imm16 0x63f0/0x63f1 (24,825/943 present), 0 adr/add rd,pc within +-0x1000, 0 raw 4-byte words at every byte offset in LE and BE, 0 hits from a dataflow pass validated on 1,248 refs into the LC blob, 0 string_ref/string_pointer rows, and rea xrefs is empty (ev_1b6e99e1). The format therefore emits nowhere on this image: a dead pooled literal, not a separately loaded consumer. The 0x63efa51f text the previous note cited is a 90d515cf address and lands inside unrelated VF string data here. Nearest live lens-data consumer: command 0x40ab handler 0x63beecd0 stores message bytes +8..+0xb into 0x6442451c+0x150/+0x158/+0x160/+0x164 (object from accessor 0x63bf0554), and checker 0x63be87ec compares those four words and logs lens_distortion_data (0x63f979f6 at 0x63be880a), lens_shading_data (0x63be8820), lens_chroma_aberr_data (0x63be8836) and lens_pfr_data (0x63be884c) under CheckSetLensCorrectionData (0x63f9d72d); none of them passes 0x63f11a28. drv_UpdateLensData (0x63f11396) is only a gated trace label at 0x63810dd4 inside 0x63810dc2, and the uc_LensData{0,1}Type[Req] descriptor array 0x64556780..0x64556890 is dead as well. Reproduced 2026-11-30: dossier, pairs_to, literal-word scan, movw/movt encoding scan, rea xrefs; the census counts are the earlier pass's. Stays UNMAPPED: a format that never emits is not promoted.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "LensDrive",
+        "strings": 1,
+        "state": "UNMAPPED",
+        "notes": "[LensDrive] zero-site closure on av-cam.bin dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000; E4021). The pooled label at 0x63f11a34 (11 bytes + NUL, 12-byte row) is in .rodata 0x63ea6000..0x63f36000, inside the label block 0x63f11a02..0x63f11acb whose only referenced member is zpd_capture_sequence.cpp (0x63f11ab2; add r1, pc at 0x6381d414 and 0x6381d5f2). No instruction loads, computes or compares it: 0 PIC ldr+add(,pc) rows (109,599 scanned; control 0x63f11396 -> 0x63810dd2/0x63810dd4 passes), 0 of 180,460 ldr-literal encodings, 0 movw/movt with imm16 0x63f0/0x63f1 (24,825/943 present), 0 adr/add rd,pc within +-0x1000, 0 raw 4-byte words at every byte offset in LE and BE, 0 hits from a dataflow pass validated on 1,248 refs into the LC blob, 0 string_ref/string_pointer rows, and rea xrefs is empty (ev_ac17f279). The format therefore emits nowhere on this image: a dead pooled literal, not a separately loaded consumer. The 0x63efa52b text the previous note cited is a 90d515cf address and lands inside unrelated VF string data here. Nearest live lens-data consumer: command 0x40ab handler 0x63beecd0 stores message bytes +8..+0xb into 0x6442451c+0x150/+0x158/+0x160/+0x164 (object from accessor 0x63bf0554), and checker 0x63be87ec compares those four words and logs lens_distortion_data (0x63f979f6 at 0x63be880a), lens_shading_data (0x63be8820), lens_chroma_aberr_data (0x63be8836) and lens_pfr_data (0x63be884c) under CheckSetLensCorrectionData (0x63f9d72d); none of them passes 0x63f11a34. drv_UpdateLensData (0x63f11396) is only a gated trace label at 0x63810dd4 inside 0x63810dc2, and the uc_LensData{0,1}Type[Req] descriptor array 0x64556780..0x64556890 is dead as well. Reproduced 2026-11-30: dossier, pairs_to, literal-word scan, movw/movt encoding scan, rea xrefs; the census counts are the earlier pass's. Stays UNMAPPED: a format that never emits is not promoted.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "RcvINF",
+        "strings": 33,
+        "state": "SPEC_READY",
+        "notes": "Received-message diagnostics across [A ENC CTRL] (0x639dc10a, 16-case TBH 0x301..0x310), video decoder (0x639e05f4..0x639e08c8) and [TSKVIDENC ] (0x639e16d8..0x639e28e0) (33 strings across 13 2F functions; E1843, E6006). Twelve of the 13 2F functions (0x639e05f4..0x639e28e0) are straight-line zero-branch printers proven SPEC_READY with zero unlinked stubs in 5-binary linked Unicorn, and 0x639dc108 is replayed (kept DECOMPILED at tag level pending all 16 TBH handler callees in 0x639dc10a; E6006). E6008 promotes RcvINF to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`) across all 13 referencing functions (`0x639dc108` across all 16 `TBH` cases `0x301..0x310` and 6 category guards, plus all 12 printers `0x639e05f4..0x639e28e0`), with zero-reference proof for 12 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "RcvRMC",
+        "strings": 39,
+        "state": "SPEC_READY",
+        "notes": "Received *_COMP and *_NOTIFY codec diagnostics (39 strings across 0x6365728e dec/sfmc_dec_input.cpp and 0x636767b2 enc/sfmc_enc_codec_video.cpp; E1843, E6006). Compare-tree dispatch 0x6365728e..0x63657394 replayed in 5-binary linked Unicorn and 0x636767b2 decoded (carries indirect blx r3 callback at 0x63676872; DECOMPILED; E6006). E6008 promotes RcvRMC to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, concrete `.data` observer vtable `0x644e72e8`) across both referencing functions (`0x6365728c` across `DEC`/`ENC`/other and `0x636767ac` across mismatch, out-of-range, and all 15 `TBH` cases `0x10d..0x11b`), with zero-reference proof for 24 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "SIO",
+        "strings": 3,
+        "state": "SPEC_READY",
+        "notes": "5-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko, zero synthesized callee returns, stub_hits == []) executes all branches of request submit 0x63a5c908 and sync-queue init 0x63a5cb28 (queue 0x00740017 via osal_reg_sync_msg_queue_cb 0x635dd490): ch > 4 (5, 0xff) and mode > 1 (2, 0xffffffff) -> status 4; mode 0 acquires semaphore table[ch]+4 (0x74007f..0x740083) via 0x63d7a52c (twai_sem), copies 64 B to 0x6439f1fc+0x40*ch, stores buffer descriptor [req+0x38] at 0x6439f33c+4*ch and runs 0x63a5c8d4 -> 0x63a5c510 -> pbl_clkctl 0x639f2de8(0x35+ch) + 0x63a5c1d0 + 0x63a5c6b0 -> status 0, while contention returns 0xfffffc02 -> status 3; mode 1 allocates via osal_valloc_msg 0x635dd4ac on 0x74001a+ch and enqueues via osal_snd_msg 0x635dd3e8 -> status 0 (E6006; builds on E0526, E0527, E1969).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "SPI",
+        "strings": 6,
+        "state": "SPEC_READY",
+        "notes": "5-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko, zero synthesized callee returns, stub_hits == []) executes all 6 [SPI] string sites and all 5 SPI driver functions (init 0x63a5e068, clr_flg 0x63a5dcfc across m=0..5, submit 0x63a5dd40 across ch>1/mode>1 -> status 4, mode 0 transfer -> status 0, mode 0 contention 0xfffffc02 -> status 3, mode 1 async enqueue on 0x020e05ec -> status 0, flag-set/complete 0x63a5de84 in both mode-0 and mode-1 paths, and a complete mode-1 worker loop iteration 0x63a5df40 -> 0x63a5e046 through liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo, wai_flg 0x635dcf68, 0x63d7a988 on 0xF200600C bit 0, 0x63a5dcfc, 0x63d7aa62..0x63d7aa5e and completion callback cb(0)), replacing all 30 constructed returns in E2736 with original binary execution (E6006; E2736).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "glee_drv",
+        "strings": 33,
+        "state": "SPEC_READY",
+        "notes": "[AVIO] audio codec driver (33 [AVIO][glee_drv] strings across 16 functions 0x6361ddfc..0x636211b0; E0784, E1843, E6006). glee_drv_initialize 0x6361ddfc, output_sp_off 0x63620fd4 and 0x63621118 replayed with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED; E6006). E6008 promotes glee_drv to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`) across all 16 referencing functions (`0x6361ddfc..0x636211b0`, including pre-push `0x63620e70` across modes `0..3`), with zero-reference proof for 17 orphaned `.rodata` strings.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "glee_reg",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Complete surface replayed. Register dump 0x63627060..0x636272ea (sole string site LDR/ADD 0x63627060/0x63627064 by literal-word and PIC scans, E1969) forms r4 = 0x6445cf75 and calls stub 0x63c154f4 ten times (BLs 0x6362706a..0x636272e4): header 0x63e9a74f, ruler 0x63e997a4, separator 0x63e997d7 and rows 00| (0x63e9980a) to 60| (0x63e999fc) carrying shadow bytes +0x00..+0x6e, 16 per row and 15 in the last; it has no other branch and returns r0 = 0. Wrapper 0x63c116c0 (only caller found, BL 0x63c116c2; code-region BL/BLX/B.W/B<cond>.W, data-word and PIC scans, E1969) returns 0; its only caller found the same way is Glee ProcCommand 0x63622100, command 0x29 (TBH at 0x63622114, BL 0x6362232a; chain re-decoded in E1969). Six Unicorn runs (both entries, three shadow contents) match all ten format pointers and every row operand and read no shadow byte outside +0x00..+0x6e. Domain note: an [AVIO] Glee audio register dump that belongs with 2E (E0784). Not established: who issues command 0x29 and whether the shadow mirrors hardware registers. (E1969) Located by E1915 (string 0x63e9a74f, PIC site 0x63627064).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "lens_chroma_aberr_data",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetLensCorrectionData (0x40ab) compares u32 at 0x64407da0 with u8 at message+0x0a at 0x63bd8f56. Equality branches to 0x63bd8f66. With marker 1, mismatch reaches the original logger with format 0x63f808e8, and old/requested in r2/r3. (E0771) Separate scalar local correction-data setting. The native writer zero-extends its byte, runs the local policy, and returns quietly. Exact marker-1 signed decimal mismatch report verified through first consumer. (E2039)",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "lens_distortion_data",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetLensCorrectionData (0x40ab) compares u32 at 0x64407d90 with u8 at message+0x08 at 0x63bd8f2a. Equality branches to 0x63bd8f3a. With marker 1, mismatch reaches the original logger with format 0x63f80869, and old/requested in r2/r3. (E0771) Separate scalar local correction-data setting. The native writer zero-extends its byte, runs the local policy, and returns quietly. Exact marker-1 signed decimal mismatch report verified through first consumer. (E2039)",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "lens_pfr_data",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetLensCorrectionData (0x40ab) compares u32 at 0x64407da4 with u8 at message+0x0b at 0x63bd8f6c. Equality branches to 0x63bd8f80. With marker 1, mismatch reaches the original logger with format 0x63f8092b, and old/requested in r2/r3. (E0771) Separate scalar local correction-data setting. The native writer zero-extends its byte, runs the local policy, and returns quietly. Exact marker-1 signed decimal mismatch report verified through first consumer. (E2039)",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "lens_shading_data",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetLensCorrectionData (0x40ab) compares u32 at 0x64407d98 with u8 at message+0x09 at 0x63bd8f40. Equality branches to 0x63bd8f50. With marker 1, mismatch reaches the original logger with format 0x63f808aa, and old/requested in r2/r3. (E0771) Separate scalar local correction-data setting. The native writer zero-extends its byte, runs the local policy, and returns quietly. Exact marker-1 signed decimal mismatch report verified through first consumer. (E2039)",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "touch_shooting_mode",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetTouchShootingMode (0x412e) compares u8 at 0x64408403 with u8 at message+0x08 at 0x63bdab40. Equality branches to 0x63bdab54. With marker 1, mismatch reaches the original logger with format 0x63f82cf7, and old/requested in r2/r3. (E0771) The writer increments a byte on changes away from old modes other than 2, writes the requested mode and returns 1. The directly enabled checker compares the saved byte and formats the exact unsigned decimal difference at its first local consumer. (E2083)",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "touch_spot_color_X",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetTouchSpotColor (0x40cd) compares u16 at 0x644082d8 with u16 at message+0x08 at 0x63bd97e0. Equality branches to 0x63bd97f0. With marker 1, mismatch reaches the original logger with format 0x63f81484, and old/requested in r2/r3. (E0771) The original writer stores both unsigned coordinate halfwords and a marker before the next call. The directly enabled checker formats X first when it differs, including when Y also differs. Its primary stock flag is zero. (E2083)",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "tag": "touch_spot_color_Y",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetTouchSpotColor (0x40cd) compares u16 at 0x644082da with u16 at message+0x0a at 0x63bd97fc. Equality branches to 0x63bd9810. With marker 1, mismatch reaches the original logger with format 0x63f814c3, and old/requested in r2/r3. (E0771) With an equal X and a differing Y, the directly enabled checker formats the saved and requested unsigned Y halfwords and tail-calls the stock logger. The complete first consumer text is verified. Its primary stock flag is zero. (E2083)",
+        "auto": {
+          "domain": "2F"
+        }
+      }
+    ],
+    "mmio": [
+      {
+        "page": "0xf2405000",
+        "literal_loads": 40,
+        "state": "SPEC_READY",
+        "notes": "SIO 5-channel serial controller (0xF2405000 + ch*0x200 for ch 0..4, IRQ 201+ch; E0526, E6004). Whole-image MOVT #0xF240 scan finds 0 hits. Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes all 15 pure-MMIO sub-functions in 0x63a5b6ec..0x63a5baaa across channels 0..4 (covering 100% of 2F functions 0x63a5b6ec, 0x63a5b72c [0x63a5b728], 0x63a5b85e [0x63a5b85c], and 0x63a5b91a [0x63a5b918]): config packer 0x63a5b6ec (+0x04/+0x0C/+0x40), status unpacker 0x63a5b728 (+0x00..+0x18), bit-29 set/clear 0x63a5b7ac/0x63a5b7d4, status/error checks 0x63a5b7fc/0x63a5b81c (all 4 branch outcomes), TX/RX FIFO copiers 0x63a5b85c/0x63a5b918 (aligned, unaligned, tail remainders 0..3, over-limit -1), and control leaves 0x63a5b994..0x63a5ba8c (+0x00/+0x04/+0x08/+0x30).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3800000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6004). Unit 0 of a five-channel AIF register layout (unit 1 is 0xF3900000; 0 MOVT #0xF380 sites). Status read 0x63a20b08 reads +0x008 and returns bit 4*r0 for r0 = 0..4 (0 otherwise). Channel records 0x41..0x45 of 0x63e2374c are {0xF3800000, 0xF3800200 + 0x80*n, flag, n} for n = 0..4, served by aif_drv 0x639afb20/0x639afb4c/0x639afad8/0x639afb84/0x639afbd0. 0x63d72232 writes 0xF to records 0x41..0x43 and 0xE to 0x44..0x45 (leaving +0x000 = 0xE0000), reads 0x44, and calls 0x63a20b08(4); window readers 0x63a20a34/0x63a20a78/0x63a20abc index 0x64556620 -> 0x63e2f6d4. Replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3801000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6004). Unit 0 of the two-unit config block (unit 1 is 0xF3901000; 0 MOVT #0xF380 sites). Leaf setters 0x63a1fb88..0x63a20a30 write +0x000..+0x088 (RAM shadow 0x64396f50 for +0x080) and +0x100/+0x118 (RAM shadow 0x64396f48 for +0x100) for unit 0 and skip stores when unit > 1. All 21 setters and callers 0x63d71ef6, 0x63d71f5e, 0x63d71f80 replayed across units 0, 1 and out-of-range 2 as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3802000",
+        "literal_loads": 3,
+        "state": "SPEC_READY",
+        "notes": "pbl_dce unit 10 register page (entry 10 of 0x63e2e514 / 0x63e2e548 = 0xF3802000; 0 MOVT #0xF380 sites; also read at +0x000..+0x00C by 0x636b1c30 for \"[SDF] COPY_IMAGE : State4 : %x %x %x %x\" at 0x63ec9bac; E1843, E6004). All 5 pure-MMIO pbl_dce accessors 0x639f0198 (+0x08), 0x639f01c0 (+0x00 read), 0x639f01d4 (+0x00 write), 0x639f01fc (+0x1C/+0x20/+0x10 enable/disable) and 0x639f0238 (+0x0C != 0) replayed end-to-end on unit 10 in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3810000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "Main register page of SPICA unit 0 (2D Q11 cubic bivariate polynomial engine; unit 1 is 0xF3910000; RTTI \"13SpicaHwAccess\", E1843, E6004). 0 MOVT #0xF381 sites. 0x63a1b9f4 stores 0xF3810000 at this+0x2C, 0xF3817000 at +0x30, pbl_clkctl index 0x1E at +0x34 (0x63d66df8) and SYSV slot 0x27 at +0x38 (0x63d671aa). 0x63d709c4 computes Q11 fixed-point cubic monomials (x, x^2>>11, x^3, x^2*y, x*y, x*y^2, y^2, y^3) into +0x100..+0x148 and sets +0x038. Bounded Unicorn original-code replay (E6004, zero synthesized callee returns) executes 0x63a1b9f4 (promoted to SPEC_READY), 0x63a1ba50 (modes 0..3), 0x63a1bba8, 0x63a1bc7c, 0x63a1bcec, 0x63a1bd70, 0x63a1bddc, 0x63a1be30, 0x63d709c4, 0x63d70b4c and 0x63d70b8a.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3811000",
+        "literal_loads": 3,
+        "state": "SPEC_READY",
+        "notes": "Channel windows of SPICA unit 0 (unit 1 is 0xF3911000; RTTI \"21SpicaEtcDriverWrapper\", E1843, E6004). 0 MOVT #0xF381 sites. 0x63a1b284 stores AIF channel indices 0x35/0x33/0x34 (table 0x63e2374c: windows 0xF3811280, 0xF3811200, 0xF3811300). Bounded Unicorn original-code replay (E6004, zero synthesized callee returns) executes 0x63a1b250, 0x63a1b284, 0x63a1b638 (+0x000 4-bit field check/reset), physical-address mode (+0x60 = +0x64 = 2 -> 0x63d708dc) in 0x63a1be30, and direct aif_drv window writers 0x639afb84/0x639afbd0 on channels 0x33..0x35.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3817000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "Second register page of SPICA unit 0 (unit 1 is 0xF3917000; SpicaHwAccess+0x30, E1843, E6004). 0 MOVT #0xF381 sites. Writers 0x63a1be30 (+0x00C = 0/1, +0x014/+0x018 14-bit RMWs, +0x01C/+0x024/+0x02C) and 0x63d70bb0 (+0x000..+0x008, +0x034..+0x0D0 except +0x094) replayed end-to-end on unit 0 as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3850000",
+        "literal_loads": 14,
+        "state": "SPEC_READY",
+        "notes": "APL unit 0 core register page (selector 0; unit 1 is 0xF3950000; 0 MOVT #0xF385 sites; E0775, E6004). Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes 0x6374f904 (+0x000) and all 64 sub-functions in 0x63751294..0x63751ff4 (promoting all 8 2F spans 0x63751296..0x6375160a to SPEC_READY) across selectors 0, 1, 2 and out-of-range 3.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3851000",
+        "literal_loads": 13,
+        "state": "SPEC_READY",
+        "notes": "APL unit 0 parameter/LUT register page (selector 0; unit 1 is 0xF3951000; 0 MOVT #0xF385 sites; E0728, E0775, E6004). Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes all 64 sub-functions in 0x63751294..0x63751ff4 (including paired RMWs 0x63751528..0x637515bc and ARM memcpy 0x63ab8098 table loader 0x63751608 on +0x800/+0x900/+0xA00/+0xB00/+0xF00) across selectors 0..3.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3880000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "RC0 (RC0_HV +0x2000, RC0_H +0x3000, RC0_V +0x6000) register group (unit 1 sibling 0xF3980000 = RC2; 0 MOVT #0xF388 sites; E0618, E1843, E6004). Selected at indices 5..7 (and out-of-range default) of 0x63e2ed94 by 0x63a11060, constructed via .rodata descriptors 0x63e2ec78 (RC0_HV -> 0x63a10a20), 0x63e2ec2c (RC0_H -> 0x63a0fc5c) and 0x63e2ecc4 (RC0_V -> 0x63a0fe2c), driven by the shared 18-leaf bank 0x63d6e45a..0x63d6ea18, and dumped by 0x637570ec (DECOMPILED). Replayed as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3881000",
+        "literal_loads": 10,
+        "state": "SPEC_READY",
+        "notes": "AIF channels 25..28 (0x19..0x1C in 0x63e2374c: windows 0xF3881200, 0xF3881300, 0xF3881280, 0xF3881380; 0 MOVT #0xF388 sites; E1843, E2291, E6004). Live-camera diff live-mmio-msc-vs-liveview.jsonl (E2291) confirms Live View transitions at 0xF3881200..0xF388125C (channel 25). Bounded Unicorn original-code replay (E6004, zero synthesized callee returns) executes aif_drv accessors on channels 0x19..0x1C plus direct +0x280..+0x2AC readers 0x636b5b76 and 0x636b5c5a through 0x636c8f34.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf388c000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "pbl_dce unit 4 register page (entry 4 of 0x63e2e514 / 0x63e2e548 = 0xF388C000; 0 MOVT #0xF388 sites; debug handlers pbl_dce_get_run / pbl_dce_stop / pbl_dce_clr_int in 0x639f02d0; E1843, E6004). All 5 pure-MMIO pbl_dce accessors 0x639f0198 (+0x08), 0x639f01c0 (+0x00 read), 0x639f01d4 (+0x00 write), 0x639f01fc (+0x1C/+0x20/+0x10 enable/disable) and 0x639f0238 (+0x0C != 0) replayed end-to-end on unit 4 in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf388d000",
+        "literal_loads": 3,
+        "state": "SPEC_READY",
+        "notes": "pbl_dcd unit 2 register page (entry 2 of 0x63e2e494 / 0x63e2e4d4 = 0xF388D000; 0 MOVT #0xF388 sites; debug handlers in 0x639eff08; E1843, E6003, E6004). All 8 pure-MMIO pbl_dcd accessors 0x639efd0c..0x639efe5c replayed end-to-end on unit 2 in Unicorn with zero synthesized callee returns, confirming +0x48 = 0 on unit 2 (vs 1 on units 10..13) and +0x00/+0x08/+0x0C/+0x10/+0x18..+0x4C R/W contracts (E6003, E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf388e000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "pbl_dce unit 5 register page (entry 5 of 0x63e2e514 / 0x63e2e548 = 0xF388E000; 0 MOVT #0xF388 sites; debug handler 0x639f0300 in 0x639f02d0; E1843, E6004). All 5 pure-MMIO pbl_dce accessors 0x639f0198 (+0x08), 0x639f01c0 (+0x00 read), 0x639f01d4 (+0x00 write), 0x639f01fc (+0x1C/+0x20/+0x10 enable/disable) and 0x639f0238 (+0x0C != 0) replayed end-to-end on unit 5 in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3900000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "Unit 1 of the five-channel AIF register layout (unit 0 is 0xF3800000; 0 MOVT #0xF390 sites; E1843, E6004). Status read 0x63a20b54 reads +0x008 and returns bit 4*r0 for r0 = 0..4. Channel records 0x46..0x4A of 0x63e2374c are {0xF3900000, 0xF3900200 + 0x80*n, flag, n} for n = 0..4, served by aif_drv 0x639afad8..0x639afbd0; 0x63d722f8 writes 0xF to 0x46..0x48 and 0xE to 0x49..0x4A (leaving +0x000 = 0xE0000), reads 0x49 and calls 0x63a20b54(4); window readers 0x63a20a34/0x63a20a78/0x63a20abc index 0x64556634 -> 0x63e2f6d4. Replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3901000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "Unit 1 of the two-unit config block (unit 0 is 0xF3801000; 0 MOVT #0xF390 sites; E1843, E6004). Leaf setters 0x63a1fb88..0x63a20a30 write +0x000..+0x088 (RAM shadow 0x64396f44 for +0x080) and +0x100/+0x118 (RAM shadow 0x64396f4c for +0x100) for unit 1. All 21 setters and callers 0x63d71ef6, 0x63d71f5e, 0x63d71f80 replayed end-to-end on unit 1 as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3910000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "Main register page of SPICA unit 1 (2D Q11 cubic bivariate polynomial engine; unit 0 is 0xF3810000; RTTI \"13SpicaHwAccess\", E1843, E6004). 0 MOVT #0xF391 sites. 0x63a1b9f4 stores 0xF3910000 at this+0x2C, 0xF3917000 at +0x30, pbl_clkctl index 0x1F at +0x34 and SYSV slot 0x28 at +0x38. All SpicaHwAccess methods (0x63a1ba50 modes 0..3, 0x63a1bba8, 0x63a1bc7c, 0x63a1bcec, 0x63a1bd70, 0x63a1bddc, 0x63a1be30, 0x63d709c4 Q11 cubic monomials +0x100..+0x148, 0x63d70b4c, 0x63d70b8a) replayed on unit 1 as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3911000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "Channel windows of SPICA unit 1 (unit 0 is 0xF3811000; RTTI \"21SpicaEtcDriverWrapper\", E1843, E6004). 0 MOVT #0xF391 sites. 0x63a1b284 stores AIF channel indices 0x38/0x36/0x37 (table 0x63e2374c: windows 0xF3911280, 0xF3911200, 0xF3911300). 0x63a1b250, 0x63a1b284, 0x63a1b638, physical-address mode (+0x60 = +0x64 = 2 -> 0x63d708dc) in 0x63a1be30, and direct aif_drv window writers 0x639afb84/0x639afbd0 on channels 0x36..0x38 replayed on unit 1 as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3917000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "Second register page of SPICA unit 1 (unit 0 is 0xF3817000; SpicaHwAccess+0x30, E1843, E6004). 0 MOVT #0xF391 sites. Writers 0x63a1be30 (+0x00C, +0x014/+0x018 14-bit RMWs, +0x01C/+0x024/+0x02C) and 0x63d70bb0 (+0x000..+0x008, +0x034..+0x0D0 except +0x094) replayed end-to-end on unit 1 as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3950000",
+        "literal_loads": 10,
+        "state": "SPEC_READY",
+        "notes": "APL unit 1 core register page (selector 1; unit 0 is 0xF3850000; 0 MOVT #0xF395 sites; E0775, E6004). Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes 0x6374f904 (+0x000) and all 64 sub-functions in 0x63751294..0x63751ff4 across selector 1.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3951000",
+        "literal_loads": 10,
+        "state": "SPEC_READY",
+        "notes": "APL unit 1 parameter/LUT register page (selector 1; unit 0 is 0xF3851000; 0 MOVT #0xF395 sites; E0775, E6004). Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes all 64 sub-functions in 0x63751294..0x63751ff4 (including paired RMWs 0x63751528..0x637515bc and ARM memcpy 0x63ab8098 table loader 0x63751608 on +0x800/+0x900/+0xA00/+0xB00/+0xF00) across selector 1.",
+        "auto": {
+          "domain": "2F"
+        }
+      },
+      {
+        "page": "0xf3980000",
+        "literal_loads": 1,
+        "state": "SPEC_READY",
+        "notes": "RC2 (RC2_HV +0x2000, RC2_H +0x3000, RC2_V +0x6000) register group (unit 0 sibling 0xF3880000 = RC0; 0 MOVT #0xF398 sites; E1843, E6004). Selected at indices 8..10 of 0x63e2ed94 by 0x63a11060, constructed via .rodata descriptors 0x63e2eba4 (RC2_HV -> 0x63a10a20), 0x63e2ea84 (RC2_H -> 0x63a0fc5c) and 0x63e2eb58 (RC2_V -> 0x63a0fe2c), driven by the shared 18-leaf bank 0x63d6e45a..0x63d6ea18, and dumped by 0x637570ec (DECOMPILED). Replayed as original code in Unicorn with zero synthesized callee returns (E6004).",
+        "auto": {
+          "domain": "2F"
+        }
+      }
+    ],
+    "abi": []
+  },
+  "functions": {
+    "total": 94,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 94,
+    "entry_points": [
+      "0x6375160a",
+      "0x63a5bdac",
+      "0x6374f870",
+      "0x63751296",
+      "0x63a1fb54",
+      "0x639f02d0",
+      "0x63a5b91a",
+      "0x63a5bd4c",
+      "0x63a1b210",
+      "0x63a1b9f4",
+      "0x636b1c30",
+      "0x637570ec"
+    ]
+  },
+  "notes": [
+    "E6008: 5-binary linked Unicorn execution with task_struct->stack backpointer, TPIDRURO TCB, and relocated .data vtables promotes 8 S2F tags (BL, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv -> 19/23 SPEC_READY) and 26 S2F functions (56 -> 82 / 94 SPEC_READY, 12 DECOMPILED, 0 LOCATED, 0 UNMAPPED) with stub_hits == [].",
+    "E6010: 7-binary linked Unicorn execution (+ utimer.ko 10bf86d6... and dmm.ko c5cb6257..., plus cross-linked backup.ko Backup_write_async 0x001528a4) promotes BT to SPEC_READY (20/20 = 100% of code-referenced S2F tags SPEC_READY; only zero-reference zpd_capture_sequence.cpp .rodata literals LensData0, LensData1, LensDrive remain UNMAPPED) and promotes all 5 remaining non-dumper S2F functions (0x6374f870, 0x639c67e4, 0x639c71f4, 0x639c72b0, 0x63a1fb54 -> 87/94 SPEC_READY, leaving only the 7 legacy console MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 where vmlinux.bin arch_phys_to_noncache returns NULL as DECOMPILED).",
+    "E4021: the last three zero-reference S2F tags (LensData0 0x63f11a1c, LensData1 0x63f11a28, LensDrive 0x63f11a34, 12-byte rows in .rodata 0x63ea6000..0x63f36000) are closed as dead pooled literals on av-cam.bin dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209: no PIC pair, literal load, movw/movt, adr, raw word (any byte offset, LE or BE), dataflow use, string pointer or rea xrefs reaches them, and the commands' lens-data path (0x40ab handler 0x63beecd0, checker 0x63be87ec, object 0x6442451c visited through accessor 0x63bf0554) never passes them; all three stay UNMAPPED (E6010 unchanged at 20/23 SPEC_READY).",
+    "E6020: LinkedHarnessV4 execution with the 0x70000000..0x80000000 uncached MMIO aperture mapped (matching E3104 §2.4 arch_phys_to_noncache(0xFxxxxxxx) -> 0x7xxxxxxx) promotes all 7 remaining Shard 2F SIO DMAC (0xF2405000..0xF2405840: 0x63a5bd4c, 0x63a5bdac, 0x63a5bf90, 0x63a5bfc4/entry 0x63a5bfc0, 0x63a5c02c, 0x63a5c0a4) and SDIO/MS (0xF3802000: 0x639f02d0) diagnostic register-dump functions from DECOMPILED to SPEC_READY across 250/250 instructions and 14/14 conditional-branch edges (94/94 = 100.00% of Shard 2F functions SPEC_READY, stub_hits == [], unhandled_ext_hits == [])."
+  ]
+}

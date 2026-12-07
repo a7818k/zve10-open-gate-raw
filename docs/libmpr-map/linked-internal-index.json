@@ -1,0 +1,200 @@
+{
+ "evidence": "E2751",
+ "library": "libmpr",
+ "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
+ "linked_set_sha256": "cd3000234aeb8f8b2b6e782d3993cb91f3fbde75d897023cb47b26bceb8797d7",
+ "run_linked_set_sha256": "ac5c0ea1f1bb1764bb265ccda3a3e76f95a39f0d47a73f188d671c7383414a71",
+ "internal_rows": 34579,
+ "e2745_rows": 877,
+ "cited": {
+  "addresses": 10351,
+  "base_addresses": 4558,
+  "base_excluded_paths": [
+   "docs/libmpr-map/",
+   "docs/libobj-map/"
+  ],
+  "base_revision": "0b720f9a58181841ea45b8cad9c05987e7360ea8",
+  "base_text_files": 3145,
+  "e2745_addresses": 8770,
+  "e2745_revision": "6935d039a8780735c88ee8114f748cd235360945",
+  "e2745_text_files": 3017
+ },
+ "prefix": {
+  "first": "0x00193578",
+  "last": "0x0095dd5c",
+  "next_row": null,
+  "rows": 33702
+ },
+ "columns": [
+  "va",
+  "state",
+  "witness",
+  "decoded_instructions",
+  "own_executed_clean",
+  "decode_sha256",
+  "body_sha256",
+  "outcomes",
+  "startup_state",
+  "receipt_sha256"
+ ],
+ "states": {
+  "D": "DECOMPILED",
+  "S": "SPEC_READY"
+ },
+ "outcome_codes": {
+  "return": "R",
+  "return-abi-violation": "A",
+  "fault": "F",
+  "instruction-budget": "X",
+  "svc": "S",
+  "tls": "T",
+  "kuser-helper": "K",
+  "unbound-import": "U",
+  "indirect-call": "I",
+  "indirect-branch": "B",
+  "unapplied-relocation": "Z",
+  "exception-N (other than svc)": "E"
+ },
+ "profiles": [
+  "args-zero",
+  "this-object-zero",
+  "args-object-zero",
+  "args-object-self"
+ ],
+ "run_budget": 200000,
+ "method": {
+  "S": "E7001 call-DAG decode across the eagerly bound PLT into the provider's original code, symbolic execution of every path, Unicorn replay of the original bytes (target, PLT stubs, providers) on path, boundary, alias and random inputs with zero synthesized returns",
+  "D": "own-row decode; linked Unicorn runs of original code, labelled profiles"
+ },
+ "graded": {
+  "M9R DECOMPILED": 6093,
+  "M9R SPEC_READY": 6
+ },
+ "totals": {
+  "DECOMPILED": 6093,
+  "SPEC_READY": 6
+ },
+ "summary": {
+  "by_shard_state": {
+   "M9R DECOMPILED": 6093,
+   "M9R SPEC_READY": 6,
+   "M9R UNMAPPED": 27603
+  },
+  "by_state": {
+   "DECOMPILED": 6093,
+   "SPEC_READY": 6,
+   "UNMAPPED": 27603
+  },
+  "concrete_outcomes": {
+   "clean-runs-0-of-4": 12333,
+   "clean-runs-1-of-4": 1041,
+   "decode-indirect-branch": 444,
+   "decode-leaves-row": 1,
+   "decode-too-large": 105,
+   "decompiled": 6099
+  },
+  "decompiled_any_clean_run_startup_zero_read": 1414,
+  "decompiled_clean_run_in_another_library": 609,
+  "decompiled_clean_runs": {
+   "2": 2390,
+   "3": 1605,
+   "4": 2098
+  },
+  "decompiled_decoded_instructions": 237369,
+  "decompiled_fully_executed": 3092,
+  "decompiled_own_executed_clean": 128965,
+  "decompiled_startup_state": 1319,
+  "decompiled_unflagged_every_clean_run_reads_startup_data": 57,
+  "decompiled_with_plt_call": 474,
+  "examined": 33702,
+  "examined_by_witness": {
+   "bl": 13447,
+   "none": 12188,
+   "ptr": 8067
+  },
+  "graded_by_witness": {
+   "DECOMPILED bl": 4313,
+   "DECOMPILED ptr": 1780,
+   "SPEC_READY bl": 6
+  },
+  "graded_interior_callees": 1207,
+  "kept_reasons": {
+   "already-cited": 1491,
+   "clean-runs-0-of-4": 12333,
+   "clean-runs-1-of-4": 1041,
+   "decode-indirect-branch": 444,
+   "decode-leaves-row": 1,
+   "decode-too-large": 105,
+   "no-entry-witness": 12188
+  },
+  "run_outcomes": {
+   "fault": 38931,
+   "indirect-branch": 1722,
+   "indirect-call": 4368,
+   "instruction-budget": 313,
+   "kuser-helper": 2016,
+   "return": 19046,
+   "svc": 2641,
+   "tls": 3433,
+   "unbound-import": 5422
+  },
+  "symbolic_outcomes": {
+   "body-too-large": 3,
+   "call-budget": 1,
+   "event-budget": 19,
+   "expression-too-large": 114,
+   "indirect-branch": 124,
+   "indirect-call": 3584,
+   "instruction-not-executed": 9,
+   "no-direct-bl-witness": 7523,
+   "no-plt-call": 348,
+   "non-argument-input": 1,
+   "path-budget": 317,
+   "path-not-witnessed": 1,
+   "proven": 6,
+   "proven-but-contract-longer-than-480": 1,
+   "relocated-literal": 771,
+   "stack-address-escapes": 222,
+   "stack-pointer-form": 4,
+   "step-budget": 1825,
+   "svc": 618,
+   "system-or-coprocessor": 2032,
+   "unbound-import": 2371,
+   "uninitialized-stack-read": 80,
+   "unsupported-instruction": 14,
+   "variable-stack-address": 35
+  }
+ },
+ "parts": [
+  {
+   "file": "linked-internal-M9R-01.jsonl",
+   "shard": "M9R",
+   "rows": 5000,
+   "first": "0x00194420",
+   "last": "0x0082f784",
+   "states": {
+    "D": 4994,
+    "S": 6
+   },
+   "bytes": 1274181,
+   "sha256": "fcd47169b9ba1f88c8bec7ff26ef990140938572521508f01751735dffd802fe"
+  },
+  {
+   "file": "linked-internal-M9R-02.jsonl",
+   "shard": "M9R",
+   "rows": 1099,
+   "first": "0x0082f8e4",
+   "last": "0x0095cc80",
+   "states": {
+    "D": 1099
+   },
+   "bytes": 277984,
+   "sha256": "6cb9ef326556c7e1cb70833d1af2d426354457b0c885bead77094f6a9febfd1e"
+  }
+ ],
+ "spec_ready": {
+  "file": "linked-internal-spec-ready.jsonl",
+  "rows": 6,
+  "sha256": "7799de7c13ced365462f2102f8d92d71911be7f273544f2cc27342fb6147edb3"
+ }
+}

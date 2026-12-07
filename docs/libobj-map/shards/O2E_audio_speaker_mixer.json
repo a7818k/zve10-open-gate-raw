@@ -1,0 +1,344 @@
+{
+  "schema": "libobj-shard-v1",
+  "domain": "O2E",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "ObjSpeaker, AudioProcessor & ObjMixer",
+  "description": "ObjSpeaker, ObjSystemSound, ObjAudioProcessor, ObjMixer.",
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "abi_items": [],
+  "exports": [
+    {
+      "symbol": "ObjMixer_Create",
+      "vaddr": "0x001c44bc",
+      "size": 42,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ObjMixer_Destroy",
+      "vaddr": "0x001c44e6",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ObjSpeaker_Create",
+      "vaddr": "0x002610b8",
+      "size": 44,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ObjSpeaker_Destroy",
+      "vaddr": "0x002610e4",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ObjSpeaker_RegisterCommand",
+      "vaddr": "0x00261152",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjSpeaker_UnregisterCommand",
+      "vaddr": "0x0026115e",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjSystemSound_Create",
+      "vaddr": "0x002941b4",
+      "size": 48,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ObjSystemSound_Destroy",
+      "vaddr": "0x002941e4",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ModelAudioLevelMeterToInstance",
+      "vaddr": "0x003af6e4",
+      "size": 46,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ModelSpeakerToInstance",
+      "vaddr": "0x006c8a44",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ObjAudioProcessor_Create",
+      "vaddr": "0x00d87c58",
+      "size": 42,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ObjAudioProcessor_Destroy",
+      "vaddr": "0x00d87c82",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
+    },
+    {
+      "symbol": "ObjAudioProcessor_RegisterCommand",
+      "vaddr": "0x00d87cf0",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjAudioProcessor_UnregisterCommand",
+      "vaddr": "0x00d87cfc",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN5AVBIZ8UNIVERSE5AdfCh21PrcSetAudioOutpinMuteEjhb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN5AVBIZ8UNIVERSE5AdfCh25PrcSetAudioOutpinMuteCompEjPKvPjb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "AudioProcessor",
+      "occurrences": 1,
+      "sample_vaddr": "0x00fa8f39",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8502"
+      ]
+    },
+    {
+      "tag": "ExecCmdStartSystemSound",
+      "occurrences": 15,
+      "sample_vaddr": "0x00eddacf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8502"
+      ]
+    },
+    {
+      "tag": "ObjAudioProcessor",
+      "occurrences": 644,
+      "sample_vaddr": "0x0114d606",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "ObjMixer",
+      "occurrences": 307,
+      "sample_vaddr": "0x00e88596",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "ObjSpeaker",
+      "occurrences": 837,
+      "sample_vaddr": "0x00ec0bf0",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "ObjSpeakerRsrcMgrFactory",
+      "occurrences": 3,
+      "sample_vaddr": "0x00ec3226",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8502"
+      ]
+    },
+    {
+      "tag": "ObjSpeakerThread",
+      "occurrences": 3,
+      "sample_vaddr": "0x00ec3477",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8502"
+      ]
+    },
+    {
+      "tag": "ObjSystemSound",
+      "occurrences": 726,
+      "sample_vaddr": "0x00ed8bf2",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "ObjSystemSoundCallback",
+      "occurrences": 1,
+      "sample_vaddr": "0x00eda0c1",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8502"
+      ]
+    },
+    {
+      "tag": "ObjSystemSoundDebugIf",
+      "occurrences": 3,
+      "sample_vaddr": "0x00ed8bf2",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8502"
+      ]
+    },
+    {
+      "tag": "ObjSystemSoundThread",
+      "occurrences": 3,
+      "sample_vaddr": "0x00ed926d",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8502"
+      ]
+    },
+    {
+      "tag": "SeqSetSystemSoundVolInt",
+      "occurrences": 13,
+      "sample_vaddr": "0x00eddf66",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8502"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 14,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 14,
+    "spec_ready": 0,
+    "sample_entries": [
+      {
+        "vaddr": "0x001c44bc",
+        "name": "ObjMixer_Create"
+      },
+      {
+        "vaddr": "0x001c44e6",
+        "name": "ObjMixer_Destroy"
+      },
+      {
+        "vaddr": "0x002610b8",
+        "name": "ObjSpeaker_Create"
+      },
+      {
+        "vaddr": "0x002610e4",
+        "name": "ObjSpeaker_Destroy"
+      },
+      {
+        "vaddr": "0x00261152",
+        "name": "ObjSpeaker_RegisterCommand"
+      },
+      {
+        "vaddr": "0x0026115e",
+        "name": "ObjSpeaker_UnregisterCommand"
+      },
+      {
+        "vaddr": "0x002941b4",
+        "name": "ObjSystemSound_Create"
+      },
+      {
+        "vaddr": "0x002941e4",
+        "name": "ObjSystemSound_Destroy"
+      },
+      {
+        "vaddr": "0x003af6e4",
+        "name": "ModelAudioLevelMeterToInstance"
+      },
+      {
+        "vaddr": "0x006c8a44",
+        "name": "ModelSpeakerToInstance"
+      },
+      {
+        "vaddr": "0x00d87c58",
+        "name": "ObjAudioProcessor_Create"
+      },
+      {
+        "vaddr": "0x00d87c82",
+        "name": "ObjAudioProcessor_Destroy"
+      },
+      {
+        "vaddr": "0x00d87cf0",
+        "name": "ObjAudioProcessor_RegisterCommand"
+      },
+      {
+        "vaddr": "0x00d87cfc",
+        "name": "ObjAudioProcessor_UnregisterCommand"
+      }
+    ],
+    "states": {}
+  }
+}

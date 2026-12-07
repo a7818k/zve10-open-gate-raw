@@ -1,0 +1,59 @@
+# E0786 — QEMU F01: All 4 Interactive Stock WBI Media Flows on Packaged ILCE-6400 2.00 Inputs
+
+- **ID:** E0786
+- **Date:** 2026-11-28
+- **Claim:** All four interactive stock WBI media flows (`2a` playback, `2b` `Setup5 -> Format`, `2c` still capture + fresh-restart reopen, and `2d` `XAVC S` movie recording) pass offline in QEMU `sony-a6400` on reproducible packaged-updater `ILCE-6400` 2.00 inputs (`emulators/qemu-a6400/data/`, zero force probes, zero guest patches) on a single clean `qemu-system-arm` binary while preserving default `-M sony-a6400`, `L0108`/`E0761` (`0xF304`), and `E0757` (`dfe-sensor`) baselines. Supersedes `E0785`.
+- **Status:** verified
+- **Firmware hash / camera configuration:**
+  - `emulators/qemu-a6400/data/emmc.img` (`2,147,483,648 B`): SHA-256 `62425b59ef1ed9f6590e277f827d9da24a6ff33be07bd637122b164141f72dd7` (immutable, verified unchanged before and after all runs)
+  - `emulators/qemu-a6400/data/av-cam.bin` (`16,674,456 B`): SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`
+  - `emulators/qemu-a6400/data/nflasha3-Image` (`4,085,888 B`): SHA-256 `12eeec829407595e28265f7d0db3b88c56f63a9f0fdd725c9c53c66a49643707`
+  - `emulators/qemu-a6400/data/nflasha3-initrd` (`3,963,904 B`): SHA-256 `15803c2d5e2ba7be50de08edc87f7cce335f1763b38a814a133cce2663a13e83`
+  - `emulators/qemu-a6400/data/setting.tar` (`1,157,120 B`): SHA-256 `a9d680acf98ac433c288d78590c4ee3981714bd0969cb5fb80450a12b9bfd871`
+  - `emulators/qemu-a6400/data/idt_cam.bin` (`176,528 B`): SHA-256 `d21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92`
+  - `emulators/qemu-a6400/data/submicro-frames-powered.bin` (`384 B`): SHA-256 `7dfdd07a5b9292ec20187c934663f39bc470718372d33a4d9e2a7872fbc664c2`
+  - `artifacts/tests/ulogio-a6400-wbi.bin` (`3,772 B`): SHA-256 `a7b1aa1919c3f3273baa1e4a9ece71c620e0d755b9d9c197e49be74c4a790a44`
+- **Source:**
+  - Pre-merge live 4-flow binary `qemu-system-arm` (`33,556,936 B`): SHA-256 `b03dab477915480964cd2236a2ac870c1e26bf0bb11913f2099b36d2a20c708d` (0 compiler warnings)
+  - Post-merge / review-hardened binary `qemu-system-arm` (`33,596,408 B`): SHA-256 `4fd27a9fe6c40b603350d019ecc42b1c9cf3fa8a73e805b1bf34cf67c89882a1` (0 compiler warnings)
+  - Clean QEMU patch `emulators/qemu-a6400/patches/qemu-v11.1.3-sony-a6400.patch` (`483` lines, 11 tracked upstream QEMU files): SHA-256 `79f9fd8c82dac9f1baf9d8107af0d76e35da8a4ca0b1986f094040ab08efd9cf` (`git apply --reverse --check` exit `0`)
+  - Overlay & runner sources: [sony_a6400.c](../../emulators/qemu-a6400/qemu-overlay/hw/arm/sony_a6400.c), [cxd90045_cam.c](../../emulators/qemu-a6400/qemu-overlay/hw/misc/cxd90045_cam.c), [cxd90045_fe.c](../../emulators/qemu-a6400/qemu-overlay/hw/misc/cxd90045_fe.c), [cxd90045_imola.c](../../emulators/qemu-a6400/qemu-overlay/hw/misc/cxd90045_imola.c), [cxd90045_jpeg.c](../../emulators/qemu-a6400/qemu-overlay/hw/misc/cxd90045_jpeg.c), [cxd90014_sa.c](../../emulators/qemu-a6400/qemu-overlay/hw/misc/cxd90014_sa.c), [cxd90014_vph.c](../../emulators/qemu-a6400/qemu-overlay/hw/misc/cxd90014_vph.c), [qemu_wbi_media_flows.py](../../tools/research/qemu_wbi_media_flows.py), [qemu_media.py](../../tools/research/qemu_media.py), [qemu_packaged_inputs.py](../../tools/research/qemu_packaged_inputs.py), [run.sh](../../emulators/qemu-a6400/run.sh).
+- **Method:**
+  1. **Opt-in Hardware Contracts & Race Fixes (default `-M sony-a6400`, `L0108`/`E0761` `0xF304`, and `E0757` `dfe-sensor` preserved):**
+     - `Cxd90045Prc` (`0xF3040000`, `0x300`, priority `-450`, active when `clkrst-model=on`): clears `PRC_RUN` (`+0x110` bit 0) when `PRC_EN` (`+0x100`) becomes `0` and provides PRC completion timer/W1C IRQ status, unblocking `EE_STOP` (`0x010e`) and `ModelRepair` DB creation without overriding the default `cxd90045.f304` `L0108`/`E0761` window.
+     - `Cxd90045FeState` (`cxd90045_fe.c`, active when `(still-capture=on || movie-codec-hle=on) && !dfe-sensor`): extracted `FEINTC` (`0xFC01F000`), `ofmt0Block` (`0xFC0AD000`), `FE-DMAC` (`0xFC01D000`), FE IRQ banks `0`/`1`, `FE-Image-INTC` (`0xFC0A0000`), `FOPD` (`0xF3020500`), and `FE-SGC` (`drv0`/`rcv0`/`lnk0`/`zpd`) with `VMState`.
+     - `Cxd90045ImolaState` (`cxd90045_imola.c`, `movie-codec-hle=on`): `0xF4000000` host-to-VCD mailbox/IRQ (`GIC INTID 58`) + `CCNR` (`0xF3850000`/`0xF3950000`) for `XAVC S` / `AVCHD` movie recording.
+     - `ZMA1` + `GP-DMAC1` + `VPH`: `op=0x1100` raw-ECS JPEG decode, `op=0x1300` 2D sub-rect fill, `rpt+8 = ecs_len + ecs_off` for non-estimate JPEG encode ops, neutral UYVY black pitch padding, `GP-DMAC1` LLI Tile 1 sequencer, and `VPH` non-zero `skip` UYVY scanout.
+     - **CAIF `SM_STROBE` parity/deferral fix (`sony_a6400.c`):** `sony_a6400_submicro_tick()` defers only when `sony_a6400_sm_step == 0 && sony_a6400_caif_is_busy()`, `sony_a6400_caif_is_busy()` checks `last_s2req != 0`, `caif_kick_next_rx()` uses `2000 us` when `sm_step != 0` (`500 us` otherwise), and `caif_on_s2req_gpio()` leaves `SM_STROBE` parity intact so `FrtComSkip` stays `1` across the exposure window (eliminating `cp1=False` SIO3 lockups). **Superseded detail (E0789):** the current `sony_a6400.c` predicates use `sony_a6400_sm_in_pulse` (the `submicro_tick` guard, `caif_kick_next_rx`, and `caif_on_s2req_gpio`), not `sm_step`; see E0789.
+     - **VFX/RC1 AIF channel-pair gating (`cxd90045_cam.c`):** `aif_ready_mask()` gates paired/enabled channels on `0xF3981000` (`RC1`, `en & 0x00F0u` -> `ch0|ch1`, `en & 0xF000u` -> `ch2|ch3`), `0xF30B1000` (`en & 0x00F0u` -> `ch0|ch1`), and `0xF3800000`/`0xF3900000` (`en & 0x00011111u`) while preserving the `20 us` VFX drain ordering and re-evaluating `aif_schedule()` on `w == 0x08` writes, preventing premature single-channel completion IRQs when guest CPU preemption separates channel arm writes by `> 20 us`.
+  2. **Live Media Flow Commands (sequentially, 1 live QEMU at a time, zero force probes):**
+     - `2a` Playback: `A6400_QEMU_DIR="$HOME/sony-a6400-qemu-11.1.3" $PY -m tools.research.qemu_wbi_media_flows playback --out-dir /tmp/f01-final-2a --ulogio artifacts/tests/ulogio-a6400-wbi.bin`
+     - `2b` Format: `A6400_QEMU_DIR="$HOME/sony-a6400-qemu-11.1.3" $PY -m tools.research.qemu_wbi_media_flows format --out-dir /tmp/f01-final-2b --ulogio artifacts/tests/ulogio-a6400-wbi.bin`
+     - `2c` Still capture + reopen: `A6400_QEMU_DIR="$HOME/sony-a6400-qemu-11.1.3" $PY -m tools.research.qemu_wbi_media_flows capture --verify-reopen --out-dir /tmp/f01-final-2c --ulogio artifacts/tests/ulogio-a6400-wbi.bin`
+     - `2d` Movie (`XAVC S`): `A6400_QEMU_DIR="$HOME/sony-a6400-qemu-11.1.3" $PY -m tools.research.qemu_wbi_media_flows movie --out-dir /tmp/f01-final-2d --ulogio artifacts/tests/ulogio-a6400-wbi.bin`
+- **Observation:**
+  - **`2a` Playback (PASS):** `boot_wall_s=25.0`, `step=42`, `empty_nonblack=5680`, `inserted_nonblack=303722`, `image_box=[20, 0, 620, 480]`, `worst_channel_mae.empty=127.194`, **`worst_channel_mae.inserted=4.7861328125 <= 12`**.
+  - **`2b` `Setup5 -> Format` (PASS):** `done_reason=menu_stabilized_at_197s`, `setup5_nonblack=71436`, `started_nonblack=28188`, `final_nonblack=68034`, `sha_before=8db7a82d...`, `sha_after=c6f57e78...`, **`sentinel_present=false`**, `file_count=9` (`4` `AVF_INFO/*`, `5` `PRIVATE/*` including `SONYCARD.IND`).
+  - **`2c` Still Capture Determinism + Fresh-Restart Reopen (5/6 PASS overall):**
+    - 4-run determinism batch (`diag_2c_v2_1..4`): **4/4 PASS** (`rc=0`, `DSC00001.JPG` created; Runs 2 & 3 logged late post-JPEG upstream SMP `UTIMER` kernel Oops).
+    - `--verify-reopen` attempt 1 (`/tmp/f01-final-2c`): **FAIL** (`after_shutter nonblack=0`, `oops=0`, 0 new JPEGs; observed in the run log/screenshot. The same `--out-dir` was reused for attempt 2, and `run_capture_flow()` writes `receipt.json` only after `verify_photo()`, so no failed `receipt.json` survives).
+    - `--verify-reopen` attempt 2 (`/tmp/f01-final-2c`): **PASS** (`DSC00001.JPG`, `6000x4000`, `819,200 B`, SHA-256 `b23f44befed8d8e143063268381d3b5d567e5c50cc598a7bf2efc79b28254ca5`, `reopened_sha256` identical; `reopen_boot` `step=42`, `image_box=[0, 0, 622, 480]`, **`worst_channel_mae.inserted=5.793294270833333 <= 12`**, `empty=124.884`).
+  - **`2d` Movie Recording (`XAVC S`, PASS):** `recording_nonblack=303065`, `stopped_nonblack=307200`, `10` exported files including `PRIVATE/M4ROOT/CLIP/C0001.MP4` (`4,197,977 B`, SHA-256 `930e762c6e1e9a76fe6bf5aeb04f457464000079958fa9ab99ecb71d444ea8ca`, boxes `ftyp(28), uuid(148), mdat(4194128), moov(2169), meta(1504)`), `C0001M01.XML` (`1,424 B`, SHA-256 `d30f4c74fb937b09d857c3e9d5309715725ccc309c68ed7974ca510cabc490b0`), and `MEDIAPRO.XML` (`789 B`, SHA-256 `9994cdbe6e1f2886c7dc577cbf85cecd6beaeaccc6a82b38474ed089ba7c4b5e`).
+  - **Post-Merge Live & Automated Verification on `4fd27a9f...` (after merging `upstream/main`):**
+    - Live sanity replay on `emulators/qemu-a6400/data/`: `2a` Playback PASS (`MAE=4.7861328125 <= 12`, `step=42`) and `2d` `XAVC S` Movie PASS (`PRIVATE/M4ROOT/CLIP/C0001.MP4`, `4,197,977 B`, `ftyp/uuid/mdat/moov/meta`, `10` exported files); `emmc.img` SHA-256 unchanged (`62425b59...`).
+    - Focused QEMU + DFE + liveview + watchdog + layout suites (`test_qemu_wbi_media_flows`, `test_qemu_media`, `test_qemu_packaged_inputs`, `test_qemu_peripherals_and_models`, `test_qemu_clkrst_pmic_uhs_hdmi`, `test_qemu_vph_composite`, `test_qemu_snapshot`, `test_qemu_headless_receipt`, `test_qemu_dfe_sensor`, `test_qemu_liveview`, `test_qemu_watchdog`, `test_repository_layout`): **102/102 PASS**.
+    - Additional QEMU/storage contract tests (`test_qemu_boot_inputs`, `test_qemu_emmc`, `test_qemu_handover_guard`, `test_fat_add_file`): **39/39 PASS** (`skipped=9`).
+    - `L0108`/`E0761` `test_qemu_f304`: **22/22 PASS** (`failed=0`).
+    - `L0128b` `test_qemu_l0128b_f290e`: **3/3 PASS**.
+    - `bash -n emulators/qemu-a6400/run.sh`: PASS.
+    - `ci_check --summary`: **6/6 PASS** (`py_compile`, `test_discovery_guard`, `binary_and_size_guard`, `markdown_links`, `status_svg_sync`, `guardrail_tests`).
+- **Alternative explanations:**
+  - None for the four verified outputs (`2a`, `2b`, `2c --verify-reopen`, `2d`): every flow ran unmodified stock `av-cam.bin`, `im.elf`, and `Fsys`/`mmca10` drivers end-to-end without force probes or guest patches.
+  - The 1/6 intermittent `after_shutter nonblack=0` failure on `2c` (`attempt 1`) is a remaining pre-`CamPig1` timing edge; it did not recur in `diag_2c_v2_1..4` (`4/4`) or attempt 2.
+- **Confidence and limitations:**
+  - High confidence offline on `ILCE-6400` 2.00 packaged inputs (`emulators/qemu-a6400/data/`).
+  - Strictly offline QEMU emulation only: no physical camera, USB, or physical SD card was touched. Still capture, JPEG encode/decode, and `XAVC S` movie recording use opt-in QEMU HLE peripheral models (`still-capture=on`, `movie-codec-hle=on`, `zma1-jpeg-decode=on`); default `-M sony-a6400` behavior is preserved. Occasional upstream Linux SMP `UTIMER` `free_cb` NULL-deref kernel Oops still appears in multi-run stress tests after media completion.
+- **Dependent implementation/scenarios:**
+  - `qemu-a6400:F01`, `tools/research/qemu_wbi_media_flows.py`, `emulators/qemu-a6400/qemu-overlay/`, `emulators/qemu-a6400/patches/qemu-v11.1.3-sony-a6400.patch`.
+- **Next experiment:**
+  - Extend F01 to remaining camera controls/modes (e.g., `AVCHD`, continuous/RAW+JPEG) and root-cause the residual ~17% (`1/6`) pre-`CamPig1` `after_shutter=0` timing edge and upstream SMP `UTIMER` `free_cb` race.

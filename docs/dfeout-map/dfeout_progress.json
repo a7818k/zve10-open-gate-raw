@@ -1,0 +1,160 @@
+{
+  "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+  "image_bytes": 16674456,
+  "overall_pct": 96.0729621712055,
+  "metrics": {
+    "contracts": {
+      "weight": 0.2,
+      "denominator": 21,
+      "maturity_pct": 84.76190476190476,
+      "states": {
+        "SPEC_READY": 13,
+        "DECOMPILED": 8
+      }
+    },
+    "pages": {
+      "weight": 0.1,
+      "denominator": 29,
+      "maturity_pct": 96.55172413793103,
+      "states": {
+        "SPEC_READY": 28,
+        "UNMAPPED": 1
+      }
+    },
+    "registers": {
+      "weight": 0.3,
+      "denominator": 592,
+      "maturity_pct": 100.0,
+      "states": {
+        "SPEC_READY": 592
+      }
+    },
+    "functions": {
+      "weight": 0.25,
+      "denominator": 66,
+      "maturity_pct": 100.0,
+      "states": {
+        "SPEC_READY": 66
+      }
+    },
+    "strings": {
+      "weight": 0.15,
+      "denominator": 477,
+      "maturity_pct": 96.43605870020964,
+      "states": {
+        "SPEC_READY": 460,
+        "UNMAPPED": 17
+      }
+    }
+  },
+  "domains": [
+    {
+      "id": "O1A",
+      "phase": 1,
+      "milestone": "O1",
+      "title": "DfeTop IRQ router, mailbox & status bits",
+      "contracts": 3,
+      "pages": 5,
+      "registers": 44,
+      "functions": 6,
+      "strings": 157,
+      "maturity_pct": 94.69767441860465
+    },
+    {
+      "id": "O1B",
+      "phase": 1,
+      "milestone": "O1",
+      "title": "Sensor timing: DrvSGC, SyncSeq & P2S",
+      "contracts": 3,
+      "pages": 5,
+      "registers": 215,
+      "functions": 5,
+      "strings": 39,
+      "maturity_pct": 99.10112359550563
+    },
+    {
+      "id": "O1C",
+      "phase": 1,
+      "milestone": "O1",
+      "title": "Receiver: SLVS-EC & Ifmt framing",
+      "contracts": 2,
+      "pages": 2,
+      "registers": 73,
+      "functions": 4,
+      "strings": 78,
+      "maturity_pct": 98.86792452830187
+    },
+    {
+      "id": "O2A",
+      "phase": 2,
+      "milestone": "O2",
+      "title": "Formatter core & Ofmt_OfSgc",
+      "contracts": 2,
+      "pages": 6,
+      "registers": 168,
+      "functions": 5,
+      "strings": 23,
+      "maturity_pct": 99.80392156862744
+    },
+    {
+      "id": "O2B",
+      "phase": 2,
+      "milestone": "O2",
+      "title": "Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc",
+      "contracts": 3,
+      "pages": 2,
+      "registers": 80,
+      "functions": 25,
+      "strings": 13,
+      "maturity_pct": 98.86178861788618
+    },
+    {
+      "id": "O2C",
+      "phase": 2,
+      "milestone": "O2",
+      "title": "RdcW0 & AIF RAW DMA writers",
+      "contracts": 3,
+      "pages": 5,
+      "registers": 0,
+      "functions": 5,
+      "strings": 97,
+      "maturity_pct": 99.0909090909091
+    },
+    {
+      "id": "O2D",
+      "phase": 2,
+      "milestone": "O2",
+      "title": "IIF/MIF handoff into the ISP",
+      "contracts": 2,
+      "pages": 4,
+      "registers": 12,
+      "functions": 16,
+      "strings": 10,
+      "maturity_pct": 96.81818181818181
+    },
+    {
+      "id": "O2E",
+      "phase": 2,
+      "milestone": "O2",
+      "title": "Stock preview arming sequence",
+      "contracts": 3,
+      "pages": 0,
+      "registers": 0,
+      "functions": 0,
+      "strings": 60,
+      "maturity_pct": 97.77777777777777
+    },
+    {
+      "id": "O9R",
+      "phase": 2,
+      "milestone": "none",
+      "title": "Residue: unattributed DFE-path items",
+      "contracts": 0,
+      "pages": 0,
+      "registers": 0,
+      "functions": 0,
+      "strings": 0,
+      "maturity_pct": 0.0
+    }
+  ]
+}

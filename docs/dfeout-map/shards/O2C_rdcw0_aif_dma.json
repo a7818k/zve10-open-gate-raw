@@ -1,0 +1,1136 @@
+{
+  "schema": "dfeout-shard-v1",
+  "domain": "O2C",
+  "phase": 2,
+  "milestone": "O2",
+  "title": "RdcW0 & AIF RAW DMA writers",
+  "description": "RdcW0 Bayer RAW DMA writers (standalone 0xFC0E1100, DFE AIF 0xFC0A9200) and the Aif-1..4 banks; base/stride/size/start and write-pointer advance.",
+  "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+  "contracts": [
+    {
+      "id": "rdcw0-arm-sequence",
+      "description": "RdcW0 base, stride, size, trigger and start bits in stock order for both writers",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
+    },
+    {
+      "id": "rdcw0-wp-advance-condition",
+      "description": "Static preconditions for the RdcW0 write pointer to leave the buffer base (busy-but-idle diagnosis)",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
+    },
+    {
+      "id": "rdcw0-writer-select",
+      "description": "What selects the standalone (0xFC0E1100) versus DFE AIF (0xFC0A9200) RdcW0 writer",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page": "0xfc02b000",
+      "block": "Aif-2",
+      "prior_evidence": [
+        "E4006"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
+    },
+    {
+      "page": "0xfc098000",
+      "block": "Aif-1",
+      "prior_evidence": [
+        "E4006"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
+    },
+    {
+      "page": "0xfc0a9000",
+      "block": "Aif type 3 + DFE AIF RdcW0 (0xFC0A9200)",
+      "prior_evidence": [
+        "E0757:dfe",
+        "E4003"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
+    },
+    {
+      "page": "0xfc0ac000",
+      "block": "Aif type 4",
+      "prior_evidence": [
+        "E4003"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
+    },
+    {
+      "page": "0xfc0e1000",
+      "block": "RdcW0 standalone writer (0xFC0E1100)",
+      "prior_evidence": [
+        "E0757:dfe"
+      ],
+      "state": "UNMAPPED",
+      "evidence": [
+        "E8136",
+        "E8144",
+        "E8146"
+      ]
+    }
+  ],
+  "registers": [],
+  "functions": [
+    {
+      "va": "0x637801cc",
+      "size": 104,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc02b000",
+        "0xfc098000",
+        "0xfc0a9000",
+        "0xfc0ac000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 4,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
+    },
+    {
+      "va": "0x63780bd8",
+      "size": 56,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc098000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
+    },
+    {
+      "va": "0x63780cd4",
+      "size": 128,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc02b000",
+        "0xfc098000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 2,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
+    },
+    {
+      "va": "0x63780d54",
+      "size": 116,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc098000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
+    },
+    {
+      "va": "0x63780dc8",
+      "size": 146,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc02b000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "va": "0x63ee4ba4",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x63730692"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee905b",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x63756838"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee92ee",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee9328",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x63756ef0"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee9362",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee939c",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x63756ef0"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee93d6",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee9410",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x63756ef0"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee97c3",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee9819",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x637593e0"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee9842",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x637593e0"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee986d",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee98b7",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8136"
+      ]
+    },
+    {
+      "va": "0x63ee98f0",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x637594e8"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee9922",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eeb102",
+      "keyword": "rdcw",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63eeb11a",
+      "keyword": "rdcw",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63eebac9",
+      "keyword": "rdcw",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63eecd44",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eecd76",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x6376761c"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eecda2",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eed202",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x63768420"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eed34c",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eed370",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x63768420"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eed394",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x63768420"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eed3b8",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eed3dc",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x63768420"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63eed400",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x63768420"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef0b9f",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef0bbf",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x63778644"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef0bdf",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef0bff",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x63778644"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef0c1f",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef0c3f",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x63778644"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef1961",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x637798ac"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef19e1",
+      "keyword": "aif_",
+      "referencing_functions": [
+        "0x637798ac"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef2af6",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef2b1b",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef2b4c",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x63780234"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef2b6a",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8136"
+      ]
+    },
+    {
+      "va": "0x63ef2b93",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef2bc5",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8136"
+      ]
+    },
+    {
+      "va": "0x63ef42a3",
+      "keyword": "rdcw",
+      "referencing_functions": [
+        "0x63786568"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104",
+        "E8136"
+      ]
+    },
+    {
+      "va": "0x63ef42b0",
+      "keyword": "rdcw",
+      "referencing_functions": [
+        "0x63786588"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104",
+        "E8136"
+      ]
+    },
+    {
+      "va": "0x63ef4c82",
+      "keyword": "rdcw",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63ef4c9a",
+      "keyword": "rdcw",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f06b0e",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f1b137",
+      "keyword": "rdcw",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f3d8a1",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d8ba",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d8d3",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d8ee",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d903",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d91a",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d92f",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d944",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d955",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d968",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d976",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d983",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d997",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d9ab",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d9bb",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d9d3",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d9eb",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3d9fe",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3da0f",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3da24",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3da35",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dcb1",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dccf",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dced",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dd0b",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dd29",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dd4e",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dd6f",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dd90",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3dda6",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3ddc1",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3ddd9",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3ddf5",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3de11",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3de33",
+      "keyword": "aif_",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
+    },
+    {
+      "va": "0x63f3ded0",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8136"
+      ]
+    },
+    {
+      "va": "0x63f3deec",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x639b1254"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3df03",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3df40",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3df53",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3df66",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3df79",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3df8c",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3dfa3",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3dfba",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f3dfd1",
+      "keyword": "aif",
+      "referencing_functions": [
+        "0x639b13bc"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8136"
+      ]
+    },
+    {
+      "va": "0x63f3dfef",
+      "keyword": "aif",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f895b5",
+      "keyword": "rdcw",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f895df",
+      "keyword": "rdcw",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    }
+  ]
+}

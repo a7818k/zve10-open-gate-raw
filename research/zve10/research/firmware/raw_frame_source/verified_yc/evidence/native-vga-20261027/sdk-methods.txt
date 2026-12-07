@@ -1,0 +1,37 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN3VEF27VEF_PRM_EFT_IMAGE_SIZE_INFOC1Ev
+[disassembly stripped] 0x0003a0e8..0x0003a0f6 (8 instructions)
+
+_ZN17OBJAVBBCBASECLASS5SdfCh16sendAndRcvAckCmpEPvtS1_tS1_t
+[disassembly stripped] 0x000366f0..0x000367fe (113 instructions)
+  direct_calls: 0x0002add4, 0x0002b004, 0x0002bd30, 0x0002c280, 0x0002cbc4
+
+_ZN17OBJAVBBCBASECLASS5SdfCh12resizeRotateEPN3SDF18SDF_BASE_CMP_PARAMEPNS1_18SDF_BASE_ACK_PARAMEPNS1_27RESIZE_ROTATE_COMMAND_PARAME
+[disassembly stripped] 0x000369b4..0x00036a7a (82 instructions)
+  direct_calls: 0x0002add4, 0x0002b004, 0x0002bf7c, 0x0002cbc4
+00036a7c: stc        p0, c0, [r6, #-0]
+00036a80: mrrc       p0, #0, r0, fp, c0
+
+_ZN17OBJAVBBCBASECLASS5SdfCh9copyImageEPN3SDF18SDF_BASE_CMP_PARAMEPNS1_18SDF_BASE_ACK_PARAMEPNS1_24COPY_IMAGE_COMMAND_PARAME
+[disassembly stripped] 0x000368e4..0x000369aa (82 instructions)
+  direct_calls: 0x0002add4, 0x0002b004, 0x0002bf7c, 0x0002cbc4
+000369ac: stcl       p0, c0, [fp]
+000369b0: stc        p0, c0, [fp, #-0]!
+
+_ZN3VEF21VEF_PRM_PATH_SET_PATHC1Ev
+[disassembly stripped] 0x0003a118..0x0003a12e (11 instructions)
+  direct_calls: 0x0002bfa0
+
+_ZN17OBJAVBBCBASECLASS5VefCh7setPathEt
+[disassembly stripped] 0x0003a1c0..0x0003a2c6 (110 instructions)
+  direct_calls: 0x00029ef0, 0x0002add4, 0x0002b004, 0x0002b1f8, 0x0002cbc4, 0x0002cd84
+
+_ZN17OBJAVBBCBASECLASS15DataflowInfraCh20dumpSdsYccFromHandleEtjj
+[disassembly stripped] 0x00034998..0x00034a8e (94 instructions)
+  direct_calls: 0x00029f9c, 0x0002a8bc, 0x0002a984, 0x0002aa44, 0x0002add4, 0x0002b0c4, 0x0002c328, 0x0002c68c, 0x0002cbc4
+
+_ZN17OBJAVBBCBASECLASS5SdfChC1Et
+[disassembly stripped] 0x00036680..0x000366ea (45 instructions)
+  direct_calls: 0x0002aa44, 0x0002acd0, 0x0002add4, 0x0002b77c, 0x0002cb48, 0x0002cbc4
+000366ec: cdp        p0, #0xe, c0, c7, c0, #0

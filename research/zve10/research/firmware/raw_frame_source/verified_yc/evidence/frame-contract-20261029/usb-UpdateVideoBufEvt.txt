@@ -1,0 +1,7 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_Z17UpdateVideoBufEvt22StreamingVideoDataInfo @0x12038
+[disassembly stripped] 0x00012038..0x00012062 (18 instructions)
+
+_ZN19CUsbGadgetStreaming17UpdateVideoBufEvtEP20usbg_video_data_info @0x11e90
+[disassembly stripped] 0x00011e90..0x00011ea4 (8 instructions)

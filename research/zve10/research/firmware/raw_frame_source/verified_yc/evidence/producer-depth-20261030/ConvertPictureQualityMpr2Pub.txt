@@ -1,0 +1,10 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN7PubUtil28ConvertPictureQualityMpr2PubEN3MPR8VQualityEb @0x737f90
+[disassembly stripped] 0x00737f90..0x00737fba (21 instructions)
+
+_ZN7PubUtil28ConvertPictureQualityMpr2PubEN3MPR8VQualityEbNS0_11ContentTypeENS0_11ColorFormatENS0_13VideoBitDepthE @0x737fbc
+[disassembly stripped] 0x00737fbc..0x00738322 (402 instructions)
+
+_ZN13MovieRecorder28ConvertPictureQualityMpr2PubEN3MPR8VQualityEbNS0_11ContentTypeENS0_11ColorFormatENS0_13VideoBitDepthE @0x3f6282
+[disassembly stripped] 0x003f6282..0x003f62a4 (14 instructions)

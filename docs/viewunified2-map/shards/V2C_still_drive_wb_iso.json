@@ -1,0 +1,767 @@
+{
+  "schema": "viewunified2-shard-v1",
+  "domain": "V2C",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "Still REC, Drive, WB, ISO, Interval & Color UI",
+  "description": "stlRecView, DriveMode, WhiteBalance, IsoDataMgr, IntervalShoot & ColorMode.",
+  "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
+  "abi_items": [],
+  "exports": [
+    {
+      "symbol": "ViewStlrecToInstance",
+      "vaddr": "0x0019e1cc",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr29convertProcToModelIsoRangeMinEi",
+      "vaddr": "0x002c6000",
+      "size": 48,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr29convertProcToModelIsoRangeMaxEi",
+      "vaddr": "0x002c6030",
+      "size": 48,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr29convertModelToProcIsoRangeMaxEi",
+      "vaddr": "0x002c62a8",
+      "size": 56,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr29convertModelToProcIsoRangeMinEi",
+      "vaddr": "0x002c62e0",
+      "size": 56,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr6isMfNREi",
+      "vaddr": "0x002c65b4",
+      "size": 18,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr23updateIsoActValToBackupEv",
+      "vaddr": "0x002c6b14",
+      "size": 56,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr21convertProcToModelIsoEi",
+      "vaddr": "0x002c80dc",
+      "size": 132,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr21convertModelToProcIsoERKNS_10IsoNrlevelE",
+      "vaddr": "0x002c8160",
+      "size": 100,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN12CmnViewFocus11isOutputEvfEv",
+      "vaddr": "0x002cc288",
+      "size": 96,
+      "cpp_class": "CmnViewFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN12CmnViewFocus12isOutputHdmiEv",
+      "vaddr": "0x002cc514",
+      "size": 124,
+      "cpp_class": "CmnViewFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19WrapperWhiteBalanceD1Ev",
+      "vaddr": "0x003084b8",
+      "size": 36,
+      "cpp_class": "WrapperWhiteBalance",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19WrapperWhiteBalanceC1Ev",
+      "vaddr": "0x003084f0",
+      "size": 36,
+      "cpp_class": "WrapperWhiteBalance",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19WrapperWhiteBalance20getWhiteBalanceRangeEv",
+      "vaddr": "0x0030ada8",
+      "size": 264,
+      "cpp_class": "WrapperWhiteBalance",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser41Layoutlayout_CMN_M_PLAY_STILL_WITH_FOOTERC1Ev",
+      "vaddr": "0x003a7004",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser44Layoutlayout_CMN_M_PLAY_STILL_WITHOUT_FOOTERC1Ev",
+      "vaddr": "0x003a7028",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN36CmnViewisoAutoMinShutterSpeedDataMgr19getProcValForAutoSSEa",
+      "vaddr": "0x003ea08c",
+      "size": 52,
+      "cpp_class": "CmnViewisoAutoMinShutterSpeedDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN36CmnViewisoAutoMinShutterSpeedDataMgr18getProcValManualSSEaaa",
+      "vaddr": "0x003ea1d8",
+      "size": 72,
+      "cpp_class": "CmnViewisoAutoMinShutterSpeedDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewTrinityShotIntervalDataMgr24convertModelValToProcValEt",
+      "vaddr": "0x003f4ce0",
+      "size": 44,
+      "cpp_class": "CmnViewTrinityShotIntervalDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewStillAFSlectionStateMgr19setStateAFSelectionEv",
+      "vaddr": "0x003f50c8",
+      "size": 14,
+      "cpp_class": "CmnViewStillAFSlectionStateMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewStillAFSlectionStateMgr14setStateNormalEv",
+      "vaddr": "0x003f50d6",
+      "size": 14,
+      "cpp_class": "CmnViewStillAFSlectionStateMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewStillAFSlectionStateMgr18isStateAFSelectionEv",
+      "vaddr": "0x003f5118",
+      "size": 20,
+      "cpp_class": "CmnViewStillAFSlectionStateMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus22getStillShootingStatusEv",
+      "vaddr": "0x00411c4c",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus20setViewIntervalShootEb",
+      "vaddr": "0x004120fc",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19CmnViewBigModelUtil21isSimultaneousStillOnEv",
+      "vaddr": "0x00419540",
+      "size": 40,
+      "cpp_class": "CmnViewBigModelUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN14CmnViewIsoUtil9getIsoMaxEv",
+      "vaddr": "0x00438d7c",
+      "size": 84,
+      "cpp_class": "CmnViewIsoUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN14CmnViewIsoUtil9getIsoMinEv",
+      "vaddr": "0x00438dd0",
+      "size": 84,
+      "cpp_class": "CmnViewIsoUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN14CmnViewIsoUtil11getISOtoIntEi",
+      "vaddr": "0x00438ed4",
+      "size": 48,
+      "cpp_class": "CmnViewIsoUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN14CmnViewIsoUtil9isAutoActEi",
+      "vaddr": "0x00438f40",
+      "size": 22,
+      "cpp_class": "CmnViewIsoUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17ACT_IntervalShots4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004c63cc",
+      "size": 44,
+      "cpp_class": "ACT_IntervalShots",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_WhiteBalancePb16WidgetUpdateSyncEv",
+      "vaddr": "0x004d1f7c",
+      "size": 32,
+      "cpp_class": "ACT_WhiteBalancePb",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13ACT_DriveMode4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004d7e68",
+      "size": 44,
+      "cpp_class": "ACT_DriveMode",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z19Check_ACT_DriveModePN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004d7f48",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN22ACT_IsoSensitivityPlay4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004def68",
+      "size": 44,
+      "cpp_class": "ACT_IsoSensitivityPlay",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z28Check_ACT_IsoSensitivityPlayPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004df07c",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25ACT_IconStillRecordFormat4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004e3acc",
+      "size": 44,
+      "cpp_class": "ACT_IconStillRecordFormat",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN16ACT_IntervalTime4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004e80d8",
+      "size": 44,
+      "cpp_class": "ACT_IntervalTime",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN22ACT_IsoSensitivityPlay16WidgetUpdateSyncEv",
+      "vaddr": "0x004ea180",
+      "size": 32,
+      "cpp_class": "ACT_IsoSensitivityPlay",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN31ACT_IntervalShootingFinishGuide4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004eac30",
+      "size": 44,
+      "cpp_class": "ACT_IntervalShootingFinishGuide",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30ACT_LabelStillRemainDoubleSlot4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004efa5c",
+      "size": 44,
+      "cpp_class": "ACT_LabelStillRemainDoubleSlot",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_WhiteBalancePb4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0050acec",
+      "size": 44,
+      "cpp_class": "ACT_WhiteBalancePb",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z24Check_ACT_WhiteBalancePbPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0050ae04",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_ISOSensitivity4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0050d914",
+      "size": 44,
+      "cpp_class": "ACT_ISOSensitivity",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z24Check_ACT_ISOSensitivityPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0050daa0",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28ACT_IconStillRecImageQuality4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0051711c",
+      "size": 44,
+      "cpp_class": "ACT_IconStillRecImageQuality",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z34Check_ACT_IconStillRecImageQualityPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x005171fc",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN20ACT_LabelStillRemain4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0051724c",
+      "size": 44,
+      "cpp_class": "ACT_LabelStillRemain",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21ACT_IntervalShootTime4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00518ffc",
+      "size": 44,
+      "cpp_class": "ACT_IntervalShootTime",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_StillImageSize4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00522e10",
+      "size": 44,
+      "cpp_class": "ACT_StillImageSize",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z24Check_ACT_StillImageSizePN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00522ef0",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN20ACT_IntervalShooting4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x005319c4",
+      "size": 44,
+      "cpp_class": "ACT_IntervalShooting",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26ACT_IntervalShootStartTime4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0054afe8",
+      "size": 44,
+      "cpp_class": "ACT_IntervalShootStartTime",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17ACT_IconColorMode4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0054fa30",
+      "size": 44,
+      "cpp_class": "ACT_IconColorMode",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z23Check_ACT_IconColorModePN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0054fb94",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17ACT_IconColorMode15UserSetPropertyEi",
+      "vaddr": "0x00551192",
+      "size": 18,
+      "cpp_class": "ACT_IconColorMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_ISOSensitivity15UserSetPropertyEi",
+      "vaddr": "0x005592d0",
+      "size": 18,
+      "cpp_class": "ACT_ISOSensitivity",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_ISOSensitivity16WidgetUpdateSyncEb",
+      "vaddr": "0x005592e2",
+      "size": 20,
+      "cpp_class": "ACT_ISOSensitivity",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    }
+  ],
+  "imports": [],
+  "tags": [
+    {
+      "tag": "ACT_DriveMode",
+      "occurrences": 1,
+      "sample_vaddr": "0x007d33a1",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "ACT_ICONCOLORMODE",
+      "occurrences": 1,
+      "sample_vaddr": "0x007d3375",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "ACT_IntervalTime",
+      "occurrences": 1,
+      "sample_vaddr": "0x007d1a5c",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "CmnViewModelWrpYuvMute",
+      "occurrences": 1,
+      "sample_vaddr": "0x00789c85",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "ViewWhiteBalance",
+      "occurrences": 1,
+      "sample_vaddr": "0x007bae44",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "stlREC",
+      "occurrences": 1,
+      "sample_vaddr": "0x00812910",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "stlRecView",
+      "occurrences": 1,
+      "sample_vaddr": "0x00668aa0",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "stlrec",
+      "occurrences": 1,
+      "sample_vaddr": "0x00668af9",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 57,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 29,
+    "spec_ready": 28,
+    "sample_entries": [
+      {
+        "vaddr": "0x0019e1cc",
+        "name": "ViewStlrecToInstance"
+      },
+      {
+        "vaddr": "0x002c6000",
+        "name": "_ZN17CmnViewIsoDataMgr29convertProcToModelIsoRangeMinEi"
+      },
+      {
+        "vaddr": "0x002c6030",
+        "name": "_ZN17CmnViewIsoDataMgr29convertProcToModelIsoRangeMaxEi"
+      },
+      {
+        "vaddr": "0x002c62a8",
+        "name": "_ZN17CmnViewIsoDataMgr29convertModelToProcIsoRangeMaxEi"
+      },
+      {
+        "vaddr": "0x002c62e0",
+        "name": "_ZN17CmnViewIsoDataMgr29convertModelToProcIsoRangeMinEi"
+      },
+      {
+        "vaddr": "0x002c65b4",
+        "name": "_ZN17CmnViewIsoDataMgr6isMfNREi"
+      },
+      {
+        "vaddr": "0x002c6b14",
+        "name": "_ZN17CmnViewIsoDataMgr23updateIsoActValToBackupEv"
+      },
+      {
+        "vaddr": "0x002c80dc",
+        "name": "_ZN17CmnViewIsoDataMgr21convertProcToModelIsoEi"
+      },
+      {
+        "vaddr": "0x002c8160",
+        "name": "_ZN17CmnViewIsoDataMgr21convertModelToProcIsoERKNS_10IsoNrlevelE"
+      },
+      {
+        "vaddr": "0x002cc288",
+        "name": "_ZN12CmnViewFocus11isOutputEvfEv"
+      },
+      {
+        "vaddr": "0x002cc514",
+        "name": "_ZN12CmnViewFocus12isOutputHdmiEv"
+      },
+      {
+        "vaddr": "0x003084b8",
+        "name": "_ZN19WrapperWhiteBalanceD1Ev"
+      },
+      {
+        "vaddr": "0x003084f0",
+        "name": "_ZN19WrapperWhiteBalanceC1Ev"
+      },
+      {
+        "vaddr": "0x0030ada8",
+        "name": "_ZN19WrapperWhiteBalance20getWhiteBalanceRangeEv"
+      },
+      {
+        "vaddr": "0x003a7004",
+        "name": "_ZN17LG_master_browser41Layoutlayout_CMN_M_PLAY_STILL_WITH_FOOTERC1Ev"
+      },
+      {
+        "vaddr": "0x003a7028",
+        "name": "_ZN17LG_master_browser44Layoutlayout_CMN_M_PLAY_STILL_WITHOUT_FOOTERC1Ev"
+      },
+      {
+        "vaddr": "0x003ea08c",
+        "name": "_ZN36CmnViewisoAutoMinShutterSpeedDataMgr19getProcValForAutoSSEa"
+      },
+      {
+        "vaddr": "0x003ea1d8",
+        "name": "_ZN36CmnViewisoAutoMinShutterSpeedDataMgr18getProcValManualSSEaaa"
+      },
+      {
+        "vaddr": "0x003f4ce0",
+        "name": "_ZN33CmnViewTrinityShotIntervalDataMgr24convertModelValToProcValEt"
+      },
+      {
+        "vaddr": "0x003f50c8",
+        "name": "_ZN30CmnViewStillAFSlectionStateMgr19setStateAFSelectionEv"
+      },
+      {
+        "vaddr": "0x003f50d6",
+        "name": "_ZN30CmnViewStillAFSlectionStateMgr14setStateNormalEv"
+      },
+      {
+        "vaddr": "0x003f5118",
+        "name": "_ZN30CmnViewStillAFSlectionStateMgr18isStateAFSelectionEv"
+      },
+      {
+        "vaddr": "0x00411c4c",
+        "name": "_ZN27CmnForUseMultipleViewStatus22getStillShootingStatusEv"
+      },
+      {
+        "vaddr": "0x004120fc",
+        "name": "_ZN27CmnForUseMultipleViewStatus20setViewIntervalShootEb"
+      },
+      {
+        "vaddr": "0x00419540",
+        "name": "_ZN19CmnViewBigModelUtil21isSimultaneousStillOnEv"
+      }
+    ],
+    "states": {}
+  }
+}

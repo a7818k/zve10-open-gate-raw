@@ -1,0 +1,35 @@
+{"index_va": "0x63b3621e", "entry_va": "0x63b3621c", "kind": "late_start", "note": "2 B: the crop entry loads the literal / branches before the indexed push"}
+{"index_va": "0x63b3647e", "entry_va": "0x63b36478", "kind": "late_start", "note": "6 B"}
+{"index_va": "0x63b37f56", "entry_va": "0x63b37f54", "kind": "late_start", "note": "2 B"}
+{"index_va": "0x63b382c8", "entry_va": "0x63b382c0", "kind": "late_start", "note": "8 B; cmp at 0x63b382c4 feeds bhi at 0x63b382ca, rea xref 0x63b39974; the indexed 0x63b382c8 has no xref"}
+{"index_va": "0x63b38392", "entry_va": "0x63b3838c", "kind": "late_start", "note": "6 B"}
+{"index_va": "0x63b38bda", "entry_va": "0x63b38bd4", "kind": "late_start", "note": "6 B"}
+{"index_va": "0x63b38c96", "entry_va": "0x63b38c90", "kind": "late_start", "note": "6 B"}
+{"index_va": "0x63b38e52", "entry_va": "0x63b38e4c", "kind": "late_start", "note": "6 B"}
+{"index_va": "0x63b38ed2", "entry_va": "0x63b38ed0", "kind": "late_start", "note": "2 B; bl from 0x63b397ea"}
+{"index_va": "0x63b397da", "entry_va": "0x63b397d4", "kind": "late_start", "note": "6 B"}
+{"index_va": "0x63b3a20e", "entry_va": "0x63b3a208", "kind": "late_start", "note": "6 B"}
+{"index_va": "0x63b3a43e", "entry_va": "0x63b3a43c", "kind": "late_start", "note": "2 B; ldr r3,[pc,#0x6c] feeds add r3,pc at 0x63b3a440 (base 0x644b856d), rea xref 0x63b3a540; the indexed 0x63b3a43e has no xref"}
+{"index_va": "0x63b3a9a6", "entry_va": "0x63b3a9a4", "kind": "late_start", "note": "2 B"}
+{"index_va": "0x63b3aace", "entry_va": "0x63b3aacc", "kind": "late_start", "note": "2 B"}
+{"index_va": "0x63b3ac3a", "entry_va": "0x63b3ac38", "kind": "late_start", "note": "2 B"}
+{"index_va": "0x63b47256", "entry_va": "0x63b47250", "kind": "late_start", "note": "6 B; bl caller 0x63934bf0"}
+{"index_va": "0x63b474aa", "entry_va": "0x63b474a4", "kind": "late_start", "note": "10 B; no [IDT] site in this function"}
+{"index_va": "0x63b47dce", "entry_va": "0x63b47dc4", "kind": "late_start", "note": "10 B; bl caller 0x63931cc2"}
+{"index_va": "0x63b48372", "entry_va": "0x63b4836c", "kind": "late_start", "note": "6 B; bl caller 0x6393c120"}
+{"index_va": "0x63b48b8e", "entry_va": "0x63b48b88", "kind": "late_start", "note": "6 B; bl caller 0x63912bd6"}
+{"index_va": "0x63b49338", "entry_va": "0x63b49334", "kind": "late_start", "note": "4 B; cmp r0,#1 before the push; address-level xref empty"}
+{"index_va": "0x63b4935e", "entry_va": "0x63b4935c", "kind": "late_start", "note": "2 B; bl caller 0x63b4b1be"}
+{"index_va": "0x63b4939e", "entry_va": "0x63b4939c", "kind": "late_start", "note": "2 B; bl caller 0x63b4b1ec"}
+{"index_va": "0x6377832a", "entry_va": "0x63778328", "kind": "late_start", "note": "2 B; ldr literal at 0x63778328, push.w at 0x6377832a; bl caller 0x637781d8, reached from 0x63b3e564/0x63b3e7bc/0x63b3ea00"}
+{"index_va": "0x63b38af8", "entry_va": "0x63b38af8", "kind": "merged_body", "note": "body ends pop {r3,pc} at 0x63b38b22; the 226 B row swallows separate bl-called entries 0x63b38b34, 0x63b38b70, 0x63b38b84, 0x63b38bbc"}
+{"index_va": "0x63b49594", "entry_va": "0x63b49594", "kind": "merged_body", "note": "body ends 0x63b495da; swallows separate entries 0x63b495f8, 0x63b49604, 0x63b49610, 0x63b4961c, 0x63b49634"}
+{"index_va": "0x63b46a94", "entry_va": "0x63b46a94", "kind": "merged_body", "note": "swallows 0x63b46e00, called from 0x63af2eb6"}
+{"index_va": "0x63b49b22", "entry_va": "0x63b49b20", "kind": "late_start", "note": "2 B; rea xrefs of the row VA empty, bl callers reach 0x63b49b20; bl callers 0x63b37d38/0x63b37d40 reach 0x63b49b20"}
+{"index_va": "0x63b4a9be", "entry_va": "0x63b4a9b8", "kind": "late_start", "note": "6 B; rea xrefs of the row VA empty; bl caller 0x63b47424 reaches 0x63b4a9b8"}
+{"index_va": "0x63b4b5f6", "entry_va": "0x63b4b5f4", "kind": "late_start", "note": "2 B; rea xrefs of the row VA empty; bl caller 0x63b467c8 reaches 0x63b4b5f4"}
+{"index_va": "0x63b4b7d6", "entry_va": "0x63b4b7d4", "kind": "late_start", "note": "2 B; rea xrefs of the row VA empty; bl caller 0x63b46bd6 reaches 0x63b4b7d4"}
+{"index_va": "0x63b3cd74", "entry_va": "0x63b3cd74", "kind": "end_overrun", "note": "real body ends 0x63b3cd9c, where the next entry starts"}
+{"index_va": "0x63b49b22", "entry_va": "0x63b49b20", "kind": "end_overrun", "note": "real body ends 0x63b49b70"}
+{"index_va": "0x63b4b5f6", "entry_va": "0x63b4b5f6", "kind": "end_overrun", "note": "real body ends 0x63b4b7d4, just before the 0x63b4b7d4 entry"}
+{"index_va": "0x63b4a9be", "entry_va": "0x63b4a9b8", "kind": "merged_body", "note": "swallows 8 accessor thunks 0x63b4a9fc, 0x63b4aa08, 0x63b4aa14, 0x63b4aa20, 0x63b4aa2c, 0x63b4aa38, 0x63b4aa44, 0x63b4aa50; 0x63b4aa20 is a bl target of 0x63b37490"}

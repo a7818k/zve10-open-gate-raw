@@ -1,0 +1,13 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6374c310..0x6374c3a2 (68 instructions)
+  direct_calls: 0x6371dc0c, 0x63cf547c
+  annotated_refs: [6374c368]=8000000b | [6374c3c8]=00d9a505 | [6374c3cc]=00b085c6 | [6374c3d0]=00d9a4e5 | [6374c3d4]=00d9a4dd | [6374c3d8]=00d9a4d5 | [6374c3dc]=00d9a4cf | [6374c594]=2201609d
+6374c3a4: .byte     0x23, 0xb7
+[disassembly stripped] 0x6374c3a6..0x6374c3ae (5 instructions)
+6374c3b0: .byte     0xd3, 0xb6
+[disassembly stripped] 0x6374c3b2..0x6374c3c2 (9 instructions)
+6374c3c4: .byte     0xbb, 0xb8
+[disassembly stripped] 0x6374c3c6..0x6374c63a (242 instructions)
+  direct_calls: 0x636f2f4c, 0x63712f58, 0x63718110, 0x6371f4a0, 0x6371f540, 0x6371f6cc, 0x63740f30, 0x637489d4, 0x6374ae88, 0x63ae83ec, 0x63ae8ad0, 0x63c48e0c, 0x63c5c8b8, 0x63c5fe48, 0x63ce259a, 0x63ce2c10, 0x63ce3594, 0x63cf547c, 0x63de0172
+  annotated_refs: [6374c678]=00004e88 | [6374c67c]=0080041e | [6374c680]=00802cdf | [6374c684]=0080b7c7 | [6374c664]=8000000b | [6374c674]=000e0b00 | [6374c668]=ff00e004 | [6374c66c]=ff00e005 | [6374c688]=008002ba | [6374c68c]=00802b7b | [6374c690]=0080b550 | [6374c694]=00d4e142 | [6374c698]=00d4e146 | [6374c69c]=00b082e2 | [6374c6a0]=00005ba4 | [6374c6a4]=000034a4 | [6374c670]=f0f1ffff
+6374c63e: .byte     0x96, 0xf1

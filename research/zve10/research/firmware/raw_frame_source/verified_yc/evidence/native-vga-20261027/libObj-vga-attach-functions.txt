@@ -1,0 +1,16 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+FUNCTION 0x206aec..0x206b58
+[disassembly stripped] 0x00206aec..0x00206b56 (46 instructions)
+  direct_calls: 0x001088bc, 0x0010b2e0, 0x0010fc58, 0x00172a4c
+
+FUNCTION 0xe4886c..0xe488f4
+[disassembly stripped] 0x00e4886c..0x00e488f2 (48 instructions)
+
+FUNCTION 0xe493ac..0xe493e8
+[disassembly stripped] 0x00e493ac..0x00e493e6 (25 instructions)
+  direct_calls: 0x00e49160, 0x00e491dc, 0x00e49248, 0x00e492bc, 0x00e49338
+
+FUNCTION 0xe493e8..0xe4941c
+[disassembly stripped] 0x00e493e8..0x00e4941a (21 instructions)
+  direct_calls: 0x0010fc58, 0x00172a4c

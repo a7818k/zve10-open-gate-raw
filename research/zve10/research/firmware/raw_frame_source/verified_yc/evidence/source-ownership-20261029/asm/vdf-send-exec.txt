@@ -1,0 +1,9 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6374a4bc..0x6374a760 (271 instructions)
+  direct_calls: 0x636f2f4c, 0x63712f58, 0x6371f3d0, 0x6371f7ac, 0x637268c8, 0x6372ca30, 0x6372ca48, 0x63740f30, 0x6374a34c, 0x63ce259a, 0x63ce2c10, 0x63ce3594, 0x63cf4b5c, 0x63cf547c
+  annotated_refs: [6374a768]=00eedc4a | [6374a76c]=00b0a320 | [6374a770]=00d50244 | [6374a774]=00d50240 | [6374a778]=00b0a294 | [6374a77c]=00b09ee8 | [6374a75c]=000e0b00 | [6374a780]=00b09ee0 | [6374a784]=00b09ed4 | [6374a760]=ff00e001 | [6374a788]=00b09e1e | [6374a78c]=00b09d90 | [6374a790]=00005ba4 | [6374a794]=000034a4 | [6374a764]=8000000a
+6374a762: vhadd.u8  d0, d0, d10
+[disassembly stripped] 0x6374a766..0x6374a8b6 (130 instructions)
+  direct_calls: 0x6374a34c, 0x63ac4720, 0x63ce3f64, 0x63ce3fcc, 0x63ce3fd0, 0x63cf547c, 0x63cfb39e
+  annotated_refs: [6374a9f0]=006f938a | [6374a9e4]=8000000a
+6374a8ba: .byte     0x98, 0xf8

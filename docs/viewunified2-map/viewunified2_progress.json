@@ -1,0 +1,174 @@
+{
+  "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
+  "image_bytes": 11530552,
+  "overall_pct": 85.30797834565158,
+  "metrics": {
+    "abi": {
+      "weight": 0.15,
+      "denominator": 10,
+      "maturity_pct": 100.0,
+      "states": {
+        "SPEC_READY": 10
+      }
+    },
+    "exports": {
+      "weight": 0.2,
+      "denominator": 1951,
+      "maturity_pct": 75.4407995899539,
+      "states": {
+        "DECOMPILED": 1196,
+        "SPEC_READY": 754,
+        "LOCATED": 1
+      }
+    },
+    "tags": {
+      "weight": 0.15,
+      "denominator": 42,
+      "maturity_pct": 100.0,
+      "states": {
+        "SPEC_READY": 42
+      }
+    },
+    "functions": {
+      "weight": 0.3,
+      "denominator": 31062,
+      "maturity_pct": 67.39939475886935,
+      "states": {
+        "UNMAPPED": 0,
+        "LOCATED": 0,
+        "DECOMPILED": 25316,
+        "SPEC_READY": 5746
+      }
+    },
+    "imports": {
+      "weight": 0.2,
+      "denominator": 1639,
+      "maturity_pct": 100.0,
+      "states": {
+        "SPEC_READY": 1639
+      }
+    }
+  },
+  "domains": [
+    {
+      "id": "V1A",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "ELF ABI, .init_array, ViewBaseProduct & OSAL",
+      "abi": 5,
+      "exports": 177,
+      "imports": 22,
+      "tags": 4,
+      "functions": 177,
+      "maturity_pct": 69.66233766233756
+    },
+    {
+      "id": "V1B",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "PAS_*/GEN_* widgets, ux, InputService & Lkm",
+      "abi": 0,
+      "exports": 223,
+      "imports": 947,
+      "tags": 1,
+      "functions": 223,
+      "maturity_pct": 94.43328550932566
+    },
+    {
+      "id": "V1C",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "Menus, Fn, CmnZakoMenuUtil & Settings wrappers",
+      "abi": 1,
+      "exports": 249,
+      "imports": 423,
+      "tags": 0,
+      "functions": 247,
+      "maturity_pct": 86.86956521739125
+    },
+    {
+      "id": "V2A",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "Panel display patterns, 3:2/16:9 aspect & ShootingInfo",
+      "abi": 1,
+      "exports": 181,
+      "imports": 2,
+      "tags": 2,
+      "functions": 181,
+      "maturity_pct": 68.392370572207
+    },
+    {
+      "id": "V2B",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "Movie REC, _169 layouts, HLG, TcUb & Audio UI",
+      "abi": 1,
+      "exports": 60,
+      "imports": 1,
+      "tags": 4,
+      "functions": 60,
+      "maturity_pct": 85.3968253968254
+    },
+    {
+      "id": "V2C",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "Still REC, Drive, WB, ISO, Interval & Color UI",
+      "abi": 0,
+      "exports": 57,
+      "imports": 0,
+      "tags": 8,
+      "functions": 57,
+      "maturity_pct": 80.98360655737706
+    },
+    {
+      "id": "V2D",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "Focus, AF draw, Focus Magnification & Orientation AF",
+      "abi": 1,
+      "exports": 163,
+      "imports": 0,
+      "tags": 1,
+      "functions": 163,
+      "maturity_pct": 69.75609756097555
+    },
+    {
+      "id": "V2E",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "Playback, PAS_Index, Calendar, Rating & Folder UI",
+      "abi": 1,
+      "exports": 170,
+      "imports": 0,
+      "tags": 2,
+      "functions": 170,
+      "maturity_pct": 69.91253644314857
+    },
+    {
+      "id": "V2F",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "Network, Bluetooth Remote, USB/HDMI & External UI",
+      "abi": 0,
+      "exports": 72,
+      "imports": 3,
+      "tags": 1,
+      "functions": 72,
+      "maturity_pct": 66.48648648648653
+    },
+    {
+      "id": "V9R",
+      "phase": 2,
+      "milestone": "none",
+      "title": "Residue: unclassified tags, exports, imports & functions",
+      "abi": 0,
+      "exports": 599,
+      "imports": 241,
+      "tags": 19,
+      "functions": 29712,
+      "maturity_pct": 67.67933662621438
+    }
+  ]
+}

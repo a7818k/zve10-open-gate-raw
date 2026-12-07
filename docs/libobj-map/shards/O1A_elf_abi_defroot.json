@@ -1,0 +1,1107 @@
+{
+  "schema": "libobj-shard-v1",
+  "domain": "O1A",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "ELF ABI, .init_array, OSAL/UIPC & DefRootView",
+  "description": "ELF32 ABI, .init_array (269 ctors), OSAL/UIPC, DefRootView boot & ObjPower.",
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "abi_items": [
+    {
+      "id": "arm-exidx-unwind",
+      "state": "SPEC_READY",
+      "description": ".ARM.exidx PREL31 / .ARM.extab C++ exception unwind ABI (59,614 entries)",
+      "evidence": []
+    },
+    {
+      "id": "def-root-view-boot",
+      "state": "DECOMPILED",
+      "description": "DefRootView / CheckerBootState / ObjPower startup contract",
+      "evidence": [
+        "E2748:O1A:defroot-mroot"
+      ]
+    },
+    {
+      "id": "elf-header-phdr",
+      "state": "SPEC_READY",
+      "description": "ELF32 ARM little-endian header, PT_LOAD segments, and RELRO/GOT bounds",
+      "evidence": []
+    },
+    {
+      "id": "init-array-ctors",
+      "state": "SPEC_READY",
+      "description": ".init_array static C++ constructor table (269 entries) and init order",
+      "evidence": [
+        "E2746"
+      ]
+    },
+    {
+      "id": "plt-rel-plt-abi",
+      "state": "SPEC_READY",
+      "description": ".rel.plt / .plt lazy-binding stubs and 1,919 external symbol imports",
+      "evidence": [
+        "E2746",
+        "E8518:O1A:plt-providers"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase10InitializeEPNS_18ViewFunctionImplIfE",
+      "vaddr": "0x003dccf8",
+      "size": 28,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase4ExecEv",
+      "vaddr": "0x003dcd14",
+      "size": 12,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase12SetBlogParamEiiiii",
+      "vaddr": "0x003dcd48",
+      "size": 58,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase11IsReadyExecEv",
+      "vaddr": "0x003dcfca",
+      "size": 150,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase13IsUpdateEventEm",
+      "vaddr": "0x003dd3c6",
+      "size": 36,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBaseD2Ev",
+      "vaddr": "0x003dd7ac",
+      "size": 88,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBaseC2Ev",
+      "vaddr": "0x003dd818",
+      "size": 128,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase9execCheckEi",
+      "vaddr": "0x003de184",
+      "size": 94,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase10addCheckerEiPNS_11CheckerBaseE",
+      "vaddr": "0x003de1e2",
+      "size": 112,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase10execActionEi",
+      "vaddr": "0x003de624",
+      "size": 86,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView21ActionCheckerListBase9addActionEiPNS_10ActionBaseE",
+      "vaddr": "0x003de67a",
+      "size": 34,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView18ActionEventMapBase13DispatchEventEm",
+      "vaddr": "0x003e81d8",
+      "size": 12,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView18ActionEventMapBase10InitializeEPNS_18ViewFunctionImplIfE",
+      "vaddr": "0x003e81e4",
+      "size": 14,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView18ActionEventMapBase12SetBlogParamEiiii",
+      "vaddr": "0x003e8212",
+      "size": 46,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView18ActionEventMapBaseD2Ev",
+      "vaddr": "0x003e8294",
+      "size": 56,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView18ActionEventMapBaseC2Ev",
+      "vaddr": "0x003e82e0",
+      "size": 76,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView18ActionEventMapBase10execActionEi",
+      "vaddr": "0x003e832c",
+      "size": 96,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView18ActionEventMapBase9addActionEiPNS_10ActionBaseE",
+      "vaddr": "0x003e838c",
+      "size": 34,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView10ActionBaseC2EPNS_18ViewFunctionImplIfE",
+      "vaddr": "0x00404b84",
+      "size": 28,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView11CheckerBaseD2Ev",
+      "vaddr": "0x00418e98",
+      "size": 56,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    },
+    {
+      "symbol": "_ZN11DefRootView11CheckerBaseC2EPNS_18ViewFunctionImplIfE",
+      "vaddr": "0x00418ee4",
+      "size": 60,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN11DefRootView11CheckerBase14addUpdateEventEm",
+      "vaddr": "0x00418fa2",
+      "size": 30,
+      "cpp_class": "DefRootView",
+      "state": "DECOMPILED",
+      "evidence": ["E8519"]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "Fsys_GetFreeSpace",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN11ObjAvbbcCmn10OsalFwdMsgEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN11ObjAvbbcCmn10OsalSndMsgEjPKhj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN11ObjAvbbcCmn11OsalStopMsgEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN11ObjAvbbcCmn14OsalSndSyncMsgEjPKhj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN11ObjAvbbcCmn16OsalSndMsgGlobalEjPKhj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN11ObjAvbbcCmn18OsalSndMsgDataflowEjPKhj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN12DmmAccessPLA22GetExtAdrsFromDmmAllocEPvt",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN12DmmAccessPLA22GetExtSizeFromDmmAllocEPvt",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN12DmmAccessPLA23GetExtCountFromDmmAllocEPv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN12DmmAccessPLA25GetUnitHandleFromDmmAllocEPv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN17OBJAVBBCBASECLASS5DmmCh4freeEP18dmm_comp_free_unittt",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF13ObjActiveBase10StopThreadEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3UFW8FileMake27FreeCustomerRegistURLStringEPc",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN5AVBIZ8UNIVERSE13UActiveObject25SendMsgToAppFromAppThreadEPN3MWF6ObjMsgE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN5AVBIZ8UNIVERSE9OsalProxy11OsalTimeTagERNS0_2UcEjsPKc",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9DmmAccess11DmmAllocateEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9DmmAccess13FreeDmmMemoryEi",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9DmmAccess13FreeDmmMemoryEij",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9DmmAccess15DmmCloseAndFreeEt",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9DmmAccess18DmmAllocateAndOpenEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9DmmAccess7BufFreeEPh",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9DmmAccess7DmmFreeEt",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "__pthread_register_cancel",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "__pthread_unregister_cancel",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "__pthread_unwind_next",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "dlopen",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "free",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "malloc",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "mcmn_dmm_free",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "mcmn_mem_free",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "mcmn_mem_malloc",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "memcpy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "memset",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_create_thread",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_create_waitable_thread",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_dynamic_id",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_exit_thread",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_free_msg",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_msg_size",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_rcv_msg_tmo",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_reg_msg_queue_cb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_reg_sync_msg_queue_cb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_set_cpu",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_set_msg_pri",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_sig_sem",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_snd_msg",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_snd_sync_direct",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_snd_sync_msg",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_stat_msgq",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_thread_id",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_unreg_msg_queue_cb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_valloc_msg_wait",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_wai_sem_tmo",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_wait_thread_exit",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_destroy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_getschedparam",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_init",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_setdetachstate",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_setinheritsched",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_setschedparam",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_setschedpolicy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_setscope",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_attr_setstacksize",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cancel",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_broadcast",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_destroy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_init",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_signal",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_timedwait",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_wait",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_create",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_detach",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_equal",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_exit",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_getschedparam",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_getspecific",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_join",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_key_create",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_key_delete",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_kill",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_destroy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_init",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_lock",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_trylock",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_unlock",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutexattr_destroy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutexattr_init",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutexattr_settype",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_self",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_setcancelstate",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_setschedparam",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_setspecific",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_sigmask",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_testcancel",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "CmdToSalStatInfra",
+      "occurrences": 1,
+      "sample_vaddr": "0x01064420",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_BOOT",
+      "occurrences": 3,
+      "sample_vaddr": "0x00f25a6d",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_BOOTEE",
+      "occurrences": 39,
+      "sample_vaddr": "0x00f25b23",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_POWER",
+      "occurrences": 200,
+      "sample_vaddr": "0x00fb3b24",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_USB_POWER",
+      "occurrences": 4,
+      "sample_vaddr": "0x00fdb94a",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PARAMID_BOOT_KEY",
+      "occurrences": 1,
+      "sample_vaddr": "0x00fc1647",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PARAMID_BOOT_STATE",
+      "occurrences": 1,
+      "sample_vaddr": "0x00fc183c",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PARAMID_BOOT_TYPE",
+      "occurrences": 1,
+      "sample_vaddr": "0x00fc1745",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PARAMID_POWER_TYPE",
+      "occurrences": 1,
+      "sample_vaddr": "0x00fb4557",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "WRPPR_UIPC",
+      "occurrences": 8,
+      "sample_vaddr": "0x00faeed7",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 22,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 22,
+    "spec_ready": 0,
+    "sample_entries": [
+      {
+        "vaddr": "0x003dccf8",
+        "name": "_ZN11DefRootView21ActionCheckerListBase10InitializeEPNS_18ViewFunctionImplIfE"
+      },
+      {
+        "vaddr": "0x003dcd14",
+        "name": "_ZN11DefRootView21ActionCheckerListBase4ExecEv"
+      },
+      {
+        "vaddr": "0x003dcd48",
+        "name": "_ZN11DefRootView21ActionCheckerListBase12SetBlogParamEiiiii"
+      },
+      {
+        "vaddr": "0x003dcfca",
+        "name": "_ZN11DefRootView21ActionCheckerListBase11IsReadyExecEv"
+      },
+      {
+        "vaddr": "0x003dd3c6",
+        "name": "_ZN11DefRootView21ActionCheckerListBase13IsUpdateEventEm"
+      },
+      {
+        "vaddr": "0x003dd7ac",
+        "name": "_ZN11DefRootView21ActionCheckerListBaseD2Ev"
+      },
+      {
+        "vaddr": "0x003dd818",
+        "name": "_ZN11DefRootView21ActionCheckerListBaseC2Ev"
+      },
+      {
+        "vaddr": "0x003de184",
+        "name": "_ZN11DefRootView21ActionCheckerListBase9execCheckEi"
+      },
+      {
+        "vaddr": "0x003de1e2",
+        "name": "_ZN11DefRootView21ActionCheckerListBase10addCheckerEiPNS_11CheckerBaseE"
+      },
+      {
+        "vaddr": "0x003de624",
+        "name": "_ZN11DefRootView21ActionCheckerListBase10execActionEi"
+      },
+      {
+        "vaddr": "0x003de67a",
+        "name": "_ZN11DefRootView21ActionCheckerListBase9addActionEiPNS_10ActionBaseE"
+      },
+      {
+        "vaddr": "0x003e81d8",
+        "name": "_ZN11DefRootView18ActionEventMapBase13DispatchEventEm"
+      },
+      {
+        "vaddr": "0x003e81e4",
+        "name": "_ZN11DefRootView18ActionEventMapBase10InitializeEPNS_18ViewFunctionImplIfE"
+      },
+      {
+        "vaddr": "0x003e8212",
+        "name": "_ZN11DefRootView18ActionEventMapBase12SetBlogParamEiiii"
+      },
+      {
+        "vaddr": "0x003e8294",
+        "name": "_ZN11DefRootView18ActionEventMapBaseD2Ev"
+      },
+      {
+        "vaddr": "0x003e82e0",
+        "name": "_ZN11DefRootView18ActionEventMapBaseC2Ev"
+      },
+      {
+        "vaddr": "0x003e832c",
+        "name": "_ZN11DefRootView18ActionEventMapBase10execActionEi"
+      },
+      {
+        "vaddr": "0x003e838c",
+        "name": "_ZN11DefRootView18ActionEventMapBase9addActionEiPNS_10ActionBaseE"
+      },
+      {
+        "vaddr": "0x00404b84",
+        "name": "_ZN11DefRootView10ActionBaseC2EPNS_18ViewFunctionImplIfE"
+      },
+      {
+        "vaddr": "0x00418e98",
+        "name": "_ZN11DefRootView11CheckerBaseD2Ev"
+      },
+      {
+        "vaddr": "0x00418ee4",
+        "name": "_ZN11DefRootView11CheckerBaseC2EPNS_18ViewFunctionImplIfE"
+      },
+      {
+        "vaddr": "0x00418fa2",
+        "name": "_ZN11DefRootView11CheckerBase14addUpdateEventEm"
+      }
+    ],
+    "states": {}
+  }
+}

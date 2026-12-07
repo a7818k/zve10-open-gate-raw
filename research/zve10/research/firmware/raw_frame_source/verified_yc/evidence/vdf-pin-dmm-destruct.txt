@@ -1,0 +1,15 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6371f300..0x6371f3c2 (75 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580
+6371f3c4: cdp      p14, #0xe, c13, c1, c0, #7 
+[disassembly stripped] 0x6371f3c8..0x6371f492 (83 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580
+6371f494: cdp      p14, #0xe, c13, c6, c0, #7 
+[disassembly stripped] 0x6371f498..0x6371f532 (64 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580
+6371f534: cdp      p14, #0xe, c13, c4, c0, #7 
+[disassembly stripped] 0x6371f538..0x6371f5fe (80 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580
+6371f600: cdp      p14, #0xe, c13, c6, c0, #7 
+[disassembly stripped] 0x6371f604..0x6371f6be (74 instructions)
+  direct_calls: 0x635df668, 0x635df710, 0x635df72c, 0x6371f2d8, 0x63740f30, 0x63747f80, 0x63ce2c10, 0x63ce3594, 0x63ce6580

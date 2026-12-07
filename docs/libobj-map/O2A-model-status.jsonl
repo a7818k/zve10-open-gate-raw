@@ -1,0 +1,3 @@
+{"va":"0x0084826c","shard":"O2A","state":"DECOMPILED","evidence":["E8506"],"note":"ModelManager::pushEvent: EventManager::push([this+0], ev, true); the event manager is the word at +0x00"}
+{"va":"0x008488e0","shard":"O2A","state":"DECOMPILED","evidence":["E8506"],"note":"ModelManager::releaseStatus: c=((int*)[this+0x14])[i]; if (c>0) { --c; bl 0x00848308; } ; tail 0x00848898 (blog dump of n=[this+0x10] counters padded to 0x190 bytes)"}
+{"va":"0x0084890a","shard":"O2A","state":"DECOMPILED","evidence":["E8506"],"note":"ModelManager::acquireStatus: c=((int*)[this+0x14])[i]; if (c!=0x7fffffff) { ++c; bl 0x00848308; } ; tail 0x00848898 as release"}

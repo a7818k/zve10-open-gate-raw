@@ -1,0 +1,7 @@
+{"symbol":"_ZN20GEN_ContentsListBase25convGridListNo2DispAreaNoEi","entry":"0x400716","size":16,"state":"SPEC_READY","evidence":["E8580"],"returns":792,"maximum_instructions":23,"stubbed_calls":0}
+{"symbol":"_ZN20GEN_ContentsListBase18setStartContentsIDEP14PrmCntInfoList","entry":"0x400772","size":34,"state":"SPEC_READY","evidence":["E8580"],"returns":48,"maximum_instructions":237,"stubbed_calls":0}
+{"symbol":"_ZN20GEN_ContentsListBase16setPreContentsIDEP14PrmCntInfoList","entry":"0x400794","size":34,"state":"SPEC_READY","evidence":["E8580"],"returns":48,"maximum_instructions":237,"stubbed_calls":0}
+{"symbol":"_ZN19GEN_GridListContent25convGridListNo2DispAreaNoEi","entry":"0x400ffc","size":16,"state":"SPEC_READY","evidence":["E8580"],"returns":792,"maximum_instructions":23,"stubbed_calls":0}
+{"symbol":"_ZN19GEN_GridListContent18setStartContentsIDEP14PrmCntInfoList","entry":"0x401058","size":48,"state":"SPEC_READY","evidence":["E8580"],"returns":48,"maximum_instructions":243,"stubbed_calls":0}
+{"symbol":"_ZN19GEN_GridListContent16setPreContentsIDEP14PrmCntInfoList","entry":"0x401088","size":48,"state":"SPEC_READY","evidence":["E8580"],"returns":48,"maximum_instructions":243,"stubbed_calls":0}
+{"symbol":"_ZN19GEN_GridListContent25convDispAreaNo2GridListNoEi","entry":"0x4010b8","size":16,"state":"SPEC_READY","evidence":["E8580"],"returns":792,"maximum_instructions":19,"stubbed_calls":0}

@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "domain": "2C",
+  "title": "ISP, imaging pipeline and AE/AF/AWB front end",
+  "phase": 2,
+  "milestone": "M3",
+  "summary": "CamCore 0xF3000000/0xF3010000 register programming, CC: 3D LUT, EC_Gamma, dcv_psf/spica/PP_Detail, Ydet statistics, CamPig, face/tracking and adjustment.",
+  "owner": "unassigned",
+  "status": "LOCATED",
+  "image": {
+    "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+    "base": "0x635c6000"
+  },
+  "questions": [
+    "Which 0xF300/0xF301/0xF310..0xF312 windows are programmed for a still versus a live-view frame, and in what order?",
+    "What is the CC: 3D LUT / Q10 matrix / EC_Gamma byte layout and where does the pipeline read it?",
+    "What does the PQD Ydet producer publish, and what makes the step-32 wait pass legitimately?",
+    "Which AE/AF/AWB statistics does av-cam compute, and which are consumed by im.elf?"
+  ],
+  "deliverable": "Imaging register sequence and data-format specification for the smallest pipeline that produces a live-view frame. Blocks M3.",
+  "scope": {
+    "commands": 0,
+    "tags": 30,
+    "mmio_pages": 19,
+    "abi": 0,
+    "functions": 156
+  },
+  "items": {
+    "commands": [],
+    "tags": [
+      {
+        "tag": "ADJ",
+        "strings": 27,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Audio settings, not image adjustment: all 27 strings are \"[ADF][ADJ]AdfSenserCtrl::...\" error formats. 32 PIC LDR/ADD load sites resolve them into r0, each followed by a BL to 0x63c154f4, a four-instruction stub (push {r0-r3}; movs r0, #0; add sp, #0x10; bx lr) that returns 0 without reading its arguments. 18 SetParam formats (MicMode, RecLevel, ChSource, InputType, RecLevelMode, HpMonitor, InputTrim, LowCut, HpOut, AudI2sMute, ShoeMic, MicSens, AgcLink, two RecLevelLimitter, VsSetPath, VsSetInput, VsSetOutput) sit in 17 setters from 0x6361124c to 0x636117d4. SenserSetSweepFile (2 formats), SenserChkSoundSweep (4) and SenserChkSoundTone (3) sit in 0x63612144, 0x63612258 and 0x636123c0. (E1842) E5005 replays all 17 SetParam* setters (0x6361124c..0x636117d4) and all 3 Senser* methods (0x63612144, 0x63612258, 0x636123c0) in a 7-binary linked VM (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []) against live AdfSenserCtrl (0x6418e760), Senser (0x6417de64), and UIPC reply queue 0x00580253, hitting all 26 single-thread reachable formats and proving 0x63e94fac at 0x63612350 structurally gated behind 0x63c0e39a (u8 <= 2) + {0,1,2} checks unless [r5+0x1c] mutates concurrently.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "ASTRA",
+        "strings": 2,
+        "state": "SPEC_READY",
+        "notes": "SyncGetPrcFlow/Astra 640x480 cap (E9105) The earlier E9105 size-cap observation concerns ILCE-6100. On stock ILCE-6400 v2.00 the two uppercase formats have separate original sites. Gate bit 0 admits the crop-selector report and stores bits 1–2 as a word. Gate bit 4 admits the argument-free SyncGetPrcFlowInfo label. Native replay covers both complete strings and both quiet routes. The distinct mixed-case Astra tag is outside this attribution. (E2281) E5004 replays 100% of 0x638aa590..0x638aa5b4 and 0x6392cfe4..0x6392d012 (including the post-logger [ctx+0x63e] := 1 store after original osal_uipc.ko 0x6393ff0c return on queue 0x8f013a) with zero synthesized callee returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "Astra",
+        "strings": 43,
+        "state": "SPEC_READY",
+        "notes": "SyncGetPrcFlow/Astra 640x480 cap (E9105) E5007 censuses all 43 [Astra] strings across 25 functions (0x638d21f0, 0x638d23dc, 0x638d3fec, 0x63b080f0, 0x63b082d0, 0x63b087d8, 0x63b1093c, 0x63b10a26, 0x63b11694, 0x63b11e1e, 0x63b14158, 0x63b1d8a0, 0x63b1da5a, 0x63b1dc36, 0x63b1dd80, 0x63b1e3ac, 0x63b1e5f4, 0x63b1e840, 0x63b1e928, 0x63b1e9c8, 0x63b1eab0, 0x63b1eb90, 0x63b1eee6, 0x63b1f122, 0x63b1f678) and replays every function end-to-end in the 7-binary linked VM (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []), including 0x63db2386 callback-table initialization and all 6 tbb selector/error cases (r1 = 0..5) of 0x638d3fec -> 0x63d36218 -> 0x63b371bc -> 0x63db22f0 against :uc physical buffers at 0x14200000.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "CC",
+        "strings": 2,
+        "state": "SPEC_READY",
+        "notes": "CC 3D LUT 5x9x9 YCbCr, 3x3 Q10 matrix, EC_Gamma (E0505, E0555, E0612) E5004 replays 0x63bece48..0x63becf1a at 100% CFG instruction coverage in a UIPC-linked av-cam.bin + osal_uipc.ko VM across single-pipe (CamCore0 0xf3010000) and dual-pipe ([mgr+0x7c8]==1 -> CamCore1 0xf3110000) configurations, programming 4 RGGB WB gains at +0x10a38..+0x10a44, 3 RGB thresholds at +0x10a4c..+0x10a54 (+0x10a48 untouched), and commit strobe +0x1001c = 1, and emitting both CC: diagnostic formats through original 0x6393ff0c on queue 0x8f013a.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "CCNR",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Timeout report of the SDF ModuleOnePassCcnrEncode module, located by E1914. E2701 replayed 0x636b8b9c with faked non-logger returns. E5005 replays 100% of 0x636b8b9c..0x636b8dfc across [obj+0x28b] == 0 (16 calls to 0x636c8f34) and [obj+0x28b] != 0 (17 calls) in a 7-binary linked VM (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []), executing real 0x636c8f34, 0x636b5b54, 0x636b5b70, 0x63c6a734 -> 0x63c01d7c(pa, 0x10, 3) -> vmlinux.bin:arch_phys_to_noncache (0x6011f130, writing 0xab at non-cacheable alias 0x74200000), 0x636b89e4, and 0x636c8ec0 with zero synthesized callee returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "CMP",
+        "strings": 25,
+        "state": "SPEC_READY",
+        "notes": "CMP LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 25 indexed [SFRA/SFRS][CMP] formats have a verified static consumer (28 LDR+ADD sites in 13 functions). Consumers: SET_PATH_CMP helper 0x63A902F8; ScalarInfraAsyncMain pump 0x63A90C38 (10 formats: 0x63F7798C@0x63A90D80, 0x63F779FB@0x63A90E4E, 0x63F77A40@0x63A90EC6, 0x63F77A84@0x63A90EEA, 0x63F77AC9@0x63A90F12, 0x63F77B09@0x63A90F3A, 0x63F77B43@0x63A90F86, 0x63F77B81@0x63A90FAA, 0x63F77BC8@0x63A90FD6); close helpers 0x63A912B0/0x63A91CA8/0x63A92BFC (shared 0x63F77C24@0x63A912C6/0x63A91CE2/0x63A92C82) and 0x63A921C0 (0x63F783F0@0x63A92200); SA close 0x63A93E88/0x63A94098 (0x63F78B44@0x63A93EC6/0x63A940D8); EffectMovieRec init/teardown 0x63A97BBC/0x63A97EFC (0x63F7A2B7@0x63A97EC2, 0x63F7A2EE@0x63A97F50, 0x63F7A370@0x63A97F8A, 0x63F7A3F2@0x63A98062); MotionShotVideo finaliser 0x63A986E6 (0x63F7A5D0@0x63A98742, 0x63F7A601@0x63A98754, 0x63F7A67F@0x63A9879E, 0x63F7A714@0x63A987EC, 0x63F7A746@0x63A98802, 0x63F7A778@0x63A98856); SuperStableMovie init/finaliser 0x63A99812/0x63A99ED6 (0x63F7AF5C@0x63A99DE6, 0x63F7B170@0x63A9A1F0); plus 0x63F7780C@0x63A90312. Each site was re-decoded from raw bytes; the pool word and ADD-PC sum reproduce the string VA. E3008. E5010 re-censuses all 25/25 [SFRA]/[SFRS][CMP] strings (0x63f60322..0x63f63e86) directly on updater image 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e across all 13 functions (0x63a81374..0x63a8af52, including pre-push virtual entries 0x63a81370, 0x63a89760, 0x63a8a88c, 0x63a8af50 and ScalarInfraAsyncMain 0x63a81cb4..0x63a820c4) and replays all 13/13 functions end-to-end in the 7-binary linked Unicorn VM (stub_hits == []) against live UIPC queue 0x0167046a, live DMM block 0x272 (0x10994400 -> 0x30994400), live SDS handle 0xe0b00 (0x63a7d558), and RcResourceMgr 0x63a18e98.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "CMR",
+        "strings": 22,
+        "state": "SPEC_READY",
+        "notes": "Three of 22 indexed formats. Original PI1, PI2 and RTG reporting slices compare independent sampled and saved words, update the saved word on change and forward the original sample-minus-current difference shifted right one. Exact formats and operands verified offline, without timing-source or motor behavior. E1819. E5007 censuses all 22 [CMR] strings across 6 functions (0x63846814, 0x638469e6, 0x63846c52, 0x63846efa, 0x6384706c, 0x6384b4d4) and replays all 6 functions end-to-end in the 7-binary linked VM (stub_hits == []) with original UIPC log delivery.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "FACE",
+        "strings": 72,
+        "state": "SPEC_READY",
+        "notes": "Two original function prologues reach the respective start and stop reports with their exact formats. Registration and classification remain open. E1813. E5007 censuses all 72 [FACE] strings across 26 functions (0x635ed550, 0x635ed644, 0x637650cc..0x637670a8 including 0x637659a4) and replays all 26 functions end-to-end in the 7-binary linked VM (stub_hits == []) with original [TRK] / osal_uipc.ko delivery.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "GOLFSHOT",
+        "strings": 64,
+        "state": "SPEC_READY",
+        "notes": "E5012: 7-binary linked Unicorn replay on av-cam.bin 90d515cf (base 0x635c6000, Sony .data base vtables 0x644f8748/0x644e6370, stub_hits == []) across all 12 real consumer functions (0x638cfac4, 0x638f7418, 0x638f75f8, 0x639092c8..0x6392ca34; 64/64 strings, 0 unreferenced; singletons 0x638f740c, 0x63921cc0, 0x638fa358, 0x63921ccc). av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (artifacts/qemu-a6400/inputs-a/av-cam.bin), Thumb disassembly via capstone 5.0.7 at base 0x635c6000, bodies read 2026-11-30. Stale note corrected: the 90d515cf function VAs (0x638cfac4, 0x638f7418, 0x639092c8..0x6392ca34) do not carry this consumer set on dd8f8d0c. All 64 indexed [GOLFSHOT] strings (0x63f23873, 0x63f2b0cb..0x63f304d4) resolve to 77 LDR/LDR.W+ADD-pc sites in 13 consumer functions: 0 missing, 0 absolute words. Groups: FREE_ERR SSP_IMAGE 0x63f23873 in 0x638de82c and 0x6391c678; SA_LPF/SA_BGEST/SA_SSP 0x63f2b0cb..0x63f2b159 and vfc2indx timing 0x63f2b1a2 in 0x63906168/0x63906348; ALOCK_ERR image-lock/timing 0x63f2c766..0x63f2c9ca in 0x63918018; ADF_START 0x63f2ca48..0x63f2cb2d in 0x63919674; ADF_STOP/ANALYZE 0x63f2cb49..0x63f2cdec in 0x63919b90 and 0x6391a6ac; HSPre/HSEnd 0x63f2cfe9..0x63f2d0c4 in 0x6391c678/0x6391ce38; GolfBgest 0x63f2d156..0x63f2d240 in 0x6391d408; GolfSsp 0x63f2d4db..0x63f2d798 in 0x6391ff90/0x639208c0; GS_Apl_Wrapper 0x63f304d4 in 0x6393b784. All pass through the print helper 0x6394ec5c (the old note's 0x6393ff0c is the old-build sink). Index corrections: the entry 0x639208c0 begins in a literal pool (words 0x0060b5f7/0x0060b4ef/0x0060b47f); real code starts at 0x639208cc, has no prologue and shares the 0x5b4 frame and epilogue 0x63921e82 with 0x6391ff90; and the string_ref row for 0x63f2d644 at 0x6391a8ac is a false reference (ldr.w r3,[r3,#0xac4]); 0x63f2d644 is consumed at 0x639211a4. Four workers and four independent read-only verifiers re-decoded every site from raw bytes; no site reverted. (E3010)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "PP_DetailBWBalance",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8154 compares u8 [0x64407e09] with u8 message+0x23. Marker 1 enables comparison, equality branches to 0x63bd8164, inequality passes r0=0x63f7f5e3 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8164. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Earlier location: PP_Detail contract (E0601, E0606) E2011 follows the E0773 comparison and E0774 writer through the first consumer handoff for this ASCII record. Saved and requested u8. 520 verified first-mismatch renders, 80–84 bytes excluding NUL. Report delivery and later reports remain open.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "PP_DetailCrispening",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8184 compares u8 [0x64407e0b] with u8 message+0x25. Marker 1 enables comparison, equality branches to 0x63bd8194, inequality passes r0=0x63f7f65d and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8194. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Earlier location: PP_Detail contract (E0601, E0606) E2011 follows the E0773 comparison and E0774 writer through the first consumer handoff for this ASCII record. Saved and requested u8. 514 verified first-mismatch renders, 81–85 bytes excluding NUL. Report delivery and later reports remain open.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "PP_DetailHighlightDetailSet",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd819c compares u8 [0x64407e0c] with s8 message+0x26. Marker 1 enables comparison, equality branches to 0x63bd81ac, inequality passes r0=0x63f7f69d and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd81ac. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Earlier location: PP_Detail contract (E0601, E0606) E2011 follows the E0773 comparison and E0774 writer through the first consumer handoff for this ASCII record. Saved u8 and requested s8, including equal high-bit encodings that report. 641 verified first-mismatch renders, 89–94 bytes excluding NUL. Report delivery and later reports remain open.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "PP_DetailLevel",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8124 compares u8 [0x64407e07] with s8 message+0x21. Marker 1 enables comparison, equality branches to 0x63bd8134, inequality passes r0=0x63f7f569 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8134. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Earlier location: PP_Detail contract (E0601, E0604, E0606) E2011 follows the E0773 comparison and E0774 writer through the first consumer handoff for this ASCII record. Saved u8 and requested s8, including equal high-bit encodings that report. 672 verified first-mismatch renders, 76–81 bytes excluding NUL. Report delivery and later reports remain open.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "PP_DetailLimit",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd816c compares u8 [0x64407e0a] with u8 message+0x24. Marker 1 enables comparison, equality branches to 0x63bd817c, inequality passes r0=0x63f7f622 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd817c. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Earlier location: PP_Detail contract (E0601, E0606) E2011 follows the E0773 comparison and E0774 writer through the first consumer handoff for this ASCII record. Saved and requested u8. 516 verified first-mismatch renders, 76–80 bytes excluding NUL. Report delivery and later reports remain open.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "PP_DetailMode",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd810c compares u8 [0x64407e06] with u8 message+0x20. Marker 1 enables comparison, equality branches to 0x63bd811c, inequality passes r0=0x63f7f52f and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd811c. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Earlier location: PP_Detail contract (E0601, E0606) E2011 follows the E0773 comparison and E0774 writer through the first consumer handoff for this ASCII record. Saved and requested u8. 576 verified first-mismatch renders, 75–79 bytes excluding NUL. Report delivery and later reports remain open.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "PP_DetailVHBalance",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd813c compares u8 [0x64407e08] with s8 message+0x22. Marker 1 enables comparison, equality branches to 0x63bd814c, inequality passes r0=0x63f7f5a4 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd814c. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Earlier location: PP_Detail contract (E0601, E0606) E2011 follows the E0773 comparison and E0774 writer through the first consumer handoff for this ASCII record. Saved u8 and requested s8, including equal high-bit encodings that report. 656 verified first-mismatch renders, 80–85 bytes excluding NUL. Report delivery and later reports remain open.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "STAPLE",
+        "strings": 9,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Staple tracking-unit MMU and SA setup errors (\"[TRK]: [STAPLE] ...\"), printed through the [TRK] log helper 0x63763eb4 (r0 level 3, r1 format); all 9 formats located (Phase 0: 4). In comp_cbfunc 0x637749d0, when 0x637748c8 returns 0, LDR/ADD at 0x637749dc/0x637749e0 resolve r1 to 0x63ef01e8 (\"<comp_cbfunc> osal_handle == NULL\") for the tail B.W 0x63763eb4 at 0x637749e6 (after POP.W {r4,r5,r6,lr} at 0x637749e2; r0 = 3 from ADDS r0,#3 at 0x637749de with r0 = 0). In 0x63774bbe: \"CAM_MODE_CLOSE\" (0x63ef02f6) LDR/ADD 0x63774bfc/0x63774c02, BL at 0x63774c04 with r0 = 3, when BL 0x6376a10c at 0x63774bf6 returns 0; \"STATE ERROR : %d\" (0x63ef0315) LDR/ADD 0x63774c18/0x63774c1e, BL at 0x63774c20, with r2 = the nonzero result of BL 0x6376a3cc (r0 = 0x20) at 0x63774c10; \"GetHundleMMU Input error\" LDR/ADD 0x637758a4/0x637758a8, BL 0x637758aa, when the halfword loaded at 0x63775a88 is zero; \"mmu make param error %x\" 0x63ef0a59 at 0x63775900/0x63775906, BL 0x63775908, with r2 = [sp+0x114] after BL 0x63d7eadc at 0x637758f4; \"SetMmu - MMU_HANDLE CloseError\" 0x63ef0aa8 and \"OpenError\" 0x63ef0add at 0x63775a06..0x63775a14; \"ddl_saCalcStart(): %d\" 0x63ef0b11 and \"SA activation error:%d\" 0x63ef0b37 at 0x63775a42..0x63775a6e. (E1842) E5007 replays 0x637749d0, 0x63774bbe, and the 6-message DDL 0x009306cc MMU handle allocation/query/commit chain 0x63d7eadc -> 0x63a737a0 (using DmmConfig.bin unit 0x017b at PA 0x09916000 opened via 0x63940be4 and vmlinux.bin:arch_phys_to_va 0x6011f1f4) in the 7-binary linked VM with stub_hits == [].",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "Staple",
+        "strings": 49,
+        "state": "SPEC_READY",
+        "notes": "Three color-patch reports locate the ordered horizontal, vertical and dimension checks. On the tested nonnegative domain the local size check continues for even widths and heights between 2 and 60 inclusive. E1813. E5007 censuses all 49 [Staple] strings across 8 functions (0x63774388, 0x637743f8, 0x63774434, 0x63774470, 0x637749d0, 0x63774a34, 0x63774bbe, 0x63775adc) and replays all 8 functions across error and valid 16x16..20x20 patch geometries in the 7-binary linked VM with stub_hits == [].",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "TRK",
+        "strings": 339,
+        "state": "SPEC_READY",
+        "notes": "E5012: 7-binary linked Unicorn replay on av-cam.bin 90d515cf (base 0x635c6000, Sony .data base vtables 0x644f8748/0x644e6370, AedDrv ctor 0x6376a67c, SA PA 0x14080000 -> 0x74080000, stub_hits == []) across all 167 consumer functions (0x6376428a..0x63775adc; 332/338 distinct live strings across 339 rows; 6 dead .rodata strings 0x63eebdc8, 0x63eebdef, 0x63eee60a, 0x63eee62f, 0x63eef831, 0x63ef0b82 verified 0 code/pointer refs). TRK LOCATED -> DECOMPILED on av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000). The 339 string_tag rows are 338 distinct strings; 332 of them resolve through 582 LDR/LDR.W + add(,pc) sites in 167 indexed functions (549 ldr + 33 ldr.w, all 582 add; every site attributed inside its function; LDR VAs 0x63772fac..0x63784850). All consumers read the format into r0/r1-style arguments and reach the log/format helper 0x63772bcc (439 bl + 24 b.w direct; the rest through in-function b/b.w tails or the helpers 0x63ce4b44 (3) and 0x6394ec5c (6)). The shared prefix string 0x63f0521d is used at 117 sites; next busiest 0x63f06649 (12), 0x63f066dd (9). Six tagged strings have no static consumer in this image and stay unreferenced negative evidence: 0x63f032d1, 0x63f032f8, 0x63f05b13, 0x63f05b38, 0x63f06d3a, 0x63f0808b. The index keys string_ref.site_va on the ADD; 287 of the 582 add_vas are indexed (all via=base) and the rest are census-only. Index artifacts recorded: duplicate tag row 0x63f0507c; the 0x63f05cf2 row at 0x6377b0e6 is a non-PC desync (real LDR 0x6377b132, ADD 0x6377b138); function-boundary off-by-4 at 0x63779908, 0x63781b80, 0x63782670 and 0x637831c4. Five read-only workers and five independent verifiers re-decoded every site from raw bytes. E3015.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "cmp_fill",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "E1799, E1819, E2055, and E2701 verified 0x638b9fb0 with staged renderer returns. E5005 replays 100% of 0x638b9fb0..0x638b9fda across both r3 == 5 (0x638bbce4, reading [sp+8] handle) and r3 != 5 (0x638bbdb4) routes in a 7-binary linked VM (stub_hits == []), executing real 0x63d2aeec geometry checks (r0 = 1) and extent-descriptor fill paths 0x63d2b524 -> 0x638be93c -> 0x63d2b05e (r0 = 0x20) and 0x63d2b306 -> 0x63d2c100 -> 0x63d2b05e (r0 = 0x23) plus original 0x638bb910 -> osal_uipc.ko delivery of [cmp_fill] (0x63f085c5, still_cmp_effect.cpp:47) with zero synthesized callee returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "cmp_fill_validArea",
+        "strings": 1,
+        "state": "UNMAPPED",
+        "notes": "Pinned to av-cam.bin dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000); the old note's 0x63f085f9 is a 90d515cf address. String 0x63f1fae3 got an exhaustive whole-image census: 0 LDR+ADD-pc pairs (443 pairs land in 0x63f1e000..0x63f20100, none on this string), 0 4-byte words at any byte offset, 0 add/adr pc-base targets among all 3,340,734 decoded Thumb instructions, 0 movw/movt constructions, 0 base+immediate chains from any pair in the page; the text exists once (no duplicate rodata copy). No packaged body on this server (Backup.bin, nflasha3-Image, nflasha3-initrd, 2 GiB emmc.img) holds the absolute address either, so a separately loaded consumer is unsupported: the pooled literal is dead and its log statement is absent from this build. Nearest live code: 0x638c8d18 (76 B, entry cmp r3,#5; push; bne, called by bl from 0x63d3d1b4), whose ldr/add 0x638c8d2e/0x638c8d36 reaches 0x63f1faaf '[cmp_fill]' with 0x63f1face 'still_cmp_effect.cpp' and line 0x2f, then bl 0x638ca678; the next live format after the string is 0x63f1fb41 from 0x638c950a in 0x638c9404. Stays UNMAPPED (dead format). (E4020)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "cmp_resizeMirror",
+        "strings": 1,
+        "state": "UNMAPPED",
+        "notes": "Pinned to av-cam.bin dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000); the old note's 0x63f08622 is a 90d515cf address. String 0x63f1fb0c ('[cmp_resizeMirror] dda_rc_resize Err: ...') got the same exhaustive census: 0 LDR+ADD-pc pairs, 0 absolute words at any byte offset, 0 add/adr pc-base targets, 0 movw/movt values, 0 base+immediate chains from the 443 pairs into 0x63f1e000..0x63f20100, and no duplicate copy of the text; the 4-byte address appears in no packaged body on this server (av-cam.bin, Backup.bin, nflasha3-Image, nflasha3-initrd, emmc.img). The emitting call is therefore absent from this build (dead pooled format), not in a separately loaded module. Nearest live code: 0x638c950a in 0x638c9404 loads 0x63f1fb41, 0x35 bytes after the string; the same TU family's file string 0x63f204ce 'still_dda_rc.cpp' is live from 0x638cab1c (sites 0x638cab44/0x638cabbe), which logs only the two [dda_rc_fill] formats 0x63f2057d/0x63f205b8, while 0x63f20495/0x63f2050c/0x63f20544 [dda_rc_resize] share these zero sites. Stays UNMAPPED (dead format). (E4020)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "ee_frate_mode_by_evf",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetEeFrameRateMode_EVF (0x40ec) compares u32 at 0x64407d08 with u8 at message+0x08 at 0x63bd9eb4. Equality branches to 0x63bd9ec8. With marker 1, mismatch reaches the original logger with format 0x63f81bf6, and old/requested in r2/r3. (E0771) Native local EVF preview-rate setting writer and exact marker-1 comparison to the independently saved word, with full first-consumer ASCII and native quiet returns. (E2036)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "ee_frate_mode_by_hdmi",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetEeFrameRateMode_HDMI (0x40eb) compares u32 at 0x64407d04 with u8 at message+0x08 at 0x63bd9e80. Equality branches to 0x63bd9e94. With marker 1, mismatch reaches the original logger with format 0x63f81bb4, and old/requested in r2/r3. (E0771) Native local preview-rate setting under the stock HDMI-named format. Independent zero-extended word store, exact marker-1 comparison and first formatted consumer verified. No external interface behavior inferred. (E2036)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "ee_frate_mode_req",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetStillEeFrameRateMode (0x40e1) compares u32 at 0x64407cfc with u8 at message+0x08 at 0x63bd9e18. Equality branches to 0x63bd9e2c. With marker 1, mismatch reaches the original logger with format 0x63f81b2f, and old/requested in r2/r3. (E0771) Native local preview-rate setting writer saves a zero-extended byte in its distinct word. Exact marker-1 signed-decimal report or quiet return checked through the first consumer. (E2036)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "ee_frate_mode_req_hi_speed",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetStillHiSpeedEeFrameRateMode (0x410d) compares u32 at 0x64407d00 with u8 at message+0x08 at 0x63bd9e4c. Equality branches to 0x63bd9e60. With marker 1, mismatch reaches the original logger with format 0x63f81b6d, and old/requested in r2/r3. (E0771) Native local high-speed preview-rate setting writer and exact word-versus-byte report through the first consumer. Native quiet returns and disjoint saved fields verified. (E2036)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "face_det_on_fc_internal",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetInternalFcFaceDetectionMode (0x411a) reads the current byte at 0x644083d7 and request byte at +8 only when the marker equals 1. The packaged marker is zero. The comparison tests whether the current byte is nonzero and whether the request is nonzero. A difference passes both Booleans to the original logger. E1795. The original writer stores one for any nonzero request. With marker one, the checker reports the nonzero predicates of the saved and requested bytes. The packaged table supplies marker zero. (E2058)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "face_det_on_internal",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetInternalFaceDetectionMode (0x40f5) reads the current byte at 0x644083d6 and request byte at +8 only when the marker equals 1. The packaged marker is zero. The comparison tests whether the current byte is nonzero and whether the request is nonzero. A difference passes both Booleans to the original logger. E1795. The original writer stores one for any nonzero request. With marker one, the checker reports the nonzero predicates of the saved and requested bytes. The packaged table supplies marker zero. (E2058)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "face_priority_tracking_mode",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "CheckSetFacePriorityTrackingMode (0x40b6) reads the current byte at 0x64408402 and request byte at +8 only when the marker equals 1. The packaged marker is zero. The comparison tests whether the current byte is nonzero and whether the request equals one. A difference passes both Booleans to the original logger. E1795. The original writer stores one only for a request of one. The marker-one checker prints the nonzero predicate of the saved byte and the exact-one predicate of the request. The packaged table supplies marker zero. (E2058)",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "tag": "face_record_on",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "notes": "0x409e 0x63bd8cee compares u8 [0x644083e8] and u8 message+0x08 after exact-one Boolean conversion with marker one. Equality branches to 0x63bd8d02; mismatch reaches the original logger with format 0x63f805f2, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780) Only the request is normalized for comparison: the original checker compares the raw saved byte with the exact-one predicate on the request. A mismatch prints both raw bytes. The ordinary writer itself stores zero or one. (E2058)",
+        "auto": {
+          "domain": "2C"
+        }
+      }
+    ],
+    "mmio": [
+      {
+        "page": "0xf3000000",
+        "literal_loads": 42,
+        "state": "SPEC_READY",
+        "notes": "CamPig/EE IRQ 36 + IDT 0xF3000200..0422 (E0568, E0569, E0715) E5004 cross-checks live-camera E2291 (campig_f3000) and replays 100% of SGC/TOP diagnostic dumper 0x63756cb4 (indexed 0x63756cb8) and all 108 CamCore0 configurator routines in 0x638492ac..0x6384b00c in a UIPC-linked av-cam.bin + osal_uipc.ko VM with zero non-UIPC service calls.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3002000",
+        "literal_loads": 21,
+        "state": "SPEC_READY",
+        "notes": "AIF0 W2 0xF3002480 (E9105) E5001 resolves the master AIF channel table at 0x63e2374c (GOT[0x645ab0bc]: ch 0..5 -> R0..W2 at 0xf3002200..0xf3002480, core 0xf3002000), replays all 20 accessors in 0x639af9dc..0x639afe4a (+0x000/+0x008 core IRQ nibbles; channel +0x00 en/mode, +0x04 run bit 31 & abort bit 30, +0x08, +0x0c, +0x10 cuAdrs, +0x14[3:0], +0x1c bit 14, +0x20/+0x24 base/size, +0x28..+0x44 four addr/stride pairs, +0x50..+0x5c) at 100% original-code instruction coverage with zero synthesized returns, and reproduces the physical camera MSC/Live-View register values in live-mmio-msc.jsonl and live-mmio-msc-vs-liveview.jsonl (E2291: 0x400=0x00000802, 0x420=0xff000000, 0x404/0x484=0x80000000).",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3003000",
+        "literal_loads": 87,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. CAM-HEAD register set, instance _0. 0x63950b9e (\"YC: CAM-HEAD ...\", \"YC: OPB ...\", 0x63950be2..0x63950fc2) and 0x6395103a (\"YC: HEAD ..._0\", 0x63951062..0x63951474) label: +0x480 and +0x48C..+0x494 \"SNR\"; +0x18C and +0x198..+0x1A8 \"DCL Offset\"/\"DCL Clamp\"; +0x380 \"ZDL Offset\"; +0xC80 and +0xC8C/+0xC90 \"CHO outsel/off/Offset\"; +0xD04..+0xD20 \"OPB1-2waku\"/\"OPB3-4waku\"; +0xD60..+0xDBC \"OPB1..4kenpa\"; +0xDC0..+0xDEC \"OPB1Err\", \"OPB2Err\", \"OPB3-4Err\". Same offsets are printed for 0xF3103000 as instance _1. E5004 replays 100% of 0x63950b98 (0x63950b9e), 0x63951038 (0x6395103a), Exif/MakerNote 108-table serializer 0x63bb4610..0x63bb5930 (proving 0x63bb52ec = 0x009bb506 is an in-function literal-pool word inside 0x63bb5104..0x63bb534b), and computed-base CAM-HEAD writers 0x63cc80ec (+0x3180), 0x63cc95f0 (+0x3c00), and 0x63cc992e (+0x3380) in a UIPC-linked VM with zero non-UIPC calls.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf300c000",
+        "literal_loads": 4,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Address configuration only. A byte scan finds 0xF300C000 and 0xF300C9D0 as literal words only in the pools of 0x6375d0c4 (0x6375d230, 0x6375d238) and 0x6375e3f8 (0x6375ef58, 0x6375ef60), and no MOVW/MOVT pair in the code builds a 0xF300xxxx value. Both functions pass the value in r1 to 0x63cbe094 (str r1, [r0, #4]). In 0x6375d0c4, LDR r1 at 0x6375d1fc and 0x6375d212 feed the BLs at 0x6375d200 and 0x6375d214, storing 0xF300C000 to this+0x484 and 0xF300C9D0 to this+0x49C, only when the selector word at +0x68 of the second argument (getter 0x63cce700) is at most 0x1B (CMP/BHI at 0x6375d1e6/0x6375d1e8) and its bit is set in 0x0E000400 (selector 10, 25, 26 or 27). In 0x6375e3f8, under the same selector test and a third argument of 2 (CMP at 0x6375ee92), LDR r1 at 0x6375eed0 and 0x6375ef1e feed the BLs at 0x6375eed2 and 0x6375ef20 for this+0x79C and this+0x7B4, each only when 0x63ccf754 accepts the old word (zero, or all 0xF3000000 bits set) and bit 27 or 26 of [this+0x7E0] is clear. The same sequences store 0xF300D1C0 and 0xF3020F38 in the neighbouring words. Genuine MMIO: 0xf300c000, 0xf300c9d0 accessed in 0x6375d0c4, 0x6375e3f8. (E1842) E5002 proves by whole-.text offset/getter scan that zero C++ sub-object getters for +0x480/+0x498/+0x798/+0x7b0 and zero #0xc000/#0xc9d0 CamCore offsets exist in ILCE-6400 2.00 av-cam.bin (only constructors 0x6375dd1c/dd5c/dd7c/dc5c and clear/validate paths 0x63ccec10/ccf6fc/ccffae/cd0018), and replays 100% of 0x6375d0c4, 0x6375e3f8 (all 958 reachable instructions), and 0x63ccf754 in Unicorn with zero synthesized returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf300d000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Address configuration only, in the same two sequences as 0xF300C000. A byte scan finds 0xF300D1C0 as a literal word only at 0x6375d234 (pool of 0x6375d0c4) and 0x6375ef5c (pool of 0x6375e3f8). In 0x6375d0c4, LDR r1 at 0x6375d208 feeds the BL at 0x6375d20a to 0x63cbe094 (str r1, [r0, #4]) with r0 = this+0x48C, storing to this+0x490 when the selector word at +0x68 of the second argument is 10, 25, 26 or 27 (mask 0x0E000400, literal 0x6375d22c). In 0x6375e3f8, LDR r1 at 0x6375eef8 feeds the BL at 0x6375eefa for this+0x7A8 when the third argument is 2, 0x63ccf754 accepts the old word (zero, or all 0xF3000000 bits set) and bit 25 of [this+0x7E0] is clear. Genuine MMIO: 0xf300d1c0 accessed in 0x6375d0c4, 0x6375e3f8. (E1842) E5002 proves by whole-.text scan that zero C++ getters for +0x48c/+0x7a4 and zero #0xd1c0 CamCore offsets exist in ILCE-6400 2.00 av-cam.bin (only constructors 0x6375dd5c/df5c and clear/validate paths 0x63ccec1c/ccf72e/cd0034), and replays 100% of 0x6375d0c4, 0x6375e3f8, and 0x63ccf754 in Unicorn with zero synthesized returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3010000",
+        "literal_loads": 10,
+        "state": "SPEC_READY",
+        "notes": "CamCore register block (E0543, E0637) E5004 replays all 108 CamCore0 routines in 0x638492ac..0x6384b00c, commit strobe 0x63cc13e0 (+0x1001c := 1), WB gain/threshold writer 0x63ccdd10 (+0x10a38..+0x10a44 RGGB gains, +0x10a48 gap, +0x10a4c..+0x10a54 RGB thresholds), and CC updater 0x63bece48 at 100% CFG coverage in a UIPC-linked VM with zero non-UIPC calls.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3011000",
+        "literal_loads": 4,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF301118C, 0xF3011190, 0xF3011194, 0xF3011198 print as \"YC: ARC0 CLAMP\" (format 0x63f20be8, read at 0x6395151c..0x63951526) and \"YC: ARC_0 Clamp\" (0x63f20d1e, read at 0x63951634..0x6395163e). Paired with 0xF311118C..0xF3111198 (ARC_1). E5002 resolves by whole-.text shifted-immediate scan (#0x11000/#0x11400/#0x11800) the complete computed-base ARC register bank 0x63cc42de..0x63cc46dc (+0x180..+0x1a8 clamp/gain words, +0x214/+0x224..+0x230 pairs, +0x400..+0x40c & +0x900..+0x90c R/W) and replays all 6 composite programmers/getters on CamCore0 base 0xf3000000 plus readback in 0x63951510/0x63951628 at 100% instruction coverage with zero synthesized returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3014000",
+        "literal_loads": 4,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF3014A00, 0xF3014A04, 0xF3014A08, 0xF3014A0C print as \"YC: NR_STL0 CLAMP\" (0x63f20c6a, read at 0x6395155e..0x63951572) and \"YC: NR_STL_0 Clamp\" (0x63f20de8, read at 0x63951676..0x6395168a). Paired with 0xF3114A00..0xF3114A0C (NR_STL_1). E5004 replays 100% of 0x63951510, 0x63951628, and computed-base NR_STL accessors 0x63cc09c0 (+0x14300), 0x63cc99a8 (+0x14100), 0x63ccd802 (+0x14204[10:0]), and 0x63cce592 (+0x14800..) on 0xf3000000 in a UIPC-linked VM with zero non-UIPC calls.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3015000",
+        "literal_loads": 27,
+        "state": "SPEC_READY",
+        "notes": "PQD Ydet window configuration 0xF3015848..54 (E0564) E5000 and E5001 verify the complete original-code writer and reader surface in Unicorn with zero synthesized returns: Ydet window writers 0x63cc7f76..0x63cc7f9c (+0x840..+0x854 from base 0xf3000000, matching QEMU E0564 and live camera MSC words +0x848..+0x854 = 0x2c/0x780/0x06/0x948 in E2291 live-mmio-msc.jsonl), dual-instance snapshotter 0x63bb54c4..0x63bb5594 (+0x800..+0x854 -> 0x64448dd2), and 7-segment overlay programmers 0x63afa110/0x63afa194/0x63afa1b0 (+0xe00[16]), 0x63afa39c/0x63afa3d8/0x63afa404 (+0xe04..+0xe18), 0x63afa454, and 0x63afa4dc (+0xe1c..+0xe3b).",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3100000",
+        "literal_loads": 24,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second instance of the 0xF3000000 SGC layout (0xF3000000 is CamPig/EE). 0x63756cb8 prints \"FW: HEAD%d SGC\" from +0x400, \"FW: ARC%d SGC\" from +0x800, \"FW: CAS%d SGC\" from +0x900 and \"FW: DEV%d SGC\" from +0xC00 (prints 0x63756dcc, 0x63756df6, 0x63756e20, 0x63756e4c; fields act/start/status/hqvq/hvcyc); the \"FW: TOP%d\" print (0x63756d20) also reads +0x414. Secondary CamPig front-end selection word: original callback call 0x6375BC5A writes 32-bit 0xF3100038 at PC 0x63CC3B76 (E1786). E5000 replayed 0x6375afb0 and 0x6375afec; E5004 replays 100% of 0x63756cb4 (0x63756cb8), dual-pipe CC 0x63bece48, and CamCore1 leaf bank on base 0xf3100000 in a UIPC-linked VM with zero non-UIPC calls.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3102000",
+        "literal_loads": 6,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second AIF instance, mirroring 0xF3002000 (LOCATED: AIF0 W2 0xF3002480, E9105). 0x63756ef0 prints \"FW: AIF%d R0/R1/R2/W0/W1/W2 en/run/cuAdrs/size/loop\" from +0x200, +0x280, +0x300, +0x380, +0x400 and +0x480 (prints 0x63756f1c..0x63756ff0), selecting between the 0xF30022xx..0xF3002480 and 0xF31022xx..0xF3102480 literals for the %d instance. AIF1 W1/W2 diagnostic word loads select 0xF3102400/0xF3102480. Original Thumb 0x63756FA8..FB4 and 0x63756FD2..FDE read +0/+4/+0x10/+0x24/+0x2C, passing enable bit 0, run bit 31 and the cuAdrs/size/loop words to the logger. Bounded replay verifies both instances and log arguments. (E1786) E5001 proves by whole-image scan (0 MOVW/MOVT #0xf310) and channel table 0x63e2374c (ch 6..11 -> R0..W2 at 0xf3102200..0xf3102480, core 0xf3102000) the exact AIF1 channel programming via 0x639af9dc..0x639afe4a (100% instruction coverage, zero synthesized returns), reproducing live MSC W1 (0x400=0x00010802, 0x420=0xff000000) and Live View diffs (+0x200: 2->3, +0x284/+0x404/+0x484=0x80000000) in E2291.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3103000",
+        "literal_loads": 88,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. CAM-HEAD register set, instance _1, at the same offsets as 0xF3003000: 0x63950b9e (0x63950d02..0x63950fd6) and 0x6395103a (\"YC: HEAD ..._1\", 0x63951088..0x63951494) label: +0x480 and +0x48C..+0x494 \"SNR\"; +0x18C and +0x198..+0x1A8 \"DCL Offset\"/\"DCL Clamp\"; +0x380 \"ZDL Offset\"; +0xC80 and +0xC8C/+0xC90 \"CHO outsel/off/Offset\"; +0xD04..+0xD20 \"OPB1-2waku\"/\"OPB3-4waku\"; +0xD60..+0xDBC \"OPB1..4kenpa\"; +0xDC0..+0xDEC \"OPB1Err\", \"OPB2Err\", \"OPB3-4Err\". E5004 replays 100% of 0x63950b98 (0x63950b9e), 0x63951038 (0x6395103a), Exif/MakerNote serializer 0x63bb4610..0x63bb5930, and computed-base CAM-HEAD writers 0x63cc80ec (+0x3180), 0x63cc95f0 (+0x3c00), and 0x63cc992e (+0x3380) on base 0xf3100000 in a UIPC-linked VM with zero non-UIPC calls.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3111000",
+        "literal_loads": 4,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF311118C, 0xF3111190, 0xF3111194, 0xF3111198 print as \"YC: ARC1 CLAMP\" (0x63f20c10, read at 0x6395152c..0x63951540) and \"YC: ARC_1 Clamp\" (0x63f20d58, read at 0x63951644..0x63951658): the second instance of the 0xF3011000 ARC clamp words at the same offsets. E5002 resolves by whole-.text shifted-immediate scan the complete computed-base ARC register bank 0x63cc42de..0x63cc46dc (+0x180..+0x1a8, +0x214/+0x224..+0x230, +0x400..+0x40c, +0x900..+0x90c) and replays it on CamCore1 base 0xf3100000 at 100% instruction coverage with zero synthesized returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3114000",
+        "literal_loads": 4,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF3114A00, 0xF3114A04, 0xF3114A08, 0xF3114A0C print as \"YC: NR_STL1 CLAMP\" (0x63f20c92, read at 0x63951578..0x6395158c) and \"YC: NR_STL_1 Clamp\" (0x63f20e22, read at 0x63951690..0x639516a4): the second instance of the 0xF3014000 NR_STL clamp words at the same offsets. E5004 replays 100% of 0x63951510, 0x63951628, and computed-base NR_STL accessors 0x63cc09c0 (+0x14300), 0x63cc99a8 (+0x14100), 0x63ccd802 (+0x14204[10:0]), and 0x63cce592 (+0x14800..) on base 0xf3100000 in a UIPC-linked VM with zero non-UIPC calls.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3115000",
+        "literal_loads": 16,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Second instance of the 0xF3015800..0xF3015854 window (0xF3015000, E0564). The code at 0x63bb54c4..0x63bb5596, gated by bit 2 of byte [r7+0x12], first reads 0xF3015800..0xF3015854 into RAM at 0x64448dd2 and then the same 16 offsets of this page into RAM at 0x64448d3a (0x63bb552e..0x63bb5590, literal pool 0x63bb5600..0x63bb563c), with identical widths: u8 at +0x800, +0x808, +0x810, +0x814, +0x818, +0x81C, +0x824, +0x828, +0x830, +0x838, +0x83C; u16 at +0x820, +0x848, +0x84C, +0x850, +0x854. Both buffers are then passed to the callback in r4 (blx at 0x63bb5594). E5001 proves by whole-image literal/MOVT scan (0 MOVW/MOVT #0xf311; only 0x63bb5600..0x63bb563c and register table 0x63e423ac..0x63e426cc hold 0xf3115xxx) that 0x63bb552e..0x63bb5590 and base+0x15840..+0x15854 accessors 0x63cc7f76..0x63cc7f9c (with CamCore1 base 0xf3100000) are the complete code surface, and replays both in Unicorn with zero synthesized returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3120000",
+        "literal_loads": 19,
+        "state": "SPEC_READY",
+        "notes": "SGC1 status acknowledgment word. Original call at 0x6375B0B0 reaches Thumb 0x6375A9D0 and writes the caller word at +0x48 (PC 0x6375A9D2). E0569 records original firmware acknowledging bit 0 under QEMU IRQ 35. (E0775) E5002 proves by whole-image literal/MOVT scan (0 MOVW/MOVT #0xf312) the complete IIF0 register interface across 0x63cc2c34..0x63cc2f50 (64 leaf accessors covering +0x000..+0x120 core, +0x200..+0x258 SGC1, +0x300..+0x364 SGC2, +0x400..+0x48c SGC3), 0x6375a9d0/dc (+0x48/+0x4c), 0x6375ba18/28 (+0x38[0]), and vtable 0x644f9a90 methods 0x6375a090, 0x6375a11c, 0x6375a1cc, and 0x6375a2b0, replayed at 100% original-code instruction coverage with zero synthesized returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3121000",
+        "literal_loads": 7,
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second IIF instance next to 0xF3120000. 0x63756cb8 prints \"FW: IIF%d SGC1\" from +0x200, \"SGC2\" from +0x300 and \"SGC3\" (with bof) from +0x400 (prints 0x63756d4a, 0x63756d74, 0x63756da2; fields act/start/status/hqvq/hvcyc), selecting between the 0xF3120xxx and 0xF3121xxx literals for the %d instance; the \"FW: TOP%d\" print also reads +0x214, +0x314 and +0x414. IIF1 SGC1 diagnostic selects 0xF3121200. Original Thumb 0x63756D2E..D3A reads 32-bit +0/+0x10/+0x18/+0x20; the latter pair are logged as hqvq/hvcyc. (E1786) E5002 resolves 0x6375b6d8 -> 0x63cbe2f8 binding IIF1 base 0xf3121000 (literal 0x6375b9dc; word 0x637a5e04=0xf3121820 is instruction bytes) and replays all 64 IIF register leaves (0x63cc2c34..0x63cc2f50) and methods 0x6375a090, 0x6375a11c, 0x6375a1cc, and 0x6375a2b0 on 0xf3121000 at 100% instruction coverage with zero synthesized returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3122000",
+        "literal_loads": 2,
+        "state": "SPEC_READY",
+        "notes": "MIF selector 0. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). Value encoding verified on two synthetic records; physical field meanings remain open. (E0775) E5000 proves by whole-image literal/MOVW-MOVT scan (0x635c6000..0x645ace98) that only SetINSEL (0x6378af24 -> +0x000), SetVirtualChannel (0x6378af4c -> +0x130), SetMIFMode (0x6378af74 -> +0x138/+0x148/+0x160/+0x144), and SetMIFDrive (0x6378afec) access 0xf3122000..0xf3122fff in av-cam.bin, and replays all four routines plus leaves 0x63cdd796..0x63cdd7ce across every valid/skip/error branch at 100% instruction coverage with zero synthesized callee returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      },
+      {
+        "page": "0xf3123000",
+        "literal_loads": 3,
+        "state": "SPEC_READY",
+        "notes": "MIF selector 1. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). E0695's +0x000 write is a separate observation. (E0775) E5000 proves by whole-image literal/MOVW-MOVT scan that only SetINSEL (0x6378af24 -> +0x000, matching E0695), SetVirtualChannel (0x6378af4c -> +0x130), SetMIFMode (0x6378af74 -> +0x138/+0x148/+0x160/+0x144), and SetMIFDrive (0x6378afec) access 0xf3123000..0xf3123fff (Phase 0 row 0x637a5c48 -> 0xf312301b is a literal-pool decode artifact targeting add.w + blx at 0x637a5df4), and replays all four routines plus leaves 0x63cdd796..0x63cdd7ce at 100% instruction coverage with zero synthesized callee returns.",
+        "auto": {
+          "domain": "2C"
+        }
+      }
+    ],
+    "abi": []
+  },
+  "functions": {
+    "total": 156,
+    "unmapped": 0,
+    "located": 2,
+    "decompiled": 0,
+    "spec_ready": 154,
+    "entry_points": [
+      "0x6395103a",
+      "0x63950b9e",
+      "0x63bb52ec",
+      "0x63756cb8",
+      "0x63bb4610",
+      "0x636b5c5a",
+      "0x63756ef0",
+      "0x63951512",
+      "0x6395162a",
+      "0x63848ff4",
+      "0x638492ac",
+      "0x6375e3f8"
+    ]
+  },
+  "notes": []
+}

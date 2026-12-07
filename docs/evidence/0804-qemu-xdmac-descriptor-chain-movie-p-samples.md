@@ -1,0 +1,37 @@
+# E0804 — QEMU XDMAC descriptor chain: the zero P samples in QEMU movie clips
+
+- **ID:** E0804
+- **Date:** 2026-11-30
+- **Claim:** av-cam's movie writer copies the stream from its staging buffer to the 4 MiB card-write buffer with XDMAC0 channel 1, one job per 256 KiB unit of that buffer, and links the job's later segments as a descriptor chain from channel `+0x14`. The QEMU XDMAC model copied the register segment only, so every access unit (and audio chunk) that starts inside a unit stayed zero in the clip. With the chain executed, stock and BitrateBoost clips decode every packet with zero decoder errors; the audio track carries its PCM.
+- **Status:** verified (QEMU only; no camera)
+- **Firmware hash / camera configuration:** `av-cam.bin` SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e` (packaged ILCE-6400 2.00 inputs); SDHC 4 GiB with `sd-uhs-u3=on`; `BitrateBoost.mod` SHA-256 `e3fdd25087dfe734d834f74a1eac3443b495bab680095be942208912dc4fda32`.
+- **Source:** [sony_a6400.c](../../emulators/qemu-a6400/qemu-overlay/hw/arm/sony_a6400.c) (`cxd90045_xdmac_run`), qtest [test_qemu_xdmac_chain.py](../../emulators/qemu-a6400/tests/test_qemu_xdmac_chain.py). Runs d1 … bbC: QEMU binary SHA-256 prefix `4eaf7baff075e64e` (101,821,320 B), built from a tree that also carries the opt-in IMOLA codec-limits layer (off unless `CODEC_LIMITS=1`; E0802). Runs x0/x1: `main` at `f7ca7607` without (`ef957211…`) and with (`32695611…`, 101,758,832 B) this change only; the build warnings (`-Wshadow=local`, `-Wformat`) are in unchanged code.
+- **Method:**
+  1. Per-sample scan of the stock `--codec-limits` clip: only the bytes of each P sample that lie past a 256 KiB boundary, counted from the start of the GOP's first sample, are non-zero (sample 3: from offset 53,641 = 262,144 − 208,503). The rule predicts the first non-zero byte of every sample in clips s2, bb3 and bb4.
+  2. PL330 trace (`-trace pl330_*`): two programs per picture copy the AU from the ES ring (`0xB38xxxxx`) to a staging buffer at `0x87000000`. A `pmemsave` of the staging buffer holds every P picture complete; it is not the loss point. The `0x004` (DPC, read-only) writes are rejected by the real PL330 too.
+  3. SDHCI trace: the clip's first sector `0x1E7A0` is written by `CMD25` from bus address `0x24000000`, 1024 × 4 KiB.
+  4. A TCG plugin on CPU accesses and a temporary hook in `address_space_write` (both removed): the CPU writes only the clip header and tail of that buffer and never reads the staging buffer; the body is written by `cxd90045_xdmac_write`.
+  5. Logging every XDMAC0 channel 1 register write and the 32-byte words at the `+0x14` link, stock run: 187 kicks, 40 with a link. Every linked job: link = descriptor address | 1, descriptor = TBC, SSA, DSA, SAC, DAC, next link, 0, 0; the segments are contiguous in the destination and the job ends exactly at the next 256 KiB unit (first job: `0x240078C0` + 0x1972E + 0x19749 + 0xD189 = `0x240478C0`). Some chains also carry 5,760 B segments from `0x1D15xxxx` (audio by inference: 30 ms of 48 kHz 16-bit stereo).
+- **Observation:**
+
+| Clip | QEMU | Packets | Zero video samples | Frames decoded (edit list / all) | Decoder error lines | Audio mean (FFmpeg volumedetect) |
+|---|---|---|---|---|---|---|
+| d1 (layer off) | before | 90 | 87 | 2 / 3 | 483 | −25.9 dB |
+| s2 (`CODEC_LIMITS=1`) | before | 90 | 54 | 2 / 3 | 483 | −21.4 dB |
+| bb3 (BitrateBoost HD 100 GOP Short) | before | 75 | 15 | 4 / 5 | 369 | −28.7 dB |
+| b0 (`CODEC_LIMITS=1`, rerun) | before | 90 | 54 | 2 / 3 | 483 | −21.4 dB (98.4 % zero bytes) |
+| a0 (layer off) | after | 90 | 0 | 89 / 90 | 0 | −3.9 dB (10.3 %) |
+| a1 (`CODEC_LIMITS=1`) | after | 90 | 0 | 89 / 90 | 0 | −3.9 dB (10.3 %) |
+| bbC (BitrateBoost HD 100 GOP Short, 97/100/104M, level 5.1) | after | 75 | 0 | 74 / 75 | 0 | −3.9 dB |
+| x0 (`main` f7ca7607, layer off) | before | 90 | 87 | 2 / 3 | 483 | −25.8 dB |
+| x1 (`main` f7ca7607 + this change, layer off) | after | 90 | 0 | 89 / 90 | 0 | −3.9 dB |
+
+  - "Frames decoded (edit list / all)": FFmpeg with the clip's edit list / with `-ignore_editlist 1`. The muxer writes `elst` media_time 1001 (one frame) for a GOP with M = 3, and the model writes no B pictures, so the first picture has PTS −1001 and is cut from presentation. Every packet decodes.
+  - x0/x1 are the same stock flow (`qemu_wbi_media_flows` movie, 15 s) on current `main` alone and with this change alone. x1 clip SHA-256 `91d8df3a…`, 4,197,977 B.
+  - qtest `test_qemu_xdmac_chain.py`: 3 of 4 fail on the previous binary (`X.capture`, `X.end`, `X.loop`; `X.unchained` passes), 4 of 4 pass after. After review (error completion, below): 8 tests, 6 fail on the `main` `4c855a43` binary (`X.unchained` and `X.normal` pass), 8 of 8 pass with the fix.
+  - Error completion (review follow-up): a segment whose source cannot be read or whose destination cannot be written, a segment over 16 MiB, an unreadable descriptor or a chain cut at 4,096 descriptors stops the job and ends it with DSD `0x1` instead of the normal end `0x8`; the IRQ is raised either way. `0x1` is the model's own value (Linux `milbeaut-xdmac.c` names only `0x8`); the camera's error codes and av-cam's reaction to one are unknown. The clip runs above predate this change. One stock run (x2: `qemu_wbi_media_flows` movie flow, layer off, this branch at `dda6d5de` (on `main` `4c855a43`), QEMU rebuilt from that overlay, `-d guest_errors`) was repeated with it (n = 1): 90 video samples, 0 all zero, decoded 89 / 90 (edit list / all), 0 FFmpeg error lines, audio mean −3.9 dB, 0 `cxd90045.xdmac` guest-error lines, so no job ended with `0x1`; clip 4,197,977 B, SHA-256 `4901ec9b…`.
+  - The encoder feed stays at 29.6–29.7 pictures per virtual second for 59.94p (`feed_ratio` 0.494–0.496); the fix does not touch it.
+- **Alternative explanations:** The descriptor layout (a copy of the channel block) and bit 0 as "link valid" are read from av-cam's use, not from a Sony document; Linux `milbeaut-xdmac.c` names the register at the same offset `XDDCC` but programs no chain. Words 6 and 7 of a descriptor were 0 in every capture and are not interpreted. The real engine fetches descriptors as it runs; the model reads them at the start, which is equivalent while av-cam does not edit a chain in flight (it builds the next job's descriptors before it kicks, observed).
+- **Confidence and limitations:** High that the chain is part of the job: in all 40 linked jobs the segments tile the destination with no gap and end at a unit boundary, and executing them makes the clips complete. On the real camera, XDMAC0 channel 1 (`xdmac1`, IRQ 190) is active only while recording (0 → 48.8 Hz, E1896), the channel this path uses. Not tested: 4K, other recording formats, chains on XDMAC1 or with SAC/DAC values other than `0x00030F00`.
+- **Dependent implementation/scenarios:** the Python device model [cxd90045_peripherals.py](../../src/a6400/devices/cxd90045_peripherals.py) (`CxdXdmac`) had the same single-segment copy and now runs the same chain (`tests/emulator/test_cxd_peripherals.py`: 3 new tests, 2 fail on the old model; 3 more for the error completion); `qemu-a6400:F01` movie flow, clips of the opt-in IMOLA codec-limits layer (separate PR, E0802), BitrateBoost/GOP mod checks.
+- **Next experiment:** why the encoder is fed one picture per two 59.94 Hz frame periods; B pictures in the codec model so the muxer's one-frame edit list matches the stream.

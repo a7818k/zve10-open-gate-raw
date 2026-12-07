@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+639a2c60: stc2l     p11, c4, [r3, #-0x110]!
+[disassembly stripped] 0x639a2c64..0x639a2e1e (200 instructions)
+  direct_calls: 0x6396f8c4, 0x6396fb34, 0x639a2584, 0x639a25a4, 0x639a2698, 0x639a2728, 0x639a279c, 0x63aea28c, 0x63c48e0c, 0x63d76e18
+  annotated_refs: [639a2d78]=00a39bc6 | [639a2d7c]=00005484 | [639a2d80]=00b16386 | [639a2d84]=005f828d | [639a2d88]=00005f5c | [639a2d8c]=005f8283 | [639a2d74]=000070b0 | [639a2d90]=00a39b42 | [639a2d94]=00b7d36f | [639a2d98]=00b7d369 | [639a2d9c]=00a39b1c | [639a2da0]=00b7d33f | [639a2da4]=00b7d333 | [639a2da8]=00b7d325 | [639a2dc0]=00a39a80 | [639a2dfc]=00c95354 | [639a2e00]=000063c4 | [639a2e04]=00003f90 | [639a2e2c]=007ae256 | [639a2e30]=00c9530a | [639a2e34]=00001930 | [639a2e38]=00004918

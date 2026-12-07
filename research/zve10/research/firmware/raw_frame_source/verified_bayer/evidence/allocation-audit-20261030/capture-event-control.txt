@@ -1,0 +1,4 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63906dbc..0x63906f76 (180 instructions)
+  direct_calls: 0x635df194, 0x635df1b0, 0x635df1cc, 0x637a71f4, 0x6396f8c4, 0x63d08e86, 0x63d2324a, 0x63d29e74, 0x63d86fac, 0x63d94468, 0x63e1fdf4
+  annotated_refs: [63906e30]=0067cd42 | [63906e34]=0067cd4b | [63906e70]=00d312ca | [63906e74]=000017cc | [63906ec8]=00ab4204 | [63906ecc]=00d31280 | [63906ed0]=000017cc | [63906f04]=00ab41aa | [63906f3c]=00ab4176 | [63906f58]=00ab4148 | [63906f74]=0057e6a2

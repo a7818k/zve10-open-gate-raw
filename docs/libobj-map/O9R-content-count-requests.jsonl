@@ -1,0 +1,6 @@
+{"tag":"GetContentCountInGroup","state":"DECOMPILED","evidence":["E8583"],"entry":"0x967570","end":"0x9677a0","references":7,"request":"0x81002","reply":"0xc1002","keys":["0x1102","0x1103","0x1002"],"transport_status_cases":6,"reply_id_cases":6,"verified_count_writes":5}
+{"tag":"GetContentCountInItem","state":"DECOMPILED","evidence":["E8583"],"entry":"0x9677a0","end":"0x967b48","references":11,"request":"0x81037","reply":"0xc1037","keys":["0x1102","0x1103","0x1104","0x1105","0x1106","0x1107","0x1002"],"transport_status_cases":6,"reply_id_cases":6,"verified_count_writes":5}
+{"symbol":"_ZN3MWF12EventWrapper11SendAndRecvEPviS1_i","state":"DECOMPILED","evidence":["E8583"],"plt":"0x101794","provider":"libMWF.so","calls":["0x967624","0x967900"]}
+{"symbol":"_ZN3MWF13EventReceiver9RecvEventEPNS_6ObjMsgE","state":"DECOMPILED","evidence":["E8583"],"plt":"0x101fc0","provider":"libMWF.so","calls":["0x967672","0x967954"]}
+{"symbol":"_ZNK3MWF6ObjMsg13GetCategoryIdEv","state":"DECOMPILED","evidence":["E8583"],"plt":"0x101c40","provider":"libMWF.so","calls":["0x9676ae","0x967994"]}
+{"symbol":"_ZNK3MWF6ObjMsg12GetMessageIdEv","state":"DECOMPILED","evidence":["E8583"],"plt":"0x102690","provider":"libMWF.so","calls":["0x9676b6","0x96799e"]}

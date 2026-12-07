@@ -1,0 +1,32 @@
+{
+  "id": "yuy2_transport_v39_metadata_settle",
+  "reviewed_on": "2026-11-18",
+  "status": "historical",
+  "source_inputs": [
+    {
+      "path": "research/firmware/yuy2_transport_v39_metadata_settle/README.md",
+      "sha256": "64408f8396e87464f81f02e829c9396561dbe519e1adf6a7bcdcf8a30522c491",
+      "hash_mode": "lf-normalized"
+    },
+    {
+      "path": "research/firmware/yuy2_transport_v39_metadata_settle/package.py",
+      "sha256": "05acab579053ee71b5a4211d118bce2821878b2d682df9e910252f3fc510cbe0",
+      "hash_mode": "lf-normalized"
+    }
+  ],
+  "firmware_hashes": [],
+  "firmware_inputs": "Source/recipe SHA-256 values identify the instructions below. Camera input identity is historical where explicitly recorded; otherwise it remains unresolved. Read the recipe guards before reproducing.",
+  "reproduction": {
+    "command": null,
+    "working_directory": ".",
+    "unresolved": "No complete checkout-portable invocation has been established. Inspect the source/recipe and supply its required local inputs.",
+    "scope": "Historical recipe or offline verifier. Replace placeholders and inspect dependencies before execution. No hardware reproduction performed during housekeeping."
+  },
+  "hardware_result": "Hardware result has not been independently revalidated during housekeeping. Consult the recorded report and current status.",
+  "rollback": "Rollback was not revalidated during housekeeping. Use a matching per-body baseline and the recovery scope in docs/ACCESS_AND_TOOLS.md.",
+  "evidence": [
+    "research/firmware/yuy2_transport_v39_metadata_settle/README.md",
+    "research/firmware/yuy2_transport_v39_metadata_settle/package.py",
+    "docs/CURRENT_STATUS.md"
+  ]
+}

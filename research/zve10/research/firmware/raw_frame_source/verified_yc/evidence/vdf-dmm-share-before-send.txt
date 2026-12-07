@@ -1,0 +1,32 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63748700..0x63748826 (127 instructions)
+  direct_calls: 0x6371f7ac, 0x63748078, 0x63ae83ec, 0x63ce3f64, 0x63ce3fcc, 0x63ce3fd0
+63748828: .byte    0x0c, 0xf9 
+[disassembly stripped] 0x6374882a..0x637488c2 (69 instructions)
+  direct_calls: 0x63748800, 0x6374887c
+637488c4: .byte    0x64, 0xf8 
+[disassembly stripped] 0x637488c6..0x637488e2 (14 instructions)
+  direct_calls: 0x637488b4
+637488e4: .byte    0x42, 0xf8 
+[disassembly stripped] 0x637488e6..0x63748912 (20 instructions)
+  direct_calls: 0x637488cc
+63748914: .byte    0x26, 0xf8 
+[disassembly stripped] 0x63748916..0x6374892e (13 instructions)
+63748930: .byte    0xf8, 0xf7 
+[disassembly stripped] 0x63748932..0x6374894e (14 instructions)
+  direct_calls: 0x63748920
+63748950: .byte    0xe0, 0xf7 
+[disassembly stripped] 0x63748952..0x63748986 (25 instructions)
+  direct_calls: 0x63748920
+63748988: .byte    0xa0, 0xf7 
+[disassembly stripped] 0x6374898a..0x637489a6 (14 instructions)
+  direct_calls: 0x63748978
+637489a8: .byte    0x7e, 0xf7 
+[disassembly stripped] 0x637489aa..0x637489ca (15 instructions)
+  direct_calls: 0x63748978
+637489cc: .byte    0x5e, 0xf7 
+[disassembly stripped] 0x637489ce..0x63748a36 (45 instructions)
+  direct_calls: 0x63713f90, 0x63748990, 0x637489b0, 0x63ae1ba4, 0x63cebec6
+63748a38: .byte    0x1a, 0xf7 
+[disassembly stripped] 0x63748a3a..0x63748c0e (204 instructions)
+  direct_calls: 0x6371f60c, 0x6371f7ac, 0x63ae83ec

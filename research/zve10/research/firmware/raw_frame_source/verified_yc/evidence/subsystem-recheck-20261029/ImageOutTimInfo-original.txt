@@ -1,0 +1,61 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo22SetData_RecordingStateEh @0x245fe
+[disassembly stripped] 0x000245fe..0x00024606 (4 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfoD0Ev @0x24528
+[disassembly stripped] 0x00024528..0x0002453a (8 instructions)
+  direct_calls: 0x00020174, 0x000201ec
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfoD1Ev @0x24504
+[disassembly stripped] 0x00024504..0x00024526 (17 instructions)
+  direct_calls: 0x00020264
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo25GetData_CreateStartTimingEPN19DataflowInfra_StdYc27PIN_YC_IMAGE_OUT_CREATE_TIME @0x245bc
+[disassembly stripped] 0x000245bc..0x000245ca (7 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfoC1Ev @0x2453c
+[disassembly stripped] 0x0002453c..0x0002457a (29 instructions)
+  direct_calls: 0x00020228, 0x00020664
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo23SetData_DataTransTimingEPN19DataflowInfra_StdYc26PIN_YC_IMAGE_OUT_TRANS_TIME @0x245cc
+[disassembly stripped] 0x000245cc..0x000245da (6 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo25SetData_CreateStartTimingEPN19DataflowInfra_StdYc27PIN_YC_IMAGE_OUT_CREATE_TIME @0x245ac
+[disassembly stripped] 0x000245ac..0x000245ba (6 instructions)
+
+_ZN26C_DataflowInfra_StdData_YC24SetEntry_ImageOutTimInfoEP37C_DataflowInfra_Entry_ImageOutTimInfo @0x235dc
+[disassembly stripped] 0x000235dc..0x000235e4 (4 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo29GetData_MainStreamStopTriggerEPh @0x24634
+[disassembly stripped] 0x00024634..0x0002463e (5 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo30GetData_MainStreamStartTriggerEPh @0x2461e
+[disassembly stripped] 0x0002461e..0x00024628 (5 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo11SetData_AllEPN19DataflowInfra_StdYc25PIN_YC_IMAGE_OUT_TIM_INFOE @0x2457c
+[disassembly stripped] 0x0002457c..0x00024592 (9 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo10SetData_IdEj @0x245ec
+[disassembly stripped] 0x000245ec..0x000245f2 (4 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo22GetData_RecordingStateEPh @0x24608
+[disassembly stripped] 0x00024608..0x00024612 (5 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo10GetData_IdEPj @0x245f4
+[disassembly stripped] 0x000245f4..0x000245fc (5 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo23GetData_DataTransTimingEPN19DataflowInfra_StdYc26PIN_YC_IMAGE_OUT_TRANS_TIME @0x245dc
+[disassembly stripped] 0x000245dc..0x000245ea (7 instructions)
+
+_ZN26C_DataflowInfra_StdData_YC24GetEntry_ImageOutTimInfoEP37C_DataflowInfra_Entry_ImageOutTimInfo @0x235d0
+[disassembly stripped] 0x000235d0..0x000235d8 (4 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo30SetData_MainStreamStartTriggerEh @0x24614
+[disassembly stripped] 0x00024614..0x0002461c (4 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo11GetData_AllEPN19DataflowInfra_StdYc25PIN_YC_IMAGE_OUT_TIM_INFOE @0x24594
+[disassembly stripped] 0x00024594..0x000245aa (9 instructions)
+
+_ZN37C_DataflowInfra_Entry_ImageOutTimInfo29SetData_MainStreamStopTriggerEh @0x2462a
+[disassembly stripped] 0x0002462a..0x00024632 (4 instructions)

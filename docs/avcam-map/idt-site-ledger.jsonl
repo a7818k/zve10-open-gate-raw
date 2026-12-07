@@ -1,0 +1,452 @@
+{"string_va": "0x63f04836", "ldr_va": "0x637772cc", "add_va": "0x637772ce", "function_va": "0x63777138", "tagged": true, "text": "[IDT]: PBL SET_LOOP ERROR. R0."}
+{"string_va": "0x63f04c4a", "ldr_va": "0x637783e0", "add_va": "0x637783e4", "function_va": "0x6377832a", "tagged": true, "text": "[IDT]: OPDdataSet LIMIT OVER  chk_over:0x%08X"}
+{"string_va": "0x63f8b19d", "ldr_va": "0x63b35ac4", "add_va": "0x63b35ac6", "function_va": "0x63b35aac", "tagged": true, "text": "[IDT]: EndMode: Invalid PreLight set."}
+{"string_va": "0x63f8b19d", "ldr_va": "0x63b35ade", "add_va": "0x63b35ae0", "function_va": "0x63b35aac", "tagged": true, "text": "[IDT]: EndMode: Invalid PreLight set."}
+{"string_va": "0x63f8b1c3", "ldr_va": "0x63b35cbe", "add_va": "0x63b35cc6", "function_va": "0x63b35c6c", "tagged": true, "text": "[IDT]: [idt_SetAF_sync] ParamError. isCommon: %d, isAstra: %d, isLeo: %d"}
+{"string_va": "0x63f8b20c", "ldr_va": "0x63b362b6", "add_va": "0x63b362b8", "function_va": "0x63b3621e", "tagged": true, "text": "[IDT]: Unknown Gain mode %d"}
+{"string_va": "0x63f8b228", "ldr_va": "0x63b36510", "add_va": "0x63b36514", "function_va": "0x63b3647e", "tagged": true, "text": "[IDT]: AF Gain over3 %x %x"}
+{"string_va": "0x63f8b243", "ldr_va": "0x63b3652c", "add_va": "0x63b36532", "function_va": "0x63b3647e", "tagged": true, "text": "[IDT]: Unknown Gain mode2 %d"}
+{"string_va": "0x63f8b260", "ldr_va": "0x63b366c8", "add_va": "0x63b366ca", "function_va": "0x63b36594", "tagged": true, "text": "[IDT]: Invlid distortion area %d"}
+{"string_va": "0x63f8b281", "ldr_va": "0x63b366dc", "add_va": "0x63b366e0", "function_va": "0x63b36594", "tagged": true, "text": "[IDT]: Not valid distortion area %d"}
+{"string_va": "0x63f8b2a5", "ldr_va": "0x63b37538", "add_va": "0x63b3753c", "function_va": "0x63b37490", "tagged": true, "text": "[IDT]: Unknown af display request %d"}
+{"string_va": "0x63f8b2ca", "ldr_va": "0x63b375fa", "add_va": "0x63b375fe", "function_va": "0x63b37490", "tagged": false, "text": "[IDT]: Not support Disp KK monitor\n"}
+{"string_va": "0x63f8b2ee", "ldr_va": "0x63b38002", "add_va": "0x63b38006", "function_va": "0x63b37f56", "tagged": true, "text": "[IDT]: fopd_frameLC - %d %d %d %d"}
+{"string_va": "0x63f8b310", "ldr_va": "0x63b3801a", "add_va": "0x63b38020", "function_va": "0x63b37f56", "tagged": true, "text": "[IDT]: AFvalid - %d %d %d %d"}
+{"string_va": "0x63f8b32d", "ldr_va": "0x63b3802e", "add_va": "0x63b38032", "function_va": "0x63b37f56", "tagged": true, "text": "[IDT]: fopd_frame_canvas - %d %d %d %d"}
+{"string_va": "0x63f8b354", "ldr_va": "0x63b381de", "add_va": "0x63b381e2", "function_va": "0x63b381a4", "tagged": true, "text": "[IDT]:  Get mem SAWork %08x %08x %08x"}
+{"string_va": "0x63f8b37a", "ldr_va": "0x63b38246", "add_va": "0x63b3824a", "function_va": "0x63b38212", "tagged": true, "text": "[IDT]: EndAfmapReq Invalid State: %08x"}
+{"string_va": "0x63f8b3a1", "ldr_va": "0x63b383e8", "add_va": "0x63b383ec", "function_va": "0x63b38392", "tagged": true, "text": "[IDT]: SFI: %d %d"}
+{"string_va": "0x63f8b3b3", "ldr_va": "0x63b384b6", "add_va": "0x63b384b8", "function_va": "0x63b38410", "tagged": true, "text": "[IDT]: SQP: %d %d %d %d %d %d"}
+{"string_va": "0x63f8b3d1", "ldr_va": "0x63b387e6", "add_va": "0x63b387ee", "function_va": "0x63b3878c", "tagged": true, "text": "[IDT]:  Can't Get AFmap MapWork Mem err:%x count:%d"}
+{"string_va": "0x63f8b405", "ldr_va": "0x63b38828", "add_va": "0x63b3882e", "function_va": "0x63b3878c", "tagged": true, "text": "[IDT]:  Get mem Work %08x %08x %08x %08x"}
+{"string_va": "0x63f8b42e", "ldr_va": "0x63b388ae", "add_va": "0x63b388b0", "function_va": "0x63b3887c", "tagged": true, "text": "[IDT]:  Can't Free AFmap MapWork Mem err:%x count:%d"}
+{"string_va": "0x63f8b463", "ldr_va": "0x63b38930", "add_va": "0x63b38932", "function_va": "0x63b38910", "tagged": true, "text": "[IDT]: ezoom:%d aspect:%d load_delay:%d canvas_xy:%d,%d rcin_xy:%d,%d"}
+{"string_va": "0x63f8b4a9", "ldr_va": "0x63b38940", "add_va": "0x63b38950", "function_va": "0x63b38910", "tagged": true, "text": "[IDT]: pix_rate:%d dcm_rate:%d "}
+{"string_va": "0x63f8b4c9", "ldr_va": "0x63b38976", "add_va": "0x63b38978", "function_va": "0x63b38910", "tagged": true, "text": "[IDT]: valid_dat:%d,%d,%d,%d arc_target:%d,%d,%d,%d"}
+{"string_va": "0x63f8b4fd", "ldr_va": "0x63b38998", "add_va": "0x63b3899a", "function_va": "0x63b38910", "tagged": true, "text": "[IDT]: rc_target:%d,%d,%d,%d rcout_xy:%d,%d CropTele:%d,%d"}
+{"string_va": "0x63f8b538", "ldr_va": "0x63b389a8", "add_va": "0x63b389ac", "function_va": "0x63b38910", "tagged": true, "text": "[IDT]: lc_frame:%d,%d,%d,%d"}
+{"string_va": "0x63f8b554", "ldr_va": "0x63b389de", "add_va": "0x63b389e0", "function_va": "0x63b389cc", "tagged": true, "text": "[IDT]: startx,y:%d,%d stepx,y:%d,%d aifsize:%d"}
+{"string_va": "0x63f8b583", "ldr_va": "0x63b389f8", "add_va": "0x63b389fa", "function_va": "0x63b389cc", "tagged": true, "text": "[IDT]: lc_num t,l:%d,%d valid_num t,b,l,r:%d,%d,%d,%d"}
+{"string_va": "0x63f8b5b9", "ldr_va": "0x63b38a08", "add_va": "0x63b38a0c", "function_va": "0x63b389cc", "tagged": true, "text": "[IDT]: valid_num t,b,l,r:%d,%d,%d,%d"}
+{"string_va": "0x63f8b5de", "ldr_va": "0x63b38ba6", "add_va": "0x63b38ba8", "function_va": "0x63b38af8", "tagged": true, "text": "[IDT]: SetSaParamErrorForLc Error:%d"}
+{"string_va": "0x63f8b603", "ldr_va": "0x63b38c70", "add_va": "0x63b38c72", "function_va": "0x63b38bda", "tagged": true, "text": "[IDT]: FFI: %d %d %d %d"}
+{"string_va": "0x63f8b61b", "ldr_va": "0x63b38dc2", "add_va": "0x63b38dc4", "function_va": "0x63b38c96", "tagged": true, "text": "[IDT]: FQP1: %d %d %d %d"}
+{"string_va": "0x63f8b634", "ldr_va": "0x63b38dd4", "add_va": "0x63b38dd6", "function_va": "0x63b38c96", "tagged": true, "text": "[IDT]: FQP2: %d %d %d %d"}
+{"string_va": "0x63f8b64d", "ldr_va": "0x63b38de6", "add_va": "0x63b38de8", "function_va": "0x63b38c96", "tagged": true, "text": "[IDT]: FQP3: %d %d %d %d"}
+{"string_va": "0x63f8b666", "ldr_va": "0x63b38dee", "add_va": "0x63b38df2", "function_va": "0x63b38c96", "tagged": true, "text": "[IDT]: FQP4: %d %d %d"}
+{"string_va": "0x63f8b67c", "ldr_va": "0x63b38e60", "add_va": "0x63b38e64", "function_va": "0x63b38e52", "tagged": true, "text": "[IDT]:  RecordItgData1 - SAout:%08x"}
+{"string_va": "0x63f8b6a0", "ldr_va": "0x63b38e76", "add_va": "0x63b38e7a", "function_va": "0x63b38e52", "tagged": true, "text": "[IDT]:  RecordSaErr Addr Error - SAout:%08x"}
+{"string_va": "0x63f8b6cc", "ldr_va": "0x63b38e96", "add_va": "0x63b38e9a", "function_va": "0x63b38e52", "tagged": true, "text": "[IDT]:  AFmapSA ErrorCode:%08x"}
+{"string_va": "0x63f8b6eb", "ldr_va": "0x63b38efc", "add_va": "0x63b38f00", "function_va": "0x63b38ed2", "tagged": false, "text": "[IDT]:  SearchReady Error %d\n"}
+{"string_va": "0x63f8b709", "ldr_va": "0x63b38f3a", "add_va": "0x63b38f40", "function_va": "0x63b38f1c", "tagged": true, "text": "[IDT]:  AFmapSA Param Addr Error - %08x %08x"}
+{"string_va": "0x63f8b736", "ldr_va": "0x63b39894", "add_va": "0x63b39896", "function_va": "0x63b397da", "tagged": true, "text": "[IDT]:  KickSaOrReleaseUnusedMap sgc_param:NULL"}
+{"string_va": "0x63f8b766", "ldr_va": "0x63b398c2", "add_va": "0x63b398c4", "function_va": "0x63b397da", "tagged": true, "text": "[IDT]:  KickSaOrReleaseUnusedMap GetAspect:NG"}
+{"string_va": "0x63f8b794", "ldr_va": "0x63b39986", "add_va": "0x63b3998a", "function_va": "0x63b397da", "tagged": true, "text": "[IDT]: CheckAfmapsaParam Error %08x"}
+{"string_va": "0x63f8b7b8", "ldr_va": "0x63b399c4", "add_va": "0x63b399c8", "function_va": "0x63b397da", "tagged": true, "text": "[IDT]: SetAfmapsaMmuParam Error %08x"}
+{"string_va": "0x63f8b7dd", "ldr_va": "0x63b39a06", "add_va": "0x63b39a08", "function_va": "0x63b397da", "tagged": true, "text": "[IDT]: CALC_SA_PARAM sgc_ofs x,y:%d,%d imgID:%08x sa_cnt:%d res_addr:%08x"}
+{"string_va": "0x63f8b827", "ldr_va": "0x63b39a90", "add_va": "0x63b39a96", "function_va": "0x63b397da", "tagged": true, "text": "[IDT]:  AFMap arc 0 - w:%08x h;%08x"}
+{"string_va": "0x63f8b84b", "ldr_va": "0x63b39b14", "add_va": "0x63b39b16", "function_va": "0x63b397da", "tagged": true, "text": "[IDT]:  Not Get Map Memory map_mem_addr:NULL"}
+{"string_va": "0x63f8b878", "ldr_va": "0x63b39b82", "add_va": "0x63b39b86", "function_va": "0x63b397da", "tagged": true, "text": "[IDT]: KickSaOrReleaseUnusedMap WakeupAfmapsa:%08x "}
+{"string_va": "0x63f8b8cf", "ldr_va": "0x63b39dd8", "add_va": "0x63b39dda", "function_va": "0x63b39d08", "tagged": true, "text": "[IDT]: ddl_idt_CalcAndCheckAFMap_start Error"}
+{"string_va": "0x63f8b8fc", "ldr_va": "0x63b39e00", "add_va": "0x63b39e02", "function_va": "0x63b39d08", "tagged": true, "text": "[IDT]: CheckLcFrameValid Error"}
+{"string_va": "0x63f8b91b", "ldr_va": "0x63b39e8c", "add_va": "0x63b39e90", "function_va": "0x63b39d08", "tagged": true, "text": "[IDT]:  param_sync cycle:%d"}
+{"string_va": "0x63f8b937", "ldr_va": "0x63b39f06", "add_va": "0x63b39f0c", "function_va": "0x63b39d08", "tagged": true, "text": "[IDT]:  CalcAndGetMapTargetInfo setid:%d map_addres:%08x"}
+{"string_va": "0x63f8b97d", "ldr_va": "0x63b3a286", "add_va": "0x63b3a28a", "function_va": "0x63b3a20e", "tagged": true, "text": "[IDT]: EndAfmap Invalid State %08x"}
+{"string_va": "0x63f8b9a0", "ldr_va": "0x63b3a3d4", "add_va": "0x63b3a3d8", "function_va": "0x63b3a346", "tagged": true, "text": "[IDT]: StartAfmap Invalid State: %08x"}
+{"string_va": "0x63f8b9c6", "ldr_va": "0x63b3a482", "add_va": "0x63b3a488", "function_va": "0x63b3a43e", "tagged": true, "text": "[IDT]:  Can't Get AFmap Debug MapWork Mem err:%x"}
+{"string_va": "0x63f8b9f7", "ldr_va": "0x63b3a49e", "add_va": "0x63b3a4a2", "function_va": "0x63b3a43e", "tagged": true, "text": "[IDT]:  Get debug mem Work %08x"}
+{"string_va": "0x63f8ba26", "ldr_va": "0x63b3a552", "add_va": "0x63b3a556", "function_va": "0x63b3a4d2", "tagged": true, "text": "[IDT]: GetMemory Invalid State %08x"}
+{"string_va": "0x63f8ba59", "ldr_va": "0x63b3a600", "add_va": "0x63b3a604", "function_va": "0x63b3a5e4", "tagged": true, "text": "[IDT]:  Can't Free AFmap Debug MapWork Mem err:%x count:%d"}
+{"string_va": "0x63f8baa4", "ldr_va": "0x63b3a6d0", "add_va": "0x63b3a6d4", "function_va": "0x63b3a64e", "tagged": true, "text": "[IDT]: FreeMemory Invalid State %08x"}
+{"string_va": "0x63f8bad9", "ldr_va": "0x63b3a9d0", "add_va": "0x63b3a9d4", "function_va": "0x63b3a9a6", "tagged": true, "text": "[IDT]: miniRAW Addr  : %08x"}
+{"string_va": "0x63f8bad9", "ldr_va": "0x63b3aaf8", "add_va": "0x63b3aafc", "function_va": "0x63b3aace", "tagged": true, "text": "[IDT]: miniRAW Addr  : %08x"}
+{"string_va": "0x63f8baf5", "ldr_va": "0x63b3a9da", "add_va": "0x63b3a9de", "function_va": "0x63b3a9a6", "tagged": true, "text": "[IDT]: width : %d  "}
+{"string_va": "0x63f8baf5", "ldr_va": "0x63b3ab02", "add_va": "0x63b3ab06", "function_va": "0x63b3aace", "tagged": true, "text": "[IDT]: width : %d  "}
+{"string_va": "0x63f8bb09", "ldr_va": "0x63b3a9e4", "add_va": "0x63b3a9e8", "function_va": "0x63b3a9a6", "tagged": true, "text": "[IDT]: height: %d  "}
+{"string_va": "0x63f8bb09", "ldr_va": "0x63b3ab0c", "add_va": "0x63b3ab10", "function_va": "0x63b3aace", "tagged": true, "text": "[IDT]: height: %d  "}
+{"string_va": "0x63f8bb1d", "ldr_va": "0x63b3aa96", "add_va": "0x63b3aa98", "function_va": "0x63b3aa30", "tagged": true, "text": "[IDT]: DebugGetInfo extraction failed!!"}
+{"string_va": "0x63f8bb45", "ldr_va": "0x63b3ab98", "add_va": "0x63b3aba0", "function_va": "0x63b3ab58", "tagged": true, "text": "[IDT]: CC EC Result Addr  : %08x"}
+{"string_va": "0x63f8bb66", "ldr_va": "0x63b3abb0", "add_va": "0x63b3abb8", "function_va": "0x63b3ab58", "tagged": true, "text": "[IDT]: size: %d  "}
+{"string_va": "0x63f8bb78", "ldr_va": "0x63b3abc0", "add_va": "0x63b3abca", "function_va": "0x63b3ab58", "tagged": true, "text": "[IDT]: addres: %x size: %d"}
+{"string_va": "0x63f8bb93", "ldr_va": "0x63b3abde", "add_va": "0x63b3abe0", "function_va": "0x63b3ab58", "tagged": true, "text": "[IDT]: DebugInfo extraction failed!!"}
+{"string_va": "0x63f8bb93", "ldr_va": "0x63b3ac78", "add_va": "0x63b3ac7a", "function_va": "0x63b3ac3a", "tagged": true, "text": "[IDT]: DebugInfo extraction failed!!"}
+{"string_va": "0x63f8bbb8", "ldr_va": "0x63b3af5e", "add_va": "0x63b3af60", "function_va": "0x63b3af50", "tagged": true, "text": "[IDT]: IE_CCinit pointer is NULL"}
+{"string_va": "0x63f8bbd9", "ldr_va": "0x63b3b18e", "add_va": "0x63b3b190", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_miniraw.adrs Err:%X"}
+{"string_va": "0x63f8bbf7", "ldr_va": "0x63b3b196", "add_va": "0x63b3b19a", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: backImgData.adrs Err:%X"}
+{"string_va": "0x63f8bc16", "ldr_va": "0x63b3b1a0", "add_va": "0x63b3b1a4", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: imgmap.adrs Err:%X"}
+{"string_va": "0x63f8bc30", "ldr_va": "0x63b3b1aa", "add_va": "0x63b3b1ae", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_out.adrs Err:%X"}
+{"string_va": "0x63f8bc4a", "ldr_va": "0x63b3b1b4", "add_va": "0x63b3b1b8", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: refmap.adrs Err:%X"}
+{"string_va": "0x63f8bc64", "ldr_va": "0x63b3b1e0", "add_va": "0x63b3b1e2", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: tar_num Err:%d"}
+{"string_va": "0x63f8bc7a", "ldr_va": "0x63b3b20a", "add_va": "0x63b3b20c", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: isSpectRef Err:%d"}
+{"string_va": "0x63f8bc93", "ldr_va": "0x63b3b212", "add_va": "0x63b3b216", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: isMapOut Err:%d"}
+{"string_va": "0x63f8bcaa", "ldr_va": "0x63b3b23c", "add_va": "0x63b3b23e", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: r.val.high Err:%d"}
+{"string_va": "0x63f8bcc3", "ldr_va": "0x63b3b244", "add_va": "0x63b3b248", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: r.val.low Err:%d"}
+{"string_va": "0x63f8bcdb", "ldr_va": "0x63b3b270", "add_va": "0x63b3b272", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: g.val.high Err:%d"}
+{"string_va": "0x63f8bcf4", "ldr_va": "0x63b3b278", "add_va": "0x63b3b27c", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: g.val.low Err:%d"}
+{"string_va": "0x63f8bd0c", "ldr_va": "0x63b3b2a4", "add_va": "0x63b3b2a6", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: b.val.high Err:%d"}
+{"string_va": "0x63f8bd25", "ldr_va": "0x63b3b2ac", "add_va": "0x63b3b2b0", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: b.val.low Err:%d"}
+{"string_va": "0x63f8bd3d", "ldr_va": "0x63b3b2e0", "add_va": "0x63b3b2e2", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_offset Err:%d"}
+{"string_va": "0x63f8bd3d", "ldr_va": "0x63b3b324", "add_va": "0x63b3b326", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_offset Err:%d"}
+{"string_va": "0x63f8bd3d", "ldr_va": "0x63b3b354", "add_va": "0x63b3b356", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_offset Err:%d"}
+{"string_va": "0x63f8bd55", "ldr_va": "0x63b3b2e8", "add_va": "0x63b3b2ee", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_imgwidth Err:%d"}
+{"string_va": "0x63f8bd55", "ldr_va": "0x63b3b32c", "add_va": "0x63b3b332", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_imgwidth Err:%d"}
+{"string_va": "0x63f8bd55", "ldr_va": "0x63b3b35c", "add_va": "0x63b3b362", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_imgwidth Err:%d"}
+{"string_va": "0x63f8bd6f", "ldr_va": "0x63b3b2f4", "add_va": "0x63b3b2fa", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_imgheight Err:%d"}
+{"string_va": "0x63f8bd8a", "ldr_va": "0x63b3b380", "add_va": "0x63b3b382", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_imgaddnum Err:%d"}
+{"string_va": "0x63f8bda5", "ldr_va": "0x63b3b3a2", "add_va": "0x63b3b3a4", "function_va": "0x63b3b164", "tagged": true, "text": "[IDT]: ie_aspect Err:%d"}
+{"string_va": "0x63f8bdbd", "ldr_va": "0x63b3b74c", "add_va": "0x63b3b754", "function_va": "0x63b3b494", "tagged": true, "text": "[IDT]: idealWidth-1 Err:%d"}
+{"string_va": "0x63f8bdd8", "ldr_va": "0x63b3b762", "add_va": "0x63b3b768", "function_va": "0x63b3b494", "tagged": true, "text": "[IDT]: mask.x_end Err:%d"}
+{"string_va": "0x63f8bdf1", "ldr_va": "0x63b3b772", "add_va": "0x63b3b776", "function_va": "0x63b3b494", "tagged": true, "text": "[IDT]: idealHeight-1 Err:%d"}
+{"string_va": "0x63f8be0d", "ldr_va": "0x63b3b782", "add_va": "0x63b3b788", "function_va": "0x63b3b494", "tagged": true, "text": "[IDT]: mask.y_end Err:%d"}
+{"string_va": "0x63f8be26", "ldr_va": "0x63b3c576", "add_va": "0x63b3c57e", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: idealWidth Err:%d"}
+{"string_va": "0x63f8be26", "ldr_va": "0x63b42a34", "add_va": "0x63b42a38", "function_va": "0x63b429e0", "tagged": true, "text": "[IDT]: idealWidth Err:%d"}
+{"string_va": "0x63f8be3f", "ldr_va": "0x63b3c58c", "add_va": "0x63b3c594", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_waku[%d].x_end Err:%d"}
+{"string_va": "0x63f8be5f", "ldr_va": "0x63b3c5a2", "add_va": "0x63b3c5a6", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: idealHeight Err:%d"}
+{"string_va": "0x63f8be5f", "ldr_va": "0x63b42a4c", "add_va": "0x63b42a50", "function_va": "0x63b429e0", "tagged": true, "text": "[IDT]: idealHeight Err:%d"}
+{"string_va": "0x63f8be79", "ldr_va": "0x63b3c5b4", "add_va": "0x63b3c5ba", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_waku[%d].y_end Err:%d"}
+{"string_va": "0x63f8be99", "ldr_va": "0x63b3c892", "add_va": "0x63b3c894", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_miniraw.adrs Err:%X"}
+{"string_va": "0x63f8beb7", "ldr_va": "0x63b3c89a", "add_va": "0x63b3c89e", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_out.adrs Err:%X"}
+{"string_va": "0x63f8bed1", "ldr_va": "0x63b3c8cc", "add_va": "0x63b3c8ce", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_offset Err:%d"}
+{"string_va": "0x63f8bed1", "ldr_va": "0x63b3c90c", "add_va": "0x63b3c90e", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_offset Err:%d"}
+{"string_va": "0x63f8bed1", "ldr_va": "0x63b3c938", "add_va": "0x63b3c93a", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_offset Err:%d"}
+{"string_va": "0x63f8bee9", "ldr_va": "0x63b3c8d4", "add_va": "0x63b3c8da", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_imgwidth Err:%d"}
+{"string_va": "0x63f8bee9", "ldr_va": "0x63b3c914", "add_va": "0x63b3c91a", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_imgwidth Err:%d"}
+{"string_va": "0x63f8bee9", "ldr_va": "0x63b3c940", "add_va": "0x63b3c946", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_imgwidth Err:%d"}
+{"string_va": "0x63f8bf03", "ldr_va": "0x63b3c8e0", "add_va": "0x63b3c8e6", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_imgheight Err:%d"}
+{"string_va": "0x63f8bf1e", "ldr_va": "0x63b3c960", "add_va": "0x63b3c962", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_imgaddnum Err:%d"}
+{"string_va": "0x63f8bf39", "ldr_va": "0x63b3c97e", "add_va": "0x63b3c980", "function_va": "0x63b3c2e2", "tagged": true, "text": "[IDT]: lc_aspect Err:%d"}
+{"string_va": "0x63f8bf51", "ldr_va": "0x63b3cd3e", "add_va": "0x63b3cd40", "function_va": "0x63b3cd08", "tagged": false, "text": "[IDT]: LC SEM ERR TMOUT %x\n"}
+{"string_va": "0x63f8bf6d", "ldr_va": "0x63b3cd4a", "add_va": "0x63b3cd4c", "function_va": "0x63b3cd08", "tagged": false, "text": "[IDT]: LC SEM ERR %x\n"}
+{"string_va": "0x63f8bf83", "ldr_va": "0x63b3cd84", "add_va": "0x63b3cd86", "function_va": "0x63b3cd74", "tagged": false, "text": "[IDT]: LC OSAL SEM ERR %x\n"}
+{"string_va": "0x63f8bf9e", "ldr_va": "0x63b3ce4e", "add_va": "0x63b3ce52", "function_va": "0x63b3ce12", "tagged": true, "text": "[IDT]: [DepthMap] INVALID INPUT SCALE: %d"}
+{"string_va": "0x63f8bfc8", "ldr_va": "0x63b3ce76", "add_va": "0x63b3ce7a", "function_va": "0x63b3ce12", "tagged": true, "text": "[IDT]: [DepthMap] INVALID INPUT ASPECT: %d"}
+{"string_va": "0x63f8bff3", "ldr_va": "0x63b3ceec", "add_va": "0x63b3cef0", "function_va": "0x63b3ce12", "tagged": true, "text": "[IDT]: [DepthMap] INVALID INPUT DEPTH_MODE: %d"}
+{"string_va": "0x63f8c022", "ldr_va": "0x63b3d344", "add_va": "0x63b3d348", "function_va": "0x63b3d1ec", "tagged": true, "text": "[IDT]: Start MapWidthRC function"}
+{"string_va": "0x63f8c043", "ldr_va": "0x63b3d564", "add_va": "0x63b3d56a", "function_va": "0x63b3d1ec", "tagged": true, "text": "[IDT]: leftW, rightW: %d, %d"}
+{"string_va": "0x63f8c060", "ldr_va": "0x63b3d652", "add_va": "0x63b3d654", "function_va": "0x63b3d1ec", "tagged": true, "text": "[IDT]: Start MapHeightRC function"}
+{"string_va": "0x63f8c082", "ldr_va": "0x63b3d7fc", "add_va": "0x63b3d7fe", "function_va": "0x63b3d1ec", "tagged": true, "text": "[IDT]: topH, bottomH: %d, %d"}
+{"string_va": "0x63f8c09f", "ldr_va": "0x63b3f87e", "add_va": "0x63b3f882", "function_va": "0x63b3f856", "tagged": true, "text": "[IDT]: Err ideal(width,height):(%d,%d), area(x_end,y_end):(%d,%d)"}
+{"string_va": "0x63f8c09f", "ldr_va": "0x63b3f902", "add_va": "0x63b3f906", "function_va": "0x63b3f8da", "tagged": true, "text": "[IDT]: Err ideal(width,height):(%d,%d), area(x_end,y_end):(%d,%d)"}
+{"string_va": "0x63f8c0e1", "ldr_va": "0x63b3f9f0", "add_va": "0x63b3f9f2", "function_va": "0x63b3f9c6", "tagged": true, "text": "[IDT]: CCinitParam addr null"}
+{"string_va": "0x63f8c0fe", "ldr_va": "0x63b3fa58", "add_va": "0x63b3fa5a", "function_va": "0x63b3fa2e", "tagged": true, "text": "[IDT]: ECinitParam addr null"}
+{"string_va": "0x63f8c11b", "ldr_va": "0x63b3fab8", "add_va": "0x63b3faba", "function_va": "0x63b3fa90", "tagged": true, "text": "[IDT]: CCsyncParam addr null"}
+{"string_va": "0x63f8c138", "ldr_va": "0x63b3fb3e", "add_va": "0x63b3fb40", "function_va": "0x63b3fb1a", "tagged": true, "text": "[IDT]: ECsyncParam addr null"}
+{"string_va": "0x63f8c155", "ldr_va": "0x63b3fe6a", "add_va": "0x63b3fe6c", "function_va": "0x63b3fe3c", "tagged": true, "text": "[IDT]: CCsyncRes ERR :%08X"}
+{"string_va": "0x63f8c170", "ldr_va": "0x63b3fe8e", "add_va": "0x63b3fe90", "function_va": "0x63b3fe3c", "tagged": true, "text": "[IDT]: CCsyncRes addr null"}
+{"string_va": "0x63f8c18b", "ldr_va": "0x63b3ff2e", "add_va": "0x63b3ff30", "function_va": "0x63b3ff00", "tagged": true, "text": "[IDT]: ECsyncRes ERR :%08X"}
+{"string_va": "0x63f8c1a6", "ldr_va": "0x63b3ff52", "add_va": "0x63b3ff54", "function_va": "0x63b3ff00", "tagged": true, "text": "[IDT]: ECsyncRes addr null"}
+{"string_va": "0x63f8c1c1", "ldr_va": "0x63b40fc6", "add_va": "0x63b40fc8", "function_va": "0x63b40faa", "tagged": true, "text": "[IDT]: face_use_cc Err:%d"}
+{"string_va": "0x63f8c1db", "ldr_va": "0x63b41000", "add_va": "0x63b41004", "function_va": "0x63b40faa", "tagged": true, "text": "[IDT]: kido_th[%d].up Err:%d"}
+{"string_va": "0x63f8c1f8", "ldr_va": "0x63b4100a", "add_va": "0x63b41012", "function_va": "0x63b40faa", "tagged": true, "text": "[IDT]: kido_th[%d].dn Err:%d"}
+{"string_va": "0x63f8c215", "ldr_va": "0x63b41058", "add_va": "0x63b4105e", "function_va": "0x63b40faa", "tagged": true, "text": "[IDT]: ratio_wak[%d].up Err:%d"}
+{"string_va": "0x63f8c234", "ldr_va": "0x63b41064", "add_va": "0x63b4106c", "function_va": "0x63b40faa", "tagged": true, "text": "[IDT]: ratio_wak[%d].dn Err:%d"}
+{"string_va": "0x63f8c253", "ldr_va": "0x63b41072", "add_va": "0x63b4107a", "function_va": "0x63b40faa", "tagged": true, "text": "[IDT]: ratio_wak[%d].rgt Err:%d"}
+{"string_va": "0x63f8c273", "ldr_va": "0x63b41080", "add_va": "0x63b41088", "function_va": "0x63b40faa", "tagged": true, "text": "[IDT]: ratio_wak[%d].lft Err:%d"}
+{"string_va": "0x63f8c293", "ldr_va": "0x63b410c2", "add_va": "0x63b410c6", "function_va": "0x63b40faa", "tagged": true, "text": "[IDT]: sel_waku[%d] Err:%d"}
+{"string_va": "0x63f8c2ae", "ldr_va": "0x63b4113e", "add_va": "0x63b41140", "function_va": "0x63b4110c", "tagged": true, "text": "[IDT]: sel_wak Err:%d"}
+{"string_va": "0x63f8c2c4", "ldr_va": "0x63b41146", "add_va": "0x63b4114a", "function_va": "0x63b4110c", "tagged": true, "text": "[IDT]: sel_hist Err:%d"}
+{"string_va": "0x63f8c2db", "ldr_va": "0x63b41150", "add_va": "0x63b41154", "function_va": "0x63b4110c", "tagged": true, "text": "[IDT]: sel_sum Err:%d"}
+{"string_va": "0x63f8c2f1", "ldr_va": "0x63b411b4", "add_va": "0x63b411b6", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: miniraw.adrs Err:%X"}
+{"string_va": "0x63f8c30c", "ldr_va": "0x63b411bc", "add_va": "0x63b411c0", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: shade_map.adrs Err:%X"}
+{"string_va": "0x63f8c329", "ldr_va": "0x63b411c6", "add_va": "0x63b411ca", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: 4cmap.adrs Err:%X"}
+{"string_va": "0x63f8c342", "ldr_va": "0x63b411d0", "add_va": "0x63b411d4", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: histmap.adrs Err:%X"}
+{"string_va": "0x63f8c35d", "ldr_va": "0x63b411da", "add_va": "0x63b411de", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: summap.adrs Err:%X"}
+{"string_va": "0x63f8c377", "ldr_va": "0x63b411e4", "add_va": "0x63b411e8", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: out_opd_cc.adrs Err:%X"}
+{"string_va": "0x63f8c395", "ldr_va": "0x63b411ee", "add_va": "0x63b411f2", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: out_opd_ec.adrs Err:%X"}
+{"string_va": "0x63f8c3b3", "ldr_va": "0x63b41220", "add_va": "0x63b41222", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: offset Err:%d"}
+{"string_va": "0x63f8c3b3", "ldr_va": "0x63b4125e", "add_va": "0x63b41260", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: offset Err:%d"}
+{"string_va": "0x63f8c3b3", "ldr_va": "0x63b4128a", "add_va": "0x63b4128c", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: offset Err:%d"}
+{"string_va": "0x63f8c3c8", "ldr_va": "0x63b41228", "add_va": "0x63b4122c", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: imgwidth Err:%d"}
+{"string_va": "0x63f8c3c8", "ldr_va": "0x63b41266", "add_va": "0x63b4126a", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: imgwidth Err:%d"}
+{"string_va": "0x63f8c3c8", "ldr_va": "0x63b41292", "add_va": "0x63b41296", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: imgwidth Err:%d"}
+{"string_va": "0x63f8c3df", "ldr_va": "0x63b41232", "add_va": "0x63b41236", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: imgheight Err:%d"}
+{"string_va": "0x63f8c3f7", "ldr_va": "0x63b412b2", "add_va": "0x63b412b4", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: imgaddnum Err:%d"}
+{"string_va": "0x63f8c40f", "ldr_va": "0x63b412d2", "add_va": "0x63b412d4", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: aspect Err:%d"}
+{"string_va": "0x63f8c424", "ldr_va": "0x63b412fa", "add_va": "0x63b412fc", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: x_size Err:%d"}
+{"string_va": "0x63f8c439", "ldr_va": "0x63b41322", "add_va": "0x63b41324", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: y_size Err:%d"}
+{"string_va": "0x63f8c44e", "ldr_va": "0x63b41348", "add_va": "0x63b4134a", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: x.sel Err:%d"}
+{"string_va": "0x63f8c44e", "ldr_va": "0x63b41386", "add_va": "0x63b41388", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: x.sel Err:%d"}
+{"string_va": "0x63f8c44e", "ldr_va": "0x63b413c6", "add_va": "0x63b413c8", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: x.sel Err:%d"}
+{"string_va": "0x63f8c462", "ldr_va": "0x63b41350", "add_va": "0x63b41354", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: y.sel Err:%d"}
+{"string_va": "0x63f8c462", "ldr_va": "0x63b41404", "add_va": "0x63b41406", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: y.sel Err:%d"}
+{"string_va": "0x63f8c462", "ldr_va": "0x63b41444", "add_va": "0x63b41446", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: y.sel Err:%d"}
+{"string_va": "0x63f8c476", "ldr_va": "0x63b4138e", "add_va": "0x63b41392", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: x.span Err:%d"}
+{"string_va": "0x63f8c476", "ldr_va": "0x63b413ce", "add_va": "0x63b413d2", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: x.span Err:%d"}
+{"string_va": "0x63f8c48b", "ldr_va": "0x63b4140c", "add_va": "0x63b41410", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: y.span Err:%d"}
+{"string_va": "0x63f8c48b", "ldr_va": "0x63b4144c", "add_va": "0x63b41450", "function_va": "0x63b41180", "tagged": true, "text": "[IDT]: y.span Err:%d"}
+{"string_va": "0x63f8c4a0", "ldr_va": "0x63b4184e", "add_va": "0x63b41850", "function_va": "0x63b41822", "tagged": true, "text": "[IDT]: img_strobe is NULL"}
+{"string_va": "0x63f8c4ba", "ldr_va": "0x63b4189a", "add_va": "0x63b4189e", "function_va": "0x63b41822", "tagged": true, "text": "[IDT]: intn precap Unknown aspect:%d"}
+{"string_va": "0x63f8c4df", "ldr_va": "0x63b41b1e", "add_va": "0x63b41b22", "function_va": "0x63b41822", "tagged": true, "text": "[IDT]: intWak[%d] Err"}
+{"string_va": "0x63f8c4df", "ldr_va": "0x63b424f6", "add_va": "0x63b424fc", "function_va": "0x63b41ffc", "tagged": true, "text": "[IDT]: intWak[%d] Err"}
+{"string_va": "0x63f8c4df", "ldr_va": "0x63b432ec", "add_va": "0x63b432f2", "function_va": "0x63b42bb0", "tagged": true, "text": "[IDT]: intWak[%d] Err"}
+{"string_va": "0x63f8c4f5", "ldr_va": "0x63b41ce6", "add_va": "0x63b41cea", "function_va": "0x63b41822", "tagged": true, "text": "[IDT]: histWak[%d] Err"}
+{"string_va": "0x63f8c4f5", "ldr_va": "0x63b42678", "add_va": "0x63b4267c", "function_va": "0x63b41ffc", "tagged": true, "text": "[IDT]: histWak[%d] Err"}
+{"string_va": "0x63f8c4f5", "ldr_va": "0x63b43486", "add_va": "0x63b4348c", "function_va": "0x63b42bb0", "tagged": true, "text": "[IDT]: histWak[%d] Err"}
+{"string_va": "0x63f8c50c", "ldr_va": "0x63b4203e", "add_va": "0x63b42040", "function_va": "0x63b41ffc", "tagged": true, "text": "[IDT]: img_cap is NULL"}
+{"string_va": "0x63f8c523", "ldr_va": "0x63b42090", "add_va": "0x63b42094", "function_va": "0x63b41ffc", "tagged": true, "text": "[IDT]: intn cap Unknown aspect:%d"}
+{"string_va": "0x63f8c545", "ldr_va": "0x63b422ce", "add_va": "0x63b422d2", "function_va": "0x63b41ffc", "tagged": true, "text": "[IDT]: cwaku[%d] Err"}
+{"string_va": "0x63f8c545", "ldr_va": "0x63b42fbc", "add_va": "0x63b42fc0", "function_va": "0x63b42bb0", "tagged": true, "text": "[IDT]: cwaku[%d] Err"}
+{"string_va": "0x63f8c55a", "ldr_va": "0x63b42a08", "add_va": "0x63b42a0e", "function_va": "0x63b429e0", "tagged": true, "text": "[IDT]: Out Of spec yet. int calc with face %d num %d"}
+{"string_va": "0x63f8c58f", "ldr_va": "0x63b42a3e", "add_va": "0x63b42a46", "function_va": "0x63b429e0", "tagged": true, "text": "[IDT]: intWak[%d].x_end Err:%d"}
+{"string_va": "0x63f8c5ae", "ldr_va": "0x63b42a56", "add_va": "0x63b42a5e", "function_va": "0x63b429e0", "tagged": true, "text": "[IDT]: intWak[%d].y_end Err:%d"}
+{"string_va": "0x63f8c5cd", "ldr_va": "0x63b42c9e", "add_va": "0x63b42ca0", "function_va": "0x63b42bb0", "tagged": true, "text": "[IDT]: int_img is NULL"}
+{"string_va": "0x63f8c5e4", "ldr_va": "0x63b42d06", "add_va": "0x63b42d0a", "function_va": "0x63b42bb0", "tagged": true, "text": "[IDT]: intn Unknown aspect:%d"}
+{"string_va": "0x63f8c602", "ldr_va": "0x63b431a4", "add_va": "0x63b431a8", "function_va": "0x63b42bb0", "tagged": true, "text": "[IDT]: CC syncflg set error"}
+{"string_va": "0x63f8c61e", "ldr_va": "0x63b43556", "add_va": "0x63b43558", "function_va": "0x63b42bb0", "tagged": true, "text": "[IDT]: EC syncflg set error"}
+{"string_va": "0x63f8c63a", "ldr_va": "0x63b439e2", "add_va": "0x63b439e4", "function_va": "0x63b439d0", "tagged": true, "text": "[IDT]: 4cmap aspect error!"}
+{"string_va": "0x63f8c655", "ldr_va": "0x63b43bec", "add_va": "0x63b43bee", "function_va": "0x63b43bdc", "tagged": true, "text": "[IDT]: Input Parameter rc_in = %lu, %lu"}
+{"string_va": "0x63f8c67d", "ldr_va": "0x63b43c1c", "add_va": "0x63b43c1e", "function_va": "0x63b43bdc", "tagged": true, "text": "[IDT]: Input Parameter rc_target.width = %lu, rc_in.width = %lu"}
+{"string_va": "0x63f8c6bd", "ldr_va": "0x63b43c42", "add_va": "0x63b43c44", "function_va": "0x63b43bdc", "tagged": true, "text": "[IDT]: Input Parameter offset = %lu, rc_target.xofs = %lu"}
+{"string_va": "0x63f8c6f7", "ldr_va": "0x63b43cba", "add_va": "0x63b43cbc", "function_va": "0x63b43c88", "tagged": true, "text": "[IDT]: Input Parameter sync_rc_target.width = %lu, sync_rc_in.width = %lu"}
+{"string_va": "0x63f8c741", "ldr_va": "0x63b43ce0", "add_va": "0x63b43ce2", "function_va": "0x63b43c88", "tagged": true, "text": "[IDT]: Input Parameter offset = %lu, sync_rc_target.xofs = %lu"}
+{"string_va": "0x63f8c780", "ldr_va": "0x63b43d0e", "add_va": "0x63b43d10", "function_va": "0x63b43c88", "tagged": true, "text": "[IDT]: Input Parameter sync_rc_in = %lu, %lu, sync_valid = %lu, %lu"}
+{"string_va": "0x63f8c7c4", "ldr_va": "0x63b43d68", "add_va": "0x63b43d6a", "function_va": "0x63b43c88", "tagged": true, "text": "[IDT]: Input Parameter sync_crop_tele = %lu, %lu"}
+{"string_va": "0x63f8c7f5", "ldr_va": "0x63b43e22", "add_va": "0x63b43e24", "function_va": "0x63b43dec", "tagged": true, "text": "[IDT]: ERROR : SDEV_SetClampOffset_lower, %d"}
+{"string_va": "0x63f8c822", "ldr_va": "0x63b43e6c", "add_va": "0x63b43e6e", "function_va": "0x63b43e38", "tagged": true, "text": "[IDT]: ERROR : SDEV_SetSdevParam_lower, wb : %d"}
+{"string_va": "0x63f8c852", "ldr_va": "0x63b43e88", "add_va": "0x63b43e8a", "function_va": "0x63b43e38", "tagged": true, "text": "[IDT]: ERROR : SDEV_SetSdevParam_lower, ae : %d"}
+{"string_va": "0x63f8c882", "ldr_va": "0x63b43ea6", "add_va": "0x63b43ea8", "function_va": "0x63b43e38", "tagged": true, "text": "[IDT]: ERROR : SDEV_SetSdevParam_lower, gamma : %d"}
+{"string_va": "0x63f8c8b5", "ldr_va": "0x63b43ef4", "add_va": "0x63b43ef6", "function_va": "0x63b43e38", "tagged": true, "text": "[IDT]: ERROR : SDEV_SetSdevParam_lower, yc : %d"}
+{"string_va": "0x63f8c8e5", "ldr_va": "0x63b44514", "add_va": "0x63b44518", "function_va": "0x63b444f4", "tagged": true, "text": "[IDT]: GetIDTSA Unknown aspect:%d"}
+{"string_va": "0x63f8c907", "ldr_va": "0x63b44698", "add_va": "0x63b446a0", "function_va": "0x63b44530", "tagged": true, "text": "[IDT]: AF AE x %d %d %d %d %x"}
+{"string_va": "0x63f8c925", "ldr_va": "0x63b446ae", "add_va": "0x63b446b6", "function_va": "0x63b44530", "tagged": true, "text": "[IDT]: AF AE y %d %d %d %d %x"}
+{"string_va": "0x63f8c943", "ldr_va": "0x63b44864", "add_va": "0x63b44868", "function_va": "0x63b4479c", "tagged": true, "text": "[IDT]: calc_inv2 0div %d %d "}
+{"string_va": "0x63f8c960", "ldr_va": "0x63b44872", "add_va": "0x63b44874", "function_va": "0x63b4479c", "tagged": true, "text": "[IDT]: next is NULL "}
+{"string_va": "0x63f8c975", "ldr_va": "0x63b4488e", "add_va": "0x63b44890", "function_va": "0x63b4479c", "tagged": true, "text": "[IDT]: calc_inv 0div %d %d %d %d"}
+{"string_va": "0x63f8c996", "ldr_va": "0x63b4579a", "add_va": "0x63b4579e", "function_va": "0x63b45788", "tagged": true, "text": "[IDT]: Split Coordinate: Async invalid."}
+{"string_va": "0x63f8c9be", "ldr_va": "0x63b457ec", "add_va": "0x63b457f4", "function_va": "0x63b45788", "tagged": true, "text": "[IDT]: calc SplitIDTSA error %d %d %d %d %d %d."}
+{"string_va": "0x63f8c9ee", "ldr_va": "0x63b45a7c", "add_va": "0x63b45a7e", "function_va": "0x63b45a6c", "tagged": true, "text": "[IDT]: SEND MESSAGE alloc ERROR"}
+{"string_va": "0x63f8ca0e", "ldr_va": "0x63b45a98", "add_va": "0x63b45a9a", "function_va": "0x63b45a6c", "tagged": true, "text": "[IDT]: SEND MESSAGE ERROR"}
+{"string_va": "0x63f8ca28", "ldr_va": "0x63b45ad6", "add_va": "0x63b45ada", "function_va": "0x63b45ab0", "tagged": true, "text": "[IDT]: Async_IDTSA_IsAvailable stat sem fail %d"}
+{"string_va": "0x63f8ca58", "ldr_va": "0x63b45af8", "add_va": "0x63b45afc", "function_va": "0x63b45ab0", "tagged": true, "text": "[IDT]: Async_IDTSA_IsAvailable unknown mode %d"}
+{"string_va": "0x63f8ca87", "ldr_va": "0x63b45b84", "add_va": "0x63b45b88", "function_va": "0x63b45b3c", "tagged": true, "text": "[IDT]: Async_IDTSA_Acquire unknown mode %d"}
+{"string_va": "0x63f8cab2", "ldr_va": "0x63b45bb6", "add_va": "0x63b45bba", "function_va": "0x63b45b3c", "tagged": true, "text": "[IDT]: Async_IDTSA_Acquire wai sem tmo"}
+{"string_va": "0x63f8cad9", "ldr_va": "0x63b45bc2", "add_va": "0x63b45bc8", "function_va": "0x63b45b3c", "tagged": true, "text": "[IDT]: Async_IDTSA_Acquire fail to wai sem %d"}
+{"string_va": "0x63f8cb07", "ldr_va": "0x63b45c08", "add_va": "0x63b45c14", "function_va": "0x63b45b3c", "tagged": true, "text": "[IDT]: Async_IDTSA_Acquire fail to AcquireSaForOpd %d"}
+{"string_va": "0x63f8cb3d", "ldr_va": "0x63b45c24", "add_va": "0x63b45c26", "function_va": "0x63b45b3c", "tagged": true, "text": "[IDT]: Async_IDTSA_Acquire fail to sig sem %d"}
+{"string_va": "0x63f8cb6b", "ldr_va": "0x63b45cf2", "add_va": "0x63b45cf6", "function_va": "0x63b45c78", "tagged": true, "text": "[IDT]: Async_IDTSA_Release fail to FreeSaForOpd %d"}
+{"string_va": "0x63f8cb9e", "ldr_va": "0x63b45d06", "add_va": "0x63b45d0c", "function_va": "0x63b45c78", "tagged": true, "text": "[IDT]: Async_IDTSA_Release fail to sig sem %d"}
+{"string_va": "0x63f8cbcc", "ldr_va": "0x63b45dea", "add_va": "0x63b45dec", "function_va": "0x63b45d70", "tagged": true, "text": "[IDT]: AsyncFOPD can't acquire %d."}
+{"string_va": "0x63f8cbef", "ldr_va": "0x63b45e28", "add_va": "0x63b45e30", "function_va": "0x63b45d70", "tagged": true, "text": "[IDT]: IDT Async FOPD Sem Get error %x %x %d"}
+{"string_va": "0x63f8cc1c", "ldr_va": "0x63b45ee4", "add_va": "0x63b45eec", "function_va": "0x63b45e5c", "tagged": true, "text": "[IDT]: IDT Async FOPD Sem Rel error %x %x"}
+{"string_va": "0x63f8cc53", "ldr_va": "0x63b45f56", "add_va": "0x63b45f5e", "function_va": "0x63b45f1e", "tagged": true, "text": "[IDT]: Cap FOPD NULL Param, Cap:%x, Module:%x, FOPD:%x"}
+{"string_va": "0x63f8cc8a", "ldr_va": "0x63b45f6a", "add_va": "0x63b45f6c", "function_va": "0x63b45f1e", "tagged": true, "text": "[IDT]: Illegal cap FOPD Call when 1pass %d"}
+{"string_va": "0x63f8ccb5", "ldr_va": "0x63b46044", "add_va": "0x63b46046", "function_va": "0x63b45f1e", "tagged": true, "text": "[IDT]: Cap: Unknown aspect %d"}
+{"string_va": "0x63f8ccb5", "ldr_va": "0x63b46418", "add_va": "0x63b4641a", "function_va": "0x63b462a8", "tagged": true, "text": "[IDT]: Cap: Unknown aspect %d"}
+{"string_va": "0x63f8ccd3", "ldr_va": "0x63b461f4", "add_va": "0x63b461f6", "function_va": "0x63b45f1e", "tagged": true, "text": "[IDT]: KICK FOPD [%d] %d %d"}
+{"string_va": "0x63f8ccd3", "ldr_va": "0x63b465d0", "add_va": "0x63b465d2", "function_va": "0x63b462a8", "tagged": true, "text": "[IDT]: KICK FOPD [%d] %d %d"}
+{"string_va": "0x63f8ccef", "ldr_va": "0x63b4620a", "add_va": "0x63b4620e", "function_va": "0x63b45f1e", "tagged": true, "text": "[IDT]: Unknown syncMode %d"}
+{"string_va": "0x63f8ccef", "ldr_va": "0x63b465e6", "add_va": "0x63b465ea", "function_va": "0x63b462a8", "tagged": true, "text": "[IDT]: Unknown syncMode %d"}
+{"string_va": "0x63f8cd0a", "ldr_va": "0x63b46230", "add_va": "0x63b46234", "function_va": "0x63b45f1e", "tagged": true, "text": "[IDT]: AsyncFopd overflow:%d->%d"}
+{"string_va": "0x63f8cd0a", "ldr_va": "0x63b4660c", "add_va": "0x63b46610", "function_va": "0x63b462a8", "tagged": true, "text": "[IDT]: AsyncFopd overflow:%d->%d"}
+{"string_va": "0x63f8cd2b", "ldr_va": "0x63b4623c", "add_va": "0x63b4623e", "function_va": "0x63b45f1e", "tagged": true, "text": "[IDT]: Illegal Async Call!"}
+{"string_va": "0x63f8cd53", "ldr_va": "0x63b462ec", "add_va": "0x63b462f2", "function_va": "0x63b462a8", "tagged": true, "text": "[IDT]: Split Cap FOPD NULL Param, Cap:%x, Module:%x, FOPD:%x, FRM:%x"}
+{"string_va": "0x63f8cd98", "ldr_va": "0x63b46300", "add_va": "0x63b46302", "function_va": "0x63b462a8", "tagged": true, "text": "[IDT]: Illegal Split cap FOPD Call %d"}
+{"string_va": "0x63f8cdbe", "ldr_va": "0x63b46348", "add_va": "0x63b4634a", "function_va": "0x63b462a8", "tagged": true, "text": "[IDT]: Fatal Not Copiled for Split Cap"}
+{"string_va": "0x63f8cde5", "ldr_va": "0x63b46618", "add_va": "0x63b4661c", "function_va": "0x63b462a8", "tagged": true, "text": "[IDT]: Illegal 2Async Call opdSyncstatus=%d!"}
+{"string_va": "0x63f8ce20", "ldr_va": "0x63b466ec", "add_va": "0x63b466f4", "function_va": "0x63b4668c", "tagged": true, "text": "[IDT]: Cap IDTSA NULL Param, Cap:%x, Module:%x, FOP:%x"}
+{"string_va": "0x63f8ce57", "ldr_va": "0x63b467d6", "add_va": "0x63b467d8", "function_va": "0x63b4668c", "tagged": true, "text": "[IDT]: Async_KickIDTSA dist_dat is NULL"}
+{"string_va": "0x63f8ce7f", "ldr_va": "0x63b4681e", "add_va": "0x63b46824", "function_va": "0x63b4668c", "tagged": true, "text": "[IDT]: CapNormal AfAe %d %d"}
+{"string_va": "0x63f8ce9b", "ldr_va": "0x63b468fc", "add_va": "0x63b468fe", "function_va": "0x63b4668c", "tagged": true, "text": "[IDT]: WAIT MESSAGE ERR"}
+{"string_va": "0x63f8ce9b", "ldr_va": "0x63b46c7a", "add_va": "0x63b46c7c", "function_va": "0x63b46a94", "tagged": true, "text": "[IDT]: WAIT MESSAGE ERR"}
+{"string_va": "0x63f8ceb3", "ldr_va": "0x63b4693c", "add_va": "0x63b46942", "function_va": "0x63b4668c", "tagged": true, "text": "[IDT]: Illegal Summap CapCall: on=%d, addr=%d"}
+{"string_va": "0x63f8cee1", "ldr_va": "0x63b46996", "add_va": "0x63b4699c", "function_va": "0x63b4668c", "tagged": true, "text": "[IDT]: CapSummapErr %x %x"}
+{"string_va": "0x63f8cf18", "ldr_va": "0x63b46af0", "add_va": "0x63b46af8", "function_va": "0x63b46a94", "tagged": true, "text": "[IDT]: PreLight IDTSA NULL Param, Cap:%x, Module:%x, FOP:%x"}
+{"string_va": "0x63f8cf54", "ldr_va": "0x63b46c98", "add_va": "0x63b46c9e", "function_va": "0x63b46a94", "tagged": true, "text": "[IDT]: SAMMAP SB_NO ERR: %d"}
+{"string_va": "0x63f8cf70", "ldr_va": "0x63b46cba", "add_va": "0x63b46cc0", "function_va": "0x63b46a94", "tagged": true, "text": "[IDT]: SAMMAP PARAM ERR: on=%d, addr=%d, img_no=%d"}
+{"string_va": "0x63f8cfa3", "ldr_va": "0x63b46d1a", "add_va": "0x63b46d20", "function_va": "0x63b46a94", "tagged": true, "text": "[IDT]: PrelightSummapErr %x %x"}
+{"string_va": "0x63f8d05e", "ldr_va": "0x63b4732a", "add_va": "0x63b4732c", "function_va": "0x63b47256", "tagged": true, "text": "[IDT]: Fatal:invalid currpicdat"}
+{"string_va": "0x63f8d08b", "ldr_va": "0x63b47652", "add_va": "0x63b47654", "function_va": "0x63b47620", "tagged": true, "text": "[IDT]: illegal fastScan %d %d %d %d"}
+{"string_va": "0x63f8d0af", "ldr_va": "0x63b47714", "add_va": "0x63b47718", "function_va": "0x63b476a0", "tagged": true, "text": "[IDT]: Only vatr and sdev is kicked. vatr:%d, sdev:%d"}
+{"string_va": "0x63f8d0e5", "ldr_va": "0x63b47734", "add_va": "0x63b47736", "function_va": "0x63b476a0", "tagged": true, "text": "[IDT]: load_delay out of spec: %d"}
+{"string_va": "0x63f8d114", "ldr_va": "0x63b4792c", "add_va": "0x63b47932", "function_va": "0x63b47898", "tagged": true, "text": "[IDT]: Illegal Split EE FOPD Call %d"}
+{"string_va": "0x63f8d139", "ldr_va": "0x63b47982", "add_va": "0x63b47986", "function_va": "0x63b47898", "tagged": true, "text": "[IDT]: Fatal Not Copiled for Split"}
+{"string_va": "0x63f8d15c", "ldr_va": "0x63b47c70", "add_va": "0x63b47c76", "function_va": "0x63b47898", "tagged": true, "text": "[IDT]: AF AE1 %d %d %d %d"}
+{"string_va": "0x63f8d15c", "ldr_va": "0x63b481a2", "add_va": "0x63b481a8", "function_va": "0x63b47dce", "tagged": true, "text": "[IDT]: AF AE1 %d %d %d %d"}
+{"string_va": "0x63f8d176", "ldr_va": "0x63b47c90", "add_va": "0x63b47c92", "function_va": "0x63b47898", "tagged": true, "text": "[IDT]: AF AE2 %d %d %x %d"}
+{"string_va": "0x63f8d176", "ldr_va": "0x63b481c2", "add_va": "0x63b481c4", "function_va": "0x63b47dce", "tagged": true, "text": "[IDT]: AF AE2 %d %d %x %d"}
+{"string_va": "0x63f8d190", "ldr_va": "0x63b47cb4", "add_va": "0x63b47cb6", "function_va": "0x63b47898", "tagged": true, "text": "[IDT]: [KickFOPD] Kick_Fopd is false, SetFOPD should not work well"}
+{"string_va": "0x63f8d190", "ldr_va": "0x63b481ea", "add_va": "0x63b481ec", "function_va": "0x63b47dce", "tagged": true, "text": "[IDT]: [KickFOPD] Kick_Fopd is false, SetFOPD should not work well"}
+{"string_va": "0x63f8d1d3", "ldr_va": "0x63b47d4a", "add_va": "0x63b47d4c", "function_va": "0x63b47898", "tagged": true, "text": "[IDT]: IDTdriver overflow:%d"}
+{"string_va": "0x63f8d1d3", "ldr_va": "0x63b48280", "add_va": "0x63b48282", "function_va": "0x63b47dce", "tagged": true, "text": "[IDT]: IDTdriver overflow:%d"}
+{"string_va": "0x63f8d1fd", "ldr_va": "0x63b4834e", "add_va": "0x63b48350", "function_va": "0x63b48338", "tagged": true, "text": "[IDT]: FRM mode translation error %d %d"}
+{"string_va": "0x63f8d231", "ldr_va": "0x63b48498", "add_va": "0x63b4849c", "function_va": "0x63b48372", "tagged": true, "text": "[IDT]: SetF mode err %d %d"}
+{"string_va": "0x63f8d258", "ldr_va": "0x63b4854c", "add_va": "0x63b48550", "function_va": "0x63b48530", "tagged": false, "text": "[IDT]: SemID%x startERR tmout %x\n"}
+{"string_va": "0x63f8d27a", "ldr_va": "0x63b4855a", "add_va": "0x63b4855e", "function_va": "0x63b48530", "tagged": false, "text": "[IDT]: SemID%x startERR  %x\n"}
+{"string_va": "0x63f8d297", "ldr_va": "0x63b48580", "add_va": "0x63b48584", "function_va": "0x63b48530", "tagged": false, "text": "[IDT]: SemID%x ASYNC ERR %x\n"}
+{"string_va": "0x63f8d2b4", "ldr_va": "0x63b486a2", "add_va": "0x63b486a6", "function_va": "0x63b4868c", "tagged": false, "text": "[IDT]: SemEnd%x ERR %x\n"}
+{"string_va": "0x63f8d2cc", "ldr_va": "0x63b48852", "add_va": "0x63b48854", "function_va": "0x63b4879c", "tagged": true, "text": "[IDT]: Can't free vot4opd %x"}
+{"string_va": "0x63f8d2e9", "ldr_va": "0x63b488de", "add_va": "0x63b488e4", "function_va": "0x63b488a8", "tagged": true, "text": "[IDT]: Sync FOPD can't acquire %d %d"}
+{"string_va": "0x63f8d30e", "ldr_va": "0x63b48904", "add_va": "0x63b4890a", "function_va": "0x63b488a8", "tagged": true, "text": "[IDT]: Sync can't start %d %d"}
+{"string_va": "0x63f8d32c", "ldr_va": "0x63b4898c", "add_va": "0x63b4898e", "function_va": "0x63b488a8", "tagged": true, "text": "[IDT]: Can't Acquire vot4opd %x"}
+{"string_va": "0x63f8d35a", "ldr_va": "0x63b48c48", "add_va": "0x63b48c4a", "function_va": "0x63b48b8e", "tagged": true, "text": "[IDT]: Kick IDT skipped"}
+{"string_va": "0x63f8d380", "ldr_va": "0x63b48eaa", "add_va": "0x63b48eb4", "function_va": "0x63b48e0c", "tagged": true, "text": "[IDT]: Out of Spec:sync FRM_mode: %d %d"}
+{"string_va": "0x63f8d3a8", "ldr_va": "0x63b48edc", "add_va": "0x63b48ee4", "function_va": "0x63b48e0c", "tagged": true, "text": "[IDT]: sync FRM size h 0ch: %d %d"}
+{"string_va": "0x63f8d3ca", "ldr_va": "0x63b48ef2", "add_va": "0x63b48efa", "function_va": "0x63b48e0c", "tagged": true, "text": "[IDT]: sync FRM size h 1ch: %d %d"}
+{"string_va": "0x63f8d3ec", "ldr_va": "0x63b48f0e", "add_va": "0x63b48f14", "function_va": "0x63b48e0c", "tagged": true, "text": "[IDT]: sync FRM size v: %d %d"}
+{"string_va": "0x63f8d40a", "ldr_va": "0x63b49006", "add_va": "0x63b49010", "function_va": "0x63b48f78", "tagged": true, "text": "[IDT]: Out of Spec:async FRM_mode: %d %d"}
+{"string_va": "0x63f8d433", "ldr_va": "0x63b49038", "add_va": "0x63b49040", "function_va": "0x63b48f78", "tagged": true, "text": "[IDT]: async FRM size h 0ch: %d %d"}
+{"string_va": "0x63f8d456", "ldr_va": "0x63b4904e", "add_va": "0x63b49056", "function_va": "0x63b48f78", "tagged": true, "text": "[IDT]: async FRM size h 1ch: %d %d"}
+{"string_va": "0x63f8d479", "ldr_va": "0x63b4906a", "add_va": "0x63b49070", "function_va": "0x63b48f78", "tagged": true, "text": "[IDT]: async FRM size v: %d %d"}
+{"string_va": "0x63f8d498", "ldr_va": "0x63b49152", "add_va": "0x63b4915a", "function_va": "0x63b49138", "tagged": true, "text": "[IDT]: FRM rate NG %d %d %d"}
+{"string_va": "0x63f8d4b4", "ldr_va": "0x63b49186", "add_va": "0x63b49188", "function_va": "0x63b49170", "tagged": true, "text": "[IDT]: Request Convert NG %d "}
+{"string_va": "0x63f8d4d2", "ldr_va": "0x63b4931a", "add_va": "0x63b4931c", "function_va": "0x63b4930c", "tagged": true, "text": "[IDT]: FOPD_rate is not correct! %d"}
+{"string_va": "0x63f8d4f6", "ldr_va": "0x63b49344", "add_va": "0x63b49346", "function_va": "0x63b49338", "tagged": true, "text": "[IDT]: Invalid AF_pix/clk!%d"}
+{"string_va": "0x63f8d513", "ldr_va": "0x63b49366", "add_va": "0x63b4936a", "function_va": "0x63b4935e", "tagged": true, "text": "[IDT]: AF or RDRAW can't work 8pix/clk %d"}
+{"string_va": "0x63f8d53d", "ldr_va": "0x63b493a4", "add_va": "0x63b493a8", "function_va": "0x63b4939e", "tagged": true, "text": "[IDT]: RCRAW can't work 8pix/clk %d"}
+{"string_va": "0x63f8d561", "ldr_va": "0x63b493ce", "add_va": "0x63b493d2", "function_va": "0x63b4939e", "tagged": true, "text": "[IDT]: RCRAW_param not correct! %d"}
+{"string_va": "0x63f8d584", "ldr_va": "0x63b49414", "add_va": "0x63b49418", "function_va": "0x63b493f0", "tagged": true, "text": "[IDT]: AF_param is not correct async! %d"}
+{"string_va": "0x63f8d5ad", "ldr_va": "0x63b49454", "add_va": "0x63b49458", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: 4cmap:%X"}
+{"string_va": "0x63f8d5bd", "ldr_va": "0x63b49460", "add_va": "0x63b49464", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: hmap:%X"}
+{"string_va": "0x63f8d5cc", "ldr_va": "0x63b4946a", "add_va": "0x63b4946e", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: smap:%X"}
+{"string_va": "0x63f8d5db", "ldr_va": "0x63b49474", "add_va": "0x63b49478", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: ccout:%X"}
+{"string_va": "0x63f8d5eb", "ldr_va": "0x63b4947e", "add_va": "0x63b49482", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: ecout:%X"}
+{"string_va": "0x63f8d5fb", "ldr_va": "0x63b49488", "add_va": "0x63b4948c", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: shade:%X"}
+{"string_va": "0x63f8d60b", "ldr_va": "0x63b49492", "add_va": "0x63b49496", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: input:%X"}
+{"string_va": "0x63f8d61b", "ldr_va": "0x63b4949e", "add_va": "0x63b494a4", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: msain0:%X"}
+{"string_va": "0x63f8d62c", "ldr_va": "0x63b494ae", "add_va": "0x63b494b2", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: msain1:%X"}
+{"string_va": "0x63f8d63d", "ldr_va": "0x63b494bc", "add_va": "0x63b494c0", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: msaout:%X"}
+{"string_va": "0x63f8d64e", "ldr_va": "0x63b494ca", "add_va": "0x63b494ce", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: ieout:%X"}
+{"string_va": "0x63f8d65e", "ldr_va": "0x63b494d4", "add_va": "0x63b494d8", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: p_img_map:%X"}
+{"string_va": "0x63f8d672", "ldr_va": "0x63b494de", "add_va": "0x63b494e2", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: p_backImgData:%X"}
+{"string_va": "0x63f8d68a", "ldr_va": "0x63b494e8", "add_va": "0x63b494ec", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: ie_in:%X"}
+{"string_va": "0x63f8d69a", "ldr_va": "0x63b494f4", "add_va": "0x63b494fa", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: mapRC_in:%X"}
+{"string_va": "0x63f8d6ad", "ldr_va": "0x63b49504", "add_va": "0x63b49508", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: lc_out:%X"}
+{"string_va": "0x63f8d6be", "ldr_va": "0x63b4950e", "add_va": "0x63b49512", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: lc_in:%X"}
+{"string_va": "0x63f8d6ce", "ldr_va": "0x63b49518", "add_va": "0x63b4951c", "function_va": "0x63b49450", "tagged": true, "text": "[IDT]: refmap:%X"}
+{"string_va": "0x63f8d6df", "ldr_va": "0x63b49598", "add_va": "0x63b4959c", "function_va": "0x63b49594", "tagged": true, "text": "[IDT]: peak 4cmap:%X"}
+{"string_va": "0x63f8d6f4", "ldr_va": "0x63b495a4", "add_va": "0x63b495a8", "function_va": "0x63b49594", "tagged": true, "text": "[IDT]: peak hmap:%X"}
+{"string_va": "0x63f8d708", "ldr_va": "0x63b495ae", "add_va": "0x63b495b2", "function_va": "0x63b49594", "tagged": true, "text": "[IDT]: peak smap:%X"}
+{"string_va": "0x63f8d71c", "ldr_va": "0x63b495b8", "add_va": "0x63b495bc", "function_va": "0x63b49594", "tagged": true, "text": "[IDT]: peak ccout:%X"}
+{"string_va": "0x63f8d731", "ldr_va": "0x63b495c2", "add_va": "0x63b495c6", "function_va": "0x63b49594", "tagged": true, "text": "[IDT]: peak ecout:%X"}
+{"string_va": "0x63f8d746", "ldr_va": "0x63b495cc", "add_va": "0x63b495d0", "function_va": "0x63b49594", "tagged": true, "text": "[IDT]: peak input:%X"}
+{"string_va": "0x63f8d75b", "ldr_va": "0x63b49b32", "add_va": "0x63b49b34", "function_va": "0x63b49b22", "tagged": false, "text": "[IDT]: SGC must change w %d %d\n"}
+{"string_va": "0x63f8d77b", "ldr_va": "0x63b49b4a", "add_va": "0x63b49b4c", "function_va": "0x63b49b22", "tagged": false, "text": "[IDT]: SGC must change h %d %d\n"}
+{"string_va": "0x63f8d79b", "ldr_va": "0x63b49dac", "add_va": "0x63b49dae", "function_va": "0x63b49c58", "tagged": true, "text": "[IDT]: IE_RefMap is NULL"}
+{"string_va": "0x63f8d7b4", "ldr_va": "0x63b49e32", "add_va": "0x63b49e34", "function_va": "0x63b49c58", "tagged": true, "text": "[IDT]: Sync MiniArea %d %d %d %d %d %d"}
+{"string_va": "0x63f8d7db", "ldr_va": "0x63b4a334", "add_va": "0x63b4a336", "function_va": "0x63b4a2ec", "tagged": true, "text": "[IDT]: Can't Get Work Mem"}
+{"string_va": "0x63f8d7f5", "ldr_va": "0x63b4a3b2", "add_va": "0x63b4a3b6", "function_va": "0x63b4a36a", "tagged": true, "text": "[IDT]: Can't Get WorkMemPeak"}
+{"string_va": "0x63f8d812", "ldr_va": "0x63b4a438", "add_va": "0x63b4a43a", "function_va": "0x63b4a3e8", "tagged": true, "text": "[IDT]: Can't Get miniRAW Mem"}
+{"string_va": "0x63f8d82f", "ldr_va": "0x63b4a47c", "add_va": "0x63b4a47e", "function_va": "0x63b4a468", "tagged": true, "text": "[IDT]: VATR Mem Get: FW param is NULL!"}
+{"string_va": "0x63f8d856", "ldr_va": "0x63b4a4b6", "add_va": "0x63b4a4b8", "function_va": "0x63b4a468", "tagged": true, "text": "[IDT]: VATR Mem OK %x"}
+{"string_va": "0x63f8d86c", "ldr_va": "0x63b4a4e6", "add_va": "0x63b4a4ea", "function_va": "0x63b4a468", "tagged": true, "text": "[IDT]: VATR Mem NG %d"}
+{"string_va": "0x63f8d882", "ldr_va": "0x63b4a554", "add_va": "0x63b4a556", "function_va": "0x63b4a528", "tagged": true, "text": "[IDT]: VATR Mem Release OK"}
+{"string_va": "0x63f8d89d", "ldr_va": "0x63b4a57a", "add_va": "0x63b4a57c", "function_va": "0x63b4a528", "tagged": true, "text": "[IDT]: VATR Mem Release NG %d"}
+{"string_va": "0x63f8d8bb", "ldr_va": "0x63b4a5cc", "add_va": "0x63b4a5ce", "function_va": "0x63b4a5c8", "tagged": true, "text": "[IDT]: VATR IsAlloc: FW param is NULL!"}
+{"string_va": "0x63f8d8e2", "ldr_va": "0x63b4a668", "add_va": "0x63b4a66a", "function_va": "0x63b4a63a", "tagged": true, "text": "[IDT]: Can't Free WorkMemPeak"}
+{"string_va": "0x63f8d900", "ldr_va": "0x63b4a6c2", "add_va": "0x63b4a6c6", "function_va": "0x63b4a6b0", "tagged": false, "text": "[IDT]: IDT SIG ERR %x %x\n"}
+{"string_va": "0x63f8d91a", "ldr_va": "0x63b4a77c", "add_va": "0x63b4a782", "function_va": "0x63b4a742", "tagged": true, "text": "[IDT]: IDT Get ec_sem error %x %d"}
+{"string_va": "0x63f8d93c", "ldr_va": "0x63b4a7c2", "add_va": "0x63b4a7c8", "function_va": "0x63b4a742", "tagged": true, "text": "[IDT]: IDT Get cc_sem error %x %d"}
+{"string_va": "0x63f8d95e", "ldr_va": "0x63b4a952", "add_va": "0x63b4a954", "function_va": "0x63b4a902", "tagged": true, "text": "[IDT]: IDT Get lc_sem %x %d"}
+{"string_va": "0x63f8d97a", "ldr_va": "0x63b4a958", "add_va": "0x63b4a95a", "function_va": "0x63b4a902", "tagged": true, "text": "[IDT]: IDT Get lc_sem time_out%x %d"}
+{"string_va": "0x63f8d99e", "ldr_va": "0x63b4a9d8", "add_va": "0x63b4a9da", "function_va": "0x63b4a9be", "tagged": false, "text": "[IDT]: IDT LC_SEM SIG ERR %x\n"}
+{"string_va": "0x63f8d9bc", "ldr_va": "0x63b4ab12", "add_va": "0x63b4ab1c", "function_va": "0x63b4aae8", "tagged": true, "text": "[IDT]: AsyncFOPD CB W ERR %d %d %d %d %d"}
+{"string_va": "0x63f8d9e5", "ldr_va": "0x63b4abea", "add_va": "0x63b4abf4", "function_va": "0x63b4abc0", "tagged": true, "text": "[IDT]: AsyncFOPD CB R ERR %d %d %d %d %d"}
+{"string_va": "0x63f8da0e", "ldr_va": "0x63b4af3e", "add_va": "0x63b4af42", "function_va": "0x63b4aec8", "tagged": true, "text": "[IDT]: invalid load_delay:%d"}
+{"string_va": "0x63f8da2b", "ldr_va": "0x63b4b04e", "add_va": "0x63b4b050", "function_va": "0x63b4b03c", "tagged": true, "text": "[IDT]: AF invalid rate %d."}
+{"string_va": "0x63f8da46", "ldr_va": "0x63b4b07e", "add_va": "0x63b4b080", "function_va": "0x63b4b03c", "tagged": true, "text": "[IDT]: VATR with 8pix/clk is out of spec yet."}
+{"string_va": "0x63f8da74", "ldr_va": "0x63b4b086", "add_va": "0x63b4b088", "function_va": "0x63b4b03c", "tagged": true, "text": "[IDT]: VATR unknown pix/clk %d"}
+{"string_va": "0x63f8da93", "ldr_va": "0x63b4b12c", "add_va": "0x63b4b136", "function_va": "0x63b4b09e", "tagged": true, "text": "[IDT]: FOPD rate Convert NG %d "}
+{"string_va": "0x63f8dab3", "ldr_va": "0x63b4b1a8", "add_va": "0x63b4b1b2", "function_va": "0x63b4b09e", "tagged": true, "text": "[IDT]: SelectAF LC request NG %x %d %d %d"}
+{"string_va": "0x63f8dadd", "ldr_va": "0x63b4b228", "add_va": "0x63b4b22c", "function_va": "0x63b4b09e", "tagged": true, "text": "[IDT]: Sync rate %d -> %d, %d use:%d mode:%d %d %d"}
+{"string_va": "0x63f8db10", "ldr_va": "0x63b4b24e", "add_va": "0x63b4b258", "function_va": "0x63b4b09e", "tagged": true, "text": "[IDT]: test %d %d / %d %d"}
+{"string_va": "0x63f8db2a", "ldr_va": "0x63b4b31c", "add_va": "0x63b4b31e", "function_va": "0x63b4b312", "tagged": true, "text": "[IDT]: CopySyncDataToCaptureData called without set"}
+{"string_va": "0x63f8db5e", "ldr_va": "0x63b4b3a4", "add_va": "0x63b4b3ac", "function_va": "0x63b4b352", "tagged": true, "text": "[IDT]: Async rate %d -> %d use:%d mode:%d"}
+{"string_va": "0x63f8db88", "ldr_va": "0x63b4b3b8", "add_va": "0x63b4b3c0", "function_va": "0x63b4b352", "tagged": true, "text": "[IDT]: test2 %d %d / %d %d"}
+{"string_va": "0x63f8dba3", "ldr_va": "0x63b4b41c", "add_va": "0x63b4b424", "function_va": "0x63b4b3e0", "tagged": true, "text": "[IDT]: Illegal FRM mode for image_param %d"}
+{"string_va": "0x63f8dbce", "ldr_va": "0x63b4b4fa", "add_va": "0x63b4b500", "function_va": "0x63b4b490", "tagged": true, "text": "[IDT]: Illegal FRM mode for IDTSA %d"}
+{"string_va": "0x63f8dbf3", "ldr_va": "0x63b4b5ac", "add_va": "0x63b4b5ae", "function_va": "0x63b4b576", "tagged": true, "text": "[IDT]: Cannot Get CapWork MEM"}
+{"string_va": "0x63f8dc11", "ldr_va": "0x63b4b622", "add_va": "0x63b4b626", "function_va": "0x63b4b5f6", "tagged": false, "text": "[IDT]: [idt_opdtop_set_intn_capdat] Invalid aspect: %d\n"}
+{"string_va": "0x63f8dc49", "ldr_va": "0x63b4b794", "add_va": "0x63b4b796", "function_va": "0x63b4b5f6", "tagged": true, "text": "[IDT]: Cap MiniArea %d %d %d %d %d %d"}
+{"string_va": "0x63f8dc6f", "ldr_va": "0x63b4b818", "add_va": "0x63b4b81c", "function_va": "0x63b4b7d6", "tagged": false, "text": "[IDT]: [idt_opdtop_set_intn_strob_dat] Invalid aspect: %d\n"}
+{"string_va": "0x63f8dcaa", "ldr_va": "0x63b4b9cc", "add_va": "0x63b4b9ce", "function_va": "0x63b4b7d6", "tagged": true, "text": "[IDT]: Pre MiniArea %d %d %d %d %d %d"}
+{"string_va": "0x63f8dcd0", "ldr_va": "0x63b4bda4", "add_va": "0x63b4bda6", "function_va": "0x63b4bd8e", "tagged": true, "text": "[IDT]: CalculateSdevValid Parameter Error : p_frm_info is NULL"}
+{"string_va": "0x63f8dd0f", "ldr_va": "0x63b4c3c2", "add_va": "0x63b4c3c4", "function_va": "0x63b4c3b8", "tagged": true, "text": "[IDT]: ConvFopdInputLineToFopdInsel unknown input %d"}
+{"string_va": "0x63f8dd44", "ldr_va": "0x63b4c42c", "add_va": "0x63b4c430", "function_va": "0x63b4c3d4", "tagged": true, "text": "[IDT]: startIntSync unknown input %d"}
+{"string_va": "0x63f8dd69", "ldr_va": "0x63b4c508", "add_va": "0x63b4c50c", "function_va": "0x63b4c490", "tagged": true, "text": "[IDT]: SetSyncEndInt unknown input %d"}
+{"string_va": "0x63f8ddb6", "ldr_va": "0x63b4c5ea", "add_va": "0x63b4c5f2", "function_va": "0x63b4c5c0", "tagged": true, "text": "[IDT]: mask%x add%x %x %x."}
+{"string_va": "0x63f8ddd1", "ldr_va": "0x63b4c80e", "add_va": "0x63b4c818", "function_va": "0x63b4c674", "tagged": true, "text": "[IDT]: Can't avoid phase-diff %d %d %d"}
+{"string_va": "0x63f8ddf8", "ldr_va": "0x63b4c8ac", "add_va": "0x63b4c8ae", "function_va": "0x63b4c87a", "tagged": true, "text": "[IDT]: not support Crop&noWinFix"}
+{"string_va": "0x63f8de19", "ldr_va": "0x63b4cdb0", "add_va": "0x63b4cdb2", "function_va": "0x63b4cd14", "tagged": true, "text": "[IDT]: capo valid 0size. w:%d h:%d."}
+{"string_va": "0x63f8de19", "ldr_va": "0x63b4cefe", "add_va": "0x63b4cf00", "function_va": "0x63b4cecc", "tagged": true, "text": "[IDT]: capo valid 0size. w:%d h:%d."}
+{"string_va": "0x63f8de3d", "ldr_va": "0x63b4ce22", "add_va": "0x63b4ce26", "function_va": "0x63b4cd14", "tagged": true, "text": "[IDT]: capo arc 0size. w:%d h:%d."}
+{"string_va": "0x63f8de3d", "ldr_va": "0x63b4cf70", "add_va": "0x63b4cf74", "function_va": "0x63b4cecc", "tagged": true, "text": "[IDT]: capo arc 0size. w:%d h:%d."}
+{"string_va": "0x63f8de5f", "ldr_va": "0x63b4ce66", "add_va": "0x63b4ce68", "function_va": "0x63b4cd14", "tagged": true, "text": "[IDT]: rc 0size. w:%d h:%d."}
+{"string_va": "0x63f8de5f", "ldr_va": "0x63b4cfb4", "add_va": "0x63b4cfb6", "function_va": "0x63b4cecc", "tagged": true, "text": "[IDT]: rc 0size. w:%d h:%d."}
+{"string_va": "0x63f8de7b", "ldr_va": "0x63b4d056", "add_va": "0x63b4d058", "function_va": "0x63b4d014", "tagged": true, "text": "[IDT]: Pre: Unknown aspect %d."}
+{"string_va": "0x63f8de9a", "ldr_va": "0x63b4d2a6", "add_va": "0x63b4d2a8", "function_va": "0x63b4d278", "tagged": true, "text": "[IDT]: FRM 4pix/clk error async. width not 4n."}
+{"string_va": "0x63f8dec9", "ldr_va": "0x63b4d338", "add_va": "0x63b4d33a", "function_va": "0x63b4d278", "tagged": true, "text": "[IDT]: cap valid 0size. w:%d h:%d."}
+{"string_va": "0x63f8dec9", "ldr_va": "0x63b4d4b2", "add_va": "0x63b4d4b4", "function_va": "0x63b4d45c", "tagged": true, "text": "[IDT]: cap valid 0size. w:%d h:%d."}
+{"string_va": "0x63f8deec", "ldr_va": "0x63b4d3aa", "add_va": "0x63b4d3ae", "function_va": "0x63b4d278", "tagged": true, "text": "[IDT]: cap arc 0size. w:%d h:%d."}
+{"string_va": "0x63f8deec", "ldr_va": "0x63b4d524", "add_va": "0x63b4d528", "function_va": "0x63b4d45c", "tagged": true, "text": "[IDT]: cap arc 0size. w:%d h:%d."}
+{"string_va": "0x63f8df0d", "ldr_va": "0x63b4d3ee", "add_va": "0x63b4d3f0", "function_va": "0x63b4d278", "tagged": true, "text": "[IDT]: cap rc 0size. w:%d h:%d."}
+{"string_va": "0x63f8df0d", "ldr_va": "0x63b4d568", "add_va": "0x63b4d56a", "function_va": "0x63b4d45c", "tagged": true, "text": "[IDT]: cap rc 0size. w:%d h:%d."}
+{"string_va": "0x63f8df2d", "ldr_va": "0x63b4d486", "add_va": "0x63b4d488", "function_va": "0x63b4d45c", "tagged": true, "text": "[IDT]: 4pix/clk error async. width not 4n."}
+{"string_va": "0x63f8df58", "ldr_va": "0x63b4d61e", "add_va": "0x63b4d620", "function_va": "0x63b4d5d0", "tagged": true, "text": "[IDT]: Cap: Unknown aspect %d."}
+{"string_va": "0x63f8df77", "ldr_va": "0x63b4d88a", "add_va": "0x63b4d88c", "function_va": "0x63b4d866", "tagged": true, "text": "[IDT]: FRM width error EE. width not 8n."}
+{"string_va": "0x63f8dfa0", "ldr_va": "0x63b4d91c", "add_va": "0x63b4d91e", "function_va": "0x63b4d866", "tagged": true, "text": "[IDT]: FRM EE valid 0size. w:%d h:%d."}
+{"string_va": "0x63f8dfc6", "ldr_va": "0x63b4d95c", "add_va": "0x63b4d960", "function_va": "0x63b4d866", "tagged": true, "text": "[IDT]: FRM EE arc 0size. w:%d h:%d."}
+{"string_va": "0x63f8dfea", "ldr_va": "0x63b4d994", "add_va": "0x63b4d996", "function_va": "0x63b4d866", "tagged": true, "text": "[IDT]: EE rc 0size. w:%d h:%d."}
+{"string_va": "0x63f8dfea", "ldr_va": "0x63b4dace", "add_va": "0x63b4dad0", "function_va": "0x63b4da04", "tagged": true, "text": "[IDT]: EE rc 0size. w:%d h:%d."}
+{"string_va": "0x63f8e009", "ldr_va": "0x63b4da2e", "add_va": "0x63b4da30", "function_va": "0x63b4da04", "tagged": true, "text": "[IDT]: 4pix/clk error EE. width not 4n."}
+{"string_va": "0x63f8e031", "ldr_va": "0x63b4da5a", "add_va": "0x63b4da5c", "function_va": "0x63b4da04", "tagged": true, "text": "[IDT]: EE valid 0size. w:%d h:%d."}
+{"string_va": "0x63f8e053", "ldr_va": "0x63b4da96", "add_va": "0x63b4da9a", "function_va": "0x63b4da04", "tagged": true, "text": "[IDT]: EE arc 0size. w:%d h:%d."}
+{"string_va": "0x63f8e073", "ldr_va": "0x63b4e8c4", "add_va": "0x63b4e8c8", "function_va": "0x63b4e8bc", "tagged": true, "text": "[IDT]: IDT_OPD_TOP_CancelSa invalid core %d"}
+{"string_va": "0x63f8e073", "ldr_va": "0x63b4e916", "add_va": "0x63b4e91a", "function_va": "0x63b4e90c", "tagged": true, "text": "[IDT]: IDT_OPD_TOP_CancelSa invalid core %d"}
+{"string_va": "0x63f8e09f", "ldr_va": "0x63b4e94a", "add_va": "0x63b4e94c", "function_va": "0x63b4e90c", "tagged": true, "text": "[IDT]: SA Debug cancel already end"}
+{"string_va": "0x63f8e0c2", "ldr_va": "0x63b4ea24", "add_va": "0x63b4ea26", "function_va": "0x63b4ea1a", "tagged": true, "text": "[IDT]: SA Debug sleep failed : %x"}
+{"string_va": "0x63f8e0e4", "ldr_va": "0x63b4ea50", "add_va": "0x63b4ea52", "function_va": "0x63b4ea46", "tagged": true, "text": "[IDT]: Peak sleep failed : %x"}
+{"string_va": "0x63f8e135", "ldr_va": "0x63b4ec36", "add_va": "0x63b4ec38", "function_va": "0x63b4ec18", "tagged": true, "text": "[IDT]: unknown vatr aspect %d"}
+{"string_va": "0x63f8e153", "ldr_va": "0x63b4ec70", "add_va": "0x63b4ec74", "function_va": "0x63b4ec68", "tagged": true, "text": "[IDT]: VATR HW-CHECK ERROR SEL:%d"}
+{"string_va": "0x63f8e175", "ldr_va": "0x63b4ecb2", "add_va": "0x63b4ecb4", "function_va": "0x63b4ec68", "tagged": true, "text": "[IDT]: VATR HW-CHECK ERROR FOPD_rate:%d"}
+{"string_va": "0x63f8e19d", "ldr_va": "0x63b4ecbc", "add_va": "0x63b4ecc0", "function_va": "0x63b4ec68", "tagged": false, "text": "[IDT]: VATR HW-CHECK ERROR width=%d height=%d rate=%d\n"}
+{"string_va": "0x63f8e1d4", "ldr_va": "0x63b4ed26", "add_va": "0x63b4ed30", "function_va": "0x63b4ecf0", "tagged": true, "text": "[IDT]: DET x-size over %d %d"}
+{"string_va": "0x63f8e1f1", "ldr_va": "0x63b4ed52", "add_va": "0x63b4ed5c", "function_va": "0x63b4ecf0", "tagged": true, "text": "[IDT]: DET y-size over %d %d"}
+{"string_va": "0x63f8e20e", "ldr_va": "0x63b4ed8c", "add_va": "0x63b4ed8e", "function_va": "0x63b4ecf0", "tagged": true, "text": "[IDT]: HIST x size not enough %d"}
+{"string_va": "0x63f8e22f", "ldr_va": "0x63b4edbe", "add_va": "0x63b4edc0", "function_va": "0x63b4ecf0", "tagged": true, "text": "[IDT]: HIST y size not enough %d"}
+{"string_va": "0x63f8e250", "ldr_va": "0x63b4edf0", "add_va": "0x63b4edf2", "function_va": "0x63b4ecf0", "tagged": true, "text": "[IDT]: CAE x size not enough %d"}
+{"string_va": "0x63f8e270", "ldr_va": "0x63b4ee22", "add_va": "0x63b4ee24", "function_va": "0x63b4ecf0", "tagged": true, "text": "[IDT]: CAE y size not enough %d"}
+{"string_va": "0x63f8e290", "ldr_va": "0x63b4ee88", "add_va": "0x63b4ee92", "function_va": "0x63b4ee64", "tagged": true, "text": "[IDT]: gle x-size error %d"}
+{"string_va": "0x63f8e2ab", "ldr_va": "0x63b4eec4", "add_va": "0x63b4eec8", "function_va": "0x63b4ee64", "tagged": true, "text": "[IDT]: gle y-size error %d %d %d"}
+{"string_va": "0x63f8e2cc", "ldr_va": "0x63b4eee6", "add_va": "0x63b4eeee", "function_va": "0x63b4ee64", "tagged": true, "text": "[IDT]: gle x-blk-size error %d"}
+{"string_va": "0x63f8e2eb", "ldr_va": "0x63b4ef0a", "add_va": "0x63b4ef12", "function_va": "0x63b4ee64", "tagged": true, "text": "[IDT]: gle y-blk-size error %d"}
+{"string_va": "0x63f8e30a", "ldr_va": "0x63b4ef2e", "add_va": "0x63b4ef36", "function_va": "0x63b4ee64", "tagged": true, "text": "[IDT]: gle org error x:%d y:%d"}
+{"string_va": "0x63f8e329", "ldr_va": "0x63b4ef5e", "add_va": "0x63b4ef60", "function_va": "0x63b4ee64", "tagged": true, "text": "[IDT]: gle x-end-point error %d"}
+{"string_va": "0x63f8e349", "ldr_va": "0x63b4ef7e", "add_va": "0x63b4ef88", "function_va": "0x63b4ee64", "tagged": true, "text": "[IDT]: gle y-end-point error %d"}
+{"string_va": "0x63f8e369", "ldr_va": "0x63b4f0a6", "add_va": "0x63b4f0a8", "function_va": "0x63b4f090", "tagged": true, "text": "[IDT]: Det1 %d %d %d %d %d"}
+{"string_va": "0x63f8e384", "ldr_va": "0x63b4f0b8", "add_va": "0x63b4f0bc", "function_va": "0x63b4f090", "tagged": true, "text": "[IDT]: Det2 %d %d %d %d in %d %d"}
+{"string_va": "0x63f8e3a5", "ldr_va": "0x63b4f0ec", "add_va": "0x63b4f0ee", "function_va": "0x63b4f0d0", "tagged": true, "text": "[IDT]: Gle1 %d %d %d %d %d %d"}
+{"string_va": "0x63f8e3c3", "ldr_va": "0x63b4f10a", "add_va": "0x63b4f112", "function_va": "0x63b4f0d0", "tagged": true, "text": "[IDT]: Gle2 %d %d %d %d in %d %d"}
+{"string_va": "0x63f8e3e4", "ldr_va": "0x63b4f13c", "add_va": "0x63b4f146", "function_va": "0x63b4f128", "tagged": true, "text": "[IDT]: HIST min:%x max:%x idat:%x cnt:%x "}
+{"string_va": "0x63f8e40e", "ldr_va": "0x63b4f154", "add_va": "0x63b4f15c", "function_va": "0x63b4f128", "tagged": true, "text": "[IDT]: CAE cnt_h:%x i2dat_h:%x idat_h:%x cnt_l:%x i2dat_l:%x idat_l:%x "}
+{"string_va": "0x63f8e456", "ldr_va": "0x63b4f274", "add_va": "0x63b4f276", "function_va": "0x63b4f17c", "tagged": true, "text": "[IDT]: total:%dx%d rcout:xs:%d xe:%d ys:%d ye:%d "}
+{"string_va": "0x63f8e456", "ldr_va": "0x63b4f2c0", "add_va": "0x63b4f2c2", "function_va": "0x63b4f17c", "tagged": true, "text": "[IDT]: total:%dx%d rcout:xs:%d xe:%d ys:%d ye:%d "}
+{"string_va": "0x63f8e488", "ldr_va": "0x63b4f298", "add_va": "0x63b4f29a", "function_va": "0x63b4f17c", "tagged": true, "text": "[IDT]: det:xs:%d xe:%d ys:%d ye:%d fix %d"}
+{"string_va": "0x63f8e4b2", "ldr_va": "0x63b4f2d6", "add_va": "0x63b4f2dc", "function_va": "0x63b4f17c", "tagged": true, "text": "[IDT]: arc_target:xs:%d xe:%d ys:%d ye:%d "}
+{"string_va": "0x63f8e4dd", "ldr_va": "0x63b4f318", "add_va": "0x63b4f31c", "function_va": "0x63b4f17c", "tagged": true, "text": "[IDT]: det x_size  %d %d"}
+{"string_va": "0x63f8e4f6", "ldr_va": "0x63b4f350", "add_va": "0x63b4f354", "function_va": "0x63b4f17c", "tagged": true, "text": "[IDT]: det y_size  %d %d"}
+{"string_va": "0x63f8e50f", "ldr_va": "0x63b4f3d8", "add_va": "0x63b4f3dc", "function_va": "0x63b4f17c", "tagged": true, "text": "[IDT]: VATR Error det:%x gle:%x"}
+{"string_va": "0x63f8e52f", "ldr_va": "0x63b4f4da", "add_va": "0x63b4f4dc", "function_va": "0x63b4f17c", "tagged": true, "text": "[IDT]: VATR vld:%d xs:%f ys:%f xw:%f yw:%f"}
+{"string_va": "0x63f8e55a", "ldr_va": "0x63b4fd60", "add_va": "0x63b4fd62", "function_va": "0x63b4fd18", "tagged": true, "text": "[IDT]: VATR width not 8n or height not 2n: %d %d"}
+{"string_va": "0x63f8e58b", "ldr_va": "0x63b4fd7c", "add_va": "0x63b4fd82", "function_va": "0x63b4fd18", "tagged": true, "text": "[IDT]: VATR size error: %d %d"}
+{"string_va": "0x63f8e5a9", "ldr_va": "0x63b4fe92", "add_va": "0x63b4fe94", "function_va": "0x63b4fd18", "tagged": true, "text": "[IDT]: VATR unknown rate %d"}
+{"string_va": "0x63f8e5c5", "ldr_va": "0x63b4fee6", "add_va": "0x63b4fee8", "function_va": "0x63b4fd18", "tagged": true, "text": "[IDT]: VATR RAW size error: %d %d"}
+{"string_va": "0x63f8e5e7", "ldr_va": "0x63b50806", "add_va": "0x63b5080a", "function_va": "0x63b50760", "tagged": true, "text": "[IDT]: IDT : TOP STATE ERROR, state = %d, command = %d "}
+{"string_va": "0x63f8e61f", "ldr_va": "0x63b509f6", "add_va": "0x63b509fa", "function_va": "0x63b509e4", "tagged": true, "text": "[IDT]: IDT : TOP Not Sig Sem, state = %d command = %d sem_error = %d "}
+{"string_va": "0x63f8e665", "ldr_va": "0x63b50b16", "add_va": "0x63b50b1a", "function_va": "0x63b50a5c", "tagged": true, "text": "[IDT]: IDT : Init NG : address = %x"}
+{"string_va": "0x63f8e689", "ldr_va": "0x63b50b9a", "add_va": "0x63b50b9e", "function_va": "0x63b50b84", "tagged": true, "text": "[IDT]: IDT : TOP IDT_SA_MODE_NG, state = %d command = %d "}
+{"string_va": "0x63f8e6c3", "ldr_va": "0x63b50bcc", "add_va": "0x63b50bd0", "function_va": "0x63b50b84", "tagged": true, "text": "[IDT]: IDT : TOP Sync Sem TMO Error, state = %d command = %d sem_error = %d "}
+{"string_va": "0x63f8e710", "ldr_va": "0x63b50be0", "add_va": "0x63b50be4", "function_va": "0x63b50b84", "tagged": true, "text": "[IDT]: IDT : TOP Sync Sem Error, state = %d command = %d sem_error = %d "}
+{"string_va": "0x63f8e759", "ldr_va": "0x63b50c02", "add_va": "0x63b50c06", "function_va": "0x63b50b84", "tagged": true, "text": "[IDT]: IDT : TOP Async Sem Error, state = %d command = %d sem_error = %d "}
+{"string_va": "0x63f8e7a3", "ldr_va": "0x63b50c12", "add_va": "0x63b50c18", "function_va": "0x63b50b84", "tagged": true, "text": "[IDT]: IDT : TOP Invalid Command, state = %d command = %d "}
+{"string_va": "0x63f8e7de", "ldr_va": "0x63b50c3c", "add_va": "0x63b50c42", "function_va": "0x63b50b84", "tagged": true, "text": "[IDT]: IDT : TOP Command Error, state = %d command = %d "}
+{"string_va": "0x63f8e817", "ldr_va": "0x63b50c5c", "add_va": "0x63b50c62", "function_va": "0x63b50b84", "tagged": true, "text": "[IDT]: IDT : TOP Command Warning, state = %d command = %d "}
+{"string_va": "0x63f8e852", "ldr_va": "0x63b50e12", "add_va": "0x63b50e16", "function_va": "0x63b50dfc", "tagged": true, "text": "[IDT]: YC Set address: %x %x"}
+{"string_va": "0x63f8e86f", "ldr_va": "0x63b50e68", "add_va": "0x63b50e6a", "function_va": "0x63b50e38", "tagged": true, "text": "[IDT]: ## Error : No Space to shift"}
+{"string_va": "0x63f8e893", "ldr_va": "0x63b50eaa", "add_va": "0x63b50eac", "function_va": "0x63b50e94", "tagged": true, "text": "[IDT]: ## Error : MemMgrWrapper::Free()"}
+{"string_va": "0x63f8e8bb", "ldr_va": "0x63b50efc", "add_va": "0x63b50efe", "function_va": "0x63b50ed0", "tagged": true, "text": "[IDT]: ## Error : MemMgrWrapper::Open()"}
+{"string_va": "0x63f8e8bb", "ldr_va": "0x63b51174", "add_va": "0x63b51176", "function_va": "0x63b510b4", "tagged": true, "text": "[IDT]: ## Error : MemMgrWrapper::Open()"}
+{"string_va": "0x63f8e8e3", "ldr_va": "0x63b50f12", "add_va": "0x63b50f14", "function_va": "0x63b50ed0", "tagged": true, "text": "[IDT]: yc exec setparam err:open_rslt"}
+{"string_va": "0x63f8e909", "ldr_va": "0x63b50f28", "add_va": "0x63b50f2a", "function_va": "0x63b50ed0", "tagged": true, "text": "[IDT]: yc exec setparam err:sync"}
+{"string_va": "0x63f8e92a", "ldr_va": "0x63b50fc8", "add_va": "0x63b50fca", "function_va": "0x63b50ed0", "tagged": true, "text": "[IDT]: ## Error : MemMgrWrapper::Close()"}
+{"string_va": "0x63f8e92a", "ldr_va": "0x63b5121e", "add_va": "0x63b51220", "function_va": "0x63b510b4", "tagged": true, "text": "[IDT]: ## Error : MemMgrWrapper::Close()"}
+{"string_va": "0x63f8e953", "ldr_va": "0x63b5118a", "add_va": "0x63b5118c", "function_va": "0x63b510b4", "tagged": true, "text": "[IDT]: yc_sum setparam err"}

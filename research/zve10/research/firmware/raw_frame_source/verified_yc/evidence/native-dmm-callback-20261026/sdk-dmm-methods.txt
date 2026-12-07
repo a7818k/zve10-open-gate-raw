@@ -1,0 +1,26 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN17OBJAVBBCBASECLASS5DmmCh4freeEP18dmm_comp_free_unittt 0x362a5
+[disassembly stripped] 0x000362a4..0x0003639a (100 instructions)
+  direct_calls: 0x0002a984, 0x0002add4, 0x0002b004, 0x0002b0dc, 0x0002c7f8, 0x0002cbc4
+0003639c: .byte    0xea, 0xf2
+[disassembly stripped] 0x0003639e..0x0003639e (1 instructions)
+000363a0: .byte    0xb9, 0xf2
+[disassembly stripped] 0x000363a2..0x000363a4 (2 instructions)
+
+_ZN17OBJAVBBCBASECLASS5DmmCh4openEP18dmm_comp_open_unitttj 0x360a5
+[disassembly stripped] 0x000360a4..0x0003619e (102 instructions)
+  direct_calls: 0x0002a984, 0x0002add4, 0x0002b004, 0x0002b0dc, 0x0002c7f8, 0x0002cbc4
+000361a0: .byte    0xea, 0xf4
+[disassembly stripped] 0x000361a2..0x000361a2 (1 instructions)
+000361a4: .byte    0xb5, 0xf4
+[disassembly stripped] 0x000361a6..0x000361a8 (2 instructions)
+
+_ZN17OBJAVBBCBASECLASS5DmmCh5closeEP19dmm_comp_close_unitt 0x361ad
+[disassembly stripped] 0x000361ac..0x00036296 (98 instructions)
+  direct_calls: 0x0002a984, 0x0002add4, 0x0002b004, 0x0002b0dc, 0x0002c7f8, 0x0002cbc4
+00036298: .byte    0xea, 0xf3
+[disassembly stripped] 0x0003629a..0x0003629a (1 instructions)
+0003629c: .byte    0xbf, 0xf3
+[disassembly stripped] 0x0003629e..0x0003629e (1 instructions)
+000362a0: usat16   r0, #0, r8

@@ -1,0 +1,2149 @@
+{
+  "schema": "libmpr-shard-v1",
+  "domain": "M1A",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "ELF ABI, .init_array, OSAL/UIPC & logging",
+  "description": "ELF32 ABI, .init_array constructors, MprIfLog, MemInfo, PubUtil, FlashLib.",
+  "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
+  "abi_items": [
+    {
+      "id": "arm-exidx-unwind",
+      "state": "SPEC_READY",
+      "description": ".ARM.exidx PREL31 / .ARM.extab C++ exception unwind ABI",
+      "evidence": []
+    },
+    {
+      "id": "elf-header-phdr",
+      "state": "SPEC_READY",
+      "description": "ELF32 ARM little-endian header, PT_LOAD segments, and RELRO/GOT bounds",
+      "evidence": []
+    },
+    {
+      "id": "init-array-ctors",
+      "state": "SPEC_READY",
+      "description": ".init_array static C++ constructor table (711 entries) and order",
+      "evidence": [
+        "E2746"
+      ]
+    },
+    {
+      "id": "osal-uipc-bridge",
+      "state": "DECOMPILED",
+      "description": "Linux user-space OSAL/UIPC message bridge to av-cam.bin",
+      "evidence": [
+        "E2747:M1A:osal-census-replay"
+      ],
+      "notes": "DECOMPILED covers the libmpr.so side only: the 14 osal_* imports, their 128 call sites and seven wrapper families, decoded and replayed to import stops with labelled constructed OSAL results. The av-cam.bin end is not established: E2747 does not show which process or core serves any destination queue, including whether av-cam.bin serves any of them. (E2747)"
+    },
+    {
+      "id": "plt-rel-plt-abi",
+      "state": "SPEC_READY",
+      "description": ".rel.plt / .plt lazy-binding stubs and external symbol resolution",
+      "evidence": [
+        "E2746",
+        "E2752:M1A:process-scope"
+      ],
+      "notes": "SPEC_READY with E2752: im.elf loads libmpr.so only as a DT_NEEDED entry of libObj.so, opened by dlopen with mode 0x101 (RTLD_LAZY | RTLD_GLOBAL). Every .rel.plt slot is attributed in that process scope (283 of 571 bound; 288 name symbols that no ET_DYN file of nflasha15/nflasha7 defines, 1 of them weak) and replayed through the updater loader's _dl_fixup. Not established: what _dl_lookup_symbol_x does when a strong undefined name is called at run time (the lookup is supplied, not replayed), and objects that other RTLD_GLOBAL dlopen calls add to the global scope before libObj.so. (E2752)"
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "_Z32FileAccCache_SetLogMprFileIfInfommmm",
+      "vaddr": "0x0024e70c",
+      "size": 54,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib18DbgSetSectorStatusEht",
+      "vaddr": "0x0034b334",
+      "size": 24,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib4SyncEv",
+      "vaddr": "0x0034b34c",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib14InvalidateSyncEv",
+      "vaddr": "0x0034b358",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib12ValidateSyncEv",
+      "vaddr": "0x0034b364",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib11GetFileTypeEm",
+      "vaddr": "0x0034b370",
+      "size": 6,
+      "cpp_class": "FlashLib",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib9GetFileIDEt",
+      "vaddr": "0x0034b376",
+      "size": 8,
+      "cpp_class": "FlashLib",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib5GetIDEmm",
+      "vaddr": "0x0034b37e",
+      "size": 14,
+      "cpp_class": "FlashLib",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib14GetIdCheckFlagEm",
+      "vaddr": "0x0034b38c",
+      "size": 40,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib20GetFileTypeMaxLengthEm",
+      "vaddr": "0x0034b3b4",
+      "size": 44,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib21GetFileTypeBaseLengthEm",
+      "vaddr": "0x0034b3e0",
+      "size": 44,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib14SetPaddingDataEPhm",
+      "vaddr": "0x0034b40c",
+      "size": 30,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib9MutexLockEv",
+      "vaddr": "0x0034b42c",
+      "size": 32,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib11MutexUnLockEv",
+      "vaddr": "0x0034b44c",
+      "size": 24,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib12GetAlignSizeEmPm",
+      "vaddr": "0x0034b464",
+      "size": 52,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib12ConPutStatusEv",
+      "vaddr": "0x0034b498",
+      "size": 6,
+      "cpp_class": "FlashLib",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib14GetErrorStringEm",
+      "vaddr": "0x0034b4a0",
+      "size": 28,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib11ConPutErrorEPKcmS1_mS1_m",
+      "vaddr": "0x0034b4bc",
+      "size": 132,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib16WaitDeleteSectorEv",
+      "vaddr": "0x0034b540",
+      "size": 148,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib13SetWritePointEmm",
+      "vaddr": "0x0034b5d4",
+      "size": 156,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib10ReadSectorEmmPhPm",
+      "vaddr": "0x0034b670",
+      "size": 698,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib10ReadSectorEmmPhPj",
+      "vaddr": "0x0034b92c",
+      "size": 36,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib7SuspendEv",
+      "vaddr": "0x0034b950",
+      "size": 208,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib15OpenSector_BodyEm12FBS_MOVEFLAGPm",
+      "vaddr": "0x0034ba20",
+      "size": 220,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib12OpenSector32Em12FBS_MOVEFLAGPm",
+      "vaddr": "0x0034bafc",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib10OpenSectorEt12FBS_MOVEFLAGPm",
+      "vaddr": "0x0034bb08",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib10OpenSectorEt12FBS_MOVEFLAGPPv",
+      "vaddr": "0x0034bb14",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib12WarmBootInitEv",
+      "vaddr": "0x0034bb20",
+      "size": 248,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib6ResumeEb",
+      "vaddr": "0x0034bc18",
+      "size": 236,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib4InitEN3MPR10SystemTypeE",
+      "vaddr": "0x0034bd04",
+      "size": 560,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib9GetStatusEmPt",
+      "vaddr": "0x0034bf34",
+      "size": 164,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib15GetSectorLengthEmPm",
+      "vaddr": "0x0034bfd8",
+      "size": 224,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib13GetSectorInfoEmP8FBS_INFO",
+      "vaddr": "0x0034c0b8",
+      "size": 288,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib17ForceDeleteSectorEv",
+      "vaddr": "0x0034c1d8",
+      "size": 156,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib12DeleteSectorEt",
+      "vaddr": "0x0034c274",
+      "size": 164,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib17CreateSector_BodyEm12FBS_MOVEFLAGPmS1_",
+      "vaddr": "0x0034c318",
+      "size": 256,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib14CreateSector32Em12FBS_MOVEFLAGPmS1_",
+      "vaddr": "0x0034c418",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib12CreateSectorEt12FBS_MOVEFLAGPmPt",
+      "vaddr": "0x0034c424",
+      "size": 36,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib15ChangeSeekPointEm15_FBS_BASE_POINTi",
+      "vaddr": "0x0034c448",
+      "size": 200,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib16AppointSectorEndEmm",
+      "vaddr": "0x0034c510",
+      "size": 156,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib14TermSectorDataEm",
+      "vaddr": "0x0034c5ac",
+      "size": 236,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib11GetIdStringEt",
+      "vaddr": "0x0034c698",
+      "size": 28,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib18ConPutSectorStatusEP8DFB_INFO",
+      "vaddr": "0x0034c6b4",
+      "size": 196,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib15GetStatusStringEt",
+      "vaddr": "0x0034c778",
+      "size": 168,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib13WritePackFreeEm",
+      "vaddr": "0x0034c820",
+      "size": 108,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib14WritePackFlushEmmPhPm",
+      "vaddr": "0x0034c88c",
+      "size": 996,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib11FlushBufferEm",
+      "vaddr": "0x0034cc70",
+      "size": 216,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib14AllFlushBufferEv",
+      "vaddr": "0x0034cd48",
+      "size": 160,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib12WritePackAddEmmPhPm",
+      "vaddr": "0x0034cde8",
+      "size": 528,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib4QuitEv",
+      "vaddr": "0x0034cff8",
+      "size": 168,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib18DisableAllFunctionEv",
+      "vaddr": "0x0034d0a0",
+      "size": 24,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib11CloseSectorEm",
+      "vaddr": "0x0034d0b8",
+      "size": 228,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib19ChangeSectorToValidEm",
+      "vaddr": "0x0034d19c",
+      "size": 228,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib25ChangeSectorRelocateReadyEm",
+      "vaddr": "0x0034d280",
+      "size": 252,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib24ChangeSectorRelocateCompEm",
+      "vaddr": "0x0034d37c",
+      "size": 228,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib18ChangeSectorStatusEmPt",
+      "vaddr": "0x0034d460",
+      "size": 248,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib19AllDeleteRingBufferEv",
+      "vaddr": "0x0034d558",
+      "size": 156,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib18AddSectorData_BodyEmmPhPmS1_b",
+      "vaddr": "0x0034d5f4",
+      "size": 812,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib13AddSectorDataEmmPhPmS1_b",
+      "vaddr": "0x0034d920",
+      "size": 128,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib13AddSectorDataEmmPhPmb",
+      "vaddr": "0x0034d9a0",
+      "size": 132,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib13AddSectorDataEmmPhPmS1_",
+      "vaddr": "0x0034da24",
+      "size": 152,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib13AddSectorDataEmmPhPm",
+      "vaddr": "0x0034dabc",
+      "size": 156,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib11WriteSectorEmmPhPm",
+      "vaddr": "0x0034db58",
+      "size": 28,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib11WriteSectorEmmPhPj",
+      "vaddr": "0x0034db74",
+      "size": 36,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib19DebugAddPaddingDataEmmPm",
+      "vaddr": "0x0034db98",
+      "size": 336,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib23IsNeedRepairFlashBackupEv",
+      "vaddr": "0x0034dce8",
+      "size": 112,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib25CheckAndRepairFlashBackupEv",
+      "vaddr": "0x0034dd58",
+      "size": 52,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib13GetCustomDataEhPh",
+      "vaddr": "0x0034dd8c",
+      "size": 140,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib13SetCustomDataEhPh",
+      "vaddr": "0x0034de18",
+      "size": 140,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib15CustomDataFlushEv",
+      "vaddr": "0x0034dea4",
+      "size": 60,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib16CheckExistSectorEm",
+      "vaddr": "0x0034dee0",
+      "size": 52,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib17IsFlashAllClearedEv",
+      "vaddr": "0x0034df14",
+      "size": 22,
+      "cpp_class": "FlashLib",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib24IsValidCtrlInfoFormationEv",
+      "vaddr": "0x0034df2a",
+      "size": 22,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib20SetBackupMgrCallbackEPFvmE",
+      "vaddr": "0x0034df40",
+      "size": 16,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib15GetInitialValueEv",
+      "vaddr": "0x0034df50",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8FlashLib17IsAllInitialValueEPhm",
+      "vaddr": "0x0034df5c",
+      "size": 40,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN6DubLog21DubListPostProcessEndEN3MPR5ErrCdE",
+      "vaddr": "0x00377294",
+      "size": 18,
+      "cpp_class": "DubLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6DubLog20DubListPreProcessEndEN3MPR5ErrCdE",
+      "vaddr": "0x003772a6",
+      "size": 18,
+      "cpp_class": "DubLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8FlashLib11CloseSectorEPv",
+      "vaddr": "0x00498d24",
+      "size": 12,
+      "cpp_class": "FlashLib",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZNK9DubMgrLog11SyncApiDoneEmN3MPR5ErrCdEtt",
+      "vaddr": "0x004cd708",
+      "size": 24,
+      "cpp_class": "K9DubMgrLog11SyncApiDoneEmN3MPR5ErrCdEtt",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZNK9DubMgrLog12AsyncApiDoneEmN3MPR5ErrCdEtt",
+      "vaddr": "0x004cd770",
+      "size": 42,
+      "cpp_class": "K9DubMgrLog12AsyncApiDoneEmN3MPR5ErrCdEtt",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN7PubUtil21ConvertGpsInfoPub2MprEPN6PubGps7GpsInfoEPN3MPR7GpsInfoE",
+      "vaddr": "0x00722820",
+      "size": 384,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil21ConvertGpsInfoMpr2PubEPN3MPR7GpsInfoEPN6PubGps7GpsInfoE",
+      "vaddr": "0x007229a0",
+      "size": 384,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil23SetAllInvalidGpsInfoMprEPN3MPR7GpsInfoE",
+      "vaddr": "0x00722b20",
+      "size": 56,
+      "cpp_class": "PubUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil15PrintMprGpsInfoEPN3MPR7GpsInfoEb",
+      "vaddr": "0x00722b7c",
+      "size": 1456,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil28ConvertPictureQualityMpr2PubEN3MPR8VQualityEb",
+      "vaddr": "0x0072312c",
+      "size": 44,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil28ConvertPictureQualityMpr2PubEN3MPR8VQualityEbNS0_11ContentTypeE",
+      "vaddr": "0x00723158",
+      "size": 208,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil25ConvertAudioChTypePub2MprEN3MPR11AudioChTypeE",
+      "vaddr": "0x00723228",
+      "size": 24,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil45ConvertPictureQualityMpr2InputFrameRateForMp4EN3MPR8VQualityE",
+      "vaddr": "0x00723258",
+      "size": 24,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil26ConvertGpsBasicInfoPub2MprEPN6PubGps12GpsBasicInfoEPN3MPR12GpsBasicInfoE",
+      "vaddr": "0x0072334e",
+      "size": 94,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil26ConvertGpsBasicInfoMpr2PubEPN3MPR12GpsBasicInfoEPN6PubGps12GpsBasicInfoE",
+      "vaddr": "0x007233ac",
+      "size": 94,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil33ConvertGpsInfoMpr2GpsBasicInfoMprEPN3MPR7GpsInfoEPNS0_12GpsBasicInfoE",
+      "vaddr": "0x0072340a",
+      "size": 58,
+      "cpp_class": "PubUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil22ConvertTvSystemMpr2PubEN3MPR8TvSystemE",
+      "vaddr": "0x00723444",
+      "size": 24,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil23ConvPanoramaInfoPub2MprEbbbPN7PubExif12PanoramaInfoEPN3MPR12PanoramaInfoE",
+      "vaddr": "0x0072345c",
+      "size": 64,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil18ConvCamInfoPub2MprEPKN7PubExif7CamInfoEPN3MPR7CamInfoE",
+      "vaddr": "0x007234e8",
+      "size": 818,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil18ConvCamInfoMpr2PubEPKN3MPR7CamInfoEPN7PubExif7CamInfoE",
+      "vaddr": "0x0072381a",
+      "size": 812,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil18ConvCamInfoAri2MprEPKN3ari7CamInfoEPN3MPR7CamInfoE",
+      "vaddr": "0x00723b46",
+      "size": 392,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil26ConvAspectPubBaseband2MprSEN11PubBaseband9RectRatioEPN3MPR7SAspectE",
+      "vaddr": "0x00723cce",
+      "size": 40,
+      "cpp_class": "PubUtil",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN7PubUtil24ConvStillFileTypePub2MprEN7pub_Ifo13StillFileTypeEPN3MPR13StillFileTypeE",
+      "vaddr": "0x00723cf6",
+      "size": 26,
+      "cpp_class": "PubUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil31ConvCaptureGammaEquationPub2MprEN7pub_Ifo20CaptureGammaEquationEPN3MPR20CaptureGammaEquationE",
+      "vaddr": "0x00723d10",
+      "size": 112,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil31ConvCaptureGammaEquationMpr2PubEN3MPR20CaptureGammaEquationEPN7pub_Ifo20CaptureGammaEquationE",
+      "vaddr": "0x00723d80",
+      "size": 112,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil25ConvColorPrimariesPub2MprEN7pub_Ifo14ColorPrimariesEPN3MPR14ColorPrimariesE",
+      "vaddr": "0x00723e8c",
+      "size": 64,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil25ConvColorPrimariesMpr2PubEN3MPR14ColorPrimariesEPN7pub_Ifo14ColorPrimariesE",
+      "vaddr": "0x00723ecc",
+      "size": 64,
+      "cpp_class": "PubUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil26ConvCodingEquationsPub2MprEN7pub_Ifo15CodingEquationsEPN3MPR15CodingEquationsE",
+      "vaddr": "0x00723f3a",
+      "size": 48,
+      "cpp_class": "PubUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN7PubUtil26ConvCodingEquationsMpr2PubEN3MPR15CodingEquationsEPN7pub_Ifo15CodingEquationsE",
+      "vaddr": "0x00723f6a",
+      "size": 48,
+      "cpp_class": "PubUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN8MMgr_LogC1EN4MMgr8MMgrTypeEN3MPR10DeviceTypeEm",
+      "vaddr": "0x00785798",
+      "size": 160,
+      "cpp_class": "MMgr_Log",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MMgr_LogC2EN4MMgr8MMgrTypeEN3MPR10DeviceTypeEm",
+      "vaddr": "0x00785798",
+      "size": 160,
+      "cpp_class": "MMgr_Log",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN21MMgrDfsFileAccessCtrlC1EP9MMgr_McmdP8MMgr_Log",
+      "vaddr": "0x007c3a30",
+      "size": 36,
+      "cpp_class": "MMgrDfsFileAccessCtrl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN21MMgrDfsFileAccessCtrlC2EP9MMgr_McmdP8MMgr_Log",
+      "vaddr": "0x007c3a30",
+      "size": 36,
+      "cpp_class": "MMgrDfsFileAccessCtrl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN18MMgrFileAccessCtrl20CreateFileAccessCtrlEPcP9MMgr_McmdP8MMgr_Log",
+      "vaddr": "0x007c68f4",
+      "size": 172,
+      "cpp_class": "MMgrFileAccessCtrl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN21MMgrWfsFileAccessCtrlC1EP9MMgr_McmdP8MMgr_Log",
+      "vaddr": "0x007ca174",
+      "size": 40,
+      "cpp_class": "MMgrWfsFileAccessCtrl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN21MMgrWfsFileAccessCtrlC2EP9MMgr_McmdP8MMgr_Log",
+      "vaddr": "0x007ca174",
+      "size": 40,
+      "cpp_class": "MMgrWfsFileAccessCtrl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8MprIfLog11MprInitCallEt",
+      "vaddr": "0x00882684",
+      "size": 26,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11MprInitDoneEv",
+      "vaddr": "0x0088269e",
+      "size": 26,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog14InitDefinitionEt",
+      "vaddr": "0x008826b8",
+      "size": 28,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog8InitAreaEmmm",
+      "vaddr": "0x008826d4",
+      "size": 52,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog9InitMediaEm",
+      "vaddr": "0x00882708",
+      "size": 66,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog19InitSetCallbackCallEm",
+      "vaddr": "0x0088274a",
+      "size": 28,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog19InitSetCallbackDoneEm",
+      "vaddr": "0x00882766",
+      "size": 28,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog18IssueSelfCheckCodeEm",
+      "vaddr": "0x00882782",
+      "size": 30,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog18ClearSelfCheckCodeEm",
+      "vaddr": "0x008827a0",
+      "size": 30,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallEmt",
+      "vaddr": "0x008827be",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallEmt",
+      "vaddr": "0x008827ec",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog10GetMediaIdEm",
+      "vaddr": "0x0088281a",
+      "size": 50,
+      "cpp_class": "MprIfLog",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8MprIfLog3SetEtm",
+      "vaddr": "0x0088286c",
+      "size": 24,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog3SetEtt",
+      "vaddr": "0x00882884",
+      "size": 24,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11ChangeStateEN7FeaCore9StateCodeE",
+      "vaddr": "0x0088289c",
+      "size": 20,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12MMgrCallbackEmm",
+      "vaddr": "0x008828b0",
+      "size": 22,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog17FinalizerCallbackEmm",
+      "vaddr": "0x008828c6",
+      "size": 22,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog16RecorderCallbackEmm",
+      "vaddr": "0x008828dc",
+      "size": 22,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog14PlayerCallbackEmm",
+      "vaddr": "0x008828f2",
+      "size": 22,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog14SendAsyncEventEmm",
+      "vaddr": "0x00882908",
+      "size": 40,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiDoneEmm",
+      "vaddr": "0x00882930",
+      "size": 34,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiDoneEmm",
+      "vaddr": "0x00882952",
+      "size": 34,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog16RecorderCallbackEmtmmm",
+      "vaddr": "0x0088299a",
+      "size": 50,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog3SetEtbbb",
+      "vaddr": "0x008829f2",
+      "size": 34,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallItttEEvmtT_T0_T1_",
+      "vaddr": "0x00882a14",
+      "size": 52,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallItEEvmtT_",
+      "vaddr": "0x00882a48",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog14PlayStillMultiEPN5MprIf18PlayStillMultiCtrlE",
+      "vaddr": "0x00882a78",
+      "size": 68,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog9PlayMovieEmPN5MprIf13PlayMovieCtrlE",
+      "vaddr": "0x00882abc",
+      "size": 72,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallIttEEvmtT_T0_",
+      "vaddr": "0x00882b2a",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog15PlayStillSingleEPN5MprIf19PlayStillSingleCtrlE",
+      "vaddr": "0x00882b58",
+      "size": 124,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog10WriteStillEPN5MprIf15WriteStillParamE",
+      "vaddr": "0x00882bd4",
+      "size": 160,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11EncodeStillEPN3MPR10RegionInfoEPNS0_5T_LTMEPNS0_17StillMetaAreaInfoEPNS0_7JpgInfoE",
+      "vaddr": "0x00882c74",
+      "size": 320,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallIPvEEvmtT_",
+      "vaddr": "0x00882dd4",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog24PlayStillSingleByAddressEPN5MprIf24StillDecodeCtrlByAddressE",
+      "vaddr": "0x00882e04",
+      "size": 68,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AudioDecOpenEPN5MprIf17AudioDecOpenParamE",
+      "vaddr": "0x00882ea8",
+      "size": 132,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog13AudioDecStartEPN5MprIf18AudioDecStartParamE",
+      "vaddr": "0x00882f2c",
+      "size": 64,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog7EncOpenEPN5MprIf12EncOpenParamE",
+      "vaddr": "0x00882f6c",
+      "size": 216,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog8EncStartEPN5MprIf13EncStartParamE",
+      "vaddr": "0x00883044",
+      "size": 136,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog23AsyncApiCallWithEntryIdEmtPN3MPR7EntryIdE",
+      "vaddr": "0x0089d620",
+      "size": 88,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallItEEvmtT_",
+      "vaddr": "0x008a1464",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallItttEEvmtT_T0_T1_",
+      "vaddr": "0x008a2ed0",
+      "size": 52,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallItPvEEvmtT_T0_",
+      "vaddr": "0x008a3326",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallItPvEEvmtT_T0_",
+      "vaddr": "0x008a3420",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallIttEEvmtT_T0_",
+      "vaddr": "0x008a4366",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallItbiEEvmtT_T0_T1_",
+      "vaddr": "0x008a53da",
+      "size": 50,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallItssEEvmtT_T0_T1_",
+      "vaddr": "0x008a5490",
+      "size": 54,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallIPvS1_S1_EEvmtT_T0_T1_",
+      "vaddr": "0x008a5526",
+      "size": 50,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallIPvEEvmtT_",
+      "vaddr": "0x008a55b8",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallItmmEEvmtT_T0_T1_",
+      "vaddr": "0x008a5648",
+      "size": 50,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallImmtEEvmtT_T0_T1_",
+      "vaddr": "0x008a5750",
+      "size": 52,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallImmiEEvmtT_T0_T1_",
+      "vaddr": "0x008a5898",
+      "size": 50,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallIittEEvmtT_T0_T1_",
+      "vaddr": "0x008a5a96",
+      "size": 52,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallIttbEEvmtT_T0_T1_",
+      "vaddr": "0x008a5b32",
+      "size": 52,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallIPvS1_EEvmtT_T0_",
+      "vaddr": "0x008a5c06",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallIttiEEvmtT_T0_T1_",
+      "vaddr": "0x008a5c8c",
+      "size": 50,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallIttiEEvmtT_T0_T1_",
+      "vaddr": "0x008a5fc4",
+      "size": 50,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog11SyncApiCallItmbEEvmtT_T0_T1_",
+      "vaddr": "0x008a60d8",
+      "size": 52,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallItmbEEvmtT_T0_T1_",
+      "vaddr": "0x008a61c4",
+      "size": 52,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN8MprIfLog12AsyncApiCallItmEEvmtT_T0_",
+      "vaddr": "0x008a6296",
+      "size": 46,
+      "cpp_class": "MprIfLog",
+      "state": "LOCATED",
+      "evidence": []
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "Fsys_GetFreeSpace",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "Fsys_PrintLog",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN18DvdRecBufferFilter10PrintUsageEv",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN18DvdRecBufferFilter9PrintInfoEv",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN20DvAviRecBufferFilter10PrintUsageEv",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN9DmmAccess15DmmCloseAndFreeEt",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "_ZN9DmmAccess18DmmAllocateAndOpenEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "ff4_l_vuplay_free_iseg",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vuplay_free_mseg",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_iseg",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_moov",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_moov_box",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_mseg",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_sidx",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_sidx_ref",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_ssix",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_ssix_range",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "ff4_l_vurec_free_ssix_subseg",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "symbol": "free",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "globfree64",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "malloc",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "malloc_stats",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "malloc_trim",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "memcpy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "memset",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "osal_create_waitable_thread",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_dynamic_id",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_exit_thread",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_free_msg",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_rcv_msg_tmo",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_reg_msg_queue_cb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_set_cpu",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_snd_msg",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_snd_sync_direct",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_snd_sync_msg",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_thread_id",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_unreg_msg_queue_cb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_valloc_msg_wait",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "osal_wait_thread_exit",
+      "state": "LOCATED",
+      "evidence": [
+        "E2752"
+      ]
+    },
+    {
+      "symbol": "printf",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_broadcast",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_destroy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_init",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_signal",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_timedwait",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_cond_wait",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_create",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_detach",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_exit",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_join",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_destroy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_init",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_lock",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutex_unlock",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutexattr_destroy",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutexattr_init",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_mutexattr_settype",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "pthread_self",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "snprintf",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "sprintf",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "vsnprintf",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "FLASH",
+      "occurrences": 1,
+      "sample_vaddr": "0x00af685d",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "LOG",
+      "occurrences": 5,
+      "sample_vaddr": "0x00a307e8",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MemInfo",
+      "occurrences": 141,
+      "sample_vaddr": "0x00acca73",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "MprLib",
+      "occurrences": 127,
+      "sample_vaddr": "0x00b2e1e8",
+      "state": "LOCATED",
+      "evidence": []
+    }
+  ],
+  "functions": {
+    "total": 168,
+    "unmapped": 0,
+    "located": 78,
+    "decompiled": 81,
+    "spec_ready": 9,
+    "sample_entries": [
+      {
+        "vaddr": "0x0024e70c",
+        "name": "_Z32FileAccCache_SetLogMprFileIfInfommmm"
+      },
+      {
+        "vaddr": "0x0034b334",
+        "name": "_ZN8FlashLib18DbgSetSectorStatusEht"
+      },
+      {
+        "vaddr": "0x0034b34c",
+        "name": "_ZN8FlashLib4SyncEv"
+      },
+      {
+        "vaddr": "0x0034b358",
+        "name": "_ZN8FlashLib14InvalidateSyncEv"
+      },
+      {
+        "vaddr": "0x0034b364",
+        "name": "_ZN8FlashLib12ValidateSyncEv"
+      },
+      {
+        "vaddr": "0x0034b370",
+        "name": "_ZN8FlashLib11GetFileTypeEm"
+      },
+      {
+        "vaddr": "0x0034b376",
+        "name": "_ZN8FlashLib9GetFileIDEt"
+      },
+      {
+        "vaddr": "0x0034b37e",
+        "name": "_ZN8FlashLib5GetIDEmm"
+      },
+      {
+        "vaddr": "0x0034b38c",
+        "name": "_ZN8FlashLib14GetIdCheckFlagEm"
+      },
+      {
+        "vaddr": "0x0034b3b4",
+        "name": "_ZN8FlashLib20GetFileTypeMaxLengthEm"
+      },
+      {
+        "vaddr": "0x0034b3e0",
+        "name": "_ZN8FlashLib21GetFileTypeBaseLengthEm"
+      },
+      {
+        "vaddr": "0x0034b40c",
+        "name": "_ZN8FlashLib14SetPaddingDataEPhm"
+      },
+      {
+        "vaddr": "0x0034b42c",
+        "name": "_ZN8FlashLib9MutexLockEv"
+      },
+      {
+        "vaddr": "0x0034b44c",
+        "name": "_ZN8FlashLib11MutexUnLockEv"
+      },
+      {
+        "vaddr": "0x0034b464",
+        "name": "_ZN8FlashLib12GetAlignSizeEmPm"
+      },
+      {
+        "vaddr": "0x0034b498",
+        "name": "_ZN8FlashLib12ConPutStatusEv"
+      },
+      {
+        "vaddr": "0x0034b4a0",
+        "name": "_ZN8FlashLib14GetErrorStringEm"
+      },
+      {
+        "vaddr": "0x0034b4bc",
+        "name": "_ZN8FlashLib11ConPutErrorEPKcmS1_mS1_m"
+      },
+      {
+        "vaddr": "0x0034b540",
+        "name": "_ZN8FlashLib16WaitDeleteSectorEv"
+      },
+      {
+        "vaddr": "0x0034b5d4",
+        "name": "_ZN8FlashLib13SetWritePointEmm"
+      },
+      {
+        "vaddr": "0x0034b670",
+        "name": "_ZN8FlashLib10ReadSectorEmmPhPm"
+      },
+      {
+        "vaddr": "0x0034b92c",
+        "name": "_ZN8FlashLib10ReadSectorEmmPhPj"
+      },
+      {
+        "vaddr": "0x0034b950",
+        "name": "_ZN8FlashLib7SuspendEv"
+      },
+      {
+        "vaddr": "0x0034ba20",
+        "name": "_ZN8FlashLib15OpenSector_BodyEm12FBS_MOVEFLAGPm"
+      },
+      {
+        "vaddr": "0x0034bafc",
+        "name": "_ZN8FlashLib12OpenSector32Em12FBS_MOVEFLAGPm"
+      }
+    ],
+    "states": {}
+  }
+}

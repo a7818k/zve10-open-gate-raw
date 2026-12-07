@@ -1,0 +1,350 @@
+name: CI
+
+on:
+  push:
+    branches: [main, app-experimental]
+  pull_request:
+    branches: [main, app-experimental]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect changed areas
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.docs.outputs.docs_only }}
+      native_probes: ${{ steps.filter.outputs.native_probes }}
+      look_lab: ${{ steps.filter.outputs.look_lab }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Path filter
+        id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            non_docs:
+              - '!**/*.md'
+              - '!docs/**'
+              - '!docs'
+            native_probes:
+              - 'research/probes/**'
+              - 'tools/native_camera/**'
+              - 'mods/**'
+              - 'tests/test_probes*'
+              - 'tests/test_a6100_film*'
+              - 'tests/test_focus_bracket*'
+              - 'requirements.txt'
+              - '.github/workflows/ci.yml'
+            look_lab:
+              - 'apps/isp-studio/**'
+              - 'apps/lut-converter/**'
+              - '.github/workflows/ci.yml'
+
+      - name: Compute docs-only flag
+        id: docs
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" && "${{ steps.filter.outputs.non_docs }}" != "true" ]]; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  select-runners:
+    name: Select Runners
+    needs: [changes]
+    runs-on: ubuntu-latest
+    outputs:
+      native_probes: ${{ steps.pick.outputs.native_probes }}
+      emulator_linux: ${{ steps.pick.outputs.emulator_linux }}
+      emulator_windows: ${{ steps.pick.outputs.emulator_windows }}
+      guardrails: ${{ steps.pick.outputs.guardrails }}
+    steps:
+      - name: Checkout runner selection script
+        uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Assign jobs to idle self-hosted runners, overflow to GitHub-hosted
+        id: pick
+        env:
+          RUNNER_STATUS_TOKEN: ${{ secrets.RUNNER_STATUS_TOKEN }}
+          REPO: ${{ github.repository }}
+          # Code from forks never runs on the self-hosted machines.
+          ALLOW_SELF_HOSTED: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+        # Priority order: the jobs that save the most time on local hardware first.
+        run: >-
+          bash .github/scripts/select_runners.sh
+          "native_probes:linux:${{ github.event_name == 'push' || needs.changes.outputs.native_probes == 'true' }}"
+          emulator_windows:windows:true
+          emulator_linux:linux:true
+          guardrails:linux:true
+
+  guardrails:
+    name: Guardrails & Layout (stdlib)
+    needs: select-runners
+    runs-on: ${{ fromJSON(needs.select-runners.outputs.guardrails) }}
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.2"
+
+      - name: Run local/CI parity guardrails and knowledge map check
+        run: |
+          python -m tools.research.knowledge_map check
+          python -m tools.research.ci_check --summary
+
+  emulator-suite:
+    name: Emulator Suite (${{ matrix.os }})
+    needs: [changes, select-runners]
+    runs-on: ${{ fromJSON(matrix.runs_on) }}
+    timeout-minutes: 30
+    env:
+      BIONZX_QEMU_TEST_BINARY: ""
+      A6400_QEMU_DIR: "/nonexistent-offline-ci"
+    strategy:
+      fail-fast: false
+      matrix:
+        # `os` keeps the job names stable; `runs_on` is an idle self-hosted
+        # runner when one is free, otherwise the GitHub-hosted image.
+        include:
+          - os: ubuntu-latest
+            runs_on: ${{ needs.select-runners.outputs.emulator_linux }}
+          - os: windows-latest
+            runs_on: ${{ needs.select-runners.outputs.emulator_windows }}
+          - os: macos-latest
+            runs_on: '"macos-latest"'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.2"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        if: needs.changes.outputs.docs_only != 'true'
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Run doc/status verification (docs-only PR)
+        if: needs.changes.outputs.docs_only == 'true'
+        run: python -m unittest tests.test_knowledge_map tests.test_research_status_sync tests.test_research_status_dashboard tests.test_avcam_status_svg tests.test_pages_site -q
+
+      - name: Run full offline test suite
+        if: needs.changes.outputs.docs_only != 'true'
+        run: python -m unittest discover -s tests -q
+
+  native-probes:
+    name: Native Probes (ARMv7 & Host)
+    needs: [select-runners, changes]
+    if: github.event_name == 'push' || needs.changes.outputs.native_probes == 'true'
+    runs-on: ${{ fromJSON(needs.select-runners.outputs.native_probes) }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.2"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install ARMv7 cross-compiler (GitHub-hosted)
+        if: runner.environment != 'self-hosted'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi libc6-dev-armel-cross
+
+      - name: Install Python test dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Run host-check probe harness
+        run: python research/probes/build_probe.py --host-check
+
+      - name: Cross-compile uvc_dma_probe for ARMv7
+        run: |
+          mkdir -p research/probes/build/ci-arm
+          arm-linux-gnueabi-gcc \
+            -std=gnu11 -march=armv7-a -mfloat-abi=softfp -O2 \
+            -Wall -Wextra -Werror \
+            -ffreestanding -nostdlib -static -fno-stack-protector -fno-pic -fno-pie \
+            -Wl,-e,_start \
+            research/probes/uvc_dma_probe.c -o research/probes/build/ci-arm/uvc_dma_probe
+
+      - name: Run probe report tests
+        run: python -m unittest tests.test_probes_report -q
+
+      - name: Build and test Mod Loader v2 & MenuTouchFull (ARMv7 + Unicorn)
+        run: |
+          # RUNNER_TEMP is per runner and emptied after each job; several
+          # self-hosted runners share one WSL /tmp.
+          T="$RUNNER_TEMP"
+          CI_SKIP_SYSROOT=1 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2
+          python tools/native_camera/mlv2/test_mlv2_unicorn.py $T/ci-mlv2
+          python tools/native_camera/mlv2/test_mlv2_guard_host.py $T/ci-mlv2 $T/ci-mlv2-guard
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=a6100 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a6100
+          # ILCE-7M3 4.04 (E0807): gcc build, cave/core size checks in package.py, NEON check in build_wsl.sh
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=ilce_7m3 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7m3
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('ilce_7m3 shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7m3/build.json
+          # ILCE-7RM3A 8.2.6.0 (E2768): the 4.04 menu code at its own offsets; same checks
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=ilce_7rm3a bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7rm3a
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('ilce_7rm3a shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7rm3a/build.json
+          # ZV-E10 2.02 (E2770): gcc build; the Unicorn harnesses need the firmware files and run offline
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=zv_e10 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-zve10
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('zv_e10 shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-zve10/build.json
+          # ILCE-7RM4A 1.13 (E0828): the ILCE-6400 menu code at its own offsets; same checks, NEON check
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=ilce_7rm4a bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7rm4a
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('ilce_7rm4a shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7rm4a/build.json
+          # ILCE-7C FW 2.00 & FW 2.03 (E0828): gcc builds + cave/core size checks
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=a7c bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7c
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('a7c shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7c/build.json
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=a7c_203 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7c203
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('a7c_203 shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7c203/build.json
+          bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf
+          python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf
+          bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf-a7c203 --target ilce_7c_203
+          python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf-a7c203
+          bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf-a7m3 --target ilce_7m3
+          python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf-a7m3
+          bash mods/rear_lcd_60fps/build_v2_wsl.sh $T/ci-rlcd-a7m3 --target ilce_7m3
+          bash mods/mods_tab_look/build_mtl_v2_wsl.sh $T/ci-mtl-a7m3 --target ilce_7m3
+          bash mods/arri_isp/arrivederci/build_v3_wsl.sh $T/ci-arri-a7m3 --from-v5-mod --target ilce_7m3
+          bash mods/slog3_ext/build_wsl.sh $T/ci-slog3-a7c203 -DTARGET_ILCE7C_203=1
+          bash mods/slog3_ext/build_wsl.sh $T/ci-slog3-a7m3 -DTARGET_ILCE7M3_404=1
+          bash mods/bitrate_boost/build_wsl.sh $T/ci-bb-a7c203 -DTARGET_ILCE7C_203=1
+          bash mods/bitrate_boost/build_wsl.sh $T/ci-bb-a7m3 -DTARGET_ILCE7M3_404=1
+          bash mods/mods_tab_look/build_mtl_v2_wsl.sh $T/ci-mtl-a7c203 --target ilce_7c_203
+          bash mods/rear_lcd_60fps/build_v2_wsl.sh $T/ci-rlcd-a7c203 --target ilce_7c_203
+          bash mods/arri_isp/arrivederci/build_v3_wsl.sh $T/ci-arri-a7c203 --from-v5-mod --target ilce_7c_203
+          bash mods/mods_ui/build_v2_wsl.sh $T/ci-modsui
+          bash mods/mods_ui/build_v2_wsl.sh $T/ci-modsui-8257 --target ilce_6400_8257
+          bash mods/mods_ui/build_v2_wsl.sh $T/ci-modsui-a7c203 --target ilce_7c_203
+          python mods/mods_ui/test_mod_v2_unicorn.py $T/ci-modsui $T/ci-modsui-8257 $T/ci-modsui-a7c203
+          bash mods/cine422/build_wsl.sh $T/ci-cine422
+          bash mods/cine422/build_wsl.sh $T/ci-cine422-8257 -DTARGET_ILCE6400_8257=1
+          bash mods/silent_shutter_unlock/build_v2_wsl.sh $T/ci-silent --target ilce_6400
+          bash mods/silent_shutter_unlock/build_v2_wsl.sh $T/ci-silent-8257 --target ilce_6400_8257
+          python mods/silent_shutter_unlock/test_mod_v2_unicorn.py $T/ci-silent $T/ci-silent-8257
+          bash mods/movie_nr/build_wsl.sh $T/ci-movienr
+          bash mods/movie_nr/build_wsl.sh $T/ci-movienr-a7c203 -DTARGET_ILCE7C_203=1
+          bash mods/movie_nr/build_wsl.sh $T/ci-movienr-a7m3 -DTARGET_ILCE7M3_404=1
+          bash mods/liveview_quality/build_wsl.sh $T/ci-lvq-a7c203 -DTARGET_ILCE7C_203=1
+          bash mods/liveview_quality/build_wsl.sh $T/ci-lvq-a7m3 -DTARGET_ILCE7M3_404=1
+          # ILCE-7RM4A 1.13 (E0829): the 6400 mods at their 1.13 sites; the site checks need firmware and run offline
+          bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf-a7rm4a --target ilce_7rm4a
+          bash mods/mods_tab_look/build_mtl_v2_wsl.sh $T/ci-mtl-a7rm4a --target ilce_7rm4a
+          bash mods/rear_lcd_60fps/build_v2_wsl.sh $T/ci-rlcd-a7rm4a --target ilce_7rm4a
+
+      - name: Build and verify Film Simulation SMOD v2 mods (a6100 & a6400 ARMv7)
+        run: |
+          T="$RUNNER_TEMP"
+          bash mods/film_sims/live_picker/build_live_wsl.sh a6400 $T/ci-live-a6400
+          bash mods/film_sims/live_picker/build_live_wsl.sh a6100 $T/ci-live-a6100
+          bash mods/film_sims/film_texture/build_wsl.sh $T/ci-film-tex/film_texture $T/ci-film-tex/luma_grain
+          python -c '
+          import os, struct
+          from pathlib import Path
+          T = Path(os.environ["RUNNER_TEMP"])
+          for mod_dir in (T / "ci-live-a6400", T / "ci-live-a6100"):
+              raw = (mod_dir / "FilmSimulations.mod").read_bytes()
+              magic, ver, flags, name, code_size, fnv, bss, on_off, off_off, hooks = struct.unpack_from("<III32s6I", raw)
+              assert (magic, ver, flags, hooks) == (0x444F4D53, 2, 20, 1), (mod_dir, magic, ver, flags, hooks)
+              target, size, fixup = struct.unpack_from("<IBB", raw, 68)
+              assert (target, size) == (0x0655A528, 12), (mod_dir, hex(target), size)
+          for p, label in ((T / "ci-film-tex/film_texture/FilmTexture.mod", b"Film Texture"),
+                           (T / "ci-film-tex/luma_grain/LumaGrain.mod", b"Luma Grain")):
+              raw = p.read_bytes()
+              magic, ver, flags, name, code_size, fnv, bss, on_off, off_off, hooks = struct.unpack_from("<III32s6I", raw)
+              assert (magic, ver, flags, name.rstrip(b"\0"), hooks) == (0x444F4D53, 2, 0, label, 0)
+          '
+          python -m unittest tests.test_a6100_film_sim_studio tests.test_a6100_film_texture tests.test_a6100_classic_chrome -q
+
+  look-lab:
+    name: BIONZ Look Lab
+    needs: [changes]
+    if: github.event_name == 'push' || needs.changes.outputs.look_lab == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Generate bionz-golden fixtures
+        run: |
+          python -m pip install --quiet numpy
+          python apps/lut-converter/tools/export_golden.py --golden-only
+
+      - name: Install a software Vulkan adapter and UI libraries (GitHub-hosted)
+        if: runner.environment != 'self-hosted'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev mesa-vulkan-drivers
+
+      - name: Set up Rust (GitHub-hosted)
+        if: runner.environment != 'self-hosted'
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/isp-studio
+
+      - name: Test the ISP studio
+        working-directory: apps/isp-studio
+        # Exclude bionz-gpu & GPU-pipeline tests that hit wgpu lavapipe "Parent device is lost" on headless CI
+        run: |
+          PY_LIBDIR=$(python -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR") or "")')
+          if [ -n "$PY_LIBDIR" ]; then
+            export LIBRARY_PATH="${PY_LIBDIR}${LIBRARY_PATH:+:$LIBRARY_PATH}"
+            export LD_LIBRARY_PATH="${PY_LIBDIR}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          fi
+          cargo test --workspace --exclude bionz-gpu -- --skip chart_develops_identically_on_gpu_and_cpu --skip render_worker_keeps_only_the_newest_request
+
+  pr-summary:
+    name: CI Summary
+    needs: [guardrails, emulator-suite, native-probes, look-lab]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write workflow summary and enforce job results
+        run: |
+          {
+            echo "## CI Pipeline Results"
+            echo ""
+            echo "| Job | Result |"
+            echo "| :--- | :---: |"
+            echo "| \`guardrails\` | \`${{ needs.guardrails.result }}\` |"
+            echo "| \`emulator-suite\` | \`${{ needs.emulator-suite.result }}\` |"
+            echo "| \`native-probes\` | \`${{ needs.native-probes.result }}\` |"
+            echo "| \`look-lab\` | \`${{ needs.look-lab.result }}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ "${{ needs.guardrails.result }}" != "success" || \
+                "${{ needs.emulator-suite.result }}" != "success" ]]; then
+            echo "One or more required CI jobs failed or were cancelled." >&2
+            exit 1
+          fi
+          for optional_res in "${{ needs.native-probes.result }}" "${{ needs.look-lab.result }}"; do
+            if [[ "$optional_res" != "success" && "$optional_res" != "skipped" ]]; then
+              echo "Conditional CI job failed or was cancelled ($optional_res)." >&2
+              exit 1
+            fi
+          done

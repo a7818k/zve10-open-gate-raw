@@ -1,0 +1,19 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6390f510..0x6390f58e (47 instructions)
+  direct_calls: 0x6396f8c4, 0x63d07f90, 0x63d07f96, 0x63d09fcc
+  annotated_refs: [6390f70c]=006760e1 | [6390f710]=006827ad
+6390f592: vdiv.f64  d6, d6, d7
+[disassembly stripped] 0x6390f596..0x6390f5a2 (4 instructions)
+6390f5a6: vdiv.f64  d7, d5, d7
+[disassembly stripped] 0x6390f5aa..0x6390f614 (33 instructions)
+  direct_calls: 0x6396f8c4
+  annotated_refs: [6390f714]=00676093 | [6390f718]=00682725
+6390f618: vdiv.f64  d6, d6, d7
+[disassembly stripped] 0x6390f61c..0x6390f628 (4 instructions)
+6390f62c: vdiv.f64  d7, d5, d7
+[disassembly stripped] 0x6390f630..0x6390f6e6 (66 instructions)
+  direct_calls: 0x638d9978, 0x63909338, 0x6390ed1c, 0x6390efd4, 0x6396f8c4, 0x63d2e4ae, 0x63d86f64
+  annotated_refs: [6390f71c]=0067601b | [6390f720]=0067601d | [6390f724]=00676029
+6390f6e8: vpop      {d8, d9}
+[disassembly stripped] 0x6390f6ec..0x6390f72e (32 instructions)
+  annotated_refs: [6390f71c]=0067601b

@@ -1,0 +1,26 @@
+# retool — binary RE pipeline configuration
+# Canonical addressing = FILE OFFSET (base 0x0). Runtime VA = file_off + runtime_base.
+# This matches all addresses already written in research/avcam/pipeline.md and RE_STATE.md.
+
+[engine]
+# rizin binaries (static build, self-contained, no JDK needed)
+rizin = "scripts/tools/rizin/rizin-win-installer-vs2019_static-64/bin/rizin.exe"
+rzbin = "scripts/tools/rizin/rizin-win-installer-vs2019_static-64/bin/rz-bin.exe"
+
+[paths]
+# rizin project cache (analysis is expensive; reuse via .rzdb)
+project_dir = ".local/re_out/projects"
+# exported CSV/JSON artifacts
+export_dir  = ".local/re_out/exports"
+# symbol database (checked in, machine-readable, versioned)
+symdb_dir   = "research/symbols"
+
+[target.avcam]
+path   = ".local/dumps/av-cam.bin"
+arch   = "arm"
+bits   = 16          # thumb code; seeds/vectors are ARM (handled per-address)
+cpu    = "cortex"
+endian = "little"
+runtime_base = 0x635c6000
+# entry-point seeds (file offsets): reset stub + 7 exception/sub-processor vectors
+seeds   = [0x28, 0x58, 0xb4, 0x68, 0x78, 0x88, 0x98, 0x9c, 0xa0]

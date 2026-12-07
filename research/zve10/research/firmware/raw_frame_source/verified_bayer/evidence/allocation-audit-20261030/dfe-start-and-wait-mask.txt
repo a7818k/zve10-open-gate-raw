@@ -1,0 +1,8 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6390f25c..0x6390f2ec (59 instructions)
+  direct_calls: 0x63909338, 0x6391147c, 0x6396f8c4, 0x63d86f64
+  annotated_refs: [6390f2dc]=0067631a | [6390f2e0]=006762ea | [6390f2e4]=00682a7d | [6390f2e8]=006762fc
+6390f2f0: vpush     {d8, d9}
+[disassembly stripped] 0x6390f2f4..0x6390f50e (186 instructions)
+  direct_calls: 0x635dbd58, 0x63909338, 0x6390f25c, 0x639115d4, 0x6396f8c4, 0x63ae83ec, 0x63d86f64, 0x63d89302
+  annotated_refs: [6390f6f0]=00d28e0c | [6390f6f4]=006762be | [6390f6f8]=00676280 | [6390f6fc]=006829a9 | [6390f700]=006761e9 | [6390f704]=006828d9 | [6390f708]=00004b04

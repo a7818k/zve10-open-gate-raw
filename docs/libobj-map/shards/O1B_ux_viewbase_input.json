@@ -1,0 +1,4090 @@
+{
+  "schema": "libobj-shard-v1",
+  "domain": "O1B",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "ux, ViewBase, InputService & Layout core",
+  "description": "ux framework, ViewBase, LayoutableWidgetBase, InputService, AppWidgetBase.",
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "abi_items": [
+    {
+      "id": "ux-viewbase-abi",
+      "state": "DECOMPILED",
+      "description": "ux / ViewBase / InputService event dispatch and widget lifecycle",
+      "evidence": ["E8537"]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "_ZN12InputService21setResourceTpSettingsEiii",
+      "vaddr": "0x003cf150",
+      "size": 92,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService32startResourceTpSettingsForWidgetEiii",
+      "vaddr": "0x003cf1ac",
+      "size": 32,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService31stopResourceTpSettingsForWidgetEiii",
+      "vaddr": "0x003cf1cc",
+      "size": 52,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService12setTpEventSwEb",
+      "vaddr": "0x003cf200",
+      "size": 28,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService20setDialEventIntervalEi",
+      "vaddr": "0x003cf21c",
+      "size": 192,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService30setDialEventIntervalIndividualEiiii",
+      "vaddr": "0x003cf2dc",
+      "size": 150,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService26startOrientationRollNotifyEv",
+      "vaddr": "0x003cf374",
+      "size": 76,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService30startOrientationRollNotify_newEv",
+      "vaddr": "0x003cf3c0",
+      "size": 96,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService25stopOrientationRollNotifyEv",
+      "vaddr": "0x003cf420",
+      "size": 64,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService29stopOrientationRollNotify_newEv",
+      "vaddr": "0x003cf460",
+      "size": 64,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService23startDigitalLevelNotifyEv",
+      "vaddr": "0x003cf4a0",
+      "size": 80,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService22stopDigitalLevelNotifyEv",
+      "vaddr": "0x003cf4f0",
+      "size": 80,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService15setTpEnableAreaEiiii",
+      "vaddr": "0x003cf55c",
+      "size": 28,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService16changeTactStatusEi",
+      "vaddr": "0x003cf880",
+      "size": 52,
+      "cpp_class": "InputService",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService21changeSlideZoomStatusEi",
+      "vaddr": "0x003cf8b4",
+      "size": 24,
+      "cpp_class": "InputService",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService20changeSlideZoomSpeedEi",
+      "vaddr": "0x003cf8cc",
+      "size": 10,
+      "cpp_class": "InputService",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService21changeLancFocusStatusEi",
+      "vaddr": "0x003cf8f8",
+      "size": 14,
+      "cpp_class": "InputService",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService11createEventEmh",
+      "vaddr": "0x003cf94a",
+      "size": 40,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService15callback_tp_rawEiP16_InfraInputEvent",
+      "vaddr": "0x003cfc24",
+      "size": 188,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService16stopTimer_MSS_UIEv",
+      "vaddr": "0x003cfcfc",
+      "size": 204,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService17startTimer_MSS_UIEv",
+      "vaddr": "0x003cfe50",
+      "size": 284,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService18reloadTimer_MSS_UIEv",
+      "vaddr": "0x003cff6c",
+      "size": 256,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService14forceReleaseTpEv",
+      "vaddr": "0x003d01fc",
+      "size": 12,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService22getCurrentDualFuncModeEv",
+      "vaddr": "0x003d0240",
+      "size": 12,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService12SetKeyRepeatEibii",
+      "vaddr": "0x003d024c",
+      "size": 64,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService17SetKeyRepeatResetEi",
+      "vaddr": "0x003d028c",
+      "size": 44,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService21getInversePrevKeymodeEiPi",
+      "vaddr": "0x003d05ec",
+      "size": 88,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService14getPrevKeymodeEiPi",
+      "vaddr": "0x003d0f34",
+      "size": 96,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService15pushFilterEventEP5Event",
+      "vaddr": "0x003d1678",
+      "size": 124,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8511"]
+    },
+    {
+      "symbol": "_ZN12InputService42callback_lens_dial_signed_speed_individualEiP16_InfraInputEvent",
+      "vaddr": "0x003d1938",
+      "size": 532,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService31callback_lens_dial_signed_speedEiP16_InfraInputEvent",
+      "vaddr": "0x003d1b4c",
+      "size": 424,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService26callback_dial_signed_speedEiP16_InfraInputEvent",
+      "vaddr": "0x003d1cf4",
+      "size": 256,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService18callback_mode_dialEiP16_InfraInputEvent",
+      "vaddr": "0x003d21ec",
+      "size": 44,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService20callback_convert_capEiP16_InfraInputEvent",
+      "vaddr": "0x003d22ec",
+      "size": 264,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService16callback_um_zoomEiP16_InfraInputEvent",
+      "vaddr": "0x003d2954",
+      "size": 160,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService14callback_panelEiP16_InfraInputEvent",
+      "vaddr": "0x003d2aa0",
+      "size": 220,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService53callback_direct_not_user_operation_and_not_reload_mssEiP16_InfraInputEvent",
+      "vaddr": "0x003d2cb4",
+      "size": 14,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService15callback_directEiP16_InfraInputEvent",
+      "vaddr": "0x003d2d06",
+      "size": 18,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService16callback_convertEiP16_InfraInputEvent",
+      "vaddr": "0x003d2e10",
+      "size": 16,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService11callback_tpEiP16_InfraInputEvent",
+      "vaddr": "0x003d2e20",
+      "size": 388,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService14setPrevKeymodeEiii",
+      "vaddr": "0x003d3284",
+      "size": 44,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService16UpdateInputTableEv",
+      "vaddr": "0x003d3930",
+      "size": 12,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8537"]
+    },
+    {
+      "symbol": "_ZN12InputService8activateEbjm",
+      "vaddr": "0x003d4574",
+      "size": 88,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService19getInputEventStatusEP9ParamListPKS0_i",
+      "vaddr": "0x003d545c",
+      "size": 608,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8537"]
+    },
+    {
+      "symbol": "_ZN12InputService19getInputEventStatusEP9ParamListPKS0_",
+      "vaddr": "0x003d56bc",
+      "size": 26,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": ["E8537"]
+    },
+    {
+      "symbol": "_ZN12InputService17setPhysicalKeyInhEib",
+      "vaddr": "0x003d5a28",
+      "size": 128,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN12InputService9setKeyInhEib",
+      "vaddr": "0x003d5b24",
+      "size": 240,
+      "cpp_class": "InputService",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase16getFuncEventModeEv",
+      "vaddr": "0x003ebaea",
+      "size": 14,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase24UserGetBootFailCautionIdEv",
+      "vaddr": "0x003ebaf8",
+      "size": 16,
+      "cpp_class": "ViewBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase8onUnloadEv",
+      "vaddr": "0x003ebb08",
+      "size": 66,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase26isNeedTransformToFuncEventEv",
+      "vaddr": "0x003ebb80",
+      "size": 20,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
+    },
+    {
+      "symbol": "_ZN8ViewBase20transformToFuncEventEmR9ParamList",
+      "vaddr": "0x003ebb94",
+      "size": 30,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
+    },
+    {
+      "symbol": "_ZN8ViewBase20transformToFuncEventEm",
+      "vaddr": "0x003ebbb2",
+      "size": 28,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
+    },
+    {
+      "symbol": "_ZN8ViewBase9setConfigEP11AppConfigIF",
+      "vaddr": "0x003ebbce",
+      "size": 102,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase23transformByTriggerTableEm",
+      "vaddr": "0x003ebc50",
+      "size": 72,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase35transformByTriggerTableForFuncEventEm",
+      "vaddr": "0x003ebc98",
+      "size": 52,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase18writeLogInputEventEmRK5Event",
+      "vaddr": "0x003ebccc",
+      "size": 76,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase26onGetLayoutInfoAtCloseViewEPiS0_P10LayoutInfoPP23AbstractAnimationHandle",
+      "vaddr": "0x003ebdc8",
+      "size": 244,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase4ExitEv",
+      "vaddr": "0x003ebef2",
+      "size": 30,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase6ActionEi",
+      "vaddr": "0x003ebf68",
+      "size": 36,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase5EntryEv",
+      "vaddr": "0x003ebfbe",
+      "size": 30,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase30setLayoutManagementInformationEjPFPN2ux6wgtlay20LayoutGroupConverterEvE",
+      "vaddr": "0x003ebfdc",
+      "size": 10,
+      "cpp_class": "ViewBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase18getViewBootElementEv",
+      "vaddr": "0x003ebfe6",
+      "size": 70,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase11ConstructorEPi",
+      "vaddr": "0x003ec098",
+      "size": 48,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase10DestructorEv",
+      "vaddr": "0x003ec104",
+      "size": 24,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase14setCautionModeEt",
+      "vaddr": "0x003ec11c",
+      "size": 38,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase15setCautionMediaEi",
+      "vaddr": "0x003ec142",
+      "size": 46,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase15addCautionMediaEi",
+      "vaddr": "0x003ec170",
+      "size": 54,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase17setCautionTriggerEtb",
+      "vaddr": "0x003ec1a6",
+      "size": 70,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
+    },
+    {
+      "symbol": "_ZN8ViewBase17setCautionTriggerEttb",
+      "vaddr": "0x003ec1ec",
+      "size": 18,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
+    },
+    {
+      "symbol": "_ZN8ViewBase16setCautionFactorEtb",
+      "vaddr": "0x003ec1fe",
+      "size": 16,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
+    },
+    {
+      "symbol": "_ZN8ViewBase13enableCautionEtb",
+      "vaddr": "0x003ec230",
+      "size": 16,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
+    },
+    {
+      "symbol": "_ZN8ViewBase23attachCautionCloseEventEm",
+      "vaddr": "0x003ec2a8",
+      "size": 16,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
+    },
+    {
+      "symbol": "_ZN8ViewBase6onLoadEv",
+      "vaddr": "0x003ec2c6",
+      "size": 210,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase9getWidgetEj",
+      "vaddr": "0x003ec398",
+      "size": 72,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase7suspendEv",
+      "vaddr": "0x003ec3e0",
+      "size": 52,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase6resumeEv",
+      "vaddr": "0x003ec414",
+      "size": 52,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase13timerScheduleEP10TimerEventmj",
+      "vaddr": "0x003ec448",
+      "size": 72,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase22timerScheduleRepeatingEP10TimerEventmj",
+      "vaddr": "0x003ec490",
+      "size": 72,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase11timerCancelEP10TimerEvent",
+      "vaddr": "0x003ec4d8",
+      "size": 14,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase19requestModelExecuteEPKcmP9ParamList",
+      "vaddr": "0x003ec4e6",
+      "size": 58,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase12getModelInfoEPKciP9ParamListPKS2_",
+      "vaddr": "0x003ec520",
+      "size": 66,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase12requestModelEPKc",
+      "vaddr": "0x003ec564",
+      "size": 96,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase12clearLayoutsEPj",
+      "vaddr": "0x003ec5c4",
+      "size": 24,
+      "cpp_class": "ViewBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase25onGetLayoutInfoAtOpenViewEPiS0_P10LayoutInfoPP23AbstractAnimationHandle",
+      "vaddr": "0x003ec67c",
+      "size": 312,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase12layoutChangeEv",
+      "vaddr": "0x003ecf44",
+      "size": 260,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase17GetEventParameterEmm",
+      "vaddr": "0x003ed092",
+      "size": 18,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase15AttachInfoEventEPKcmim",
+      "vaddr": "0x003ed25e",
+      "size": 52,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase15DetachInfoEventEPKcmim",
+      "vaddr": "0x003ed292",
+      "size": 52,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase15setNoBatchEventEPKcmi",
+      "vaddr": "0x003ed32e",
+      "size": 26,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase15onLayoutChangedEN3AFW18ChangeLayoutStatusE",
+      "vaddr": "0x003ed510",
+      "size": 44,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
+    },
+    {
+      "symbol": "_ZN8ViewBase20ActivateModelPrepareEbi",
+      "vaddr": "0x003ed69e",
+      "size": 78,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase14IsModelPrepareEi",
+      "vaddr": "0x003ed6ec",
+      "size": 26,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase19IsEventNameExcludedEP5Event",
+      "vaddr": "0x003ed9fe",
+      "size": 96,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBaseD2Ev",
+      "vaddr": "0x003edab4",
+      "size": 212,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
+    },
+    {
+      "symbol": "_ZN8ViewBaseC2EP11ViewManager",
+      "vaddr": "0x003edbac",
+      "size": 208,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
+    },
+    {
+      "symbol": "_ZN8ViewBase4MainEPiS0_",
+      "vaddr": "0x003eddc4",
+      "size": 152,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase9closeViewEPKc",
+      "vaddr": "0x003ede5c",
+      "size": 196,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase24openViewWithoutUnsetMuteEPKcib",
+      "vaddr": "0x003edf20",
+      "size": 220,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase8openViewEPKcib",
+      "vaddr": "0x003edffc",
+      "size": 16,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8527"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase18DetachModelPrepareEi",
+      "vaddr": "0x003ee1e4",
+      "size": 98,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase9CompletedEv",
+      "vaddr": "0x003ee462",
+      "size": 12,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase15AddModelPrepareEPKci",
+      "vaddr": "0x003ee5c8",
+      "size": 36,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase29AttachModelPrepareAndTreeCompEPKci",
+      "vaddr": "0x003ee622",
+      "size": 74,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN8ViewBase18AttachModelPrepareEPKci",
+      "vaddr": "0x003ee66c",
+      "size": 74,
+      "cpp_class": "ViewBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase19registerOwnListItemEv",
+      "vaddr": "0x003fe80a",
+      "size": 6,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase9getItemIDEv",
+      "vaddr": "0x003fe822",
+      "size": 10,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase9setItemIDEi",
+      "vaddr": "0x003fe82c",
+      "size": 10,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase7isFocusEv",
+      "vaddr": "0x003fe836",
+      "size": 8,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase8setFocusEb",
+      "vaddr": "0x003fe83e",
+      "size": 6,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase8isSelectEv",
+      "vaddr": "0x003fe844",
+      "size": 8,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase9setSelectEb",
+      "vaddr": "0x003fe84c",
+      "size": 6,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase16notifySetArenaIDEh",
+      "vaddr": "0x003fe852",
+      "size": 6,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase17canUseCustomArenaEv",
+      "vaddr": "0x003fe858",
+      "size": 8,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase17getUserWidgetTypeEv",
+      "vaddr": "0x003fe860",
+      "size": 14,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase14widgetUserTestEP5Event",
+      "vaddr": "0x003fe86e",
+      "size": 6,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase20widgetUserTestCustomEPK9ParamList",
+      "vaddr": "0x003fe874",
+      "size": 6,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase23__onDumpElementPropertyERN2ux4core16TDoubleEndedListINS_21PropertyListContainerENS1_13TLinkAccessorIS3_EEEE",
+      "vaddr": "0x003fe87a",
+      "size": 14,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase29__onDumpElementPropertyCustomERN2ux4core16TDoubleEndedListINS_21PropertyListContainerENS1_13TLinkAccessorIS3_EEEE",
+      "vaddr": "0x003fe888",
+      "size": 6,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase8beepPlayEi",
+      "vaddr": "0x003fe88e",
+      "size": 22,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase13createOwnListEv",
+      "vaddr": "0x003fe97c",
+      "size": 14,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase9pushEventEmP9ParamList",
+      "vaddr": "0x003fe98c",
+      "size": 132,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase9getViewIdEv",
+      "vaddr": "0x003fea94",
+      "size": 10,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase10getArenaIDEv",
+      "vaddr": "0x003fea9e",
+      "size": 10,
+      "cpp_class": "AppWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase22setInvisibleImageResidEj",
+      "vaddr": "0x003feaa8",
+      "size": 32,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase21setInvisibleTextResidEj",
+      "vaddr": "0x003feae0",
+      "size": 32,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase23WriteWgtBlogDataHex32x4Easiiii",
+      "vaddr": "0x003feb9c",
+      "size": 96,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase14widgetUserTestEPK9ParamList",
+      "vaddr": "0x003fedca",
+      "size": 32,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase10setArenaIDEh",
+      "vaddr": "0x003fedea",
+      "size": 94,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase9setViewIdEi",
+      "vaddr": "0x003fee90",
+      "size": 16,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase13deleteOwnListEv",
+      "vaddr": "0x003fef44",
+      "size": 32,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN13AppWidgetBase15pushOwnListItemEPS_",
+      "vaddr": "0x003fef92",
+      "size": 38,
+      "cpp_class": "AppWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase13getWidgetTypeEv",
+      "vaddr": "0x004123ac",
+      "size": 8,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase18getUpdateDispStateEv",
+      "vaddr": "0x004123b4",
+      "size": 8,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase18activeWidgetUpdateEv",
+      "vaddr": "0x004123c2",
+      "size": 6,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase17userLayoutChangedEv",
+      "vaddr": "0x004123c8",
+      "size": 6,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase11setManageIDERKN2ux4core2IDE",
+      "vaddr": "0x004123d4",
+      "size": 12,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase14notifyToManageEv",
+      "vaddr": "0x004123e0",
+      "size": 24,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase12updateManageEv",
+      "vaddr": "0x004123f8",
+      "size": 6,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase11getBindTypeEh",
+      "vaddr": "0x00412420",
+      "size": 8,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase14getBindTypeNumEv",
+      "vaddr": "0x00412428",
+      "size": 8,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase18getPartnerBindTypeEh",
+      "vaddr": "0x00412430",
+      "size": 8,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase21getPartnerBindTypeNumEv",
+      "vaddr": "0x00412438",
+      "size": 8,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase10notifyBindEj",
+      "vaddr": "0x00412440",
+      "size": 6,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase12onBindUpdateEjP9ParamList",
+      "vaddr": "0x00412446",
+      "size": 6,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase16onNodeBindUpdateERKN2ux4core2IDEjP9ParamList",
+      "vaddr": "0x0041244c",
+      "size": 6,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase14setActParentIDERKN2ux4core2IDE",
+      "vaddr": "0x00412452",
+      "size": 12,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase16getDefWidgetModeEv",
+      "vaddr": "0x0041245e",
+      "size": 10,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase33userIsActiveWidgetUpdateRecursiveEv",
+      "vaddr": "0x00412468",
+      "size": 8,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase13unsetRGBA8888Ev",
+      "vaddr": "0x00412470",
+      "size": 28,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase20unsetRGBA8888byResIDEj",
+      "vaddr": "0x0041248c",
+      "size": 44,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase11setRGBA8888Ev",
+      "vaddr": "0x004124b8",
+      "size": 26,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase18setRGBA8888byResIDEj",
+      "vaddr": "0x004124d2",
+      "size": 42,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase20checkRGBA8888byResIDEj",
+      "vaddr": "0x004124fc",
+      "size": 18,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase16setDefWidgetModeEN2ux6wgtsys6Widget10WidgetModeE",
+      "vaddr": "0x0041250e",
+      "size": 34,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase19userPushOwnListItemEP13AppWidgetBase",
+      "vaddr": "0x00412530",
+      "size": 40,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase9getManageEv",
+      "vaddr": "0x00412558",
+      "size": 84,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase14callBindUpdateEjP9ParamList",
+      "vaddr": "0x004125ac",
+      "size": 94,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase14getChildWidgetERKN2ux4core2IDE",
+      "vaddr": "0x0041260a",
+      "size": 46,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase15onLayoutChangedEN21AbstractAppWidgetBase12LayoutStatusE",
+      "vaddr": "0x00412638",
+      "size": 48,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase12widgetUpdateEv",
+      "vaddr": "0x00412668",
+      "size": 24,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase13attachEventIdEi",
+      "vaddr": "0x00412680",
+      "size": 38,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase13attachEventIdEPKcii",
+      "vaddr": "0x004126a6",
+      "size": 50,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase15AttachInfoEventEPKcmim",
+      "vaddr": "0x004127c8",
+      "size": 38,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase17GetEventParameterEmm",
+      "vaddr": "0x0041283c",
+      "size": 20,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase12getModelInfoEPKciP9ParamListPKS2_",
+      "vaddr": "0x004128c0",
+      "size": 76,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase12getDispStateEv",
+      "vaddr": "0x0041290c",
+      "size": 10,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase12getActParentEv",
+      "vaddr": "0x00412940",
+      "size": 84,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase16getSelfDispStateEv",
+      "vaddr": "0x004129a4",
+      "size": 10,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase16setSelfDispStateEb",
+      "vaddr": "0x004129ae",
+      "size": 42,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase16registResourceIDEv",
+      "vaddr": "0x00412a2a",
+      "size": 68,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase12setDispStateEb",
+      "vaddr": "0x00412ad2",
+      "size": 48,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase21activeWidgetUpdateAllERSt3mapImP5EventSt4lessImESaISt4pairIKmS2_EEE",
+      "vaddr": "0x00412d84",
+      "size": 276,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase16handleDirtyEventEv",
+      "vaddr": "0x00412eea",
+      "size": 96,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase24checkAndHandleDirtyEventEv",
+      "vaddr": "0x0041309c",
+      "size": 56,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBaseD2Ev",
+      "vaddr": "0x004130f8",
+      "size": 208,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBaseC2Ev",
+      "vaddr": "0x00413280",
+      "size": 184,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase20sendLocalEventToSelfEmP5Event",
+      "vaddr": "0x00413684",
+      "size": 60,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase16sendInitialEventEv",
+      "vaddr": "0x004136c0",
+      "size": 96,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN20LayoutableWidgetBase13onWidgetEventEP5Event",
+      "vaddr": "0x004138a0",
+      "size": 100,
+      "cpp_class": "LayoutableWidgetBase",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay18AnimationClassInfoC1Ej",
+      "vaddr": "0x005c4170",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay18AnimationClassInfo25setConverterFactoryMethodEPFPNS0_23AnimationPartsConverterEvE",
+      "vaddr": "0x005c4198",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15WidgetConverterC2Ej",
+      "vaddr": "0x005c42e4",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15WidgetConverter8getValueEj",
+      "vaddr": "0x005c43c4",
+      "size": 14,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15WidgetConverterD2Ev",
+      "vaddr": "0x005c4458",
+      "size": 44,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay23AnimationPartsConverter13getPropertiesEv",
+      "vaddr": "0x005c44b8",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay23AnimationPartsConverterD2Ev",
+      "vaddr": "0x005c44c0",
+      "size": 36,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay23AnimationPartsConverterC2Ej",
+      "vaddr": "0x005c44f4",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay23AnimationPartsConverter8destructEPS1_",
+      "vaddr": "0x005c4538",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay23AnimationPartsConverter4initEv",
+      "vaddr": "0x005c4550",
+      "size": 26,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay5ValueD2Ev",
+      "vaddr": "0x005c82bc",
+      "size": 36,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay5ValueC2Ej",
+      "vaddr": "0x005c8318",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationSize12setStartSizeEff",
+      "vaddr": "0x005c83ce",
+      "size": 34,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationSize10setEndSizeEff",
+      "vaddr": "0x005c83f0",
+      "size": 48,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationSize11setStopSizeEff",
+      "vaddr": "0x005c8420",
+      "size": 42,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationSize21setTimeTranslatorTypeENS0_18TimeTranslatorEnumE",
+      "vaddr": "0x005c844a",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationSizeC1Ev",
+      "vaddr": "0x005c848c",
+      "size": 92,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationParts12setStartTimeEj",
+      "vaddr": "0x005c86ec",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationParts15setDurationTimeEj",
+      "vaddr": "0x005c86fc",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationParts20setDynamicStartValueEb",
+      "vaddr": "0x005c8830",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationParts18setDynamicEndValueEb",
+      "vaddr": "0x005c883a",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationMove11setStartPosENS_4core7Vector2E",
+      "vaddr": "0x005c89be",
+      "size": 30,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationMove9setEndPosENS_4core7Vector2E",
+      "vaddr": "0x005c89dc",
+      "size": 48,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationMove10setStopPosENS_4core7Vector2E",
+      "vaddr": "0x005c8a0c",
+      "size": 38,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationMove21setTimeTranslatorTypeENS0_18TimeTranslatorEnumE",
+      "vaddr": "0x005c8a32",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13AnimationMoveC1Ev",
+      "vaddr": "0x005c8a3c",
+      "size": 92,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationScale13setStartScaleENS_4core7Vector2E",
+      "vaddr": "0x005c8c42",
+      "size": 30,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationScale11setEndScaleENS_4core7Vector2E",
+      "vaddr": "0x005c8c60",
+      "size": 48,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationScale12setStopScaleENS_4core7Vector2E",
+      "vaddr": "0x005c8c90",
+      "size": 38,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationScale21setTimeTranslatorTypeENS0_18TimeTranslatorEnumE",
+      "vaddr": "0x005c8cb6",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationScaleC1Ev",
+      "vaddr": "0x005c8cc0",
+      "size": 92,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter8getSint8EtRa",
+      "vaddr": "0x005c8e60",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter8getUint8EtRh",
+      "vaddr": "0x005c8e68",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getSint16EtRs",
+      "vaddr": "0x005c8e70",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getUint16EtRt",
+      "vaddr": "0x005c8e78",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getSint32EtRi",
+      "vaddr": "0x005c8e80",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getUint32EtRj",
+      "vaddr": "0x005c8e88",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getSint64EtRx",
+      "vaddr": "0x005c8e90",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getUint64EtRy",
+      "vaddr": "0x005c8e98",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getReal32EtRf",
+      "vaddr": "0x005c8ea0",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getReal64EtRd",
+      "vaddr": "0x005c8ea8",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter14getAsciiStringEtRPKc",
+      "vaddr": "0x005c8eb0",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter16getUnicodeStringEtRPKc",
+      "vaddr": "0x005c8eb8",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter10getEventIdEtRj",
+      "vaddr": "0x005c8ec0",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter8getResIDEtRj",
+      "vaddr": "0x005c8ec8",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter12getUxVector2EtRNS_4core7Vector2E",
+      "vaddr": "0x005c8ed0",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter10getUxColorEtRN6stella6CColorE",
+      "vaddr": "0x005c8ed8",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter7getEnumEtRj",
+      "vaddr": "0x005c8ee0",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter7getBoolEtRb",
+      "vaddr": "0x005c8ee8",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter11getMsecTimeEtRNS_4core8MsecTimeE",
+      "vaddr": "0x005c8ef0",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter11getUsecTimeEtRNS_4core8UsecTimeE",
+      "vaddr": "0x005c8ef8",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter10getFuncPtrEtRNS0_12PtrContainerE",
+      "vaddr": "0x005c8f00",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter20isValidWidgetVersionEjjjjPKc",
+      "vaddr": "0x005c8f08",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter23isValidAnimationVersionEjjjjPKc",
+      "vaddr": "0x005c8f10",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter9getWidgetEj",
+      "vaddr": "0x005c8f20",
+      "size": 46,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverter23getLayoutMasterWidgetIDEjRj",
+      "vaddr": "0x005c8f4e",
+      "size": 38,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverterC2Ev",
+      "vaddr": "0x005c8f90",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15LayoutConverterD2Ev",
+      "vaddr": "0x005c8fb8",
+      "size": 28,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay20LayoutGroupConverterD2Ev",
+      "vaddr": "0x005c9200",
+      "size": 28,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationAlpha13setStartAlphaEh",
+      "vaddr": "0x005c987a",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationAlpha11setEndAlphaEh",
+      "vaddr": "0x005c9884",
+      "size": 20,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationAlpha12setStopAlphaEh",
+      "vaddr": "0x005c9898",
+      "size": 16,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationAlpha21setTimeTranslatorTypeENS0_18TimeTranslatorEnumE",
+      "vaddr": "0x005c98a8",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14AnimationAlphaC1Ev",
+      "vaddr": "0x005c98d4",
+      "size": 68,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13BaseConverter8getValueEj",
+      "vaddr": "0x005c9b1e",
+      "size": 14,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay13BaseConverter16registerPropertyEPNS0_5ValueE",
+      "vaddr": "0x005c9b86",
+      "size": 20,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15WidgetClassInfoC1Ej",
+      "vaddr": "0x005c9c44",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay15WidgetClassInfo31setWidgetConverterFactoryMethodEPFPNS0_15WidgetConverterEvE",
+      "vaddr": "0x005c9c6c",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay21AnimationTriggerPartsC1Ev",
+      "vaddr": "0x005c9d38",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay21AnimationTriggerParts21setTimeTranslatorTypeENS0_18TimeTranslatorEnumE",
+      "vaddr": "0x005c9d60",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay17AnimationMovePath11setMovePathEjNS_4core7Vector2E",
+      "vaddr": "0x005c9df6",
+      "size": 50,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay17AnimationMovePath10setStopPosENS_4core7Vector2E",
+      "vaddr": "0x005c9e28",
+      "size": 38,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay17AnimationMovePath21setTimeTranslatorTypeENS0_18TimeTranslatorEnumE",
+      "vaddr": "0x005c9e4e",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay17AnimationMovePathC1Ev",
+      "vaddr": "0x005c9e80",
+      "size": 140,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter9openFirstENS_4core2IDEPFPNS0_20LayoutGroupConverterEvEjjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS9_EEEE",
+      "vaddr": "0x005ca2b8",
+      "size": 64,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8534"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter8openLastENS_4core2IDEPFPNS0_20LayoutGroupConverterEvEjjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS9_EEEE",
+      "vaddr": "0x005ca2f8",
+      "size": 66,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8534"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter10openBeforeENS_4core2IDEPFPNS0_20LayoutGroupConverterEvEjjjjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS9_EEEE",
+      "vaddr": "0x005ca33a",
+      "size": 78,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8534"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter9openAfterENS_4core2IDEPFPNS0_20LayoutGroupConverterEvEjjjjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS9_EEEE",
+      "vaddr": "0x005ca388",
+      "size": 78,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8534"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter11switchFirstENS_4core2IDEPFPNS0_20LayoutGroupConverterEvEjjjjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS9_EEEEjSD_",
+      "vaddr": "0x005ca584",
+      "size": 110,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8534"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter10switchLastENS_4core2IDEPFPNS0_20LayoutGroupConverterEvEjjjjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS9_EEEEjSD_",
+      "vaddr": "0x005ca5f2",
+      "size": 110,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8534"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter12switchBeforeENS_4core2IDEPFPNS0_20LayoutGroupConverterEvEjjjjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS9_EEEEjSD_",
+      "vaddr": "0x005ca660",
+      "size": 110,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8534"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter11switchAfterENS_4core2IDEPFPNS0_20LayoutGroupConverterEvEjjjjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS9_EEEEjSD_",
+      "vaddr": "0x005ca6ce",
+      "size": 112,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8534"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter9moveFirstENS_4core2IDEjj",
+      "vaddr": "0x005ca73e",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter8moveLastENS_4core2IDEjj",
+      "vaddr": "0x005ca766",
+      "size": 42,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter10moveBeforeENS_4core2IDEjjjj",
+      "vaddr": "0x005ca790",
+      "size": 44,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter9moveAfterENS_4core2IDEjjjj",
+      "vaddr": "0x005ca7bc",
+      "size": 44,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter5closeEjjjPNS_4core16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS4_EEEE",
+      "vaddr": "0x005ca7e8",
+      "size": 80,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter8closeAllENS_4core2IDEjPNS2_16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS5_EEEE",
+      "vaddr": "0x005ca838",
+      "size": 30,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter9getWidgetEjjjRNS0_9ErrorCodeE",
+      "vaddr": "0x005ca856",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter21startAnimationTriggerEjjjPNS_4core16TDoubleEndedListINS0_23AnimationPartsConverterENS2_13TLinkAccessorIS4_EEEE",
+      "vaddr": "0x005ca8da",
+      "size": 62,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter20stopAnimationTriggerEjjjNS0_8StopTypeE",
+      "vaddr": "0x005ca918",
+      "size": 58,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter12getAnimationEjjjRNS0_9ErrorCodeE",
+      "vaddr": "0x005ca952",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter25registerTemplateAnimationEPFPNS0_20LayoutGroupConverterEvE",
+      "vaddr": "0x005cada8",
+      "size": 188,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter19getWidgetList_debugEjjRNS_4core16TDoubleEndedListINS0_10WidgetInfoENS2_13TLinkAccessorIS4_EEEE",
+      "vaddr": "0x005cae9c",
+      "size": 68,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter13getWidgetListEjjRNS_4core16TDoubleEndedListINS0_10WidgetInfoENS2_13TLinkAccessorIS4_EEEE",
+      "vaddr": "0x005caee0",
+      "size": 68,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter21getLayoutStatus_debugENS_4core2IDERNS2_16TDoubleEndedListINS0_12LayoutStatusENS2_13TLinkAccessorIS5_EEEE",
+      "vaddr": "0x005caf24",
+      "size": 56,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter15getLayoutStatusENS_4core2IDERNS2_16TDoubleEndedListINS0_12LayoutStatusENS2_13TLinkAccessorIS5_EEEE",
+      "vaddr": "0x005caf5c",
+      "size": 56,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8535"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter23registerWidgetClassInfoEPNS0_15WidgetClassInfoE",
+      "vaddr": "0x005cb28c",
+      "size": 136,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter29createAnimationPartsConverterEjj",
+      "vaddr": "0x005cb43e",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter26registerAnimationClassInfoEPNS0_18AnimationClassInfoE",
+      "vaddr": "0x005cb63c",
+      "size": 140,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter14sys_initializeEv",
+      "vaddr": "0x005cb700",
+      "size": 68,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtlay14WidgetLayouter12sys_finalizeEv",
+      "vaddr": "0x005cb80c",
+      "size": 56,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetNodeC1Ev",
+      "vaddr": "0x005e9e94",
+      "size": 44,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager15sys_getInstanceEv",
+      "vaddr": "0x005e9fdc",
+      "size": 28,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager11setDatabaseEPKc",
+      "vaddr": "0x005ea0dc",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager28sys_setFontNameWithNamespaceEt",
+      "vaddr": "0x005ea19c",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager20loadResidentResourceEPjhh",
+      "vaddr": "0x005ea210",
+      "size": 32,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager22unloadResidentResourceEPjh",
+      "vaddr": "0x005ea230",
+      "size": 28,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager14prefetchImagesEPjhh",
+      "vaddr": "0x005ea24c",
+      "size": 32,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager18syncPrefetchImagesEPjhh",
+      "vaddr": "0x005ea2dc",
+      "size": 32,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager21syncPrefetchTextImageEPjhtPN5libra10DictionaryERKN5alcor15LayoutAttributeEjh",
+      "vaddr": "0x005ea334",
+      "size": 56,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager7requestEjPFvPvPN5libra9ImageDataEES2_S5_h",
+      "vaddr": "0x005ea36c",
+      "size": 48,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager10createFontERKN5alcor13FontAttributeERN5libra9RecordPtrE",
+      "vaddr": "0x005ea580",
+      "size": 28,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager11createImageERKN5libra16CreateImageParamEPNS2_9ImageDataE",
+      "vaddr": "0x005ea5f0",
+      "size": 28,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6resmgr15ResourceManager12getImageSizeEjRtS2_",
+      "vaddr": "0x005ea8d4",
+      "size": 32,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng15ResourceUpdater5visitERN9andromeda8NodeBaseE",
+      "vaddr": "0x005ebfcc",
+      "size": 18,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng15ResourceUpdaterD1Ev",
+      "vaddr": "0x005ebfe0",
+      "size": 36,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng15ResourceUpdaterD2Ev",
+      "vaddr": "0x005ebfe0",
+      "size": 36,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng15ResourceUpdaterD0Ev",
+      "vaddr": "0x005ec004",
+      "size": 20,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng14GraphicsEngine15sys_getInstanceEv",
+      "vaddr": "0x005ec060",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng15ResourceUpdaterC1EPNS_6resmgr15ResourceManagerE",
+      "vaddr": "0x005ec090",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng15ResourceUpdaterC2EPNS_6resmgr15ResourceManagerE",
+      "vaddr": "0x005ec090",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng14GraphicsEngine28getAreaCheckExtensionManagerEv",
+      "vaddr": "0x005ec536",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng14GraphicsEngine30setOverflowResizeFontAttributeEhh",
+      "vaddr": "0x005ec5b8",
+      "size": 20,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng14GraphicsEngine32setOverflowResizeLayoutAttributeEh",
+      "vaddr": "0x005ec5e8",
+      "size": 16,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng14GraphicsEngine14updateResourceEv",
+      "vaddr": "0x005ecb4e",
+      "size": 98,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget12setHitMarginEssss",
+      "vaddr": "0x005ed0c4",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget17getUserWidgetTypeEv",
+      "vaddr": "0x005ed0dc",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget6onDropERKNS1_8DropInfoE",
+      "vaddr": "0x005ed0e4",
+      "size": 6,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget6onDumpERN5libra10DictionaryE",
+      "vaddr": "0x005ed0ea",
+      "size": 6,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget23sys_isDropReceiveWidgetERKNS1_8DropInfoE",
+      "vaddr": "0x005ed0f0",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget5isHitERKNS_4core7Vector2E",
+      "vaddr": "0x005ed0f8",
+      "size": 218,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget19calcLocalFlickSpeedERKNS0_10MouseEventE",
+      "vaddr": "0x005ed1d4",
+      "size": 148,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget17calcLocalMousePosEh",
+      "vaddr": "0x005ed268",
+      "size": 96,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget19calcLocalDragOffsetERKNS0_10MouseEventEb",
+      "vaddr": "0x005ed2c8",
+      "size": 152,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget12calcWorldPosERKNS_4core7Vector2E",
+      "vaddr": "0x005ed360",
+      "size": 84,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget12calcLocalPosERKNS_4core7Vector2E",
+      "vaddr": "0x005ed3b4",
+      "size": 128,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget11setLocalPosERKNS_4core7Vector2E",
+      "vaddr": "0x005ed4d4",
+      "size": 14,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget14setFilterAlphaEh",
+      "vaddr": "0x005ed4f0",
+      "size": 14,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget14setFilterColorERKN6stella6CColorE",
+      "vaddr": "0x005ed50c",
+      "size": 14,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget13setLocalScaleERKNS_4core7Vector2E",
+      "vaddr": "0x005ed528",
+      "size": 14,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget7setModeENS0_10WidgetModeE",
+      "vaddr": "0x005ed544",
+      "size": 64,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget10setLayerIDERKNS_4core2IDE",
+      "vaddr": "0x005ed584",
+      "size": 92,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6WidgetD2Ev",
+      "vaddr": "0x005ed5e0",
+      "size": 52,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6WidgetC1Ev",
+      "vaddr": "0x005ed624",
+      "size": 172,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget9setParentERNS0_10WidgetBaseE",
+      "vaddr": "0x005ed7fa",
+      "size": 44,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget8moveLastEv",
+      "vaddr": "0x005ed8d2",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget10moveBeforeERS1_",
+      "vaddr": "0x005ed8fa",
+      "size": 66,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget7setModeENS1_10WidgetModeE",
+      "vaddr": "0x005ed9a0",
+      "size": 12,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget7setSizeEff",
+      "vaddr": "0x005edaa0",
+      "size": 52,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget9resetDescEb",
+      "vaddr": "0x005edb30",
+      "size": 50,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget5resetEb",
+      "vaddr": "0x005edb94",
+      "size": 84,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget8initNodeERNS_6gfxeng4NodeE",
+      "vaddr": "0x005edbe8",
+      "size": 20,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget10initSpriteERNS_6gfxeng6SpriteEt",
+      "vaddr": "0x005edbfc",
+      "size": 22,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget17calcWorldClipAreaERfS2_S2_S2_",
+      "vaddr": "0x005edc38",
+      "size": 74,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget16setPassiveRegionEb",
+      "vaddr": "0x005edc82",
+      "size": 54,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget20calcParentDragOffsetERKNS0_10MouseEventEb",
+      "vaddr": "0x005edcb8",
+      "size": 200,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget21findDropReceiveWidgetERKNS_4core7Vector2EiPv",
+      "vaddr": "0x005edd80",
+      "size": 160,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Widget4dropERKNS_4core7Vector2ERS1_iPv",
+      "vaddr": "0x005ede20",
+      "size": 118,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8538"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys5Layer9setActiveEb",
+      "vaddr": "0x005ef1a6",
+      "size": 14,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8540"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys5Layer8setClearEb",
+      "vaddr": "0x005ef1d0",
+      "size": 14,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8540"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys12WidgetSystem15sys_getInstanceEv",
+      "vaddr": "0x005f0da8",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys12WidgetSystem18getGestureAnalyzerEv",
+      "vaddr": "0x005f0dc0",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys12WidgetSystem11createLayerERKNS_4core2IDE",
+      "vaddr": "0x005f0fc0",
+      "size": 26,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8540"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys12WidgetSystem13postMouseMoveEhssNS_4core8MsecTimeE",
+      "vaddr": "0x005f2150",
+      "size": 144,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8540"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys12WidgetSystem14postMousePressEhhNS_4core8MsecTimeE",
+      "vaddr": "0x005f21e0",
+      "size": 104,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8540"]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys12WidgetSystem16postMouseReleaseEhhNS_4core8MsecTimeE",
+      "vaddr": "0x005f2248",
+      "size": 104,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": ["E8540"]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng19MultiLineTextSpriteC1Ev",
+      "vaddr": "0x005f9c88",
+      "size": 176,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng19MultiLineTextSpriteD1Ev",
+      "vaddr": "0x005fa3dc",
+      "size": 124,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng19MultiLineTextSprite9setOriginERNS_4core7Vector2E",
+      "vaddr": "0x005fab54",
+      "size": 46,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng19MultiLineTextSprite13setScrollableEb",
+      "vaddr": "0x005fabb0",
+      "size": 114,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng25AreaCheckExtensionManager16setCheckDataPathEPKc",
+      "vaddr": "0x005fbb76",
+      "size": 58,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng25AreaCheckExtensionManager10setLogPathEPKc",
+      "vaddr": "0x005fbf3a",
+      "size": 64,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng10TextSprite11getRotationEv",
+      "vaddr": "0x005ff520",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng10TextSprite14freezeDrawTextEv",
+      "vaddr": "0x005ff602",
+      "size": 34,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng10TextSprite9setStringEj",
+      "vaddr": "0x006002f8",
+      "size": 40,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng10TextSprite7setFontEPjh",
+      "vaddr": "0x006003ec",
+      "size": 78,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng10TextSprite9setStringEPKc",
+      "vaddr": "0x00600490",
+      "size": 116,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng10TextSprite8drawTextEv",
+      "vaddr": "0x006007a2",
+      "size": 76,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Action15sys_setActionIDERKNS_4core2IDE",
+      "vaddr": "0x00601126",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Action13sys_setCallerEPNS0_6WidgetE",
+      "vaddr": "0x00601130",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys6Action13sys_setCalleeEPv",
+      "vaddr": "0x00601138",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys9LayerBase8moveLastEv",
+      "vaddr": "0x006013a8",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng7Element10setVisibleEb",
+      "vaddr": "0x00601768",
+      "size": 46,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng7Element11setLocalPosERKNS_4core7Vector2E",
+      "vaddr": "0x00601c40",
+      "size": 32,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux7animeng9Animation16addEventCallbackEPvPFvRKNS0_17EventCallbackDataEEj",
+      "vaddr": "0x006036c0",
+      "size": 84,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys15GestureAnalyzer9setConfigENS1_13GestureConfigEt",
+      "vaddr": "0x00603eb0",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys15GestureAnalyzer16setGestureYRatioEf",
+      "vaddr": "0x00603f4c",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng6SpriteD1Ev",
+      "vaddr": "0x00605058",
+      "size": 52,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng6SpriteC1Ev",
+      "vaddr": "0x00605e8c",
+      "size": 72,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng6Sprite13setCurRectNumEt",
+      "vaddr": "0x00605ed4",
+      "size": 68,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng6Sprite10setRectPosEtRKNS_4core7Vector2E",
+      "vaddr": "0x00605f18",
+      "size": 76,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng6Sprite17setRectColorResIDEtj",
+      "vaddr": "0x00605fcc",
+      "size": 136,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng6Sprite12setRectColorEtRKN6stella6CColorE",
+      "vaddr": "0x00606054",
+      "size": 80,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng6Sprite11setRectSizeEtff",
+      "vaddr": "0x0060652c",
+      "size": 180,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux6gfxeng6Sprite18setPatchImageCacheEb",
+      "vaddr": "0x00606608",
+      "size": 18,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase12onMouseEventERKNS0_10MouseEventE",
+      "vaddr": "0x00606640",
+      "size": 6,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase16onMouseEventHookERKNS0_10MouseEventE",
+      "vaddr": "0x00606646",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase10onKeyEventERKNS0_8KeyEventE",
+      "vaddr": "0x0060664e",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase11onUserEventERKNS0_9UserEventE",
+      "vaddr": "0x00606656",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase7onResetEb",
+      "vaddr": "0x0060665e",
+      "size": 6,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase7onTimerERKNS_4core2IDEy",
+      "vaddr": "0x00606664",
+      "size": 6,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase9onAnimateEv",
+      "vaddr": "0x0060666a",
+      "size": 6,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase9sys_isHitERKNS_4core7Vector2E",
+      "vaddr": "0x00606676",
+      "size": 8,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase13ActionHandlerC1Ev",
+      "vaddr": "0x006066c0",
+      "size": 12,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase17setMouseEventHookEb",
+      "vaddr": "0x006068ba",
+      "size": 26,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase15setMouseCaptureEhb",
+      "vaddr": "0x006068fc",
+      "size": 88,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase10setAnimateEb",
+      "vaddr": "0x006069c8",
+      "size": 80,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase8addTimerENS0_9TimerTypeEjRKNS_4core2IDE",
+      "vaddr": "0x00606a18",
+      "size": 52,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase11removeTimerERKNS_4core2IDE",
+      "vaddr": "0x00606a4c",
+      "size": 36,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux6wgtsys10WidgetBase12onDrawNoticeEv",
+      "vaddr": "0x00606ba4",
+      "size": 12,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core2IDC1Ev",
+      "vaddr": "0x0063dce6",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core2ID5genIDEPKc",
+      "vaddr": "0x0063dd50",
+      "size": 52,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core2ID14genIDForSystemEj",
+      "vaddr": "0x0063dd84",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core10TextLayout20registerFontFaceFileEhPKch",
+      "vaddr": "0x0063ddec",
+      "size": 76,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux4core14GraphicsSystem15setOSDGainParamEhh",
+      "vaddr": "0x0063e6d8",
+      "size": 24,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux4core7Vector2C1Ev",
+      "vaddr": "0x0063ebc8",
+      "size": 6,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core7Vector2C1Eff",
+      "vaddr": "0x0063ebce",
+      "size": 10,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core7Vector2pLERKS1_",
+      "vaddr": "0x0063ec10",
+      "size": 38,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core7Vector2mIERKS1_",
+      "vaddr": "0x0063ec7e",
+      "size": 38,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core5ColorC1Ev",
+      "vaddr": "0x0063f596",
+      "size": 16,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core5ColorC1ERKS1_",
+      "vaddr": "0x0063f5a6",
+      "size": 22,
+      "cpp_class": "ux",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core3Log5writeEjPKcz",
+      "vaddr": "0x0063fd24",
+      "size": 84,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux4core13GraphicsImage5clearEPvRKN6stella6CColorEssss",
+      "vaddr": "0x00641d02",
+      "size": 32,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core13GraphicsImage4copyEPvS2_",
+      "vaddr": "0x0064203a",
+      "size": 16,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux4core13GraphicsImage4copyEPvssS2_ssss",
+      "vaddr": "0x00642118",
+      "size": 50,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux4core13GraphicsImage4copyEPvssS2_ssssNS1_9BlendModeE",
+      "vaddr": "0x0064214a",
+      "size": 54,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN2ux4core13GraphicsImage21sys_getInternalObjectEPv",
+      "vaddr": "0x006422e0",
+      "size": 52,
+      "cpp_class": "ux",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "_ZN2ux4core8msec_nowEv",
+      "vaddr": "0x00647b18",
+      "size": 34,
+      "cpp_class": "ux",
+      "state": "LOCATED",
+      "evidence": []
+    }
+  ],
+  "imports": [],
+  "tags": [
+    {
+      "tag": "INFRAINPUT",
+      "occurrences": 193,
+      "sample_vaddr": "0x0100738a",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "INPUTSERVICE",
+      "occurrences": 2,
+      "sample_vaddr": "0x00f234e9",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "INPUT_YC_STD_DATA",
+      "occurrences": 4,
+      "sample_vaddr": "0x00f219bf",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "M_EXTERNAL_INPUT",
+      "occurrences": 15,
+      "sample_vaddr": "0x00f7fcef",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "RecReview",
+      "occurrences": 3,
+      "sample_vaddr": "0x00fa7b55",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "RetouchDetection",
+      "occurrences": 1,
+      "sample_vaddr": "0x00f6a6bd",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "RetouchDetectionComp",
+      "occurrences": 1,
+      "sample_vaddr": "0x00f6a5c5",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "State_ReqChgViewReso2Hd",
+      "occurrences": 4,
+      "sample_vaddr": "0x00e9a9ff",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "VIEWSYSTEM",
+      "occurrences": 4,
+      "sample_vaddr": "0x00fb2b2d",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "VIEWTP",
+      "occurrences": 28,
+      "sample_vaddr": "0x00faf9be",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "WRPPR_INPUT",
+      "occurrences": 15,
+      "sample_vaddr": "0x00faec89",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8516"
+      ]
+    },
+    {
+      "tag": "inputSdsMem",
+      "occurrences": 2,
+      "sample_vaddr": "0x00e44c27",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "inputYcMem",
+      "occurrences": 1,
+      "sample_vaddr": "0x00e44be9",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 407,
+    "unmapped": 0,
+    "located": 213,
+    "decompiled": 75,
+    "spec_ready": 119,
+    "sample_entries": [
+      {
+        "vaddr": "0x003cf150",
+        "name": "_ZN12InputService21setResourceTpSettingsEiii"
+      },
+      {
+        "vaddr": "0x003cf1ac",
+        "name": "_ZN12InputService32startResourceTpSettingsForWidgetEiii"
+      },
+      {
+        "vaddr": "0x003cf1cc",
+        "name": "_ZN12InputService31stopResourceTpSettingsForWidgetEiii"
+      },
+      {
+        "vaddr": "0x003cf200",
+        "name": "_ZN12InputService12setTpEventSwEb"
+      },
+      {
+        "vaddr": "0x003cf21c",
+        "name": "_ZN12InputService20setDialEventIntervalEi"
+      },
+      {
+        "vaddr": "0x003cf2dc",
+        "name": "_ZN12InputService30setDialEventIntervalIndividualEiiii"
+      },
+      {
+        "vaddr": "0x003cf374",
+        "name": "_ZN12InputService26startOrientationRollNotifyEv"
+      },
+      {
+        "vaddr": "0x003cf3c0",
+        "name": "_ZN12InputService30startOrientationRollNotify_newEv"
+      },
+      {
+        "vaddr": "0x003cf420",
+        "name": "_ZN12InputService25stopOrientationRollNotifyEv"
+      },
+      {
+        "vaddr": "0x003cf460",
+        "name": "_ZN12InputService29stopOrientationRollNotify_newEv"
+      },
+      {
+        "vaddr": "0x003cf4a0",
+        "name": "_ZN12InputService23startDigitalLevelNotifyEv"
+      },
+      {
+        "vaddr": "0x003cf4f0",
+        "name": "_ZN12InputService22stopDigitalLevelNotifyEv"
+      },
+      {
+        "vaddr": "0x003cf55c",
+        "name": "_ZN12InputService15setTpEnableAreaEiiii"
+      },
+      {
+        "vaddr": "0x003cf880",
+        "name": "_ZN12InputService16changeTactStatusEi"
+      },
+      {
+        "vaddr": "0x003cf8b4",
+        "name": "_ZN12InputService21changeSlideZoomStatusEi"
+      },
+      {
+        "vaddr": "0x003cf8cc",
+        "name": "_ZN12InputService20changeSlideZoomSpeedEi"
+      },
+      {
+        "vaddr": "0x003cf8f8",
+        "name": "_ZN12InputService21changeLancFocusStatusEi"
+      },
+      {
+        "vaddr": "0x003cf94a",
+        "name": "_ZN12InputService11createEventEmh"
+      },
+      {
+        "vaddr": "0x003cfc24",
+        "name": "_ZN12InputService15callback_tp_rawEiP16_InfraInputEvent"
+      },
+      {
+        "vaddr": "0x003cfcfc",
+        "name": "_ZN12InputService16stopTimer_MSS_UIEv"
+      },
+      {
+        "vaddr": "0x003cfe50",
+        "name": "_ZN12InputService17startTimer_MSS_UIEv"
+      },
+      {
+        "vaddr": "0x003cff6c",
+        "name": "_ZN12InputService18reloadTimer_MSS_UIEv"
+      },
+      {
+        "vaddr": "0x003d01fc",
+        "name": "_ZN12InputService14forceReleaseTpEv"
+      },
+      {
+        "vaddr": "0x003d0240",
+        "name": "_ZN12InputService22getCurrentDualFuncModeEv"
+      },
+      {
+        "vaddr": "0x003d024c",
+        "name": "_ZN12InputService12SetKeyRepeatEibii"
+      }
+    ],
+    "states": {}
+  }
+}

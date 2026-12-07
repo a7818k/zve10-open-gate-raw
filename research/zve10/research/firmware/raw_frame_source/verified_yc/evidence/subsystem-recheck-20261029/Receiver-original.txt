@@ -1,0 +1,42 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN21DataflowInfraReceiver8TransErrE8OSAL_ERR @0x2267c
+[disassembly stripped] 0x0002267c..0x000226ae (22 instructions)
+
+_ZN21DataflowInfraReceiver11SetSyncCompEPvP18DataflowInfraMsgEx @0x225a0
+[disassembly stripped] 0x000225a0..0x000225d6 (22 instructions)
+  direct_calls: 0x00020310, 0x000203a8, 0x00020658
+
+_ZN21DataflowInfraReceiver12ReceiveASyncEjP19DataflowInfraMsgEx2m @0x22704
+[disassembly stripped] 0x00022704..0x000227ee (96 instructions)
+  direct_calls: 0x00020168, 0x00020310, 0x0002031c, 0x000203a8, 0x000204cc, 0x000204dc, 0x000207b4, 0x00022548
+
+_ZN21DataflowInfraReceiver11ReceiveSyncEPvP18DataflowInfraMsgEx @0x225d8
+[disassembly stripped] 0x000225d8..0x0002267a (72 instructions)
+  direct_calls: 0x00020310, 0x000203a8, 0x000204cc, 0x00020658, 0x00022548
+
+_ZN21DataflowInfraReceiver9RegSyncCbEjPPvPFvS0_S0_ES0_ @0x226dc
+[disassembly stripped] 0x000226dc..0x00022702 (14 instructions)
+  direct_calls: 0x00020180, 0x00020310, 0x000204dc
+
+_ZN21DataflowInfraReceiver12ReceiveASyncEjP18DataflowInfraMsgExm @0x227f0
+[disassembly stripped] 0x000227f0..0x000228d6 (96 instructions)
+  direct_calls: 0x00020310, 0x0002031c, 0x000203a8, 0x000204cc, 0x000204dc, 0x00020658, 0x000207b4, 0x00022548
+
+_ZN21DataflowInfraReceiverD0Ev @0x22570
+[disassembly stripped] 0x00022570..0x00022582 (8 instructions)
+  direct_calls: 0x00020078, 0x00020174
+
+_ZN21DataflowInfraReceiverD1Ev @0x22554
+[disassembly stripped] 0x00022554..0x0002256e (13 instructions)
+
+_ZN21DataflowInfraReceiver11UnregSyncCbEjPv @0x226b4
+[disassembly stripped] 0x000226b4..0x000226da (14 instructions)
+  direct_calls: 0x00020310, 0x000203cc, 0x000204dc
+
+_ZN21DataflowInfraReceiverC1Ev @0x22584
+[disassembly stripped] 0x00022584..0x00022596 (10 instructions)
+
+_ZN21DataflowInfraReceiver12ReceiveASyncEjP16DataflowInfraMsgm @0x228d8
+[disassembly stripped] 0x000228d8..0x00022a3a (139 instructions)
+  direct_calls: 0x000200d0, 0x000200f8, 0x000201e0, 0x00020298, 0x00020310, 0x0002031c, 0x000203a8, 0x000203e4, 0x000204cc, 0x000204dc, 0x00020524, 0x000205b4, 0x000207b4, 0x00022548

@@ -1,0 +1,12 @@
+*.sh text eol=lf
+# Deterministic line endings keep a Syncthing-shared worktree from churning when the
+# same checkout is opened on Windows (see docs/HOST_SWITCHING.md).
+*.py text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+# The a6400 DWC3 overlay is hash-pinned by tests/test_a6700_dwc3.py; keep the
+# checkout byte-identical to the index even when core.autocrlf=true.
+emulators/qemu-a6400/qemu-overlay/** -text

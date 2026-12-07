@@ -1,0 +1,29 @@
+// Syncthing ignore rules for a single shared checkout on macOS, Windows and WSL.
+// See docs/HOST_SWITCHING.md. Syncthing does not sync .stignore itself, so this
+// file is tracked in Git and must be present on every device.
+//
+// Git carries everything Git tracks (source, docs, tests, evidence and .git itself);
+// Syncthing carries only the research data that Git ignores. Syncing both made the
+// devices overwrite each other's .git/index and staged stale file versions
+// (2026-12-02). The rules below are a whitelist: the first matching pattern wins,
+// "!" includes, and the final "*" leaves every other path to Git.
+
+// Device-local even inside the synced data roots
+artifacts/.host-state/
+**/__pycache__/
+**/*.py[cod]
+**/.DS_Store
+**/Thumbs.db
+research/reference/README.md
+
+// Research data that Git ignores (see .gitignore): synced
+!/artifacts
+!/research/reference
+!/firmware
+!/dumps
+!/backups
+!/emulators/qemu-a6400/data
+!/apps/android/cinemahud/assets/user_luts
+
+// Everything else, including .git/, is moved by git push / git pull only
+*

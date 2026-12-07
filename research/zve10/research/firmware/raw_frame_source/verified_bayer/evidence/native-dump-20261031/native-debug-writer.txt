@@ -1,0 +1,16 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x63908820..0x6390886a (32 instructions)
+  direct_calls: 0x6390878c, 0x6396f33c, 0x6396f8c4
+  annotated_refs: [6390886c]=0067b64e | [63908870]=0067b67c | [63908874]=00689205
+6390886c: .byte     0x4e, 0xb6
+[disassembly stripped] 0x6390886e..0x6390886e (1 instructions)
+63908870: .byte     0x7c, 0xb6
+[disassembly stripped] 0x63908872..0x639088fa (59 instructions)
+  direct_calls: 0x63908820, 0x6396f8c4, 0x63d893f4, 0x63d8a42a, 0x63d8a480
+  annotated_refs: [6390889c]=00b9be9a | [639088fc]=0067b64d | [63908900]=006891cd | [63908904]=0067b650
+639088fc: .byte     0x4d, 0xb6
+[disassembly stripped] 0x639088fe..0x63908902 (3 instructions)
+63908904: setend    le
+[disassembly stripped] 0x63908906..0x6390897a (48 instructions)
+  direct_calls: 0x63908820, 0x6396f8c4, 0x63d893f4, 0x63d8a42a, 0x63d8a480
+  annotated_refs: [63908970]=0067b5dd | [63908974]=006890f8 | [63908978]=0067b5e0

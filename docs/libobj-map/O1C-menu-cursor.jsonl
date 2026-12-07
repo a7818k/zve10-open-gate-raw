@@ -1,0 +1,8 @@
+{"item":"_ZN15CmnViewMenuData13isItemGreyoutEPK21CmnViewMenuItemStruct","entry":"0x0040c50e","size":26,"grade":"SPEC_READY","stubbed_calls":0,"returns":{"array":29,"map":29},"max_instructions":276}
+{"item":"_ZN15CmnViewMenuData13isItemGreyoutEPK21CmnViewMenuItemStructi","entry":"0x0040c528","size":40,"grade":"SPEC_READY","stubbed_calls":0,"returns":{"array":29,"map":29},"max_instructions":301}
+{"item":"_ZN15CmnViewMenuData10setGreyOutEP21CmnViewMenuItemStructb","entry":"0x0040c802","size":12,"grade":"SPEC_READY","stubbed_calls":0,"returns":{"array":14,"map":14},"max_instructions":558}
+{"item":"_ZN15CmnViewMenuData10setGreyOutEP21CmnViewMenuItemStructib","entry":"0x0040c83a","size":12,"grade":"SPEC_READY","stubbed_calls":0,"returns":{"array":14,"map":14},"max_instructions":581}
+{"item":"_ZN15CmnViewMenuData12cursorMoveToEP21CmnViewMenuItemStructi","entry":"0x0040ca42","size":36,"grade":"SPEC_READY","stubbed_calls":0,"returns":{"array":12,"map":12},"max_instructions":2845}
+{"item":"_ZN15CmnViewMenuData14getIndexCursorEPK21CmnViewMenuItemStruct","entry":"0x0040ca66","size":12,"grade":"SPEC_READY","stubbed_calls":0,"returns":{"array":12,"map":13},"max_instructions":273}
+{"item":"_ZN15CmnViewMenuData16getSuperItemByIdEiPP21CmnViewMenuItemStruct","entry":"0x0040ce06","size":92,"grade":"SPEC_READY","stubbed_calls":0,"returns":{"array":6,"map":6},"max_instructions":270}
+{"item":"_ZN15CmnViewMenuData16cursorMoveToByIdEi","entry":"0x0040ce62","size":52,"grade":"SPEC_READY","stubbed_calls":0,"returns":{"array":12,"map":12},"max_instructions":3444}

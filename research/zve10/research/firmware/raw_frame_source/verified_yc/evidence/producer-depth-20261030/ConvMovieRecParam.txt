@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN13MovieRecorder17ConvMovieRecParamEPNS_17MovieRecConvParamEPN11RecorderDef13MovieRecParamEbbN3MPR11ContentTypeE @0x3f6370
+[disassembly stripped] 0x003f6370..0x003f685e (474 instructions)
+  direct_calls: 0x0019d984, 0x0019fb54, 0x003ef464, 0x007386b8, 0x007ed408

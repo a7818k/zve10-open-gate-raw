@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN17OBJAVBBCBASECLASS15DataflowInfraCh19sndAsyncDataflowMsgEPvtjj @0x33b9c
+[disassembly stripped] 0x00033b9c..0x00033c8e (92 instructions)
+  direct_calls: 0x0002a380, 0x0002a444, 0x0002aa44, 0x0002aa5c, 0x0002abf0, 0x0002add4, 0x0002b004, 0x0002bce4, 0x0002be40, 0x0002bf64, 0x0002c634, 0x0002c86c, 0x0002cbc4

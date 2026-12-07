@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN16DataflowInfraMsg14SetDataflowMsgEPvt @0x21808
+[disassembly stripped] 0x00021808..0x000218c2 (71 instructions)
+  direct_calls: 0x00020310, 0x000203a8, 0x00020518

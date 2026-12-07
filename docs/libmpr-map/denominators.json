@@ -1,0 +1,255 @@
+{
+  "schema": "libmpr-denominators-v1",
+  "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
+  "image_bytes": 12740352,
+  "abi_count": 12,
+  "export_count": 3020,
+  "import_count": 586,
+  "tag_count": 998,
+  "function_count": 37576,
+  "fourcc_hit_count": 92,
+  "fourcc_hits_sample": [
+    {
+      "tag": "avc1",
+      "vaddr": "0x001e00a8"
+    },
+    {
+      "tag": "avc1",
+      "vaddr": "0x0020074c"
+    },
+    {
+      "tag": "avc1",
+      "vaddr": "0x00200800"
+    },
+    {
+      "tag": "avc1",
+      "vaddr": "0x00286ac8"
+    },
+    {
+      "tag": "avc1",
+      "vaddr": "0x007d20b4"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x007d25a8"
+    },
+    {
+      "tag": "avc1",
+      "vaddr": "0x007d94e0"
+    },
+    {
+      "tag": "mdat",
+      "vaddr": "0x007d9ec8"
+    },
+    {
+      "tag": "mdat",
+      "vaddr": "0x007dd274"
+    },
+    {
+      "tag": "mdat",
+      "vaddr": "0x007dd7f8"
+    },
+    {
+      "tag": "avc1",
+      "vaddr": "0x007deb9c"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x007dedac"
+    },
+    {
+      "tag": "mdat",
+      "vaddr": "0x007e0a8c"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x007e0ef0"
+    },
+    {
+      "tag": "mdat",
+      "vaddr": "0x007e1398"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x007eef74"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x007f2778"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x007f4d20"
+    },
+    {
+      "tag": "tkhd",
+      "vaddr": "0x007f50ac"
+    },
+    {
+      "tag": "avc1",
+      "vaddr": "0x007f53d0"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x007f59b0"
+    },
+    {
+      "tag": "mdat",
+      "vaddr": "0x007f7c2c"
+    },
+    {
+      "tag": "moov",
+      "vaddr": "0x007f97a0"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x00812108"
+    },
+    {
+      "tag": "uuid",
+      "vaddr": "0x00812118"
+    },
+    {
+      "tag": "ftyp",
+      "vaddr": "0x00813718"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x00813724"
+    },
+    {
+      "tag": "moov",
+      "vaddr": "0x00813728"
+    },
+    {
+      "tag": "uuid",
+      "vaddr": "0x00813730"
+    },
+    {
+      "tag": "uuid",
+      "vaddr": "0x00813d98"
+    },
+    {
+      "tag": "tkhd",
+      "vaddr": "0x00813d9c"
+    },
+    {
+      "tag": "uuid",
+      "vaddr": "0x0081468c"
+    },
+    {
+      "tag": "stsd",
+      "vaddr": "0x00815a6c"
+    },
+    {
+      "tag": "uuid",
+      "vaddr": "0x00816aac"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x00816d14"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x00817654"
+    },
+    {
+      "tag": "uuid",
+      "vaddr": "0x00817e90"
+    },
+    {
+      "tag": "uuid",
+      "vaddr": "0x00817fd0"
+    },
+    {
+      "tag": "ftyp",
+      "vaddr": "0x0081ac00"
+    },
+    {
+      "tag": "meta",
+      "vaddr": "0x0081ce74"
+    }
+  ],
+  "domains": {
+    "M1A": {
+      "filename": "M1A_elf_abi_osal_log.json",
+      "abi_items": 5,
+      "exports": 171,
+      "imports": 61,
+      "tags": 4,
+      "functions": 168
+    },
+    "M1B": {
+      "filename": "M1B_mprif_feacore_api.json",
+      "abi_items": 2,
+      "exports": 1618,
+      "imports": 0,
+      "tags": 2,
+      "functions": 1616
+    },
+    "M1C": {
+      "filename": "M1C_storage_wfs_buffers.json",
+      "abi_items": 1,
+      "exports": 124,
+      "imports": 178,
+      "tags": 3,
+      "functions": 120
+    },
+    "M2A": {
+      "filename": "M2A_seq_avimmgr_state.json",
+      "abi_items": 0,
+      "exports": 396,
+      "imports": 0,
+      "tags": 4,
+      "functions": 396
+    },
+    "M2B": {
+      "filename": "M2B_xavcs_mp4_muxer.json",
+      "abi_items": 2,
+      "exports": 11,
+      "imports": 3,
+      "tags": 13,
+      "functions": 10
+    },
+    "M2C": {
+      "filename": "M2C_avchd_m2ps_codec.json",
+      "abi_items": 0,
+      "exports": 36,
+      "imports": 1,
+      "tags": 4,
+      "functions": 36
+    },
+    "M2D": {
+      "filename": "M2D_mprlib_encoder_params.json",
+      "abi_items": 1,
+      "exports": 45,
+      "imports": 11,
+      "tags": 27,
+      "functions": 45
+    },
+    "M2E": {
+      "filename": "M2E_ifo_metadata_chapters.json",
+      "abi_items": 1,
+      "exports": 170,
+      "imports": 5,
+      "tags": 4,
+      "functions": 170
+    },
+    "M2F": {
+      "filename": "M2F_playback_mon_hdmi.json",
+      "abi_items": 0,
+      "exports": 169,
+      "imports": 0,
+      "tags": 3,
+      "functions": 167
+    },
+    "M9R": {
+      "filename": "M9R_residue.json",
+      "abi_items": 0,
+      "exports": 280,
+      "imports": 327,
+      "tags": 934,
+      "functions": 34848
+    }
+  }
+}

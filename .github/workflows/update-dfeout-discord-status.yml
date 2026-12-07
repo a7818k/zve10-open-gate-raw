@@ -1,0 +1,84 @@
+name: Update DFE Output-Path Discord Status Image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/dfeout-map/shards/**'
+      - 'docs/dfeout-map/denominators.json'
+      - 'tools/research/render_dfeout_status.py'
+      - 'tools/research/dfeout_dashboard.py'
+      - '.github/workflows/update-dfeout-discord-status.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-assets
+  cancel-in-progress: false
+
+jobs:
+  update-discord:
+    name: Refresh DFE output-path SVG & Post to Discord
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.2"
+
+      - name: Validate shards and render fresh dfeout-status.svg
+        run: |
+          python -m tools.research.dfeout_dashboard --check --out docs/dfeout-map
+          python -m tools.research.render_dfeout_status --write --out /tmp/dfeout-status.svg
+
+      - name: Publish dfeout-status.svg to status-assets branch
+        run: |
+          set -euo pipefail
+          STAGE=$(mktemp -d)
+          cp /tmp/dfeout-status.svg "$STAGE/dfeout-status.svg"
+          cd "$STAGE"
+          git init -b status-assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dfeout-status.svg
+          git commit -m "chore(dfeout): publish DFE output-path status svg"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin status-assets:refs/heads/status-assets
+
+      - name: Convert SVG to PNG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          rsvg-convert -z 2 /tmp/dfeout-status.svg -o /tmp/dfeout-status.png
+
+      - name: Update or post Discord message
+        env:
+          WEBHOOK_URL: ${{ secrets.DFEOUT_DISCORD_WEBHOOK_URL }}
+          MESSAGE_ID: ${{ secrets.DFEOUT_DISCORD_MESSAGE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WEBHOOK_URL}" ]; then
+            echo "::error::DFEOUT_DISCORD_WEBHOOK_URL secret is not set."
+            exit 1
+          fi
+
+          WEBHOOK_URL="${WEBHOOK_URL%/}"
+          TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
+          PAYLOAD="{\"content\":\"**DFE Output Path Status** (formatter -> Mwrap -> RdcW0, updated: ${TIMESTAMP})\",\"attachments\":[{\"id\":0,\"filename\":\"dfeout-status.png\"}]}"
+
+          if [ -n "${MESSAGE_ID}" ]; then
+            curl --fail-with-body -sS -X PATCH "${WEBHOOK_URL}/messages/${MESSAGE_ID}" \
+              -F "payload_json=${PAYLOAD}" \
+              -F "files[0]=@/tmp/dfeout-status.png;type=image/png"
+          else
+            RESPONSE=$(curl --fail-with-body -sS -X POST "${WEBHOOK_URL}?wait=true" \
+              -F "payload_json=${PAYLOAD}" \
+              -F "files[0]=@/tmp/dfeout-status.png;type=image/png")
+            echo "Posted new Discord message. Set DFEOUT_DISCORD_MESSAGE_ID to:"
+            python3 -c 'import json, sys; print(json.loads(sys.argv[1]).get("id", ""))' "$RESPONSE"
+          fi

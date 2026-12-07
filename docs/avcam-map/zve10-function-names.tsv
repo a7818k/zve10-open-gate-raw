@@ -1,0 +1,7 @@
+a6400_va	function_name	zve10_va	body_bytes	unique_prefix_bytes	match
+0x63cd6750	IMG_gpio_0xfc029020_set	0x63d232c0	64	48	relocated-call
+0x63cd6c24	DfeTimer_ch_mode_bits12	0x63d261ec	16	32	exact
+0x63cd6c74	DfeTimer_ch_ctrl204_bit0	0x63d2623c	18	32	exact
+0x63cd7984	DfeZpd_trigger_bit0	0x63d26f3c	10	16	exact
+0x63cd7a76	DfeZpdCtl_trigger	0x63d2702e	26	32	exact
+0x63cd7ba4	DfeZpdCtl_compute_window	0x63d27158	82	96	exact

@@ -1,0 +1,2701 @@
+{
+  "schema": "libobj-shard-v1",
+  "domain": "O2B",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "InfMovieEncoder, MprAcsr & Movie/Open Gate",
+  "description": "InfMovieEncoder, MprAcsr (libmpr.so bridge), ModelMovieRec & movie settings.",
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "abi_items": [
+    {
+      "id": "inf-movie-encoder-abi",
+      "state": "DECOMPILED",
+      "description": "InfMovieEncoder / MprAcsr bridge to libmpr.so (movie rec & Open Gate)",
+      "evidence": [
+        "E0795:O2B:manifest"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "ModelDemoMoviePbToInstance",
+      "vaddr": "0x00527c6c",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8530"
+      ]
+    },
+    {
+      "symbol": "ModelMediaDemoMovieToInstance",
+      "vaddr": "0x005d9e24",
+      "size": 34,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8530"
+      ]
+    },
+    {
+      "symbol": "ModelMovieRecToInstance",
+      "vaddr": "0x006190a4",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:O2B:entry"
+      ]
+    },
+    {
+      "symbol": "ModelMovieRecManualSubToInstance",
+      "vaddr": "0x00639b78",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8530"
+      ]
+    },
+    {
+      "symbol": "GRM_fbrmSetScreenPreference",
+      "vaddr": "0x0065e7cc",
+      "size": 88,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:O2B:entry"
+      ]
+    },
+    {
+      "symbol": "_Z17blogEventSequence15BlogViewOrModeli21BlogEventSequenceTypeiii",
+      "vaddr": "0x00847f5c",
+      "size": 68,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8530"
+      ]
+    },
+    {
+      "symbol": "_Z17blogEventSequence15BlogViewOrModeli21BlogEventSequenceTypeiiiP5Event",
+      "vaddr": "0x00847fa0",
+      "size": 134,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8530"
+      ]
+    },
+    {
+      "symbol": "_Z17blogEventSequence15BlogViewOrModeli21BlogEventSequenceTypeiiii",
+      "vaddr": "0x00848026",
+      "size": 84,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8530"
+      ]
+    },
+    {
+      "symbol": "ObjMovieRecorder_Create",
+      "vaddr": "0x008f8b54",
+      "size": 38,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:O2B:entry"
+      ]
+    },
+    {
+      "symbol": "ObjMovieRecorder_Destroy",
+      "vaddr": "0x008f8b7a",
+      "size": 14,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8530"
+      ]
+    },
+    {
+      "symbol": "ObjMovieRecorder_Init",
+      "vaddr": "0x008f8b88",
+      "size": 16,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8530"
+      ]
+    },
+    {
+      "symbol": "ObjMovieRecorder_Exit",
+      "vaddr": "0x008f8b98",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjMovieRecorder_RegisterCommand",
+      "vaddr": "0x008f8ba4",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    },
+    {
+      "symbol": "ObjMovieRecorder_UnregisterCommand",
+      "vaddr": "0x008f8bb0",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo18SetData_YcCompressEh",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF9ParamDump4dumpEPNS_5ParamE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN3MWF9ParamDump4dumpEPvi",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN5AVBIZ8UNIVERSE8UpmProxy28upm_set_battery_level_optionERNS0_2UcEP28tag_UPM_BATTERY_LEVEL_OPTIONb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf10CancelCopyEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf10CancelLoadEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf10CancelMoveEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf10DrawPixelsEmN3MPR9ColorModeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf10Dsys_MountEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf10FirstMountEmPNS_15FirstMountParamEPN3MPR14FirstMountInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf10GetBgmInfoEmN3MPR7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf10WriteStillEPNS_15WriteStillParamEPN3MPR9StillInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11BeginImportEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11DubbingLoadEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11EncodeStillEPNS_16EncodeStillParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11ExitDubbingEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11ExitMoviePbEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11ExitStillPbEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11GetDpofInfoEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11GetFileInfoEmN3MPR14EntryConditionENS0_7EntryIdENS0_13StillFileTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11PostRecStopEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11PreRecStartEPNS_16PreRecStartParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf11SetExifInfoEbPN3MPR10BufferAreaE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12AudioDecOpenEPNS_17AudioDecOpenParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf12AudioDecStopEPNS_17AudioDecStopParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf12CancelDeleteEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12ChangeRatingEmN3MPR11ContentTypeEPNS0_7EntryIdEmPNS0_10RatingInfoEmbPNS0_10BufferAreaES7_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12CheckDubbingEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12Dsys_UnmountEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12DubbingStartEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12EndAviRepairEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12EnterDubbingEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12EnterMoviePbEmmPN3MPR10VMuteColorEmNS0_11MoviePbTypeENS0_19StillPlayOutputModeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12EnterStillPbEmmb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12GetGroupInfoEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12GetMediaInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12SetRecAspectEPNS_12VAspectParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12SetRecSourceEPNS_14RecSourceParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12SetStillSizeEmPmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf12USBHostEntryEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13AudioDecCloseEPNS_18AudioDecCloseParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf13AudioDecStartEPNS_18AudioDecStartParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf13CancelProtectEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13CancelSuspendEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13ChangePbSpeedEN3MPR9PlaySpeedE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13ClearDpofFileEmN3MPR8DpofTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13DirectProtectEmN3MPR11ContentTypeEPNS0_7EntryIdEmPbmbPNS0_10BufferAreaE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13DubbingUnloadEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetDpofRemainEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetEventRangeEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetFolderDateEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetFormatTimeEmN3MPR7FmtTypeENS0_7FmtModeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetInhFactorsEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetRatingInfoEmN3MPR11ContentTypeEPNS0_11EntryNumberEmPNS0_29GetRatingInfoParamEntryNumberEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetRatingInfoEmN3MPR11ContentTypeEPNS0_7EntryIdEmPNS0_25GetRatingInfoParamEntryIdEmPNS0_10BufferAreaE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetRegionInfoEmPN3MPR10RegionInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13GetRepairInfoEmN3MPR10RepairTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13PlayThumbnailEmPmPN3MPR7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13ReadSoundDataEmN3MPR14EntryConditionENS0_7EntryIdEmNS0_18SoundDataAreaWholeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13ReadThumbnailEmPN3MPR7EntryIdEPNS0_10BufferAreaE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13SetDateFolderEmbPN3MPR5T_LTME",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13SetRecQualityEPNS_13VQualityParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13SetRegionInfoEPN3MPR10RegionInfoEPm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf13WriteDpofFileEmN3MPR8DpofTypeEPNS_18WriteDpofFileParamEmS3_mNS0_20DpofDatePrintSettingEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14BeginAviRepairEmN3MPR10RepairTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14CancelPowerOffEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14CancelRecStartEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetContentInfoEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetDcfFileInfoEmN3MPR14EntryConditionENS0_7EntryIdENS0_13StillFileTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetDubbingTimeEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetFolderCountEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetLastEntryIdEmN3MPR14EntryConditionENS0_7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetMovieRemainEmN3MPR11ContentTypeENS0_9VPictSizeENS0_6VCodecES1_S2_NS0_8VQualityES3_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetProtectInfoEmN3MPR11ContentTypeEPNS0_11EntryNumberEmPNS0_30GetProtectInfoParamEntryNumberEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetProtectInfoEmN3MPR11ContentTypeEPNS0_7EntryIdEmPNS0_26GetProtectInfoParamEntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14GetResumePointEPN3MPR8RSMPointE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14NewDubbingListEmmmmmmN3MPR11DubbingTypeEbNS0_14FileSystemTypeEPNS0_15DownConRecParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14PlayStillImageEmPNS_21PlayStillImageInParamEPNS_22PlayStillImageOutParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf14SetRecDateCodeEPNS_13DateCodeParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15CancelPlayMovieEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15CancelRepairAviEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15ClearRegionInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15ClearRelayMediaEPNS_16RelayTargetParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15ClearStillCacheEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15DeleteDirectoryEmN3MPR7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15ExitHighlightPbEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15ExitThumbnailPbEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15FlushWriteStillEPNS_20FlushWriteStillParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15GetClusterIndexEmPN3MPR8RSMPointENS0_14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15GetContentFocusEmN3MPR14EntryConditionENS0_7EntryIdENS0_16EntryContentTypeEPbPS3_PS2_PNS0_8RSMPointE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15GetContentTypesEmN3MPR14EntryConditionENS0_7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15GetFirstEntryIdEmN3MPR14EntryConditionENS0_7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15GetGpsBasicInfoEmN3MPR14EntryConditionENS0_7EntryIdEmPNS0_12GpsBasicInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15GetLastTimeCodeEmN3MPR11ContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15GetMovieInhInfoEmN3MPR11ContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15GetProxyProfileEmPcbPbPN3MPR16EntryContentTypeEPNS2_17ProxyMovieProfileE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15HighlightPbStopEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15ParseStillImageEPNS_22ParseStillImageInParamEPNS_23ParseStillImageOutParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15PlayStillSingleEmN3MPR7EntryIdEmPNS_13PlayStillCtrlEPNS0_10BufferAreaEbPNS0_14RawDevelopInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15PreChangeRatingEmN3MPR11ContentTypeENS0_11EntryNumberENS0_10RatingInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15ReadStillSingleEN3MPR7EntryIdEmPNS_13ReadStillCtrlEPNS0_10BufferAreaE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15ReleaseClustersEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15SetContentFocusEmN3MPR14EntryConditionENS0_7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15SetMovieRecModeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15SetPreLoadStillEmN3MPR14EntryConditionENS0_7EntryIdEmNS0_9StillTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15SetRecAudioTypeEPNS_14AudioTypeParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15SetRecXvYccInfoEPNS_10XvYccParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15SetScenarioInfoEPvmmmN3MPR8PlayModeEmmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15SetStillCamInfoEbPN3MPR7CamInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf15SetStillGpsInfoEbPN3MPR7GpsInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16AddHighlightMarkEmN3MPR8MarkTypeENS0_11TriggerTypeEPNS0_8RSMPointE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16ChangeDeviceNameEmPKcS1_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16ChangeResumeInfoEmN3MPR14EntryConditionENS0_7EntryIdENS0_16EntryContentTypeEmPNS0_8RSMPointEPS2_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16Dsys_CancelMountEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16EnterHighlightPbEmmN3MPR8PlayModeEmPNS0_10VMuteColorEmNS0_11MoviePbTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16EnterThumbnailPbEmN3MPR11ContentTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16GetAVIndexFileIDEmPh",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16GetContentResumeEmN3MPR14EntryConditionENS0_7EntryIdENS0_16EntryContentTypeEPbPS3_PS2_PNS0_8RSMPointE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16GetContentsCountEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16GetDcfObjectInfoEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16GetEntryInfoListEmN3MPR14EntryConditionENS0_7EntryIdEmPNS0_9EntryInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16GetExifCarryDataEPNS_23GetExifCarryDataInParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16GetSoundDataSizeEmN3MPR14EntryConditionENS0_7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16GetStillAttrInfoEN3MPR7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16PlayAviThumbnailEmPmPN3MPR7EntryIdEPNS_20PlayAviThumbnailCtrlE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16PlayHighlightBgmEN3MPR7EntryIdEPNS_20PlayHighlightBgmCtrlE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16PreDirectProtectEmN3MPR11ContentTypeENS0_11EntryNumberEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16SetContentResumeEmN3MPR14EntryConditionENS0_7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16SetDcfFilePrefixEmbPc",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16SetNumberingModeEmN3MPR9NumberingE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16SetRecDefinitionEPNS_16VResolutionParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16SetRecTvScanModeEPNS_11TvScanParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf16SnapShotBootInitEPNS_21SnapShotBootInitParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17CancelDubbingLoadEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17CheckDpofContentsEmN3MPR8DpofTypeENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17ClearContentFocusEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17ClearMovieRecModeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17DeleteDubbingListEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17DeleteHighlightPLEmN3MPR7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetDirectoryCountEmmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetDirectoryNamesEmmN3MPR7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetDubbingInhInfoEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetEditDivideInfoEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetEntryIdFromURIEmmmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetEventFromRangeEmN3MPR14EntryConditionENS0_7EntryIdERKNS0_5T_LTMES5_m",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetFolderDateSyncEmN3MPR14EntryConditionENS0_7EntryIdEPNS0_5T_LTME",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetFolderInfoListEmPN3MPR14FolderInfoListEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetIndexFilteringEmN3MPR14EntryConditionENS0_7EntryIdEmPNS_25GetIndexFilteringInfoListEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetMovieMediaInfoEmN3MPR11ContentTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetPlaylistRemainEmN3MPR11ContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetSkippedEntryIdEmN3MPR14EntryConditionENS0_7EntryIdElmbm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetStillMediaInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17GetStillPixelInfoEN3MPR7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17PrepareRelayMediaEPNS_16RelayTargetParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17ReleaseMemSubAreaEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17SetRecLoopRecModeEPNS_16LoopRecModeParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17SetRecMediaTargetEPNS_13RecMediaParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf17SetRecOUCrankInfoEPNS_12OUCrankParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18AddMarkForMovieRecEN3MPR8MarkTypeENS0_11TriggerTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18CancelCheckDubbingEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18CancelDubbingStartEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18ChangeRecDirectoryEmN3MPR7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18ClearContentResumeEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18CreateAppStructureEmPh",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18CreateRecDirectoryEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18EndContentGroupingEPNS_23EndContentGroupingParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18ExitAviThumbnailPbEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetClusterLocationEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetConsistencyInfoEmN3MPR14EntryConditionENS0_7EntryIdENS0_20ConsistencyCheckModeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetCurrentRecDirNoEmPm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetDemoContentInfoEmN3MPR11ContentTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetEntryIdInPeriodEmN3MPR14EntryConditionENS0_7EntryIdENS0_5T_LTMES3_m",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetFolderCountSyncEmN3MPR14EntryConditionENS0_7EntryIdEPm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetGroupDetailInfoEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetLastEntryIdSyncEmN3MPR14EntryConditionENS0_7EntryIdEPS2_PNS0_16EntryContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetNextEntryIdSyncEmPN3MPR7EntryIdEPNS0_14EntryConditionEPbS2_mb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18GetPrevEntryIdSyncEmPN3MPR7EntryIdEPNS0_14EntryConditionEPbS2_mb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18HighlightBgmPbStopEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18IsNeedSalvageResetEmPb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18LoadHighlightMovieEmmN3MPR8PlayModeEmNS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18MakeHighlightMovieEmmN3MPR8PlayModeEmPNS_14HighlightParamEmmbPNS_17HighlightBgmParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18NotifyPullOutMediaEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18PlayHighlightMovieEmN3MPR7EntryIdEPNS_22PlayHighlightMovieCtrlE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18RegeneLastTimeCodeEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18SaveHighlightMovieEN3MPR7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18SetAPP3ReserveModeEmbm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18SetDubbingDateCodeEN3MPR8DateCodeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18SetForceDecodeModeEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18SetTargetStillSizeEmN3MPR12StillRecTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf18UpdateEntryNumbersEmN3MPR11EntryNumberEmPS1_Pm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19AudioDecChangeSpeedEPNS_24AudioDecChangeSpeedParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf19CancelGetRepairInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19CancelPlayThumbnailEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19CancelReadThumbnailEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19ChangeRotationAngleEmN3MPR7EntryIdENS0_13RelativeAngleEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19CheckMetaDataExistsEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19CheckMetaLimitCountEmPb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19ClearHighlightMovieEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19DeleteHighlightMarkEmN3MPR7EntryIdENS0_11TriggerTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19EnterAviThumbnailPbEmN3MPR11ContentTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19GetBgmContentsCountEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19GetContentCountSyncEmN3MPR7EntryIdENS0_14EntryConditionEPmS3_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19GetContentTypesSyncEmN3MPR14EntryConditionENS0_7EntryIdEmPmPNS0_16EntryContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19GetDcfContentExtentEmN3MPR14EntryConditionENS0_7EntryIdENS0_13StillFileTypeENS0_6ExtentEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19GetDpofContentsInfoEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19GetFirstEntryIdSyncEmN3MPR14EntryConditionENS0_7EntryIdEPS2_PNS0_16EntryContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19GetLastFocusedMediaEPmPN3MPR16EntryContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19GetLastResumedMediaEPmPN3MPR16EntryContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19MakeWriteStillImageEPNS_20WriteStillImageParamEPN3MPR9StillInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19ReserveEntryNumbersEmmPN3MPR11EntryNumberE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19SetContentConditionEmN3MPR14EntryConditionENS0_14EntryGroupTypeENS0_17EntryCategoryTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19SetRecAriMnfiHiDataEPNS_9MnfiParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19SetRecLimitTimeInfoEPN3MPR16RecLimitTimeInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf19StopDriveEventCheckEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20BeginContentGroupingEPNS_25BeginContentGroupingParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20ChangeHighlightEntryEN3MPR7EntryIdENS0_9PlaySpeedE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20ClearForceDecodeModeEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20ConvEntryIdPostToPreEmN3MPR16EntryContentTypeENS0_7EntryIdENS0_14EntryConditionES2_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20ConvEntryIdPreToPostEmN3MPR14EntryConditionENS0_7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20DisposeRestoreStatusEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20GetContentFocusPointEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20GetContentsCountSyncEmN3MPR14EntryConditionENS0_7EntryIdEPm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20GetDubbingResultInfoEPmS0_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20GetEquivalentClusterEmN3MPR14EntryConditionES1_m",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20GetPreFirstMountInfoEPN3MPR17PreFirstMountInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20GetRestoreStatusListEmPN3MPR11RestoreInfoEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20SetContentFocusPointEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20SetRecAutoDivideTimeEPNS_19AutoDivideTimeParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20SetRecLoopRecRestartEPNS_19LoopRecRestartParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf20StartDriveEventCheckEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21CancelDeleteDirectoryEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21CancelPlayStillSingleEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21CancelReadStillSingleEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21ClearContentConditionEmN3MPR14EntryGroupTypeENS0_17EntryCategoryTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetContentProfileInfoEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetContentProtectInfoEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetContentResumePointEmN3MPR14EntryConditionENS0_7EntryIdENS0_16EntryContentTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetContentResumePointEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetDcfContentPropertyEmN3MPR14EntryConditionENS0_7EntryIdENS0_13StillFileTypeEPNS0_10BufferAreaEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetHighlightMovieInfoEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetHighlightSceneInfoEPN3MPR18HighlightSceneInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetMovieContentExtentEmN3MPR14EntryConditionENS0_7EntryIdENS0_6ExtentEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21GetMovieContentsCountEmN3MPR11ContentTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21SetContentResumePointEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21SetDcfCompositeConfigEbPN3MPR14CompositConfigEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21SetGroupToDubbingListEN3MPR7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21SetMp4CompositeConfigEbPmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf21SetRemainCaptureCountEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22CancelPlayAviThumbnailEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22ChangeHighlightPbSpeedEN3MPR9PlaySpeedE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22CheckAppStructureExistEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22CheckEditHighlightMarkEmN3MPR14EntryConditionENS0_7EntryIdENS0_8MarkTypeENS0_11TriggerTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22ClearContentFocusPointEmmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22GetBurstShotGroupCountEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22GetCurrentRecDirectoryEmPN3MPR7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22GetDirectoryCreateTimeEmmN3MPR7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22GetEntryIdPositionSyncEmN3MPR7EntryIdENS0_14EntryConditionEPmS3_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22GetHighlightMovieCountEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22GetStillContentsRemainEmN3MPR12StillRecTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22GetStillContentsRemainEmN3MPR12StillRecTypeEmNS0_14RemainCalcModeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22GetTotalPbTimeInFolderEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22SetMediaSizeMarginSyncEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf22SetStillSizeMarginSyncEmmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf23AddContentToDubbingListEN3MPR7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf23ClearContentResumePointEmmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf23CreateRecDirectoryMultiEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf23GetLastFocusContentTypeEmPN3MPR16EntryContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf23GetMovieContentPropertyEmN3MPR14EntryConditionENS0_7EntryIdEPNS0_10BufferAreaEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf23SetDubbingAriMnfiHiDataEPh",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24CancelLoadHighlightMovieEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24CancelMakeHighlightMovieEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24CancelPlayHighlightMovieEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24CheckDifferenceOfContentEmN3MPR11ContentTypeENS0_10DeviceTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24DeleteAllFromDubbingListEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24GetContentsCountInFolderEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24GetDcfContentExtentCountEmN3MPR14EntryConditionENS0_7EntryIdENS0_13StillFileTypeENS0_6ExtentEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24GetLastResumeContentTypeEmPN3MPR16EntryContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24NotifyDeviceDisconnectedEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24PlayStillSingleByAddressEmPNS_24StillDecodeCtrlByAddressEN3MPR12RotateDegreeENS2_15StillColorSpaceES4_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24SetCallbackForMprLibSyncEN3MPR16MprLibTargetFuncE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24SetRecFaceDetectionParamEPNS_15FaceDetectParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24SetRecLoopFragmentNumberEPNS_23LoopFragmentNumberParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf24SetRepresentativeContentEPNS_29SetRepresentativeContentParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25CheckRequiredCountOfMediaEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25ClearReservedEntryNumbersEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25EndGetClustersInRectangleEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25GetAVIndexContentInfoListEmmmmN3MPR14EntryConditionEPvm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25GetAviContentSpecificInfoEmN3MPR14EntryConditionENS0_7EntryIdENS0_13StillFileTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25GetBurstShotGroupInfoSyncEmN3MPR14EntryConditionENS0_7EntryIdEPNS0_18BurstShotGroupInfoE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25GetGpsDataHeaderByteArrayEmN3MPR14EntryConditionENS0_7EntryIdEmPhm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25GetGroupContentsCountListEmN3MPR14EntryConditionENS0_7EntryIdEmPNS0_20GrpContentsCountListEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25GetHighlightMoviePropertyEmN3MPR7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25PauseUpdateResumePositionEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25PauseUpdateResumePositionEmb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25PreRegisterDcfContentSyncEmN3MPR5T_LTMENS0_10DcfObjInfoEttNS0_12CategoryTypeEmPb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf25SetArtistAndCopyRightTagsEbPN3MPR10BufferAreaEbS2_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf26ClearCallbackForMprLibSyncEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf26ExecGetClustersInRectangleEmN3MPR14EntryConditionENS0_7EntryIdEmPmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf26GetDirectoryCreateTimeSyncEmmN3MPR7EntryIdEPNS0_5T_LTME",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf26GetMovieContentExtentCountEmN3MPR14EntryConditionENS0_7EntryIdENS0_6ExtentEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf26SetDifferenceToDubbingListEN3MPR16EntryContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf27BeginGetClustersInRectangleEmN3MPR14EntryConditionENS0_7EntryIdENS0_12GeoRectangleEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf27CancelSetGroupToDubbingListEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf27ClearDifferenceDubbingPointEmN3MPR11ContentTypeENS0_10DeviceTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf27GetClusterContentsCountListEmN3MPR14EntryConditionENS0_7EntryIdEmPNS0_21GrpIndexContentsCountEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf27GetMp4AutoDividedGroupCountEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf27GetSkippedEntryIdInFileTypeEmN3MPR14EntryConditionENS0_7EntryIdElNS0_13StillFileTypeEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf27SetStillRemainCalculateModeEmN3MPR24StillRemainCalculateModeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf28CheckSeveralMoviesRecordableEmN3MPR11ContentTypeENS0_9VPictSizeENS0_8VQualityENS0_9AudioTypeEmmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf28DeleteContentFromDubbingListEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf28GetAllGroupContentsCountListEmN3MPR14EntryConditionENS0_7EntryIdEmPNS0_20GrpContentsCountListEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf28GetHighlightMovieBgmPropertyEmN3MPR7EntryIdEPmmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf28GetProtectedContentCountSyncEmN3MPR11ContentTypeEPm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf28UpdateDifferenceDubbingPointEmN3MPR11ContentTypeENS0_10DeviceTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf30CancelCheckDifferenceOfContentEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf30GetLoopRecReservedContentCountEmN3MPR11ContentTypeEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf31CancelCheckRequiredCountOfMediaEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf31GetNextCreateRecDirectoryNumberEmPt",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf31SetAPP3ReserveModeSyncForMprLibEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf32CancelSetDifferenceToDubbingListEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf32CheckRecordingEnableContentCountEmN3MPR11ContentTypeEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf32GetGpsDataHeaderByteArrayMaxSizeEmPm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf32GetLastPreRegisterDCFContentSyncEmN3MPR14EntryConditionENS0_7EntryIdEPbS3_PS2_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf33EndConvertBurstShotGrpToConditionEmN3MPR14EntryConditionENS0_7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf33RunConvertBurstShotGrpToConditionEmN3MPR14EntryConditionENS0_7EntryIdEmmmPS2_m",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf35BeginConvertBurstShotGrpToConditionEmN3MPR14EntryConditionENS0_7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf35GetProtectedContentCountInGroupSyncEmPN3MPR7EntryIdEPNS0_14EntryConditionEPm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf36GetNextCreateRecDirectoryNumberMultiEmmPt",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf37GetEntryIdFromDirectoryFileNumberSyncEmttN3MPR11ContentTypeENS0_14EntryConditionEPbPNS0_7EntryIdE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf38EndConvertMp4AutoDividedGrpToConditionEmN3MPR14EntryConditionENS0_7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf38RunConvertMp4AutoDividedGrpToConditionEmN3MPR14EntryConditionENS0_7EntryIdEmmmPS2_m",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf40BeginConvertMp4AutoDividedGrpToConditionEmN3MPR14EntryConditionENS0_7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf41SucceedSoundDataToStillImageSyncForMprLibERN3MPR16StillDataAreaDivERNS0_16SoundDataAreaAllEPS1_PS3_",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf4CopyEmN3MPR11ContentTypeEPNS0_7EntryIdEmS2_m",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf4LoadEmN3MPR11ContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf4LoadEmN3MPR11ContentTypeEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf4MoveEmN3MPR11ContentTypeEPNS0_7EntryIdEmS2_m",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf5EjectEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf5MountEmPNS_10MountParamE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf6DeleteEmN3MPR11ContentTypeEPNS0_7EntryIdEmPmmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf6DeleteEmN3MPR11ContentTypeEPNS0_7EntryIdEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf6DivideEmN3MPR11ContentTypeENS0_7EntryIdEPNS0_8RSMPointEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf6ImportEPKcS1_PKN3MPR5T_LTME",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf6PbStopEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf6ResumeEbN3MPR8BootTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf6UnloadEmN3MPR11ContentTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf6UnloadEmN3MPR11ContentTypeEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf7EncOpenEPNS_12EncOpenParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9559"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf7EncStopEPNS_12EncStopParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9559"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf7ExitRecEPNS_12ExitRecParamEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf7PowerOnEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf7ProtectEmN3MPR11ContentTypeEPNS0_7EntryIdEmbm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf7RecStopEPNS_14RecTargetParamEmb",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9559"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf7RestoreEmmN3MPR11SalvageTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf7SalvageEmmN3MPR11SalvageTypeE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf7SuspendEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf7USBExitEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf7UnmountEmbbPN3MPR19ModelConfigFileDataEb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf8EncCloseEPNS_13EncCloseParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9559"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf8EncStartEPNS_13EncStartParamE",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9559"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf8EnterRecEPNS_13EnterRecParamEmm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf8PowerOffEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf8RecStartEPNS_14RecTargetParamEm",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9559"
+      ]
+    },
+    {
+      "symbol": "_ZN5MprIf8USBEntryEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf9EndImportEv",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf9GetRemainEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf9IsSpfFileEmN3MPR14EntryConditionENS0_7EntryIdEm",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf9PlayMovieEmN3MPR7EntryIdEPNS0_8RSMPointEPNS_13PlayMovieCtrlE",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MprIf9RepairAviEPhb",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN7MprCtrl10GetMediaIdEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl10GetRecLineEjPj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl11GetTvSystemEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl11IsOledPanelEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl12AcquireEnterENS_9EnterTypeEPj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl12GetFixedAreaENS_13FixedAreaTypeEPPvPj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl12GetModelNameEPc",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl12IsGpsSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl12ReleaseEnterENS_9EnterTypeEPj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl13GetDeviceTypeEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl13GetEnterCountENS_9EnterTypeEPj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl13GetRamMapTypeEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl13IsTcUbSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl14CreateMMgrExecEjNS_12CreateIfTypeE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl14DeleteMMgrExecEjNS_12CreateIfTypeE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl14GetMediaIdListEjPjS0_",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl14GetSystemColorENS_11SystemColorEPh",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl14ReleaseRecLineEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl14SetAriMnfiDataEN3MPR11ContentTypeENS0_8VQualityEPh",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl15GetLine2MediaIdEjPj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl15GetModelVersionEPtS0_",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl15GetRecLimitTimeEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl15GetSerialNumberEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl15GetStillRecInfoEPN9DefStruct13StillSizeInfoEPiS3_",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl15GetStillRecInfoEPN9DefStruct13StillSizeInfoEPiS3_Pj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl15IsMusashiKojiroEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl15SetVideoQualityEPcPN9DefStruct8VQualityE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl16GetAcBatteryInfoEPN10UpmWrapper9PowerTypeEPjPNS0_16BatteryCheckInfoENS0_14ThresholdValueE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl16GetStillDataInfoEiiiiiiPN12MprCtrlStill13StillDataInfoE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl16IsCaptureIdTableEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl16mp_eventSwitcherE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl17GetColorSpaceInfoEPc",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl17GetStillDataTableEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl17GetStillSizeTableEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl17IsMultiRecSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl19IsDfeSupportDualRecEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl19IsDualRecOver18MbpsEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl19IsStillCacheSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl20GetStillDataTableNumEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl20IsRawPhysAddrSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl20IsSoftwareTagSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl22Get4KStillHdmiWaitTimeEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl22GetDualRecCaptureCountEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl22GetMediaTransferRateDVEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl22GetSupportContentTypesEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl22IsNetworkWriteTestModeEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl22UpdateMediaIdOfRecLineEjj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl24GetMediaTransferRateXAVCEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl24GetMonFltFlagObjImporterEPbS0_S0_",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl24GetStillCacheReleaseTypeEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl24IsSerialNumberRecSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl25GetCaptureIdTableMaxCountEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl25GetDualRecMovieMaxBitrateEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl26GetMaxDpofRegistContentNumEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl26IsStillPlayOnMemorySupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl27GetMediaTransferRate100MbpsEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl27IsAcceptChangeStillSizeInfoEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl27IsZoomContentsChangeSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl28Get4kPlaybackRestrictionTypeEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl28GetMaxSelectContentNumOnEditEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl28GetMediaTransferRateMultiRecEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl28IsStillRawDevelopmentSupportEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl31GetMaxSelectContentNumOnDubbingEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl8IsDvModeEv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl8mp_mprIfE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl9GetDsysIdEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl9GetMMgrIdEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN7MprCtrl9GetMonFltEj",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9MprFileIf13WriteAndFlushEPvPKvmPm",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9MprFileIf4OpenEPKcN3MPR8OpenModeEPPv",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9MprFileIf4StatEPKcPN3MPR4StatE",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9MprFileIf5CloseEPvb",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    },
+    {
+      "symbol": "_ZN9MprFileIf6RemoveEPKc",
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "CallbackPointForMprAcsr",
+      "occurrences": 1,
+      "sample_vaddr": "0x0104d094",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8568"
+      ]
+    },
+    {
+      "tag": "InfMovieEncoder",
+      "occurrences": 413,
+      "sample_vaddr": "0x00eceb39",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "MP4",
+      "occurrences": 9,
+      "sample_vaddr": "0x01004e7e",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8568"
+      ]
+    },
+    {
+      "tag": "MP4AVC",
+      "occurrences": 1,
+      "sample_vaddr": "0x01054328",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8568"
+      ]
+    },
+    {
+      "tag": "MprAcsr",
+      "occurrences": 244,
+      "sample_vaddr": "0x01025c6c",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "tag": "PARAMID_HAS_XAVC_ERROR",
+      "occurrences": 1,
+      "sample_vaddr": "0x00fa14d1",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8568"
+      ]
+    },
+    {
+      "tag": "PARAMID_XAVC_REPAIR",
+      "occurrences": 3,
+      "sample_vaddr": "0x00f9e56f",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8546"
+      ]
+    },
+    {
+      "tag": "SetMp4CompositeConfig",
+      "occurrences": 1,
+      "sample_vaddr": "0x01042af1",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8568"
+      ]
+    },
+    {
+      "tag": "XAVC",
+      "occurrences": 2,
+      "sample_vaddr": "0x01004b45",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2742",
+        "E8546"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 14,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 14,
+    "spec_ready": 0,
+    "sample_entries": [
+      {
+        "vaddr": "0x00527c6c",
+        "name": "ModelDemoMoviePbToInstance"
+      },
+      {
+        "vaddr": "0x005d9e24",
+        "name": "ModelMediaDemoMovieToInstance"
+      },
+      {
+        "vaddr": "0x006190a4",
+        "name": "ModelMovieRecToInstance"
+      },
+      {
+        "vaddr": "0x00639b78",
+        "name": "ModelMovieRecManualSubToInstance"
+      },
+      {
+        "vaddr": "0x0065e7cc",
+        "name": "GRM_fbrmSetScreenPreference"
+      },
+      {
+        "vaddr": "0x00847f5c",
+        "name": "_Z17blogEventSequence15BlogViewOrModeli21BlogEventSequenceTypeiii"
+      },
+      {
+        "vaddr": "0x00847fa0",
+        "name": "_Z17blogEventSequence15BlogViewOrModeli21BlogEventSequenceTypeiiiP5Event"
+      },
+      {
+        "vaddr": "0x00848026",
+        "name": "_Z17blogEventSequence15BlogViewOrModeli21BlogEventSequenceTypeiiii"
+      },
+      {
+        "vaddr": "0x008f8b54",
+        "name": "ObjMovieRecorder_Create"
+      },
+      {
+        "vaddr": "0x008f8b7a",
+        "name": "ObjMovieRecorder_Destroy"
+      },
+      {
+        "vaddr": "0x008f8b88",
+        "name": "ObjMovieRecorder_Init"
+      },
+      {
+        "vaddr": "0x008f8b98",
+        "name": "ObjMovieRecorder_Exit"
+      },
+      {
+        "vaddr": "0x008f8ba4",
+        "name": "ObjMovieRecorder_RegisterCommand"
+      },
+      {
+        "vaddr": "0x008f8bb0",
+        "name": "ObjMovieRecorder_UnregisterCommand"
+      }
+    ],
+    "states": {}
+  }
+}

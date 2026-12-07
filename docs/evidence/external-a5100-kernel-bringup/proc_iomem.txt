@@ -1,0 +1,39 @@
+00000000-00003fff : arm7sram
+00011000-00011fff : arm7io
+00020000-0002ffff : nandreg
+10000000-1000ffff : nandc
+80000000-8fffffff : System RAM
+  80038000-80337023 : Kernel text
+  80362000-803b9547 : Kernel data
+90000000-907fffff : System RAM
+90800000-90ffffff : System RAM
+91000000-917fffff : System RAM
+91800000-91ffffff : System RAM
+92000000-927fffff : System RAM
+92800000-92ffffff : System RAM
+93000000-937fffff : System RAM
+93800000-93ffffff : System RAM
+94000000-947fffff : System RAM
+94800000-94ffffff : System RAM
+95000000-957fffff : System RAM
+95800000-95ffffff : System RAM
+96000000-967fffff : System RAM
+96800000-96ffffff : System RAM
+97000000-977fffff : System RAM
+97800000-97ffffff : System RAM
+98000000-987fffff : System RAM
+98800000-98ffffff : System RAM
+99000000-997fffff : System RAM
+99800000-99ffffff : System RAM
+9a000000-9a7fffff : System RAM
+9a800000-9affffff : System RAM
+9b000000-9b7fffff : System RAM
+9b800000-9bffffff : System RAM
+9c000000-bfffffff : System RAM
+f0200000-f0200fff : f_usb20ho_ehci.0
+f0201000-f0201fff : f_usb20ho_ohci.0
+f0210000-f022ffff : f_usb20hdc_udc.0
+f2000000-f2000fff : uart0
+  f2000000-f2000fff : cxd90014-uart
+f2002000-f2002fff : uart2
+  f2002000-f2002fff : cxd90014-uart

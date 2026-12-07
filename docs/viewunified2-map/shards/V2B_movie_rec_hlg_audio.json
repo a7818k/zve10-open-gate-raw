@@ -1,0 +1,781 @@
+{
+  "schema": "viewunified2-shard-v1",
+  "domain": "V2B",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "Movie REC, _169 layouts, HLG, TcUb & Audio UI",
+  "description": "MovieRecView, _169 movie REC layouts, ACT_HLG, PAS_TcUbCombo & AudioRecLevelDial.",
+  "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
+  "abi_items": [
+    {
+      "id": "movie-rec-169-layout-abi",
+      "state": "SPEC_READY",
+      "description": "MovieRecView and _169-only movie REC layout hierarchy",
+      "evidence": [
+        "E9377",
+        "E9401"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "_ZN17CmnViewPbOpenUtil17setCloseMovieInfoEi",
+      "vaddr": "0x002ca86c",
+      "size": 16,
+      "cpp_class": "CmnViewPbOpenUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewPbOpenUtil17getCloseMovieInfoEv",
+      "vaddr": "0x002ca87c",
+      "size": 16,
+      "cpp_class": "CmnViewPbOpenUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN12CmnViewFocus33requestToBackup_AF_C_In_MovieModeEii",
+      "vaddr": "0x002cd7d8",
+      "size": 120,
+      "cpp_class": "CmnViewFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnMovieRecUtilD1Ev",
+      "vaddr": "0x002f0608",
+      "size": 36,
+      "cpp_class": "CmnMovieRecUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnMovieRecUtilC1Ev",
+      "vaddr": "0x002f0640",
+      "size": 36,
+      "cpp_class": "CmnMovieRecUtil",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser43Layoutlayout_CMN_M_PLAY_MOVIE_PHOTO_CAPTUREC1Ev",
+      "vaddr": "0x003a6e0c",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser41Layoutlayout_CMN_M_PLAY_MOVIE_WITH_FOOTERC1Ev",
+      "vaddr": "0x003a6e30",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser47Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLE_MOVIEC1Ev",
+      "vaddr": "0x003a6f08",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser41Layoutlayout_CMN_M_PLAY_SINGLE_MOVIE_PLAYC1Ev",
+      "vaddr": "0x003a6f98",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network29LayoutM_LAYOUT_PLAY_MOVIEINFOC1Ev",
+      "vaddr": "0x003aece4",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnFor4kMoviePb17is4KMoviePbEnableEv",
+      "vaddr": "0x004002a0",
+      "size": 36,
+      "cpp_class": "CmnFor4kMoviePb",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnFor4kMoviePb13isHDMIConnectEv",
+      "vaddr": "0x004002c4",
+      "size": 96,
+      "cpp_class": "CmnFor4kMoviePb",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnFor4kMoviePb10is4kEnableEv",
+      "vaddr": "0x00400324",
+      "size": 66,
+      "cpp_class": "CmnFor4kMoviePb",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus18getMovieModeStatusEv",
+      "vaddr": "0x00410e98",
+      "size": 28,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus18getIroIroMovieFlagEv",
+      "vaddr": "0x0041103c",
+      "size": 28,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus22getMoviePlaybackStatusEv",
+      "vaddr": "0x00411138",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus22setMoviePlaybackStatusEb",
+      "vaddr": "0x00411150",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus40setFocusMagnificationWorkingFlagForMovieEb",
+      "vaddr": "0x00411168",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus33setLcdYuvMuteRequiredinMonitorOFFEb",
+      "vaddr": "0x00411f1c",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19CmnViewBigModelUtil25isRecModeDivideStillMovieEv",
+      "vaddr": "0x0041952a",
+      "size": 22,
+      "cpp_class": "CmnViewBigModelUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19ACT_IconMovieFormat16WidgetUpdateSyncEv",
+      "vaddr": "0x004a1328",
+      "size": 48,
+      "cpp_class": "ACT_IconMovieFormat",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19ACT_AudioLevelMeter4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004a70d4",
+      "size": 44,
+      "cpp_class": "ACT_AudioLevelMeter",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21ACT_IconMediaMovieRec4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004a7354",
+      "size": 44,
+      "cpp_class": "ACT_IconMediaMovieRec",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23ACT_IconMovieRecQuality4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004acf78",
+      "size": 44,
+      "cpp_class": "ACT_IconMovieRecQuality",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN16ACT_MovieQuality4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004b09ac",
+      "size": 44,
+      "cpp_class": "ACT_MovieQuality",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z22Check_ACT_MovieQualityPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004b0a9c",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN22ACT_AudioLevelMeter5Ch4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004c889c",
+      "size": 44,
+      "cpp_class": "ACT_AudioLevelMeter5Ch",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_IconMovieAngle4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004ca9b8",
+      "size": 44,
+      "cpp_class": "ACT_IconMovieAngle",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN20ACT_LabelMovieRemain4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004dbe88",
+      "size": 44,
+      "cpp_class": "ACT_LabelMovieRemain",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN20ACT_IconExpModeMovie4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004ead90",
+      "size": 44,
+      "cpp_class": "ACT_IconExpModeMovie",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN20ACT_LabelMovieStanby4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00508c08",
+      "size": 44,
+      "cpp_class": "ACT_LabelMovieStanby",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25ACT_IconMediaMovieDualRec4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00509820",
+      "size": 44,
+      "cpp_class": "ACT_IconMediaMovieDualRec",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19ACT_IconMovieFormat4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0050a93c",
+      "size": 44,
+      "cpp_class": "ACT_IconMovieFormat",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z25Check_ACT_IconMovieFormatPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0050aa2c",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN16ACT_MovieQuality16WidgetUpdateSyncEv",
+      "vaddr": "0x00514834",
+      "size": 48,
+      "cpp_class": "ACT_MovieQuality",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_IconMovieAudio4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00515bd8",
+      "size": 44,
+      "cpp_class": "ACT_IconMovieAudio",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28ACT_LabelMovieRemainRelayRec4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0051bfe0",
+      "size": 44,
+      "cpp_class": "ACT_LabelMovieRemainRelayRec",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21ACT_LabelMovieRecTime4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00529bec",
+      "size": 44,
+      "cpp_class": "ACT_LabelMovieRecTime",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23ACT_IconMovieFileFormat4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0052f508",
+      "size": 44,
+      "cpp_class": "ACT_IconMovieFileFormat",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21ACT_AudioRecLevelDial4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0052fde8",
+      "size": 44,
+      "cpp_class": "ACT_AudioRecLevelDial",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29ACT_LabelMovieRecTimeWithTCUB4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00531894",
+      "size": 44,
+      "cpp_class": "ACT_LabelMovieRecTimeWithTCUB",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z35Check_ACT_LabelMovieRecTimeWithTCUBPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00531974",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13ACT_AudioMode4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0053c1c0",
+      "size": 44,
+      "cpp_class": "ACT_AudioMode",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN11ACT_IconHlg4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0053f924",
+      "size": 44,
+      "cpp_class": "ACT_IconHlg",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN11ACT_BarZoom14movieModeCheckEb",
+      "vaddr": "0x00549c92",
+      "size": 10,
+      "cpp_class": "ACT_BarZoom",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28ACT_LabelMovieStanbyWithTCUB4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0054f3d4",
+      "size": 44,
+      "cpp_class": "ACT_LabelMovieStanbyWithTCUB",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13PAS_TcUbCombo4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x005749d4",
+      "size": 44,
+      "cpp_class": "PAS_TcUbCombo",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13PAS_TcUbCombo12getTcUbValueEv",
+      "vaddr": "0x00575264",
+      "size": 10,
+      "cpp_class": "PAS_TcUbCombo",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13PAS_TcUbCombo14setEnableStateEb",
+      "vaddr": "0x00575278",
+      "size": 40,
+      "cpp_class": "PAS_TcUbCombo",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13PAS_TcUbCombo17setHighlightImageEb",
+      "vaddr": "0x005752ac",
+      "size": 176,
+      "cpp_class": "PAS_TcUbCombo",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z19Check_PAS_TcUbComboPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0057535c",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13PAS_TcUbCombo12setTcUbValueEi",
+      "vaddr": "0x00575618",
+      "size": 26,
+      "cpp_class": "PAS_TcUbCombo",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13PAS_TcUbCombo10onKeyPressE17WGT_MoveDirection",
+      "vaddr": "0x00575632",
+      "size": 58,
+      "cpp_class": "PAS_TcUbCombo",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13PAS_TcUbCombo14setTimeCounterE14WGT_TimeFormat",
+      "vaddr": "0x00575888",
+      "size": 504,
+      "cpp_class": "PAS_TcUbCombo",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13PAS_TcUbCombo15setIntervalTimeEb",
+      "vaddr": "0x00575a80",
+      "size": 22,
+      "cpp_class": "PAS_TcUbCombo",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN12PAS_TcubCtrl4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x005c608c",
+      "size": 44,
+      "cpp_class": "PAS_TcubCtrl",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z18Check_PAS_TcubCtrlPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x005c6154",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN12PAS_TcubCtrl15setForceLineoutEb",
+      "vaddr": "0x005c6160",
+      "size": 14,
+      "cpp_class": "PAS_TcubCtrl",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "ViewMovieExpModeToInstance",
+      "vaddr": "0x005e13a8",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "ViewMovieRecPatchToInstance",
+      "vaddr": "0x006271b8",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN17ViewMovieRecPatch13doTestCommandEP9ParamList",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "ACT_AudioRecLevelDial",
+      "occurrences": 5,
+      "sample_vaddr": "0x007d325c",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "ACT_HLG",
+      "occurrences": 4,
+      "sample_vaddr": "0x007d135d",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9377",
+        "E9401"
+      ]
+    },
+    {
+      "tag": "ACT_ICONMOVIERECQUALITY",
+      "occurrences": 1,
+      "sample_vaddr": "0x007bc1a0",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "tag": "MovieRecView",
+      "occurrences": 2,
+      "sample_vaddr": "0x007d1650",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9377",
+        "E9401"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 60,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 23,
+    "spec_ready": 37,
+    "sample_entries": [
+      {
+        "vaddr": "0x002ca86c",
+        "name": "_ZN17CmnViewPbOpenUtil17setCloseMovieInfoEi"
+      },
+      {
+        "vaddr": "0x002ca87c",
+        "name": "_ZN17CmnViewPbOpenUtil17getCloseMovieInfoEv"
+      },
+      {
+        "vaddr": "0x002cd7d8",
+        "name": "_ZN12CmnViewFocus33requestToBackup_AF_C_In_MovieModeEii"
+      },
+      {
+        "vaddr": "0x002f0608",
+        "name": "_ZN15CmnMovieRecUtilD1Ev"
+      },
+      {
+        "vaddr": "0x002f0640",
+        "name": "_ZN15CmnMovieRecUtilC1Ev"
+      },
+      {
+        "vaddr": "0x003a6e0c",
+        "name": "_ZN17LG_master_browser43Layoutlayout_CMN_M_PLAY_MOVIE_PHOTO_CAPTUREC1Ev"
+      },
+      {
+        "vaddr": "0x003a6e30",
+        "name": "_ZN17LG_master_browser41Layoutlayout_CMN_M_PLAY_MOVIE_WITH_FOOTERC1Ev"
+      },
+      {
+        "vaddr": "0x003a6f08",
+        "name": "_ZN17LG_master_browser47Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLE_MOVIEC1Ev"
+      },
+      {
+        "vaddr": "0x003a6f98",
+        "name": "_ZN17LG_master_browser41Layoutlayout_CMN_M_PLAY_SINGLE_MOVIE_PLAYC1Ev"
+      },
+      {
+        "vaddr": "0x003aece4",
+        "name": "_ZN17LG_master_network29LayoutM_LAYOUT_PLAY_MOVIEINFOC1Ev"
+      },
+      {
+        "vaddr": "0x004002a0",
+        "name": "_ZN15CmnFor4kMoviePb17is4KMoviePbEnableEv"
+      },
+      {
+        "vaddr": "0x004002c4",
+        "name": "_ZN15CmnFor4kMoviePb13isHDMIConnectEv"
+      },
+      {
+        "vaddr": "0x00400324",
+        "name": "_ZN15CmnFor4kMoviePb10is4kEnableEv"
+      },
+      {
+        "vaddr": "0x00410e98",
+        "name": "_ZN27CmnForUseMultipleViewStatus18getMovieModeStatusEv"
+      },
+      {
+        "vaddr": "0x0041103c",
+        "name": "_ZN27CmnForUseMultipleViewStatus18getIroIroMovieFlagEv"
+      },
+      {
+        "vaddr": "0x00411138",
+        "name": "_ZN27CmnForUseMultipleViewStatus22getMoviePlaybackStatusEv"
+      },
+      {
+        "vaddr": "0x00411150",
+        "name": "_ZN27CmnForUseMultipleViewStatus22setMoviePlaybackStatusEb"
+      },
+      {
+        "vaddr": "0x00411168",
+        "name": "_ZN27CmnForUseMultipleViewStatus40setFocusMagnificationWorkingFlagForMovieEb"
+      },
+      {
+        "vaddr": "0x00411f1c",
+        "name": "_ZN27CmnForUseMultipleViewStatus33setLcdYuvMuteRequiredinMonitorOFFEb"
+      },
+      {
+        "vaddr": "0x0041952a",
+        "name": "_ZN19CmnViewBigModelUtil25isRecModeDivideStillMovieEv"
+      },
+      {
+        "vaddr": "0x004a1328",
+        "name": "_ZN19ACT_IconMovieFormat16WidgetUpdateSyncEv"
+      },
+      {
+        "vaddr": "0x004a70d4",
+        "name": "_ZN19ACT_AudioLevelMeter4castEPN2ux6wgtsys6WidgetE"
+      },
+      {
+        "vaddr": "0x004a7354",
+        "name": "_ZN21ACT_IconMediaMovieRec4castEPN2ux6wgtsys6WidgetE"
+      },
+      {
+        "vaddr": "0x004acf78",
+        "name": "_ZN23ACT_IconMovieRecQuality4castEPN2ux6wgtsys6WidgetE"
+      },
+      {
+        "vaddr": "0x004b09ac",
+        "name": "_ZN16ACT_MovieQuality4castEPN2ux6wgtsys6WidgetE"
+      }
+    ],
+    "states": {}
+  }
+}

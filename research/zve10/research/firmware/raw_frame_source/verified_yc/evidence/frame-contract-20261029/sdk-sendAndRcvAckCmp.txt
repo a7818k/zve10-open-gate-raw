@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN17OBJAVBBCBASECLASS5SdfCh16sendAndRcvAckCmpEPvtS1_tS1_t @0x366f0
+[disassembly stripped] 0x000366f0..0x000367fe (113 instructions)
+  direct_calls: 0x0002add4, 0x0002b004, 0x0002bd30, 0x0002c280, 0x0002cbc4

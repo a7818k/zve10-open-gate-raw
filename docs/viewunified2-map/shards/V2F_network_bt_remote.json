@@ -1,0 +1,879 @@
+{
+  "schema": "viewunified2-shard-v1",
+  "domain": "V2F",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "Network, Bluetooth Remote, USB/HDMI & External UI",
+  "description": "LG_master_network, CmnViewBTRemoteCtrlUtil, USB/HDMI & external interfaces.",
+  "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
+  "abi_items": [],
+  "exports": [
+    {
+      "symbol": "_ZN26CmnViewNetworkStatusViewer9setStatusEii",
+      "vaddr": "0x002d5ade",
+      "size": 42,
+      "cpp_class": "CmnViewNetworkStatusViewer",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewFeatureManager21isWiFiDiademSupportedEv",
+      "vaddr": "0x002fb804",
+      "size": 16,
+      "cpp_class": "CmnViewFeatureManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewFeatureManager20isWiFiMultiSupportedEv",
+      "vaddr": "0x002fb8c0",
+      "size": 20,
+      "cpp_class": "CmnViewFeatureManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewFeatureManager24isWifiGeneralApSupportedEv",
+      "vaddr": "0x002fb8d4",
+      "size": 20,
+      "cpp_class": "CmnViewFeatureManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser37Layoutlayout_CMN_M_PLAY_PLAY_SELFDIAGC1Ev",
+      "vaddr": "0x003a6e9c",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser41Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLEC1Ev",
+      "vaddr": "0x003a6ec0",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser54Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLE_WITHOUT_INFOC1Ev",
+      "vaddr": "0x003a6f74",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser35Layoutlayout_CMN_M_PLAY_TOUCH_ICONSC1Ev",
+      "vaddr": "0x003a704c",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser36Layoutlayout_CMN_M_PLAY_WITHOUT_INFOC1Ev",
+      "vaddr": "0x003a7094",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser23LayoutCMN_M_PLAY_FOOTERC1Ev",
+      "vaddr": "0x003a70b8",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser25LayoutCMN_M_PLAY_SET_JUMPC1Ev",
+      "vaddr": "0x003a7100",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15LG_master_other39Layoutlayout_CMN_M_OTHER_USB_CONNECTINGC1Ev",
+      "vaddr": "0x003ad268",
+      "size": 36,
+      "cpp_class": "LG_master_other",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network62Layoutlayout_CMN_M_43_5W_SET_CONNECTINGWITHSMARTPHONE_CARDINFOC1Ev",
+      "vaddr": "0x003ae5b8",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network78Layoutlayout_CMN_M_43_5W_SET_CONNECTINGWITHSMARTPHONE_CONNECTIONINFO_RECORDINGC1Ev",
+      "vaddr": "0x003ae5dc",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network93Layoutlayout_CMN_M_43_5W_SET_CONNECTIONWITHSMARTPHONE_CONNECTIONINFO_RECORDING_NO_CARD_FOOTERC1Ev",
+      "vaddr": "0x003ae600",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network92Layoutlayout_CMN_M_43_5W_SET_CONNECTIONWITHSMARTPHONE_CONNECTIONINFO_RECORDING_STATUS_FOOTERC1Ev",
+      "vaddr": "0x003ae624",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network45LayoutLAYOUT_ID_43_5W_CENTER_BUTTON_IN_DIALOGC1Ev",
+      "vaddr": "0x003ae648",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network39LayoutLAYOUT_ID_43_5W_OTHER_SELECTLIST4C1Ev",
+      "vaddr": "0x003ae6b4",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network51LayoutM_LAYOUT_43_5W_PLAY_VIEWONTV_SELECT_TV_DETAILC1Ev",
+      "vaddr": "0x003ae6fc",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network44LayoutM_LAYOUT_43_5W_SET_ACCESSPOINT_AP_LISTC1Ev",
+      "vaddr": "0x003ae720",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network52LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_AP_LIST_DETAILC1Ev",
+      "vaddr": "0x003ae744",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network59LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_DELETE_CONFIRM_DIALOGC1Ev",
+      "vaddr": "0x003ae768",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network44LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_IP_SETC1Ev",
+      "vaddr": "0x003ae78c",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network51LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_REGISTERED_APC1Ev",
+      "vaddr": "0x003ae7b0",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network46LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_SSID_SETC1Ev",
+      "vaddr": "0x003ae7d4",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network40LayoutLAYOUT_ID_43_5W_SET_COMMON_EDITBOXC1Ev",
+      "vaddr": "0x003ae7f8",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network60LayoutM_LAYOUT_43_5W_SET_CONNECTINGWITHSMARTPHONE_CONNECTIONC1Ev",
+      "vaddr": "0x003ae81c",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network64LayoutM_LAYOUT_43_5W_SET_CONNECTINGWITHSMARTPHONE_CONNECTIONINFOC1Ev",
+      "vaddr": "0x003ae840",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network47LayoutLAYOUT_ID_43_5W_SET_MACADDRESS_CENTERAREAC1Ev",
+      "vaddr": "0x003ae864",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network52LayoutM_LAYOUT_43_5W_SET_NETWORK_CENTERBOTTOM_BUTTONC1Ev",
+      "vaddr": "0x003ae93c",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network46LayoutM_LAYOUT_43_5W_SET_NETWORK_COMMON_HEADERC1Ev",
+      "vaddr": "0x003ae960",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network50LayoutM_LAYOUT_43_5W_SET_PCBACKUP_EXECUTION_STRINGC1Ev",
+      "vaddr": "0x003ae984",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network49LayoutM_LAYOUT_43_5W_SET_SELECTBUTTONLIST_3BUTTONC1Ev",
+      "vaddr": "0x003ae9a8",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network49LayoutM_LAYOUT_43_5W_SET_SELECTBUTTONLIST_4BUTTONC1Ev",
+      "vaddr": "0x003ae9cc",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network46LayoutM_LAYOUT_43_5W_SET_WIFI_PROGRESSING_ICONC1Ev",
+      "vaddr": "0x003aea38",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network38LayoutLAYOUT_NETWORK_COMMON_HEADER_FTPC1Ev",
+      "vaddr": "0x003aea80",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network23LayoutLAYOUT_STRING_FTPC1Ev",
+      "vaddr": "0x003aeaa4",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network36LayoutLAYOUT_ID_NETWORK_FTP_DEST_SETC1Ev",
+      "vaddr": "0x003aeaec",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network37LayoutLAYOUT_ID_NETWORK_FTP_USER_INFOC1Ev",
+      "vaddr": "0x003aeb10",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network30LayoutM_LAYOUT_OK_CANCEL_ERRORC1Ev",
+      "vaddr": "0x003aeb34",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network38LayoutM_LAYOUT_OTHER_COMMON_BACKGROUNDC1Ev",
+      "vaddr": "0x003aeb58",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network31LayoutM_LAYOUT_PLAY_AUTOFRAMINGC1Ev",
+      "vaddr": "0x003aeb7c",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network37LayoutM_LAYOUT_PLAY_CAMINFO_3RDBOTTOMC1Ev",
+      "vaddr": "0x003aeba0",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network37LayoutM_LAYOUT_PLAY_DAYINFO_2NDBOTTOMC1Ev",
+      "vaddr": "0x003aebc4",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network29LayoutM_LAYOUT_PLAY_EDIT_INFOC1Ev",
+      "vaddr": "0x003aec0c",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network26LayoutM_LAYOUT_PLAY_FOOTERC1Ev",
+      "vaddr": "0x003aec54",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network31LayoutM_LAYOUT_PLAY_HEADER_INFOC1Ev",
+      "vaddr": "0x003aec78",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network33LayoutM_LAYOUT_PLAY_HEADER_NOINFOC1Ev",
+      "vaddr": "0x003aec9c",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network27LayoutM_LAYOUT_PLAY_TRINITYC1Ev",
+      "vaddr": "0x003aed2c",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network38LayoutLAYOUT_WIFI_PROGRESSING_ICON_FTPC1Ev",
+      "vaddr": "0x003aed50",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network44Layoutlayout_M_LAYOUT_43_5W_SET_CENTERSTRINGC1Ev",
+      "vaddr": "0x003aed74",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network56Layoutlayout_M_LAYOUT_43_5W_SET_NETWORK_SELECTBUTTONLISTC1Ev",
+      "vaddr": "0x003aed98",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network49Layoutlayout_M_LAYOUT_CMN_BLUETOOTH_COMMON_HEADERC1Ev",
+      "vaddr": "0x003aede0",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network46Layoutlayout_M_LAYOUT_CMN_BLUETOOTH_PAIRACCEPTC1Ev",
+      "vaddr": "0x003aee04",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network47Layoutlayout_M_LAYOUT_CMN_BLUETOOTH_PAIRCONFIRMC1Ev",
+      "vaddr": "0x003aee28",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network47Layoutlayout_M_LAYOUT_CMN_BLUETOOTH_PAIRCONNECTC1Ev",
+      "vaddr": "0x003aee4c",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23CmnViewBTRemoteCtrlUtil16isBTRemoteCtrlOnEv",
+      "vaddr": "0x003ecd80",
+      "size": 92,
+      "cpp_class": "CmnViewBTRemoteCtrlUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23CmnViewBTRemoteCtrlUtil20isBTRemoteCheckValidEv",
+      "vaddr": "0x003ecddc",
+      "size": 28,
+      "cpp_class": "CmnViewBTRemoteCtrlUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23CmnViewBTRemoteCtrlUtil33getIRRemoteControlStatusFromModelEv",
+      "vaddr": "0x003ed364",
+      "size": 84,
+      "cpp_class": "CmnViewBTRemoteCtrlUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23CmnViewBTRemoteCtrlUtil22setRemoteControlStatusEi",
+      "vaddr": "0x003ed3b8",
+      "size": 172,
+      "cpp_class": "CmnViewBTRemoteCtrlUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23CmnViewBTRemoteCtrlUtil21setLocationInfoStatusEi",
+      "vaddr": "0x003ed464",
+      "size": 80,
+      "cpp_class": "CmnViewBTRemoteCtrlUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23CmnViewBTRemoteCtrlUtil25setBTRemoteCtrlModeStatusEi",
+      "vaddr": "0x003ed4b4",
+      "size": 112,
+      "cpp_class": "CmnViewBTRemoteCtrlUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23CmnViewBTRemoteCtrlUtil28getIRRemoteCtrlStatusFromBkpEv",
+      "vaddr": "0x003ed5b4",
+      "size": 40,
+      "cpp_class": "CmnViewBTRemoteCtrlUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23CmnViewBTRemoteCtrlUtil27getGPSWirelessModeFromModelEv",
+      "vaddr": "0x003ed6bc",
+      "size": 80,
+      "cpp_class": "CmnViewBTRemoteCtrlUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus10isWiFiModeEv",
+      "vaddr": "0x00410a9c",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus24getContWiFiConnectStatusEv",
+      "vaddr": "0x00410bac",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus24setContWiFiConnectStatusEb",
+      "vaddr": "0x00410bc4",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus24setUSBViewClosedOnDisconEb",
+      "vaddr": "0x004114fc",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus22setUSBViewTerminatedOnEb",
+      "vaddr": "0x0041155c",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus31setUsbInsertedDuringRecordingOnEb",
+      "vaddr": "0x0041158c",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17ACT_IconBluetooth4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00504b90",
+      "size": 44,
+      "cpp_class": "ACT_IconBluetooth",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z23Check_ACT_IconBluetoothPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00504c70",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN10ScalarView11isUSBDLmodeEv",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2755",
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN12SvcCautionIF13GetHitCautionEt",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2755",
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN12SvcCautionIF13IsAppFactorOnEt",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2755",
+        "E9401"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "CMN_VIEW_BTREMOTE_UTIL",
+      "occurrences": 1,
+      "sample_vaddr": "0x007a02ba",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 72,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 62,
+    "spec_ready": 10,
+    "sample_entries": [
+      {
+        "vaddr": "0x002d5ade",
+        "name": "_ZN26CmnViewNetworkStatusViewer9setStatusEii"
+      },
+      {
+        "vaddr": "0x002fb804",
+        "name": "_ZN21CmnViewFeatureManager21isWiFiDiademSupportedEv"
+      },
+      {
+        "vaddr": "0x002fb8c0",
+        "name": "_ZN21CmnViewFeatureManager20isWiFiMultiSupportedEv"
+      },
+      {
+        "vaddr": "0x002fb8d4",
+        "name": "_ZN21CmnViewFeatureManager24isWifiGeneralApSupportedEv"
+      },
+      {
+        "vaddr": "0x003a6e9c",
+        "name": "_ZN17LG_master_browser37Layoutlayout_CMN_M_PLAY_PLAY_SELFDIAGC1Ev"
+      },
+      {
+        "vaddr": "0x003a6ec0",
+        "name": "_ZN17LG_master_browser41Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLEC1Ev"
+      },
+      {
+        "vaddr": "0x003a6f74",
+        "name": "_ZN17LG_master_browser54Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLE_WITHOUT_INFOC1Ev"
+      },
+      {
+        "vaddr": "0x003a704c",
+        "name": "_ZN17LG_master_browser35Layoutlayout_CMN_M_PLAY_TOUCH_ICONSC1Ev"
+      },
+      {
+        "vaddr": "0x003a7094",
+        "name": "_ZN17LG_master_browser36Layoutlayout_CMN_M_PLAY_WITHOUT_INFOC1Ev"
+      },
+      {
+        "vaddr": "0x003a70b8",
+        "name": "_ZN17LG_master_browser23LayoutCMN_M_PLAY_FOOTERC1Ev"
+      },
+      {
+        "vaddr": "0x003a7100",
+        "name": "_ZN17LG_master_browser25LayoutCMN_M_PLAY_SET_JUMPC1Ev"
+      },
+      {
+        "vaddr": "0x003ad268",
+        "name": "_ZN15LG_master_other39Layoutlayout_CMN_M_OTHER_USB_CONNECTINGC1Ev"
+      },
+      {
+        "vaddr": "0x003ae5b8",
+        "name": "_ZN17LG_master_network62Layoutlayout_CMN_M_43_5W_SET_CONNECTINGWITHSMARTPHONE_CARDINFOC1Ev"
+      },
+      {
+        "vaddr": "0x003ae5dc",
+        "name": "_ZN17LG_master_network78Layoutlayout_CMN_M_43_5W_SET_CONNECTINGWITHSMARTPHONE_CONNECTIONINFO_RECORDINGC1Ev"
+      },
+      {
+        "vaddr": "0x003ae600",
+        "name": "_ZN17LG_master_network93Layoutlayout_CMN_M_43_5W_SET_CONNECTIONWITHSMARTPHONE_CONNECTIONINFO_RECORDING_NO_CARD_FOOTERC1Ev"
+      },
+      {
+        "vaddr": "0x003ae624",
+        "name": "_ZN17LG_master_network92Layoutlayout_CMN_M_43_5W_SET_CONNECTIONWITHSMARTPHONE_CONNECTIONINFO_RECORDING_STATUS_FOOTERC1Ev"
+      },
+      {
+        "vaddr": "0x003ae648",
+        "name": "_ZN17LG_master_network45LayoutLAYOUT_ID_43_5W_CENTER_BUTTON_IN_DIALOGC1Ev"
+      },
+      {
+        "vaddr": "0x003ae6b4",
+        "name": "_ZN17LG_master_network39LayoutLAYOUT_ID_43_5W_OTHER_SELECTLIST4C1Ev"
+      },
+      {
+        "vaddr": "0x003ae6fc",
+        "name": "_ZN17LG_master_network51LayoutM_LAYOUT_43_5W_PLAY_VIEWONTV_SELECT_TV_DETAILC1Ev"
+      },
+      {
+        "vaddr": "0x003ae720",
+        "name": "_ZN17LG_master_network44LayoutM_LAYOUT_43_5W_SET_ACCESSPOINT_AP_LISTC1Ev"
+      },
+      {
+        "vaddr": "0x003ae744",
+        "name": "_ZN17LG_master_network52LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_AP_LIST_DETAILC1Ev"
+      },
+      {
+        "vaddr": "0x003ae768",
+        "name": "_ZN17LG_master_network59LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_DELETE_CONFIRM_DIALOGC1Ev"
+      },
+      {
+        "vaddr": "0x003ae78c",
+        "name": "_ZN17LG_master_network44LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_IP_SETC1Ev"
+      },
+      {
+        "vaddr": "0x003ae7b0",
+        "name": "_ZN17LG_master_network51LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_REGISTERED_APC1Ev"
+      },
+      {
+        "vaddr": "0x003ae7d4",
+        "name": "_ZN17LG_master_network46LayoutLAYOUT_ID_43_5W_SET_ACCESSPOINT_SSID_SETC1Ev"
+      }
+    ],
+    "states": {}
+  }
+}

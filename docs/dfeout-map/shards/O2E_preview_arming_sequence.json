@@ -1,0 +1,655 @@
+{
+  "schema": "dfeout-shard-v1",
+  "domain": "O2E",
+  "phase": 2,
+  "milestone": "O2",
+  "title": "Stock preview arming sequence",
+  "description": "Call chains from live-view/mode-change roots down to the O1/O2 writers: the ordered stock arming sequence per drive mode and the standalone diff checklist.",
+  "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+  "contracts": [
+    {
+      "id": "per-mode-arm-order",
+      "description": "Golden ordered register-write script per drive mode (movie, still, HFR)",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8110",
+        "E8129",
+        "E8143"
+      ]
+    },
+    {
+      "id": "preview-call-chain",
+      "description": "Call chain from the live-view / mode-change root to every O1/O2 writer, with order",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8109",
+        "E8111",
+        "E8129",
+        "E8143",
+        "E8152",
+        "E8153",
+        "E8155"
+      ]
+    },
+    {
+      "id": "standalone-diff-checklist",
+      "description": "Checklist of stock writes a standalone bring-up must reproduce, ranked by position in the sequence",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8129"
+      ]
+    }
+  ],
+  "pages": [],
+  "registers": [],
+  "functions": [],
+  "strings": [
+    {
+      "va": "0x63ee96f2",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x63758988"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ee9f30",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": [
+        "E8141"
+      ]
+    },
+    {
+      "va": "0x63eecc62",
+      "keyword": "monitoring",
+      "referencing_functions": [
+        "0x63766da8"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63ef2918",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef2a7e",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x6377fc1c"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63ef7422",
+      "keyword": "drive mode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f051da",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f0f210",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f1bff1",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x638dec58"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f1cb1c",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x6392dacc"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f1cb7e",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f1cbfb",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x6392deca"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f22461",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x63956de0"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fc38",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a7fe6e"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fd21",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fd5b",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fd99",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fde1",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fe1e",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fe67",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a802ea"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fea5",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5fee1",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f5ff1b",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f60248",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f60437",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a81bec"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f60678",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f60697",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a81cb4"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f606ba",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a81cb4"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f606de",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a81cb4"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f61136",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a839e4",
+        "0x63a83a9c"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f61205",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f61259",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a83d36",
+        "0x63a83ef8"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f6127e",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f612b9",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a83dbc"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f61301",
+      "keyword": "liveview",
+      "referencing_functions": [
+        "0x63a83ef8"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f64f28",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f6536c",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f6539d",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f653e0",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f65423",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f6546a",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f654b2",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f70d14",
+      "keyword": "monitoring",
+      "referencing_functions": [
+        "0x63b10a6c",
+        "0x63b10b28",
+        "0x63b10b6c",
+        "0x63b10bb0",
+        "0x63b10bf4",
+        "0x63b10c98",
+        "0x63b10d6c",
+        "0x63b110dc",
+        "0x63b112ac",
+        "0x63b11438",
+        "0x63b11694",
+        "0x63b11e1e",
+        "0x63b12074"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f70e80",
+      "keyword": "monitoring",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f715f8",
+      "keyword": "monitoring",
+      "referencing_functions": [
+        "0x63b169fc"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f71659",
+      "keyword": "monitoring",
+      "referencing_functions": [
+        "0x63b169fc"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f785af",
+      "keyword": "monitoring",
+      "referencing_functions": [
+        "0x63b11ae4"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f785f4",
+      "keyword": "monitoring",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
+    },
+    {
+      "va": "0x63f7fad7",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x63bd84b0"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f7fb14",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x63bd84e4"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f7fff0",
+      "keyword": "preview",
+      "referencing_functions": [
+        "0x63bd88b8",
+        "0x63bd88ec"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f83bc4",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f83dfd",
+      "keyword": "preview",
+      "referencing_functions": [
+        "0x63bdd1e6"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    },
+    {
+      "va": "0x63f85701",
+      "keyword": "preview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f85d0b",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f85f0d",
+      "keyword": "drivemode",
+      "referencing_functions": [
+        "0x63bd6a1c"
+      ],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f863c8",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f864e7",
+      "keyword": "liveview",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f865ca",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
+    },
+    {
+      "va": "0x63f870fd",
+      "keyword": "drivemode",
+      "referencing_functions": [],
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
+    }
+  ]
+}

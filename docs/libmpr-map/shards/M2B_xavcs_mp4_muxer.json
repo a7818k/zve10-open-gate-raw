@@ -1,0 +1,317 @@
+{
+  "schema": "libmpr-shard-v1",
+  "domain": "M2B",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "XAVC S, MP4 muxer, tkhd/stsd & Open Gate",
+  "description": "XavcMRecFltMgr_bni, XavcMultiplexFilter, MP4 tkhd/stsd/avc1 muxer & Open Gate.",
+  "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
+  "abi_items": [
+    {
+      "id": "tkhd-stsd-writer-abi",
+      "state": "DECOMPILED",
+      "description": "MP4 tkhd/stsd/avc1 width/height and sample-entry writer contract",
+      "evidence": [
+        "E0795:M2B:writer-chain"
+      ]
+    },
+    {
+      "id": "xavc-multiplex-abi",
+      "state": "DECOMPILED",
+      "description": "XavcMultiplexFilter / XavcMRecFltMgr_bni MP4/XAVC S box emission ABI",
+      "evidence": [
+        "E0795:M2B:dead-import"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "_ZN15DubPlayRecToMp420GetFilterConfigParamEN9FltConfig14DefinitionTypeEN3MPR10DeviceTypeEmbmPNS0_10MovieWriteE",
+      "vaddr": "0x00386404",
+      "size": 56,
+      "cpp_class": "DubPlayRecToMp4",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN18XavcMRecFltMgr_bniC1EP8RecMediaPFbmmPvmbS2_ES2_mN11RecorderDef9CodecTypeEN3MPR12ProxyRecTypeE",
+      "vaddr": "0x003e7b14",
+      "size": 88,
+      "cpp_class": "XavcMRecFltMgr_bni",
+      "state": "DECOMPILED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN18XavcMRecFltMgr_bniC2EP8RecMediaPFbmmPvmbS2_ES2_mN11RecorderDef9CodecTypeEN3MPR12ProxyRecTypeE",
+      "vaddr": "0x003e7b14",
+      "size": 88,
+      "cpp_class": "XavcMRecFltMgr_bni",
+      "state": "DECOMPILED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN18XavcMRecFltMgr_bni27IsAllowedChangeProxyRecTypeEN3MPR12ProxyRecTypeE",
+      "vaddr": "0x003e8984",
+      "size": 52,
+      "cpp_class": "XavcMRecFltMgr_bni",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN7AviMMgr38RunConvertMp4AutoDividedGrpToConditionEN11pub_EntryId16ContentConditionENS0_7EntryIdEmmmPN3MPR7EntryIdEm",
+      "vaddr": "0x0076ab68",
+      "size": 316,
+      "cpp_class": "AviMMgr",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN9AviMMgrIf38RunConvertMp4AutoDividedGrpToConditionEN11pub_EntryId16ContentConditionENS0_7EntryIdEmmmPN3MPR7EntryIdEm",
+      "vaddr": "0x007a6b84",
+      "size": 140,
+      "cpp_class": "AviMMgrIf",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MMgrIf38RunConvertMp4AutoDividedGrpToConditionEN11pub_EntryId16ContentConditionENS0_7EntryIdEmmmPN3MPR7EntryIdEm",
+      "vaddr": "0x007ae124",
+      "size": 26,
+      "cpp_class": "MMgrIf",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN6MsmAvi15SetXavcTvSystemEN3MPR8TvSystemE",
+      "vaddr": "0x008a6f68",
+      "size": 32,
+      "cpp_class": "MsmAvi",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN6MsmAvi14SetMp4TvSystemEN3MPR8TvSystemE",
+      "vaddr": "0x008a6fa8",
+      "size": 32,
+      "cpp_class": "MsmAvi",
+      "state": "LOCATED",
+      "evidence": []
+    },
+    {
+      "symbol": "_ZN5MsmIf14SetMp4TvSystemEN3MPR8TvSystemE",
+      "vaddr": "0x008a98b0",
+      "size": 6,
+      "cpp_class": "MsmIf",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    },
+    {
+      "symbol": "_ZN5MsmIf15SetXavcTvSystemEN3MPR8TvSystemE",
+      "vaddr": "0x008a98bc",
+      "size": 6,
+      "cpp_class": "MsmIf",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN19XavcMultiplexFilter17SetFillerAreaSizeEPvt",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:M2B:dead-import"
+      ]
+    },
+    {
+      "symbol": "_ZN19XavcMultiplexFilter23SetMetadataSetsAreaSizeEPvt",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:M2B:dead-import"
+      ]
+    },
+    {
+      "symbol": "_ZN19XavcMultiplexFilter43GetRealTimeMetadataSampleDataHeaderDataSizeEPvPt",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0795:M2B:dead-import"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "DSCMP4MMGR",
+      "occurrences": 1,
+      "sample_vaddr": "0x00af6897",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MP4",
+      "occurrences": 3,
+      "sample_vaddr": "0x00a0e1b7",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MP4AVC",
+      "occurrences": 1,
+      "sample_vaddr": "0x009dbda0",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MP4FILELIB",
+      "occurrences": 1,
+      "sample_vaddr": "0x00b15c29",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MP4M",
+      "occurrences": 3,
+      "sample_vaddr": "0x00a4a7f9",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MP4MPEG4",
+      "occurrences": 1,
+      "sample_vaddr": "0x009dbda9",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "MPF_CLIPPROFILE_MP4",
+      "occurrences": 1,
+      "sample_vaddr": "0x00a6e2f0",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PlayMovieFtCtrlMp4",
+      "occurrences": 1,
+      "sample_vaddr": "0x009d0119",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "PlayMovieFtCtrlXavc",
+      "occurrences": 1,
+      "sample_vaddr": "0x009d1c68",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "XAVC",
+      "occurrences": 2,
+      "sample_vaddr": "0x00a5d2a1",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "XAVC_PROXY",
+      "occurrences": 1,
+      "sample_vaddr": "0x00b07b2b",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "XAVC_PXSTYLE",
+      "occurrences": 1,
+      "sample_vaddr": "0x00b07b38",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    },
+    {
+      "tag": "mp4FileLib_LocalCache",
+      "occurrences": 2,
+      "sample_vaddr": "0x00b1b049",
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 10,
+    "unmapped": 0,
+    "located": 5,
+    "decompiled": 1,
+    "spec_ready": 4,
+    "sample_entries": [
+      {
+        "vaddr": "0x00386404",
+        "name": "_ZN15DubPlayRecToMp420GetFilterConfigParamEN9FltConfig14DefinitionTypeEN3MPR10DeviceTypeEmbmPNS0_10MovieWriteE"
+      },
+      {
+        "vaddr": "0x003e7b14",
+        "name": "_ZN18XavcMRecFltMgr_bniC2EP8RecMediaPFbmmPvmbS2_ES2_mN11RecorderDef9CodecTypeEN3MPR12ProxyRecTypeE"
+      },
+      {
+        "vaddr": "0x003e8984",
+        "name": "_ZN18XavcMRecFltMgr_bni27IsAllowedChangeProxyRecTypeEN3MPR12ProxyRecTypeE"
+      },
+      {
+        "vaddr": "0x0076ab68",
+        "name": "_ZN7AviMMgr38RunConvertMp4AutoDividedGrpToConditionEN11pub_EntryId16ContentConditionENS0_7EntryIdEmmmPN3MPR7EntryIdEm"
+      },
+      {
+        "vaddr": "0x007a6b84",
+        "name": "_ZN9AviMMgrIf38RunConvertMp4AutoDividedGrpToConditionEN11pub_EntryId16ContentConditionENS0_7EntryIdEmmmPN3MPR7EntryIdEm"
+      },
+      {
+        "vaddr": "0x007ae124",
+        "name": "_ZN6MMgrIf38RunConvertMp4AutoDividedGrpToConditionEN11pub_EntryId16ContentConditionENS0_7EntryIdEmmmPN3MPR7EntryIdEm"
+      },
+      {
+        "vaddr": "0x008a6f68",
+        "name": "_ZN6MsmAvi15SetXavcTvSystemEN3MPR8TvSystemE"
+      },
+      {
+        "vaddr": "0x008a6fa8",
+        "name": "_ZN6MsmAvi14SetMp4TvSystemEN3MPR8TvSystemE"
+      },
+      {
+        "vaddr": "0x008a98b0",
+        "name": "_ZN5MsmIf14SetMp4TvSystemEN3MPR8TvSystemE"
+      },
+      {
+        "vaddr": "0x008a98bc",
+        "name": "_ZN5MsmIf15SetXavcTvSystemEN3MPR8TvSystemE"
+      }
+    ],
+    "states": {}
+  }
+}

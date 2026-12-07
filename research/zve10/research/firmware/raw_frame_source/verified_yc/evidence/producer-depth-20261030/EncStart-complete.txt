@@ -1,0 +1,50 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN8MprIfLog8EncStartEPN5MprIf13EncStartParamE @0x8b2be8
+[disassembly stripped] 0x008b2be8..0x008b2c6e (57 instructions)
+  direct_calls: 0x008b2a14
+
+_ZN6MprLib8EncStartEPN5MprIf13EncStartParamE @0x89eed4
+[disassembly stripped] 0x0089eed4..0x0089eedc (4 instructions)
+
+_ZN10MprLibCore17ShowEncStartParamEPN5MprIf13EncStartParamE @0x8a4a60
+[disassembly stripped] 0x008a4a60..0x008a4b7e (116 instructions)
+  direct_calls: 0x007ed384, 0x007ed3c4, 0x007ed408
+
+_ZN5MprIf8EncStartEPNS_14RecTargetParamEm @0x8ac454
+[disassembly stripped] 0x008ac454..0x008ac492 (26 instructions)
+  direct_calls: 0x008a8c44, 0x008b24c6
+
+_ZN5FeaIf8EncStartEPN5MprIf14RecTargetParamEm @0x55dac8
+[disassembly stripped] 0x0055dac8..0x0055dbbe (96 instructions)
+  direct_calls: 0x0019fb54, 0x0052cce8, 0x0054a138, 0x00556830, 0x005569b0, 0x007ed2e4, 0x007ed384, 0x007ed408, 0x00898c34, 0x008b263a
+
+_ZN5MprIf8EncStartEPNS_13EncStartParamE @0x8a6fcc
+[disassembly stripped] 0x008a6fcc..0x008a6ff2 (16 instructions)
+  direct_calls: 0x008b24c6, 0x008b2be8
+
+_ZN7FeaCore8EncStartEPN5MprIf14RecTargetParamEm @0x54458c
+[disassembly stripped] 0x0054458c..0x005449d6 (389 instructions)
+  direct_calls: 0x0019ebf2, 0x0019fb54, 0x0028025c, 0x003f5e50, 0x003f5ea8, 0x004143d0, 0x0052cf70, 0x00549aa8, 0x00549b08, 0x00549b32, 0x00549bbc, 0x00553184, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898114, 0x00898c34, 0x00898ca0, 0x00899964, 0x0089c2d4, 0x008b389c
+005449d8: vqadd.u32 d0, d18, d26 
+[disassembly stripped] 0x005449dc..0x005449e2 (4 instructions)
+
+_ZN9MprIfMcmd8EncStartElPPc @0x8c7490
+[disassembly stripped] 0x008c7490..0x008c7526 (64 instructions)
+  direct_calls: 0x0073a126, 0x0073a1e6, 0x00898c34, 0x0089b138, 0x0089b160, 0x008ac454
+
+_ZN5FeaIf8EncStartEPN5MprIf13EncStartParamE @0x55d1b0
+[disassembly stripped] 0x0055d1b0..0x0055d3f6 (198 instructions)
+  direct_calls: 0x0052ce74, 0x00556830, 0x005569b0, 0x007ed2e4, 0x007ed384, 0x007ed3c4, 0x007ed408, 0x00898c34
+
+_ZN9MprIfMcmd13MovieEncStartElPPc @0x8c91f8
+[disassembly stripped] 0x008c91f8..0x008c93a6 (172 instructions)
+  direct_calls: 0x0019ebf2, 0x007ed2e4, 0x007ed3c4, 0x007ed408, 0x00898c34, 0x0089b138, 0x0089b160, 0x008a6fcc
+
+_ZN10MprLibCore8EncStartEPN5MprIf13EncStartParamE @0x8a4b80
+[disassembly stripped] 0x008a4b80..0x008a4c36 (70 instructions)
+  direct_calls: 0x00376540, 0x0089f054, 0x008a3f6c, 0x008a4364, 0x008a4380, 0x008a43d8, 0x008a4678, 0x008a4a60
+
+_ZN7FeaCore8EncStartEPN5MprIf13EncStartParamE @0x544d44
+[disassembly stripped] 0x00544d44..0x00544d8a (33 instructions)
+  direct_calls: 0x00898ca0, 0x0089eed4

@@ -1,0 +1,134 @@
+# Local runtime and caches
+venv/
+.venv/
+.venv-gui/
+.venv-packager/
+.venv-debugger/
+.cache/
+__pycache__/
+*.py[cod]
+/hs_err_pid*.log
+.pytest_cache/
+node_modules/
+
+# Firmware, device state, dumps and generated outputs
+/firmware
+/dumps/
+a6400-nflasha-readonly*/
+backups/
+/artifacts
+/emulators/qemu-a6400/inputs.local.json
+scratch/
+/research/reference/*
+!/research/reference/README.md
+
+# Proprietary binary formats and disk images
+*.dat
+*.fdat
+*.tar
+*.bin
+*.ko
+*.so
+*.elf
+*.img
+*.raw
+
+# Local driver installer & executables
+tools/*.exe
+*.exe
+
+# Existing upstream checkouts: track revisions/provenance separately
+/fwtool.py/
+/Sony-PMCA-RE/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Syncthing folder marker / versioning (device-local; see docs/HOST_SWITCHING.md)
+.stfolder/
+.stversions/
+
+# Temporary mod deployment, sysroot, and simulation tools
+/artifacts/.host-state/
+dist/
+devcrashday_a6400/
+src/mods/
+tools/sony_sysroot/
+tools/deploy_*.py
+tools/simulate_*.py
+tools/clean_camera.py
+tools/convert_phantom_luts.py
+tools/emergency_rescue.py
+tools/fix_lock_and_deploy.py
+tools/kill_mod_and_reboot.py
+tools/restore_clean_camera.py
+tools/setup_sysroot.py
+tools/build_mod_sysroot.py
+tools/build.sh
+tools/check_mod_logs.py
+tools/*read_dump.py
+tools/read_*_dump.py
+# Keep guarded deployment tools; native source copies live in tools/native_camera.
+!tools/deploy_native_usb_debugger.py
+!tools/deploy_guarded_native_touch.py
+/research/reports/*.png
+/research/reports/*.bin
+tests/test_modern_menu_*.py
+docs/modern_menu_overhaul_design.md
+
+
+# Local compiled camera payloads and extracted reference descriptor data
+tools/native_camera/*_arm
+tools/native_camera/zve10_uvc_tree.h
+
+/tools/native_camera/patch_backup_bin
+/tools/native_camera/patch_backup_tiny
+/tools/native_camera/patch_inh_factor
+/tools/native_camera/test_ptrace_call
+/tools/native_camera/test_uipc_media
+/tools/native_camera/uvc_probe_dma_meta
+
+# Local Android tool downloads
+/.android-tools/
+
+# QEMU build checkout and local runtime data
+/emulators/qemu-a6400/qemu/
+/emulators/qemu-a6400/data/
+
+
+# User-owned LUT pack: bundled only in local APKs
+/apps/android/cinemahud/assets/user_luts/
+# Local build outputs (reproducible from sources; never publish binaries)
+/apps/camera-daemon/build/
+/research/probes/build/
+/apps/android/raw-usb-ref/**/build/
+/apps/android/raw-usb-ref/.gradle/
+
+# Private Custom OS repository (separate nested Git repo)
+/custom_os/
+
+# Per-run scratch directories and files that host tools create in the repository root
+# (random tmp<8-char> names). Test-owned fixtures belong under artifacts/tests/.
+# Python's tempfile falls back to the current directory when the system temp directory
+# is not writable (for example inside a sandbox), so these land here too.
+/tmp*
+/pip-*/
+/probe-report-*/
+/look-lab-smod-*/
+/a.out
+/build/
+/target/
+
+/emulators/qemu-a6400/zve10-menu.inputs.local.json
+
+# Ghidra extension jar copied to the repository root (device-local build output)
+/ghidra.jar
+
+# Local secrets (Wi-Fi credentials for the camera debugger); never commit
+/.secrets/
+capstone-5.0.9-py3-none-macosx_11_0_arm64.whl
+
+# Local BB links installed by research/viewunified2-v2b/install.sh.
+/.bb/skills/viewunified2-v2b
+/.bb/workflows/viewunified2-v2b.js

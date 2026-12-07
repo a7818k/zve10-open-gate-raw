@@ -1,0 +1,1983 @@
+{
+  "schema": "viewunified2-shard-v1",
+  "domain": "V2A",
+  "phase": 2,
+  "milestone": "M2",
+  "title": "Panel display patterns, 3:2/16:9 aspect & ShootingInfo",
+  "description": "CmnPanelCommonPattern, 3:2/16:9 aspect tables (0x77D090/0x7C35B4), ShootingInfoDisp & Histogram.",
+  "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
+  "abi_items": [
+    {
+      "id": "panel-aspect-tables-abi",
+      "state": "SPEC_READY",
+      "description": "CmnPanelCommonPattern, 0x77D090 f64 & 0x7C35B4 int aspect tables, isPanelAspect16_9",
+      "evidence": [
+        "E9319",
+        "E9401"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "symbol": "ViewShootingInfoDispToInstance",
+      "vaddr": "0x00163310",
+      "size": 36,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9319"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnPanelCommonPattern11getInstanceEv",
+      "vaddr": "0x002bf758",
+      "size": 112,
+      "cpp_class": "CmnPanelCommonPattern",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9319"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnPanelCommonPattern22getPanelDisplayPatternEv",
+      "vaddr": "0x002bf8ec",
+      "size": 384,
+      "cpp_class": "CmnPanelCommonPattern",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9319"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr32convertModelToDisplayIsoRangeMinEi",
+      "vaddr": "0x002c6060",
+      "size": 52,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewIsoDataMgr32convertModelToDisplayIsoRangeMaxEi",
+      "vaddr": "0x002c6094",
+      "size": 52,
+      "cpp_class": "CmnViewIsoDataMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN35CmnViewModelWrpCameraSteadyShotHigh17setSteadyShotHighEi",
+      "vaddr": "0x002ca5a0",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraSteadyShotHigh",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN35CmnViewModelWrpCameraSteadyShotHigh17getSteadyShotHighEv",
+      "vaddr": "0x002ca5f0",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpCameraSteadyShotHigh",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewModelWrpCameraLensId18getLensRingTypeValEv",
+      "vaddr": "0x002ca7e4",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpCameraLensId",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17CmnViewPbOpenUtil18getCurrentViewModeEv",
+      "vaddr": "0x002ca88c",
+      "size": 52,
+      "cpp_class": "CmnViewPbOpenUtil",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN12CmnViewFocus14isPanelRotatedEv",
+      "vaddr": "0x002cc7e4",
+      "size": 24,
+      "cpp_class": "CmnViewFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpCamAfMode11setLocalNumEiib",
+      "vaddr": "0x002d34d8",
+      "size": 232,
+      "cpp_class": "CmnViewModelWrpCamAfMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpCamAfMode11getLocalNumEv",
+      "vaddr": "0x002d35c0",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCamAfMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpCamAfMode13getAfAreaModeEv",
+      "vaddr": "0x002d36cc",
+      "size": 92,
+      "cpp_class": "CmnViewModelWrpCamAfMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpCamAfMode21isGpma2ANDPhaseDiffAFEv",
+      "vaddr": "0x002d3df4",
+      "size": 96,
+      "cpp_class": "CmnViewModelWrpCamAfMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewModelWrpStlRecBracketCount17resetBracketCountEv",
+      "vaddr": "0x002d43e8",
+      "size": 24,
+      "cpp_class": "CmnViewModelWrpStlRecBracketCount",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpCameraTouchFunc16getTouchFuncModeEv",
+      "vaddr": "0x002d4780",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraTouchFunc",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewModelWrpStlRecStrobe15testStrobeFlashEv",
+      "vaddr": "0x002d4f96",
+      "size": 24,
+      "cpp_class": "CmnViewModelWrpStlRecStrobe",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewModelWrpStlRecStrobe12getFlashModeEv",
+      "vaddr": "0x002d4ffa",
+      "size": 82,
+      "cpp_class": "CmnViewModelWrpStlRecStrobe",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewModelWrpStlRecStrobe16getWirelessFlashEv",
+      "vaddr": "0x002d504c",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpStlRecStrobe",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewModelWrpStlRecStrobe23getInternalStrobeStatusEv",
+      "vaddr": "0x002d50f0",
+      "size": 120,
+      "cpp_class": "CmnViewModelWrpStlRecStrobe",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewModelWrpRemote15getRemoteStatusEv",
+      "vaddr": "0x002d52b4",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpRemote",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewModelWrpRemote27getRemotePcApplicationStateEv",
+      "vaddr": "0x002d5308",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpRemote",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewModelWrpRemote13getRemoteTypeEv",
+      "vaddr": "0x002d5400",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpRemote",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewModelWrpRemote20setLiveViewTransModeEv",
+      "vaddr": "0x002d5454",
+      "size": 76,
+      "cpp_class": "CmnViewModelWrpRemote",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewModelWrpRemote20setCameraErrorStatusEi",
+      "vaddr": "0x002d5598",
+      "size": 160,
+      "cpp_class": "CmnViewModelWrpRemote",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewModelWrpRemote18cancelExternalSyncEv",
+      "vaddr": "0x002d5720",
+      "size": 76,
+      "cpp_class": "CmnViewModelWrpRemote",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpUpdateDisplay25isMonitorLutRequestNeededEi",
+      "vaddr": "0x002dbefc",
+      "size": 96,
+      "cpp_class": "CmnViewModelWrpUpdateDisplay",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpUpdateDisplay30getMonitorLutFromMetaDataOrBkpEv",
+      "vaddr": "0x002dc094",
+      "size": 156,
+      "cpp_class": "CmnViewModelWrpUpdateDisplay",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpUpdateDisplay23UpdateDisplayMonitorLutEb",
+      "vaddr": "0x002dc130",
+      "size": 144,
+      "cpp_class": "CmnViewModelWrpUpdateDisplay",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewModelWrpCameraEvStep9getEvStepEv",
+      "vaddr": "0x002dc6c0",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraEvStep",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN32CmnViewModelWrpStlRecImageFormat17getAspectRatioActEv",
+      "vaddr": "0x002e34bc",
+      "size": 120,
+      "cpp_class": "CmnViewModelWrpStlRecImageFormat",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpStlRecShooting23getStlRecShootingStatusEv",
+      "vaddr": "0x002e35fc",
+      "size": 82,
+      "cpp_class": "CmnViewModelWrpStlRecShooting",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpStlRecShooting21getTrinityShootStatusEv",
+      "vaddr": "0x002e38d2",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpStlRecShooting",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpCameraWPHFocusDrive20setFocusWaterHousingEai",
+      "vaddr": "0x002ecd50",
+      "size": 108,
+      "cpp_class": "CmnViewModelWrpCameraWPHFocusDrive",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpStlRecCapture17startStillCaptureEi",
+      "vaddr": "0x002ece98",
+      "size": 78,
+      "cpp_class": "CmnViewModelWrpStlRecCapture",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpStlRecCapture12sircsCaptureEv",
+      "vaddr": "0x002ecee6",
+      "size": 102,
+      "cpp_class": "CmnViewModelWrpStlRecCapture",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpStlRecCapture11stopCaptureEi",
+      "vaddr": "0x002ed020",
+      "size": 104,
+      "cpp_class": "CmnViewModelWrpStlRecCapture",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpStlRecCapture13captureStatusEv",
+      "vaddr": "0x002ed188",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpStlRecCapture",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpStlRecCapture26StartStillCaptureFromUMRemEv",
+      "vaddr": "0x002ed228",
+      "size": 102,
+      "cpp_class": "CmnViewModelWrpStlRecCapture",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpStlRecCapture29StartStillCaptureFromBTRemoteEv",
+      "vaddr": "0x002ed28e",
+      "size": 102,
+      "cpp_class": "CmnViewModelWrpStlRecCapture",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewModelWrpStlRecSmileShutter21getSmileShutterActValEv",
+      "vaddr": "0x002ed3ce",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpStlRecSmileShutter",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpStlRecIntervalShoot16getIntervalShotsEv",
+      "vaddr": "0x002ef254",
+      "size": 100,
+      "cpp_class": "CmnViewModelWrpStlRecIntervalShoot",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpStlRecIntervalShoot16setIntervalShotsEi",
+      "vaddr": "0x002ef2b8",
+      "size": 124,
+      "cpp_class": "CmnViewModelWrpStlRecIntervalShoot",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpStlRecIntervalShoot15getIntervalTimeERiS0_S0_S0_",
+      "vaddr": "0x002ef334",
+      "size": 196,
+      "cpp_class": "CmnViewModelWrpStlRecIntervalShoot",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpStlRecIntervalShoot15setIntervalTimeEiiii",
+      "vaddr": "0x002ef3f8",
+      "size": 200,
+      "cpp_class": "CmnViewModelWrpStlRecIntervalShoot",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpStlRecIntervalShoot25getIntervalShootStartTimeERiS0_S0_S0_",
+      "vaddr": "0x002ef4c0",
+      "size": 196,
+      "cpp_class": "CmnViewModelWrpStlRecIntervalShoot",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpStlRecIntervalShoot25setIntervalShootStartTimeEiiii",
+      "vaddr": "0x002ef584",
+      "size": 200,
+      "cpp_class": "CmnViewModelWrpStlRecIntervalShoot",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpStlRecIntervalShoot27getIntervalRecRunningStatusEv",
+      "vaddr": "0x002ef7d0",
+      "size": 112,
+      "cpp_class": "CmnViewModelWrpStlRecIntervalShoot",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN34CmnViewModelWrpStlRecIntervalShoot22cancelIntervalShootingEv",
+      "vaddr": "0x002ef8bc",
+      "size": 32,
+      "cpp_class": "CmnViewModelWrpStlRecIntervalShoot",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewModelWrpCameraExposureBias15setExposureBiasEiib",
+      "vaddr": "0x002f33c4",
+      "size": 188,
+      "cpp_class": "CmnViewModelWrpCameraExposureBias",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewModelWrpCameraExposureBias15getExposureBiasEv",
+      "vaddr": "0x002f3480",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraExposureBias",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewModelWrpCameraExposureBias19getExposureBiasStepEv",
+      "vaddr": "0x002f3558",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraExposureBias",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewModelWrpCameraExposureBias16convertBiasValueEba",
+      "vaddr": "0x002f36c4",
+      "size": 420,
+      "cpp_class": "CmnViewModelWrpCameraExposureBias",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN22CmnViewModelWrpInhData14getInfoInhDataEi",
+      "vaddr": "0x002f3a70",
+      "size": 152,
+      "cpp_class": "CmnViewModelWrpInhData",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18CmnShootingInfoMgrD1Ev",
+      "vaddr": "0x002f4340",
+      "size": 28,
+      "cpp_class": "CmnShootingInfoMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18CmnShootingInfoMgrC1Ev",
+      "vaddr": "0x002f4418",
+      "size": 48,
+      "cpp_class": "CmnShootingInfoMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18CmnShootingInfoMgr17isWidgetAvailableEi",
+      "vaddr": "0x002f970c",
+      "size": 4768,
+      "cpp_class": "CmnShootingInfoMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewFeatureManager17isPanelAspect16_9Ev",
+      "vaddr": "0x002fb768",
+      "size": 30,
+      "cpp_class": "CmnViewFeatureManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9319",
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21CmnViewFeatureManager24isTouchPanelPadSupportedEv",
+      "vaddr": "0x002fb896",
+      "size": 22,
+      "cpp_class": "CmnViewFeatureManager",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19CmnViewModelWrpTcUb13ResetTcPresetEv",
+      "vaddr": "0x002fc568",
+      "size": 104,
+      "cpp_class": "CmnViewModelWrpTcUb",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19CmnViewModelWrpTcUb13ResetUbPresetEv",
+      "vaddr": "0x002fc5d0",
+      "size": 104,
+      "cpp_class": "CmnViewModelWrpTcUb",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpHistogram12setHistogramEib",
+      "vaddr": "0x0030b13c",
+      "size": 108,
+      "cpp_class": "CmnViewModelWrpHistogram",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpCameraCustomMR17getEvStepCustomMRERi",
+      "vaddr": "0x00316348",
+      "size": 112,
+      "cpp_class": "CmnViewModelWrpCameraCustomMR",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpCameraCustomMR10getProcValERi",
+      "vaddr": "0x00317036",
+      "size": 52,
+      "cpp_class": "CmnViewModelWrpCameraCustomMR",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpCameraCustomMR22getCurrentBracketOrderEv",
+      "vaddr": "0x0031706a",
+      "size": 96,
+      "cpp_class": "CmnViewModelWrpCameraCustomMR",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpCameraCustomMR11isRecallingEv",
+      "vaddr": "0x00317384",
+      "size": 188,
+      "cpp_class": "CmnViewModelWrpCameraCustomMR",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCameraFocus12setFocusModeEi",
+      "vaddr": "0x003175ec",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCameraFocus12getFocusModeEv",
+      "vaddr": "0x0031768c",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCameraFocus18getAutoFocusSetValEv",
+      "vaddr": "0x00317798",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCameraFocus18getAutoFocusActValEv",
+      "vaddr": "0x003177e8",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCameraFocus16getFocusDistanceEv",
+      "vaddr": "0x00317918",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCameraFocus20getFocusModeSetValueEv",
+      "vaddr": "0x003179e8",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCameraFocus27isCurrentAspectRatioOne_OneEv",
+      "vaddr": "0x00317b60",
+      "size": 22,
+      "cpp_class": "CmnViewModelWrpCameraFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCameraFocus22getMagLevForNoOfFramesEbPfS0_S0_",
+      "vaddr": "0x00317bc8",
+      "size": 148,
+      "cpp_class": "CmnViewModelWrpCameraFocus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpMediaType16getInfoMediaTypeEi",
+      "vaddr": "0x0031b2a4",
+      "size": 88,
+      "cpp_class": "CmnViewModelWrpMediaType",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpMediaType17getInfoMediaExistEi",
+      "vaddr": "0x0031b2fc",
+      "size": 148,
+      "cpp_class": "CmnViewModelWrpMediaType",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpMediaType22doesPlaybackMediaExistEv",
+      "vaddr": "0x0031b52c",
+      "size": 52,
+      "cpp_class": "CmnViewModelWrpMediaType",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25CmnViewModelWrpPowerState12getPowerTypeEv",
+      "vaddr": "0x00322ca4",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpPowerState",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25CmnViewModelWrpPowerState25isCameraNotBatteryPoweredEv",
+      "vaddr": "0x00322cf4",
+      "size": 92,
+      "cpp_class": "CmnViewModelWrpPowerState",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25CmnViewModelWrpCameraZoom20getMagnificationRateEv",
+      "vaddr": "0x00322ed0",
+      "size": 104,
+      "cpp_class": "CmnViewModelWrpCameraZoom",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25CmnViewModelWrpCameraZoom17isDigitalZoomAreaEv",
+      "vaddr": "0x00322f88",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraZoom",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25CmnViewModelWrpCameraZoom11zoomtriggerEiii",
+      "vaddr": "0x00322fd8",
+      "size": 152,
+      "cpp_class": "CmnViewModelWrpCameraZoom",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN31CmnViewModelWrpStlRecAutoReview14stopAutoReviewEv",
+      "vaddr": "0x0034f830",
+      "size": 24,
+      "cpp_class": "CmnViewModelWrpStlRecAutoReview",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnViewViewModeC1Ev",
+      "vaddr": "0x0034fe14",
+      "size": 6,
+      "cpp_class": "CmnViewViewMode",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnViewViewModeD1Ev",
+      "vaddr": "0x0034fe1a",
+      "size": 6,
+      "cpp_class": "CmnViewViewMode",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnViewViewMode18ModeToSetInitParamEiP9ParamListb",
+      "vaddr": "0x003504c8",
+      "size": 412,
+      "cpp_class": "CmnViewViewMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnViewViewMode18backupOrigViewModeEi",
+      "vaddr": "0x0035078c",
+      "size": 24,
+      "cpp_class": "CmnViewViewMode",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnViewViewMode17resetOrigViewModeEv",
+      "vaddr": "0x003507a4",
+      "size": 28,
+      "cpp_class": "CmnViewViewMode",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnViewViewMode21GetViewModeFromBackupEPi",
+      "vaddr": "0x003509b0",
+      "size": 144,
+      "cpp_class": "CmnViewViewMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15CmnViewViewMode18SetViewParamToModeEP9ParamListPi",
+      "vaddr": "0x00350aa8",
+      "size": 112,
+      "cpp_class": "CmnViewViewMode",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpStlRecSelfTimer18getSelfTimerStatusEv",
+      "vaddr": "0x00351592",
+      "size": 82,
+      "cpp_class": "CmnViewModelWrpStlRecSelfTimer",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpStlRecSelfTimer13setTimerEventEiiii",
+      "vaddr": "0x003515e4",
+      "size": 140,
+      "cpp_class": "CmnViewModelWrpStlRecSelfTimer",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN38CmnViewFocusMagnificationCoordinateMgr17getZoomPanelWidthEv",
+      "vaddr": "0x00353b58",
+      "size": 14,
+      "cpp_class": "CmnViewFocusMagnificationCoordinateMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN38CmnViewFocusMagnificationCoordinateMgr18getZoomPanelHeightEv",
+      "vaddr": "0x00353b66",
+      "size": 14,
+      "cpp_class": "CmnViewFocusMagnificationCoordinateMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN38CmnViewFocusMagnificationCoordinateMgr23getZoomPanelInsideWidthEv",
+      "vaddr": "0x00353b74",
+      "size": 14,
+      "cpp_class": "CmnViewFocusMagnificationCoordinateMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN38CmnViewFocusMagnificationCoordinateMgr24getZoomPanelInsideHeightEv",
+      "vaddr": "0x00353b82",
+      "size": 14,
+      "cpp_class": "CmnViewFocusMagnificationCoordinateMgr",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN38CmnViewFocusMagnificationCoordinateMgr24getCoordXForPanelFlippedEv",
+      "vaddr": "0x00354350",
+      "size": 80,
+      "cpp_class": "CmnViewFocusMagnificationCoordinateMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN38CmnViewFocusMagnificationCoordinateMgr24getCoordYForPanelFlippedEv",
+      "vaddr": "0x003543a0",
+      "size": 80,
+      "cpp_class": "CmnViewFocusMagnificationCoordinateMgr",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpDisplayLineOut14getLineOutTypeEv",
+      "vaddr": "0x00356608",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpDisplayLineOut",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCamTracking23getObjectTrackingStatusEv",
+      "vaddr": "0x00356760",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCamTracking",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCamTracking21getFaceTrackingStatusEv",
+      "vaddr": "0x003567b0",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCamTracking",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCamTracking21faceTrackStatusOnExitEv",
+      "vaddr": "0x00356800",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpCamTracking",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN26CmnViewModelWrpCamTracking12doTrackingOnEii",
+      "vaddr": "0x003568a4",
+      "size": 248,
+      "cpp_class": "CmnViewModelWrpCamTracking",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser47Layoutlayout_CMN_M_PLAY_GROUPSELECTION_VIEWMODEC1Ev",
+      "vaddr": "0x003a6d7c",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser48Layoutlayout_CMN_M_PLAY_GROUPSELECTION_VIEWMODE5C1Ev",
+      "vaddr": "0x003a6da0",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser48Layoutlayout_CMN_M_PLAY_GROUPSELECTION_VIEWMODE6C1Ev",
+      "vaddr": "0x003a6dc4",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser39Layoutlayout_CMN_M_PLAY_MOVIE_HISTOGRAMC1Ev",
+      "vaddr": "0x003a6de8",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser51Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLE_HISTOGRAMC1Ev",
+      "vaddr": "0x003a6ee4",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser69Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLE_UNABLE_TO_DISPLAY_WITH_INFOC1Ev",
+      "vaddr": "0x003a6f2c",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser72Layoutlayout_CMN_M_PLAY_SELECTED_4_SINGLE_UNABLE_TO_DISPLAY_WITHOUT_INFOC1Ev",
+      "vaddr": "0x003a6f50",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser51Layoutlayout_CMN_M_PLAY_SINGLE_MOVIE_PLAY_HISTOGRAMC1Ev",
+      "vaddr": "0x003a6fbc",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_browser39Layoutlayout_CMN_M_PLAY_STILL_HISTOGRAMC1Ev",
+      "vaddr": "0x003a6fe0",
+      "size": 36,
+      "cpp_class": "LG_master_browser",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15LG_master_other46Layoutlayout_CMN_COPYRIGHT_INFORMATION_DISPLAYC1Ev",
+      "vaddr": "0x003ad004",
+      "size": 36,
+      "cpp_class": "LG_master_other",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network34LayoutM_LAYOUT_PLAY_EDIT_HISTOGRAMC1Ev",
+      "vaddr": "0x003aebe8",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN17LG_master_network33LayoutM_LAYOUT_PLAY_HISTOGRAMINFOC1Ev",
+      "vaddr": "0x003aecc0",
+      "size": 36,
+      "cpp_class": "LG_master_network",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpCameraTouchMode15setTouchModeoffEv",
+      "vaddr": "0x003f43a0",
+      "size": 24,
+      "cpp_class": "CmnViewModelWrpCameraTouchMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN36CmnViewModelWrpCameraToggleOperation15getTouchDispValEv",
+      "vaddr": "0x003f9248",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpCameraToggleOperation",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN36CmnViewModelWrpCameraToggleOperation15setTouchDispValEi",
+      "vaddr": "0x003f92f0",
+      "size": 172,
+      "cpp_class": "CmnViewModelWrpCameraToggleOperation",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpCameraShutter15getShutterSpeedEv",
+      "vaddr": "0x003fa158",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraShutter",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpCameraShutter20getShutterSpeedDenomEv",
+      "vaddr": "0x003fa1a8",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraShutter",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpStlRecDriveMode18getDriveModeActValEv",
+      "vaddr": "0x003fd340",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpStlRecDriveMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpStlRecDriveMode17getDriveModeValueERi",
+      "vaddr": "0x003fdc54",
+      "size": 392,
+      "cpp_class": "CmnViewModelWrpStlRecDriveMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpStlRecExtStrobe18getExtStrobeStatusEv",
+      "vaddr": "0x003ff454",
+      "size": 152,
+      "cpp_class": "CmnViewModelWrpStlRecExtStrobe",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpCameraAel6setAelEi",
+      "vaddr": "0x00401708",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraAel",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpCameraAel6getAelEv",
+      "vaddr": "0x00401758",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpCameraAel",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18CmnViewPbContGroup24getDisplayTypeOfSinglePbEv",
+      "vaddr": "0x00402554",
+      "size": 268,
+      "cpp_class": "CmnViewPbContGroup",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18CmnViewPbContGroup19isGroupingDisplayOnEv",
+      "vaddr": "0x004026a4",
+      "size": 104,
+      "cpp_class": "CmnViewPbContGroup",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpCameraEeStatus43setCameraDispResolutionEEFrameRateNoAdapterEi",
+      "vaddr": "0x004029a0",
+      "size": 260,
+      "cpp_class": "CmnViewModelWrpCameraEeStatus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpCameraEeStatus45setCameraDispResolutionEEFrameRateWithAdapterEi",
+      "vaddr": "0x00402aa4",
+      "size": 288,
+      "cpp_class": "CmnViewModelWrpCameraEeStatus",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewModelWrpCameraExposureMode21getExposureModeActValEv",
+      "vaddr": "0x00405898",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraExposureMode",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25CmnViewModelWrpTouchPanel21getInfoDataDetectModeEv",
+      "vaddr": "0x004059fc",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpTouchPanel",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25CmnViewModelWrpTouchPanel19setEventTouchStatusEa",
+      "vaddr": "0x00405a50",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpTouchPanel",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN33CmnViewModelWrpUsbPowerSupplyType21getUsbPowerSupplyTypeEv",
+      "vaddr": "0x00405f90",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpUsbPowerSupplyType",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpCameraTouchAf17doTouchFlexSpotOnEii",
+      "vaddr": "0x004064d8",
+      "size": 132,
+      "cpp_class": "CmnViewModelWrpCameraTouchAf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpCameraTouchAf18doTouchFlexSpotOffEv",
+      "vaddr": "0x00406670",
+      "size": 76,
+      "cpp_class": "CmnViewModelWrpCameraTouchAf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN28CmnViewModelWrpCameraTouchAf29getModelInfoTouchFlexSpotModeEv",
+      "vaddr": "0x004066bc",
+      "size": 80,
+      "cpp_class": "CmnViewModelWrpCameraTouchAf",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpStlRecFlashComp27RoundValueforChangingEvStepEbi",
+      "vaddr": "0x00406a64",
+      "size": 240,
+      "cpp_class": "CmnViewModelWrpStlRecFlashComp",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpStlRecFlashComp25getCurrentStillRecModelIdEv",
+      "vaddr": "0x00406b54",
+      "size": 40,
+      "cpp_class": "CmnViewModelWrpStlRecFlashComp",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN30CmnViewModelWrpStlRecFlashComp17getFlashCompValueEv",
+      "vaddr": "0x00406c2e",
+      "size": 76,
+      "cpp_class": "CmnViewModelWrpStlRecFlashComp",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewDisplayDeviceControl11getInstanceEv",
+      "vaddr": "0x00409e2c",
+      "size": 96,
+      "cpp_class": "CmnViewDisplayDeviceControl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9400"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewDisplayDeviceControl12LcdEvfToggleEv",
+      "vaddr": "0x0040a188",
+      "size": 42,
+      "cpp_class": "CmnViewDisplayDeviceControl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9400"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewDisplayDeviceControl23getIntEVFPopUpOffStatusEv",
+      "vaddr": "0x0040a2f0",
+      "size": 50,
+      "cpp_class": "CmnViewDisplayDeviceControl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9400"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewDisplayDeviceControl26enterConcurrentHdmiUsbModeEv",
+      "vaddr": "0x0040b1b4",
+      "size": 144,
+      "cpp_class": "CmnViewDisplayDeviceControl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9400"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewDisplayDeviceControl22exitConcurrentHdmiModeEv",
+      "vaddr": "0x0040b244",
+      "size": 136,
+      "cpp_class": "CmnViewDisplayDeviceControl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9400"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnViewDisplayDeviceControl23enterConcurrentHdmiModeEb",
+      "vaddr": "0x0040b2cc",
+      "size": 156,
+      "cpp_class": "CmnViewDisplayDeviceControl",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9400"
+      ]
+    },
+    {
+      "symbol": "_ZN37CmnViewModelWrpCameraHighSensLiveView19setHighSensLiveViewEi",
+      "vaddr": "0x0040b83c",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpCameraHighSensLiveView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN37CmnViewModelWrpCameraHighSensLiveView19getHighSensLiveViewEv",
+      "vaddr": "0x0040b890",
+      "size": 84,
+      "cpp_class": "CmnViewModelWrpCameraHighSensLiveView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpDisplayOsdArea14osdAreaDisplayEv",
+      "vaddr": "0x0040f4f8",
+      "size": 132,
+      "cpp_class": "CmnViewModelWrpDisplayOsdArea",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN29CmnViewModelWrpDisplayOsdArea24osdAreaDisplayAutoReviewEv",
+      "vaddr": "0x0040f5d0",
+      "size": 132,
+      "cpp_class": "CmnViewModelWrpDisplayOsdArea",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus20setHdmiDisplayStatusEb",
+      "vaddr": "0x00410b44",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus27setViewModeZoomAssistStatusEb",
+      "vaddr": "0x004117f4",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus24setDispModeInfoOffByDragEb",
+      "vaddr": "0x004119a4",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus24getDispModeInfoOffByDragEv",
+      "vaddr": "0x004119bc",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN27CmnForUseMultipleViewStatus32setNarrowFontDisplayRecallStatusEb",
+      "vaddr": "0x00412368",
+      "size": 24,
+      "cpp_class": "CmnForUseMultipleViewStatus",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN40CmnViewModelWrpCameraFocusCheckExpansion13getOutputTypeEPi",
+      "vaddr": "0x0043afb2",
+      "size": 114,
+      "cpp_class": "CmnViewModelWrpCameraFocusCheckExpansion",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN40CmnViewModelWrpCameraFocusCheckExpansion22convertDigitalZooomPosEPiS0_",
+      "vaddr": "0x0043b640",
+      "size": 128,
+      "cpp_class": "CmnViewModelWrpCameraFocusCheckExpansion",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN40CmnViewModelWrpCameraFocusCheckExpansion13getPatternOneEiiiRiS0_",
+      "vaddr": "0x0043bbc8",
+      "size": 1236,
+      "cpp_class": "CmnViewModelWrpCameraFocusCheckExpansion",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24CmnViewModelWrpCameraAwb10setAwblOffEv",
+      "vaddr": "0x0043cc80",
+      "size": 40,
+      "cpp_class": "CmnViewModelWrpCameraAwb",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19ACT_IconAspectRatio4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004c8fcc",
+      "size": 44,
+      "cpp_class": "ACT_IconAspectRatio",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z25Check_ACT_IconAspectRatioPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004c90ac",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN14ACT_HistogramY4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004ca878",
+      "size": 44,
+      "cpp_class": "ACT_HistogramY",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN25ACT_IconCurrentPosDisplay4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004caae8",
+      "size": 44,
+      "cpp_class": "ACT_IconCurrentPosDisplay",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24ACT_IconLocationInfoDisp4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004d0c38",
+      "size": 44,
+      "cpp_class": "ACT_IconLocationInfoDisp",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN21ACT_IconCautionSteady14forceDispStateEb",
+      "vaddr": "0x004e7588",
+      "size": 16,
+      "cpp_class": "ACT_IconCautionSteady",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN18ACT_MeterEvDisplay4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004e9550",
+      "size": 44,
+      "cpp_class": "ACT_MeterEvDisplay",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z24Check_ACT_MeterEvDisplayPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x004e9694",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15ACT_IconBattery18setDispStateForclyEb",
+      "vaddr": "0x004ef8ac",
+      "size": 10,
+      "cpp_class": "ACT_IconBattery",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN22ACT_IconSLogDispAssist4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00506780",
+      "size": 44,
+      "cpp_class": "ACT_IconSLogDispAssist",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z28Check_ACT_IconSLogDispAssistPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00506860",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN14ACT_HistogramB4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00508ac8",
+      "size": 44,
+      "cpp_class": "ACT_HistogramB",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN23ACT_IconDualAspectRatio4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0050d1a0",
+      "size": 44,
+      "cpp_class": "ACT_IconDualAspectRatio",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN15ACT_Histogram_G4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0050d7d4",
+      "size": 44,
+      "cpp_class": "ACT_Histogram_G",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN22ACT_ManageShootingInfo14getChildWgtPtrEi",
+      "vaddr": "0x0050fb9c",
+      "size": 16,
+      "cpp_class": "ACT_ManageShootingInfo",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN19ACT_IconAutoFraming21WidgetUpdateDispStateEb",
+      "vaddr": "0x00513418",
+      "size": 10,
+      "cpp_class": "ACT_IconAutoFraming",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN14ACT_HistogramR4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00516bb0",
+      "size": 44,
+      "cpp_class": "ACT_HistogramR",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN13ACT_Histogram4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x0051d464",
+      "size": 44,
+      "cpp_class": "ACT_Histogram",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN20ACT_IconPlaybackView17setForceDispStateEb",
+      "vaddr": "0x0051de34",
+      "size": 16,
+      "cpp_class": "ACT_IconPlaybackView",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN24ACT_LabelFileNumberIndex15setDisplayStateEb",
+      "vaddr": "0x00523da8",
+      "size": 10,
+      "cpp_class": "ACT_LabelFileNumberIndex",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN22ACT_ManageShootingInfo4castEPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00559af8",
+      "size": 44,
+      "cpp_class": "ACT_ManageShootingInfo",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z28Check_ACT_ManageShootingInfoPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x00559c14",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_Z15Check_PAS_PanelPN2ux6wgtsys6WidgetE",
+      "vaddr": "0x005c6644",
+      "size": 12,
+      "cpp_class": "<C/other>",
+      "state": "DECOMPILED",
+      "evidence": [
+        "E9401"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_ZN11DefRootView18ActionEventMapBase13DispatchEventEm",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9319",
+        "E9401"
+      ]
+    },
+    {
+      "symbol": "_ZN4View20GetEventDispatchModeEv",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9319",
+        "E9401"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "ACT_HISTRO",
+      "occurrences": 1,
+      "sample_vaddr": "0x007d1acc",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9319",
+        "E9401"
+      ]
+    },
+    {
+      "tag": "ViewShootingInfoDisp",
+      "occurrences": 1,
+      "sample_vaddr": "0x00667325",
+      "state": "SPEC_READY",
+      "evidence": [
+        "E9319",
+        "E9401"
+      ]
+    }
+  ],
+  "functions": {
+    "total": 181,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 145,
+    "spec_ready": 36,
+    "sample_entries": [
+      {
+        "vaddr": "0x00163310",
+        "name": "ViewShootingInfoDispToInstance"
+      },
+      {
+        "vaddr": "0x002bf758",
+        "name": "_ZN21CmnPanelCommonPattern11getInstanceEv"
+      },
+      {
+        "vaddr": "0x002bf8ec",
+        "name": "_ZN21CmnPanelCommonPattern22getPanelDisplayPatternEv"
+      },
+      {
+        "vaddr": "0x002c6060",
+        "name": "_ZN17CmnViewIsoDataMgr32convertModelToDisplayIsoRangeMinEi"
+      },
+      {
+        "vaddr": "0x002c6094",
+        "name": "_ZN17CmnViewIsoDataMgr32convertModelToDisplayIsoRangeMaxEi"
+      },
+      {
+        "vaddr": "0x002ca5a0",
+        "name": "_ZN35CmnViewModelWrpCameraSteadyShotHigh17setSteadyShotHighEi"
+      },
+      {
+        "vaddr": "0x002ca5f0",
+        "name": "_ZN35CmnViewModelWrpCameraSteadyShotHigh17getSteadyShotHighEv"
+      },
+      {
+        "vaddr": "0x002ca7e4",
+        "name": "_ZN27CmnViewModelWrpCameraLensId18getLensRingTypeValEv"
+      },
+      {
+        "vaddr": "0x002ca88c",
+        "name": "_ZN17CmnViewPbOpenUtil18getCurrentViewModeEv"
+      },
+      {
+        "vaddr": "0x002cc7e4",
+        "name": "_ZN12CmnViewFocus14isPanelRotatedEv"
+      },
+      {
+        "vaddr": "0x002d34d8",
+        "name": "_ZN24CmnViewModelWrpCamAfMode11setLocalNumEiib"
+      },
+      {
+        "vaddr": "0x002d35c0",
+        "name": "_ZN24CmnViewModelWrpCamAfMode11getLocalNumEv"
+      },
+      {
+        "vaddr": "0x002d36cc",
+        "name": "_ZN24CmnViewModelWrpCamAfMode13getAfAreaModeEv"
+      },
+      {
+        "vaddr": "0x002d3df4",
+        "name": "_ZN24CmnViewModelWrpCamAfMode21isGpma2ANDPhaseDiffAFEv"
+      },
+      {
+        "vaddr": "0x002d43e8",
+        "name": "_ZN33CmnViewModelWrpStlRecBracketCount17resetBracketCountEv"
+      },
+      {
+        "vaddr": "0x002d4780",
+        "name": "_ZN30CmnViewModelWrpCameraTouchFunc16getTouchFuncModeEv"
+      },
+      {
+        "vaddr": "0x002d4f96",
+        "name": "_ZN27CmnViewModelWrpStlRecStrobe15testStrobeFlashEv"
+      },
+      {
+        "vaddr": "0x002d4ffa",
+        "name": "_ZN27CmnViewModelWrpStlRecStrobe12getFlashModeEv"
+      },
+      {
+        "vaddr": "0x002d504c",
+        "name": "_ZN27CmnViewModelWrpStlRecStrobe16getWirelessFlashEv"
+      },
+      {
+        "vaddr": "0x002d50f0",
+        "name": "_ZN27CmnViewModelWrpStlRecStrobe23getInternalStrobeStatusEv"
+      },
+      {
+        "vaddr": "0x002d52b4",
+        "name": "_ZN21CmnViewModelWrpRemote15getRemoteStatusEv"
+      },
+      {
+        "vaddr": "0x002d5308",
+        "name": "_ZN21CmnViewModelWrpRemote27getRemotePcApplicationStateEv"
+      },
+      {
+        "vaddr": "0x002d5400",
+        "name": "_ZN21CmnViewModelWrpRemote13getRemoteTypeEv"
+      },
+      {
+        "vaddr": "0x002d5454",
+        "name": "_ZN21CmnViewModelWrpRemote20setLiveViewTransModeEv"
+      },
+      {
+        "vaddr": "0x002d5598",
+        "name": "_ZN21CmnViewModelWrpRemote20setCameraErrorStatusEi"
+      }
+    ],
+    "states": {}
+  }
+}

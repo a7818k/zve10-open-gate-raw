@@ -1,0 +1,15 @@
+# ZV-E10 research handoff
+
+This directory brings the Sony ZV-E10 research project into BIONZ X Research. Its original directory layout and entry points are intact. Run its commands from `research/zve10` in this checkout. See the [project overview](../README.md), [credits](../CREDITS.md), and [MIT license](../LICENSE.txt).
+
+The import uses [source commit `9b5debd`](https://github.com/qn06142/zv-e10-re/tree/9b5debdd5f33f18166fb347a5245ac0c3bdeb3d7) plus the 27 local changes present at handoff. The [original commit history](https://github.com/qn06142/zv-e10-re/commits/master/) retains individual attributions. Shared work already landed through the [QEMU menu replay](https://github.com/ivica00/bionz-x-research/pull/61), [SLVS-EC receiver correction](https://github.com/ivica00/bionz-x-research/pull/367), and [av-cam function mapping](https://github.com/ivica00/bionz-x-research/pull/370).
+
+| Workstream | Entry point and current evidence |
+| --- | --- |
+| Sensor, ISP, and Bayer | [Sensor pipeline](hardware/SENSOR_PIPELINE.md), [DMA map](hardware/SENSOR_DMA.md), and [Bayer handoff](../research/device/zve10_ram_boot/BAYER_HANDOFF.md). The stock factory path produced a full `6048 × 4024` Bayer frame through ISP0 AIF3. Standalone RdcW0 has reached receive timing but has written zero bytes. A live-view Mwrap0 gate interruption reproduced the formatter flag and stopped the output count. The camera recovered after a power cycle. The standalone ISP0 feed remains open. |
+| USB 3 and video | [USB map](usb/README.md), [SuperSpeed map](usb/superspeed_map.md), and [USB 3 verification report](../research/firmware/usb3_24fps_transport/REPORT.md). The reports record separate link and payload experiments. |
+| Bare-metal and emulation | [ZVOS specification](hardware/ZVOS_SPEC.md), [QEMU guide](hardware/QEMU_EMULATOR.md), and [RAM-boot sources](../research/device/zve10_ram_boot/README.md). The standalone emulator and the already-merged shared-board adaptation have separate entry points. |
+| Device observation | [Live-view TCP debugger](../research/device/zve10_ram_boot/zve10_live_debugger.py) with the [camera-side listener](../research/device/zve10_ram_boot/zve10_live_debugger.c). Read-only live-view sampling and one bounded Mwrap gate experiment ran on the camera. The corrected ISP-only shutter trace was staged and awaits a successful live connection. |
+| Firmware analysis | [Retool guide](tools/RETOOL.md), [firmware analysis](../research/firmware/), and [hardware evidence](hardware/README.md). Firmware addresses apply to the build identified by each record. |
+
+The import includes source, documentation, and derived evidence. Firmware dumps, extracted updater inputs under `updatershell/fdat`, local recordings and build outputs, and the legacy `localtest.me` development private-key fixture stay outside this repository. Follow the [provenance guide](reference/09-provenance.md) for local inputs. The optional legacy PMCA test HTTPS service needs a locally supplied certificate and key. Legacy updater builds that use the FDAT inputs need separately sourced inputs. The original repository remains available for source history and attribution.

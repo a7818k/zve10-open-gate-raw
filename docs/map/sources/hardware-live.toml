@@ -1,0 +1,721 @@
+# Knowledge-map source: Live hardware observations and peripheral contracts.
+# See docs/map/README.md for the schema. Claims cite evidence records; the record
+# index on the generated page is extracted from the files themselves.
+
+[meta]
+area = "hardware-live"
+title = "Live hardware observations and peripheral contracts"
+scope = """
+Read-only observations of the physical ILCE-6400: GPIO, bus power, HDMI/CEC, touch input, display/OSD, GPES BAR, MISCREG and the /dev/mem safety boundary, lens interface, Linux memory headroom with Sony running."""
+evidence_span = "E0068-E0075, E0084, E0297-E0298, E0313-E0314, E0647-E0649"
+reviewed = "2026-11-26"
+records = [
+  "notes/2026-11-06-motion-sensor-findings.md",
+  "E0068",
+  "E0069",
+  "E0071-E0075",
+  "E0084",
+  "E0297",
+  "E0298",
+  "E0313",
+  "E0314",
+  "E0647",
+  "E0648",
+  "E0649",
+  "E0684",
+  "E0685",
+  "E0717",
+  "E0718",
+  "E0719",
+  "E1808",
+  "E1880",
+  "E1881",
+  "E1882",
+  "E1883",
+  "E1895",
+  "E1896",
+  "E2290",
+  "E2291",
+  "E2172:avcam-live-msc",
+  "external-ram-app-runtime-retail-200/*",
+  "external-smaph-s30-driver-map-retail-200/*",
+]
+deep_reviewed = [
+  "E0068",
+  "E0069",
+  "E0071-E0075",
+  "E0084",
+  "E0297",
+  "E0298",
+  "E0313",
+  "E0314",
+  "E0647",
+  "E0648",
+  "E0649",
+]
+
+[[entity]]
+id = "dev.liro-avcam"
+kind = "device"
+name = "LIRO bridge to the running av-cam image"
+aliases = ["liro.ko", "ORIL service table", "0x635c60d8", "dd8f8d0c"]
+summary = "liro.ko loads av-cam into DRAM at PA 0x035C6000, installs its 209-word service table and forwards GIC lines to it; the physical camera runs av-cam build dd8f8d0c, not the indexed 90d515cf."
+
+[[entity]]
+id = "dev.gpio-buspower"
+kind = "device"
+name = "GPIO and USB bus-power drivers"
+inventory = ["kernel.modules:usb_buspwr", "kernel.modules:usbg_buspower"]
+summary = "GPIO driver contract and the USB bus-power kernel modules seen during L3 bring-up."
+
+[[entity]]
+id = "dev.hdmi-cec"
+kind = "device"
+name = "HDMI and CEC drivers"
+inventory = ["kernel.modules:hdmi", "kernel.modules:cec"]
+summary = "HDMI driver contract, the pipe subsystem boundary and /dev/cec."
+
+[[entity]]
+id = "dev.touch-input"
+kind = "device"
+name = "Touch panel and input event nodes"
+inventory = ["kernel.modules:input"]
+summary = "Input event nodes 13:64-13:66 and the live ENODEV diagnostic; the touch-enable pattern-scanner claims are retracted."
+
+[[entity]]
+id = "dev.osd-display"
+kind = "device"
+name = "OSD A/B display planes"
+aliases = ["640x480 RGBA4444", "0x23A80000", "0x23B16000"]
+summary = "Two 640x480 RGBA4444 OSD planes at PA 0x23A80000 (A) and 0x23B16000 (B); captured safely through im.elf's existing mapping via ptrace."
+
+[[entity]]
+id = "dev.gpes-bar"
+kind = "device"
+name = "GPES BAR (SMAPH-S30) at 0xF1000000"
+address = "0xF1000000"
+summary = "128 KiB GPU register window: identity word 0x000b0000, IRQ status at +0x34, acks at +0x1000/+0xC18/+0x1C/+0x3C/+0x44, command block +0xE8..+0x170."
+
+[[entity]]
+id = "policy.devmem"
+kind = "process"
+name = "/dev/mem access policy"
+aliases = ["PA 0x000F8000", "devmem_policy.py"]
+summary = "Single-page /dev/mem reads are gated by tools/devmem_policy.py: verified pages only, per-address go-ahead for device/SRAM pages, DRAM and bulk reads forbidden; first-MiB pages need catching=True plus a go-ahead."
+
+[[entity]]
+id = "dev.lens"
+kind = "device"
+name = "Body-lens (BL) interface"
+aliases = ["BL_LENS_DATA", "0x642FE7B8", "capability gate", "0x63855F94"]
+summary = "Body-lens focus command IDs, the capability bitmap at BL_LENS_DATA+1, the body mask that admits 0x41-0x4A for any lens, and the three-bit 0x1D mode; the TTArtisan lens implements only the legacy items."
+
+[[entity]]
+id = "dev.usb-buspower"
+kind = "device"
+name = "/dev/usb/buspwr (248:13)"
+aliases = ["usb_buspwr.ko", "libUsbBusPower.so"]
+summary = "USB bus-power character device: ioctl family 0xf200-0xf220 for suspend, current limit, charging, notify and port state."
+
+[[entity]]
+id = "dev.usb-event"
+kind = "device"
+name = "/dev/usb/event (242:0)"
+aliases = ["usb_event_thread"]
+summary = "USB event character device consumed by libInfraUsbCmn; ENABLE registers a context id, and records are 12+len+pad bytes."
+
+[[entity]]
+id = "dev.usb-otgcore"
+kind = "device"
+name = "/dev/usb/otgcore (242:2)"
+aliases = ["libInfraUsbCmn.so"]
+summary = "USB OTG core character device with SET_PORT_DESC, SET_CONFIG, START, STOP and RESET ioctls."
+
+[[entity]]
+id = "dev.devno-table"
+kind = "source"
+name = "devno.ko udif_devnodes table"
+summary = "88-entry Sony character/block device registration table; the source of the major/minor numbers checked against the live /dev."
+
+[[entity]]
+id = "dev.stream"
+kind = "device"
+name = "/dev/stream display and heap window"
+aliases = ["0x202e0000"]
+summary = "Display/heap mapping device: gl_common at PA 0x202e0000 (32 MiB), OSD A/B at PA 0x23a80000/0x23b16000, and the mpMemory/mpText heaps."
+
+[[entity]]
+id = "lib.libobj"
+kind = "module"
+name = "libObj.so (Sugilite client and application objects)"
+summary = "Application library that maps the OSD planes, drives the DMP SMAPH-S30 command stream, and owns the GRM/RM state."
+
+[[entity]]
+id = "sys.camera-memory"
+kind = "device"
+name = "ILCE-6400 boot memory layout"
+aliases = ["mem=1G@0", "memrsv=704M@0x14000000:uc"]
+summary = "Kernel command line and physical memory reservations of the live body, including the reserved first MiB and the DRAM windows."
+
+[[claim]]
+id = "C55"
+entities = ["sys.camera-memory"]
+status = "verified-physical"
+text = "With Sony's UI running on ILCE-6400 8.2.5.7, MemFree was 1,404-6,460 kB at 12 readings and MemFree + Inactive(file) 37,956-53,804 kB. In a RAM app session that ended with an 82 s doomgeneric app, that sum fell from 44,780 kB at the app's start to a session minimum of 35,040 kB and MemFree to 1,112 kB, with no failure. The 8.2.5.7 updater's kernel command line file (/setting/kemco.txt) sets page_alloc.minkb=128 lokb=1024 hikb=1280; this body's live command line was not read."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md", "E0758"]
+
+[[claim]]
+id = "C56"
+entities = ["sys.camera-memory"]
+status = "inference"
+text = "On 8.2.5.7 with Sony running, MemFree stays small by the kernel's page_alloc thresholds and the inactive file page cache is the reserve: under an app's load MemFree stayed near 1 MB while MemFree + Inactive(file) fell by about 9.7 MB, so the kernel reclaimed page cache. The logs hold no Cached value or reclaim counter."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[entity]]
+id = "proc.osal-uipc"
+kind = "source"
+name = "/proc/osal/uipc registration tables"
+summary = "Live OSAL message-queue, semaphore and callback tables (1,748 lines) used to chase real producers and consumers."
+
+[[entity]]
+id = "process.im-elf"
+kind = "process"
+name = "im.elf (PID 149)"
+summary = "Main camera application; restored from the ssboot.bin hibernation snapshot rather than started with execve."
+
+[[entity]]
+id = "tool.ro-page"
+kind = "tool"
+name = "ro_page v2 (/dev/mem reader with SIGBUS handling)"
+aliases = ["8c9f360b", "catching=True"]
+summary = "Single-page /dev/mem reader that installs SIGBUS/SIGSEGV handlers, so a caught bus error does not reach the exception monitor."
+
+[[entity]]
+id = "lib.dmp-gles-driver"
+kind = "module"
+name = "DMP OpenGL ES 2.0 / EGL driver linked into libObj.so"
+aliases = ["SMAPH-S30 driver", "rm_reg_init", "glProgramBinaryOES", "libDMPGlslc.so", "F3D_CONF_REG_ADDR"]
+summary = "Vendor GLES2/EGL driver for the SMAPH-S30 GPU, statically linked into libObj.so and not exported: API trace wrappers, program-binary loading, the rm request queue and the P3D/PPF register writers."
+
+[[claim]]
+id = "C01"
+entities = ["dev.gpio-buspower"]
+status = "verified-offline"
+text = "The GPIO driver contract and the USB bus-power driver contract are modelled; L3 execution passes 100 million instructions at that boundary."
+evidence = ["E0068", "E0069"]
+
+[[claim]]
+id = "C02"
+entities = ["dev.hdmi-cec"]
+status = "verified-offline"
+text = "The HDMI driver contract, the pipe/poll path and the /dev/cec driver contract are modelled at about 88M instructions."
+evidence = ["E0072", "E0075", "E0076", "E0077"]
+
+[[claim]]
+id = "C03"
+entities = ["dev.gpio-buspower", "dev.osd-display"]
+status = "verified-physical"
+text = "Live hardware ground truth and boot telemetry were read from an ILCE-6400, including a native tally REC frame milestone."
+evidence = ["E0073", "E0074"]
+
+[[claim]]
+id = "C04"
+entities = ["dev.touch-input"]
+status = "retracted"
+text = "The live touch subsystem exposes input event nodes; the camera communication architecture was recorded from the running body."
+evidence = ["E0084"]
+superseded_by = "C10"
+note = "E0085 shows the pattern scanner patched many unrelated functions, and E0086 records ENODEV on all three event nodes with an empty input registry. The nodes exist; a working touch subsystem is not established."
+
+[[claim]]
+id = "C10"
+entities = ["dev.touch-input"]
+status = "verified-physical"
+text = "The live /dev lists input event nodes 13:64, 13:65 and 13:66, but all three opened with errno 19 (ENODEV) and /proc/bus/input/devices had no entries; E0084's assignment of the nodes to a working digitizer, buttons and dials is unsupported."
+evidence = ["E0084", "E0085", "E0086"]
+
+[[claim]]
+id = "C05"
+entities = ["dev.osd-display"]
+status = "verified-physical"
+text = "OSD A/B (640x480 RGBA4444) can be captured safely through im.elf's existing mapping with ptrace; the Sugilite buffer is not a display."
+evidence = ["E0298"]
+
+[[claim]]
+id = "C06"
+entities = ["dev.gpes-bar"]
+status = "verified-physical"
+text = "A read-only physical observation of the GPES BAR, GRM state and OSAL tables decoded the BAR/IRQ contract used by the opt-in engine-completion model."
+evidence = ["E0313", "E0314"]
+
+[[claim]]
+id = "C07"
+entities = ["policy.devmem"]
+status = "verified-physical"
+text = "A single-page /dev/mem read of PA 0x000F8000 returned an AXI external abort that Sony's exception monitor turned into a warm reboot; the kernel does not guard /dev/mem."
+evidence = ["E0647"]
+
+[[claim]]
+id = "C08"
+entities = ["dev.lens"]
+status = "verified-physical"
+text = "Body-lens focus command IDs and a capability gate exist; with a Sigma 18-50 F2.8 DC DN attached, lens capability data is not readable from the Linux side."
+evidence = ["E0648", "E0649"]
+
+[[claim]]
+id = "C40"
+entities = ["dev.lens"]
+status = "verified-offline"
+text = "The capability bitmap is 32 bytes at BL_LENS_DATA+1 (bit id-1) and is intersected per query with a body mask at 0x63F0439B that allows 0x01-0x4C and 0x4E-0x5C for every lens; the only identity block is a three-ID inhibit. The 0x1D record carries a three-bit mode with wire values 0, 3, 4 and 6, so E0648's 'bit 2 flag' is mode bit 2, and the 0x09 STARTUP_INFO item carries status only, not the bitmap."
+evidence = ["E0718"]
+
+[[claim]]
+id = "C41"
+entities = ["dev.lens"]
+status = "verified-offline"
+text = "The TTArtisan AF 35/1.8 II E implements eight frame IDs plus the legacy items 0x1C/0x1D/0x1F/0x22/0x2E/0x2F/0x3C/0x3D, has no handler or reply for 0x41-0x4A, ignores the 0x1D mode byte, ships no capability bitmap or lens ID, and runs a controller with no deadband whose settle test requires exact position equality; the container encoding is undecoded, so no .fir can currently be rebuilt."
+evidence = ["E0719"]
+
+[[claim]]
+id = "R01"
+entities = ["dev.osd-display"]
+status = "retracted"
+text = "The live display contract from E0297 (display buffer identification)."
+evidence = ["E0297"]
+superseded_by = "C05"
+note = "E0297 carries an explicit 'Superseded display claim' pointer to E0298."
+
+[[claim]]
+id = "C09"
+entities = ["dev.gpio-buspower"]
+status = "verified-offline"
+text = "The setting overlay, media detection and the USB event driver contract were modelled."
+evidence = ["E0071"]
+
+[[claim]]
+id = "C11"
+entities = ["dev.gpio-buspower"]
+status = "verified-offline"
+text = "GPIO is character 240:0. libul_GpioCtrl.so issues GPIO_CMD_SET_MODE 0xc0104702 through libResourceBluetooth.so; execution then maps usbg_buspower.ko (14,068 bytes, SHA-256 81fee5ccc6b14bc9f46e7f8315308b2476ba056763bf16e84ccaf053e38cea41) and stops at init_module (r7=128) at 81,686,763 instructions."
+evidence = ["E0068"]
+
+[[claim]]
+id = "C12"
+entities = ["dev.usb-buspower"]
+status = "verified-offline"
+text = "/dev/usb/buspwr is character 248:13. usb_buspwr.ko dispatches ioctls 0xf200-0xf220 through a jump table (out-of-range commands return -EINVAL); SetPortState is 0xf20c and the 100,000,000-instruction run serviced open plus ioctl(12, 0xf20c, 0x11800000) with 1,013,768 syscalls in 11 threads."
+evidence = ["E0069", "E0072"]
+
+[[claim]]
+id = "C13"
+entities = ["dev.usb-event"]
+status = "verified-offline"
+text = "/dev/usb/event is character 242:0 with open, release, unlocked_ioctl and read handlers; ioctls are ENABLE 0x4004e101, DISABLE 0x4004e102 and STOP 0x0000e103. usb_event_start opens it O_RDWR, sets FD_CLOEXEC and spawns usb_event_thread; ENABLE registers a context id rather than a subtype mask."
+evidence = ["E0071", "E0298"]
+
+[[claim]]
+id = "C14"
+entities = ["dev.usb-otgcore"]
+status = "verified-offline"
+text = "/dev/usb/otgcore is character 242:2. libInfraUsbCmn opens it O_RDWR and sends SET_PORT_DESC 0x4024e301, SET_CONFIG 0x4040e311, START 0x0000e304, STOP 0x0000e303 and RESET 0x0000e302 before close."
+evidence = ["E0072"]
+
+[[claim]]
+id = "C15"
+entities = ["dev.devno-table", "dev.hdmi-cec"]
+status = "verified-offline"
+text = "devno.ko's udif_devnodes is an 88-entry character/block registration table: usb/buspwr 248:13, hdmi 248:25, hdmi_external_tx 248:26, cec 248:27, dmpgles2 248:29 and hdmi_input 248:30."
+evidence = ["E0072"]
+
+[[claim]]
+id = "C16"
+entities = ["dev.devno-table"]
+status = "verified-physical"
+text = "The live /dev numbers match the table: dmpgles2 248:29, hdmi 248:25, hdmi_external_tx 248:26, hdmi_input 248:30, gpio 240:0, mmca1 block 250:11 and fb0 29:0; the telemetry is 88,415 bytes in 1,562 lines and identifies im.elf as PID 149."
+evidence = ["E0073"]
+
+[[claim]]
+id = "C17"
+entities = ["dev.hdmi-cec"]
+status = "verified-offline"
+text = "hdmi.ko poll returns 0x104 (POLLOUT|POLLWRNORM), write requires at least 18 bytes (-EMSGSIZE otherwise), read returns -EAGAIN (-11) on an empty queue, and hdmi_dev_ioctl dispatches 19 _IOWR('H', nr, 4) commands 0xc0044801-0xc0044813 (for example getMonitorStatus 0xc0044802 writes 96 bytes; setReso 0xc0044805 takes 20)."
+evidence = ["E0075"]
+
+[[claim]]
+id = "C18"
+entities = ["sys.camera-memory"]
+status = "verified-physical"
+text = "The body runs Linux 3.0.27_nl-rt106+ (SMP PREEMPT RT, armv7l) on a quad-core CXD90045 Cortex-A5 with mem=1G@0, mem=256M@0x80000000@1, memrsv=704M@0x14000000:uc, memrsv=242M@0x80e00000:uc and wbimem=0x3916000@0x20200000."
+evidence = ["E0073"]
+
+[[claim]]
+id = "C19"
+entities = ["process.im-elf", "lib.libobj", "dev.stream"]
+status = "verified-physical"
+text = "im.elf (PID 149) maps libObj.so text at 0x05d18000-0x0700e000 and data at 0x07016000-0x07106000, and maps /dev/stream at VA 0x08a5f000-0x0aa5f000 (32 MiB) backed by PA 0x202e0000; /dev/dmpgles2 registers are mapped at 0x0b5a2000-0x0b5c2000."
+evidence = ["E0073"]
+
+[[claim]]
+id = "C20"
+entities = ["dev.osd-display"]
+status = "verified-physical"
+text = "OSD A/B are 640x480 RGBA4444 (bits 12-15 red, 8-11 green, 4-7 blue, 0-3 alpha); opaque red is 0xF00F, a 32-bit pixel pair is 0xF00FF00F, and each buffer is 614,400 bytes at PA 0x23a80000 (A) and 0x23b16000 (B) with stride 0x96000. Scan-out alternates A/B at 60 Hz, so painting only A produces 30 Hz flicker."
+evidence = ["E0074"]
+
+[[claim]]
+id = "C21"
+entities = ["dev.osd-display", "dev.stream"]
+status = "verified-physical"
+text = "A ptrace read of im.elf's existing /dev/stream mapping returned OSD A as 614,400 bytes with 607,746 nonzero and SHA-256 7a535b09be2e370fda25091a3819289bf59d8f23e82ec0bb8030a43768c32906, which decodes to a complete PlayMemories screen; OSD B returned the identical length and SHA-256, so both buffers held the same frame."
+evidence = ["E0298"]
+
+[[claim]]
+id = "C22"
+entities = ["dev.stream", "dev.osd-display"]
+status = "verified-physical"
+text = "gl_common+0x1000 (PA 0x202e1000, 1,036,800 bytes) held 604,162 nonzero bytes with SHA-256 903f6910878ea1d11dc07a5b0e47b0a86ba58ca650aa700415a8557eae100b04 and decodes as a repeated pattern, not a UI frame; the 960x540 buffer is internal, not a display surface."
+evidence = ["E0297", "E0298"]
+
+[[claim]]
+id = "C23"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "libObj.so self-identifies as DMP SMAPH-S30 (OpenGL ES 2.0) at file offset 0xFDF0F0, so the PICA200 register/ISA mapping recorded in E0081/E0082 is invalid for this device; the retained command stream uses 8-byte framing header=0xF000|(index<<16) with 566 packets in 17 runs."
+evidence = ["E0298"]
+
+[[claim]]
+id = "C24"
+entities = ["dev.gpes-bar"]
+status = "verified-offline"
+text = "GPES BAR at 0xF1000000: +0x00 identity, +0x10/+0x14 engine counters, +0x1C acks status 0x04000000, +0x34 IRQ status, +0x3C/+0x44 ack status&0x0F, +0xC0 kick (arg|0x20000000), +0x1000/+0xC18 ack 0x40000000, and +0xE8..+0x170 is a command ring (header +0xE8, 0x80-byte descriptor at +0xF4). IRQ 0x658 reads +0x34, performs those acks and wakes dev+0x4C."
+evidence = ["E0313", "E0314"]
+
+[[claim]]
+id = "C25"
+entities = ["dev.gpes-bar"]
+status = "verified-physical"
+text = "A read-only mmap of 0xF1000000 returned identity word +0x00 = 0x000b0000 with +0x34, +0x38, +0x3c, +0x44, +0xc0, +0xc18 and +0x1000 idle at 0; the engine counters read 0x0405C040 and 0x0406EC40, and IRQ 76 (dmpgles2) had fired 1,107,089 times while fusb_usb_vbus (230) had 6 and fusb_usb_id (231) had 0."
+evidence = ["E0313", "E0314"]
+
+[[claim]]
+id = "C26"
+entities = ["dev.gpes-bar"]
+status = "verified-physical"
+text = "A 2,000,000-read poll of BAR+0x34 saw 1,285 nonzero values and exactly two distinct values: 0x40000000 (793 times) and 0x80000000 (492 times); no other bit was caught."
+evidence = ["E0313"]
+
+[[claim]]
+id = "C27"
+entities = ["dev.gpes-bar"]
+status = "verified-offline"
+text = "The 0xC0048203 event wait requires mask & 0xC4000000, checks [dev+0xA8] and returns the status word. The 0xC004820D ctx wait's fast flag (ctx+0x10) is written only by the guest 0x820E signal handler, and its completion word (ctx+0x14) only by 0x820E, open or release; the IRQ never completes a guest ctx, so the hardware-log wait needs a guest 0x820E."
+evidence = ["E0314"]
+
+[[claim]]
+id = "C28"
+entities = ["dev.gpes-bar", "lib.libobj"]
+status = "verified-offline"
+text = "The opt-in --gles-engine-model command-completion replays the physically observed 0x40000000 IRQ class after the guest submits the BAR command (BAR+0xE8=1, +0xEA=5), performs the decoded acks and consumes the ring header; it never completes a guest ctx and injects no signal. In engine11 the guest exited the 0x72B660 loop, issued a second 0x820E and parked at 0x72BAF0."
+evidence = ["E0314"]
+
+[[claim]]
+id = "C29"
+entities = ["proc.osal-uipc"]
+status = "verified-physical"
+text = "/proc/osal/uipc on the live camera reports 836 message queues, 197 semaphores, 16 messages, 1,135 callbacks and 358 misc entries in 1,748 lines; the ubiquitous callback 0x04113c67 resolves to libMWF+0x1cc67, and the GMSGQ/GSEM tables and the LMSGQ extra columns are not decoded."
+evidence = ["E0313"]
+
+[[claim]]
+id = "C30"
+entities = ["policy.devmem", "dev.gpes-bar"]
+status = "verified-physical"
+text = "/proc/149/mem reads of the BAR mapping return EIO and dd reads of /dev/mem at 0xF1000000 return EFAULT, while a read-only mmap of the same page works; the physical BAR probe therefore used mmap(PROT_READ) on one 4 KiB page."
+evidence = ["E0313"]
+
+[[claim]]
+id = "C31"
+entities = ["policy.devmem"]
+status = "verified-physical"
+text = "tools/devmem_policy.py allows only 0xF2915000 as a standing page; device-map pages and SRAM need a per-address go-ahead; the reserved first MiB and DRAM are forbidden; multi-page ranges, unaligned addresses and read()/write() on /dev/mem, /dev/kmem or /dev/stream are forbidden. With catching=True the first MiB and undecoded holes become per-address GO."
+evidence = ["E0647"]
+
+[[claim]]
+id = "C32"
+entities = ["policy.devmem"]
+status = "verified-offline"
+text = "The kernel does not guard /dev/mem: there is no STRICT_DEVMEM devmem_is_allowed symbol, valid_mmap_phys_addr_range (0x601180EC) accepts any range below 4 GiB, and phys_mem_access_prot_allowed (0x6011F550) acts on conflicts only when mmap.debug != 0. /sys/module/mmap/parameters/debug reads 0 on the camera."
+evidence = ["E0647"]
+
+[[claim]]
+id = "C33"
+entities = ["policy.devmem", "tool.ro-page"]
+status = "verified-physical"
+text = "A single-page read of PA 0x000F8000 faults with FSR 0x008 (external abort on non-linefetch). Uncaught, it reaches force_sig_info(SIGBUS), the default core-dump path and em_exception_monitor, which warm-reboots; ro_page v2 with SIGBUS handling reported 'bus error caught: signal 7' at 0x000F8000 and the camera stayed up (uptime 3,198.8 -> 3,243.9 s). Imprecise aborts and kernel-mode faults still reboot."
+evidence = ["E0647"]
+
+[[claim]]
+id = "C34"
+entities = ["sys.camera-memory"]
+status = "verified-offline"
+text = "-M sony-a6400,lowmem-abort=on answers PA 0x000F8000-0x000F8FFF with MEMTX_DECODE_ERROR and reproduces FSR 0x008 with 'Entering exception monitor.'; the default board backs the first MiB with RAM, so the same read passes silently."
+evidence = ["E0647"]
+
+[[claim]]
+id = "C35"
+entities = ["dev.lens"]
+status = "verified-offline"
+text = "Body-lens frames use a 0x320-byte slot with an item count at +0x18 and item pointers from +0x1C. Second-generation focus IDs are 0x41 POS_CYCLE_A, 0x43 MOVE_FC_2 (12-byte request), 0x44 FC_DRIVE_CYCLE, 0x45 search2 (17 bytes), 0x49 MoveFcVel2 (4 bytes), 0x4A MOVE_FC_CAP2 and 0x5B IS_LENS_SHIFT_CYCLE_A; first-generation items are 0x1C, 0x1D (5 bytes), 0x1F and 0x3C."
+evidence = ["E0648"]
+
+[[claim]]
+id = "C36"
+entities = ["dev.lens"]
+status = "verified-offline"
+text = "Each MOVE_FC_2 wrapper calls 0x63D12860(0x43) -> 0x63855F80 and falls back to the 5-byte 0x1D item when it returns 0; 0x63855F94 tests bit (id-1) of the bitmap at BL_LENS_DATA+1, IDs 0x41-0x49 also require [+0x20FC]+0x20 and a clear inhibit byte at 0x6448B4A0, and a camera-side mask table at 0x6448B366 gives the final answer."
+evidence = ["E0648"]
+note = "Inference (E0648 [I]): the lens's startup data selects second- or first-generation commands; the field meanings and units are not established."
+
+[[claim]]
+id = "C37"
+entities = ["dev.lens"]
+status = "verified-physical"
+text = "With a Sigma 18-50 F2.8 DC DN attached, /proc/iomem lists System RAM 0x00000000-0x3FFFFFFF and 0x80000000-0x8FFFFFFF and no process maps the ORIL window 0x6xxxxxxx, so BL_LENS_DATA is unreachable through process memory; captured libObj data/bss and heap contain no lens name strings and no key 0xC06A paired with 0x2285/0x2286, and /lens (/dev/nflasha18) holds only Sony VX*_lensfile.bin correction files."
+evidence = ["E0649"]
+
+[[claim]]
+id = "C38"
+entities = ["process.im-elf"]
+status = "verified-physical"
+text = "im.elf is not started with execve at power-on: the bootloader restores its address space from /system/sabin/ssboot.bin (warm.mode=2 DDR self-refresh), so /etc/ld.so.preload is not applied to im.elf, while daemons started later by shell scripts (for example bsa_server) do parse it."
+evidence = ["E0084"]
+note = "The touch-scanner claims in the same record are retracted by E0085/E0086; this boot finding is independent of them."
+
+[[claim]]
+id = "C39"
+entities = ["lib.libobj", "dev.touch-input"]
+status = "verified-offline"
+text = "The six-byte prologue 98 b5 00 af 04 46 appears 375 times in libObj executable segments, so it is not a function identity and a patch at its first match proves byte modification only. PAS_MenuSelectMode::setTouchable is at linked 0x56dcb0; its two-byte CBZ at +6 must survive, because the old four-byte NOP also overwrote the following LDR.W and left 08 31 (ADD)."
+evidence = ["E0085", "E0086"]
+
+[[claim]]
+id = "C43"
+entities = ["dev.liro-avcam", "sys.camera-memory"]
+status = "verified-physical"
+text = "The physical ILCE-6400 runs av-cam build dd8f8d0c (16,803,048 B), not the 90d515cf image indexed by the av-cam map: the live header page and page 0x64504100 match dd8f8d0c byte for byte outside the loader-filled service table, while 90d515cf differs from +0x48 on (descriptor RAM 0x644f1000+0xd0798 vs 0x644d3380+0xcee64). Map addresses need translation before any live read."
+evidence = ["E1880"]
+
+[[claim]]
+id = "C44"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "The first 202 of 209 live service-table words at 0x635c60d8 match the camera liro.ko .rel.init.data with no mismatch: 109 liro .text symbols at base 0x5f4e0000 (cre_tsk liro+0x264c, get_tim liro+0x761c), 16 zero constants and externals inside backup (32), osal_uipc (19), kernel text (16), osal_utm (7), dmm, dmac and dma330."
+evidence = ["E1880"]
+
+[[claim]]
+id = "C45"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "liro.ko requests 95 GIC lines for av-cam (liro-N), each affine to CPU 0, 1 or 2 and none to CPU 3; in MSC mode liro-35 (0xF3120000 input block) runs at 0.60x the 100 Hz tick on CPU 2 while liro-36 (CamPig) is idle, and Linux claims only dwc3 and two UARTs in /proc/iomem."
+evidence = ["E1880"]
+
+[[claim]]
+id = "C46"
+entities = ["dev.liro-avcam"]
+status = "verified-offline"
+text = "tools.research.avcam_xbuild translates av-cam addresses from the indexed 90d515cf build to the camera's dd8f8d0c build: 51,387 of 58,144 functions pair one-to-one (46,373 with identical masked instructions) and 34,720 data anchors agree; with the command table held out all 285 handler pairs agree, and the five live header BLX targets from E1880 equal the translated vector implementations. Unpaired code and anchors with changing deltas return no address."
+evidence = ["E1881", "E1880"]
+note = "Read the live camera only on function-exact, function-aligned, data-anchor or data-bracketed with bytes-equal."
+
+[[claim]]
+id = "C47"
+entities = ["dev.liro-avcam"]
+status = "verified-offline"
+text = "tools.research.avcam_indirect recovers 19,058 indirect call edges in av-cam 90d515cf from 2,274 function-pointer tables, GOT/PIC address formation, one object step and address-taken callbacks; 4,988 of 32,410 functions without a direct caller become reachable and the init table at 0x63dca700 (632 words) and the command table are linked to entry(main) and four dispatchers. 96.0-96.4 % of table edges and 93.3 % of address-taken edges recur at E1881-translated addresses in dd8f8d0c."
+evidence = ["E1882", "E1881"]
+
+[[claim]]
+id = "C48"
+entities = ["dev.liro-avcam"]
+status = "inference"
+text = "The prologue-based Phase 0 function catalogue misses function starts: 7,679 code pointers in pointer tables land inside indexed functions, and 79.7 % of them follow a return, padding or branch versus 7.6 % for random interior addresses, so the functions denominator is wrong until these starts are added as an evidenced origin."
+evidence = ["E1882"]
+
+[[claim]]
+id = "C49"
+entities = ["dev.liro-avcam"]
+status = "verified-offline"
+text = "avcam_xbuild translate --reverse plus code-window (16-byte unique match, 0 wrong of 1,417 held-out) and data-window (32-byte, 1 wrong of 1,897) fallbacks carry 635 of 672 Open Gate camera-build (dd8f8d0c) addresses into the 90d515cf map (docs/avcam-map/camera-build-xrefs.jsonl); all 186 checkable code translations reference identical strings and E0722's canvas table 0x63DF199C translates to E0578's 0x63DDF414."
+evidence = ["E1883", "E1881"]
+
+[[claim]]
+id = "C50"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "av-cam's kernel_cfg task table (137 records, stride 0x9c, entry at +0x50) equals the live camera's 137 liro-kliro_<id> kernel threads id for id, and its def_inh table (94 records, IRQ number at +0, handler at +8) accounts for 94 of the 95 liro-N lines in /proc/interrupts; all 77 external service-table names from liro.ko relocations equal /proc/kallsyms at the live addresses."
+evidence = ["E1895", "E1880"]
+
+[[claim]]
+id = "C51"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "In MSC mode av-cam's avlog state is initialized (magic 0xB5, version 4) but disabled and empty: budget 0x64378A10 = 0, enable and level bytes 0, category mask 0 (camera-build addresses), so passive reads cannot recover av-cam log records."
+evidence = ["E1895", "E0754"]
+
+[[claim]]
+id = "C52"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "On the live camera, 12 LIRO interrupts (36 CamPig, 40, 41, 70, 73, 88, 89, 136, 143, 151, 163, 174) run only in live view and recording, 3 (42, 43, 64) only in live view and 8 (37, 44, 45, 58, 74, 75, 81, 82) only while recording; IRQ 99 rises from 60 to 238.5 Hz while recording and the frame-clock group drops from 60 to 47.7 Hz; 100 of 137 av-cam tasks stay idle in all three modes. Handlers and task entries are named in docs/avcam-map/mode-activity.tsv."
+evidence = ["E1896", "E1895"]
+
+[[claim]]
+id = "C53"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "In MSC mode, 32 policy-verified ro_page v2 reads on the live ILCE-6400 complete the final 7 words of the live service table (0x635c63e0), extract 26 Thumb pointers from DfeZpdCtl (0x644facc0 -> 0x64518c80; 23 reverse-translated function-exact to 90d515cf), and record MSC register baselines across 13 ALLOWED MMIO/SRAM pages in docs/avcam-map/live-bss-pointers.tsv and live-mmio-msc.jsonl."
+evidence = ["E2290", "E2172:avcam-live-msc", "E1880"]
+
+[[claim]]
+id = "C54"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "Across MSC (22 ro_page v2 reads) and Wi-Fi TCP Live View (28 ro_page v2 reads), 215 live Thumb pointers (203 reverse-translated to 90d515cf) and a 22-page MSC-vs-Live-View MMIO diff are recorded in docs/avcam-map/live-bss-pointers.tsv and live-mmio-msc-vs-liveview.jsonl; 0xF8002000 (PL310 L2CC) raises a SIGBUS caught safely by ro_page v2 without rebooting."
+evidence = ["E2291",
+  "E2172:avcam-live-msc", "E2290"]
+
+[[claim]]
+id = "C57"
+entities = ["lib.dmp-gles-driver", "lib.libobj"]
+status = "verified-offline"
+text = "In the 8.2.5.7 libObj.so (60ffd2b0...) the GLES2/EGL driver is linked in and not exported: .dynsym has no gl*/egl* symbol, defined or undefined, and DT_NEEDED names no GL library. Sony's API-trace wrappers (198-record name table at 0x1382D8C, logger 0x73E9F1, 382 trace sites) locate 191 of 196 entry points, each from both the entry and the exit trace, for example glProgramBinaryOES 0x764E51, glDrawArrays 0x76A0D1, eglMakeCurrent 0x7376E1, eglSwapBuffers 0x738601; the 11-entry eglGetProcAddress table at 0x1382CCC agrees 11/11, and the captured 8.2.6.0 file (e88b7e0f...) has the same 191 at -0x70. Unresolved: eglAsyncSwapBuffersDMP, eglDrawFrameModeDMP, eglQueryFrameDMP, eglInvalidateImageDMP, eglSignalSyncKHR."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md"]
+
+[[claim]]
+id = "C58"
+entities = ["lib.dmp-gles-driver"]
+status = "verified-offline"
+text = "libObj.so holds 17 program binaries in the DMP glProgramBinaryOES container (magic 0xBEAF, format 0x6000), all byte-identical to containers in the ILCE-6000 libObj.so; Sony code calls glProgramBinaryOES from seven sites (0x77E29C passes 0x6000, 0xFE03B8 and 237 bytes). The driver dlopens libDMPGlslc.so for GLSL compilation (loader 0x773A00, same structure as the ILCE-6000 dmp_glslc_initialize). No file system of the public updater (nflasha7, nflasha15 unpacked; nflasha3 searched raw) contains that library, nor does the ILCE-6000 3.21 updater, and E0707 records nflasha16 as all zero on the captured ILCE-6400. Sony code also has a GLSL source path (glCreateShader 0x79785E and 0x79AFD6)."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md", "E0707"]
+
+[[claim]]
+id = "C59"
+entities = ["lib.dmp-gles-driver"]
+status = "inference"
+text = "Because libDMPGlslc.so is not shipped and the loader returns 0 when dlopen fails, a glCompileShader on the 8.2.5.7 body is not expected to produce a program, so Sony's UI draws with its binary programs and new code must supply binaries too. Not traced end to end through the libObj compile path and not observed on a camera."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md"]
+
+[[claim]]
+id = "C60"
+entities = ["dev.gpes-bar", "lib.dmp-gles-driver"]
+status = "verified-offline"
+text = "The ILCE-6000 libGLESv2_dmp.so DWARF enum F3D_CONF_REG_ADDR has 293 enumerators: 292 GPU register names (0x000-0x5E4) plus F3D_CONF_REG_ADDR_NUM 0x5E5; the driver writes them as (reg<<16)|0xF000 command pairs (__exe_store_data, and the identical libObj helper 0x77B9B0). The three list closers (ILCE-6000 __req_debugcb, __req_fence, __req_flush_actual; libObj 0x77C7AE, 0x77D86E, 0x77DB28, the only movt #0x1234 in libObj .text) end a list with 0x116 CU_DUMMY_READ_ADDR = physical buffer address>>4, 0x117 CU_DUMMY_READ_START = 1, 0x044 RAS_ITERATOR, 0x010 SYS_FRONT_PORT0 = 0x12345678. Upstream names 0x116/0x117 P3D_REG_SYNC_PA_SHIFT4/P3D_REG_SYNC_ENABLE (src/a6400/execution/dmp_p3d.py lines 31-32) and REG_COLOR_BUFFER_0/REG_COLOR_FORMAT_0 (dmp_rasterizer.py lines 19-20, used to find the colour buffer), while the QEMU model takes the colour buffer from 0x112 (vendor CU_MEM_OFFSET_COLOR); a correction to the vendor names is proposed, not made."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md", "E0298"]
+
+[[claim]]
+id = "C61"
+entities = ["dev.gpes-bar"]
+status = "inference"
+text = "GPU register N is also visible at BAR 0x1000 + 4*N: sugilite_register_init's identity tables 0x76543210/0xFEDCBA98 at BAR 0x1114/0x1118 land on RAS_REORDER0/RAS_REORDER1, its other writes in 0x1000-0x17FF land on named registers (SYS_INT_MASK, SYS_INT_VAL0 = 0x12345678, RAS_ON, CU_ALPHA_TEST), and the P3D kick writes 0x1804/0x1800 = GLM_CMDL_ADDRESS/GLM_CMDL_LENGTH. Inferred from these coincidences, not from a decoded address map."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md"]
+
+[[claim]]
+id = "C62"
+entities = ["lib.dmp-gles-driver", "dev.gpes-bar"]
+status = "verified-offline"
+text = "libObj.so uses the ILCE-6000 DWARF layouts of the rm layer: requests are SUGILITE_REQUEST (128 bytes, kind at +4, payload at +0x3C) and the dispatcher 0x72B7A0 routes kinds 1/7/8 to the P3D kick 0x72B5C0, 2 to the PPF programmer 0x72B430, 3 to direct PSC writes, 6 to 0x72D8F0 and 9/10 to 0x72AD10; 0x72B430 writes SUGILITE_PPF_INFO srcAdr, dstAdr, config, width/height, vWidth/vHeight, ppfCmd, dmaSize and ppfData to BAR 0xC00-0xC28, and copies with the CPU (0x72A910) instead when ppfData word 0 or word 1 is below 32 and config bits 1 and 3 are both clear."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md"]
+
+[[claim]]
+id = "C63"
+entities = ["lib.dmp-gles-driver", "dev.gpes-bar"]
+status = "verified-offline"
+text = "The driver builds CU_ALPHA_TEST (0x104) = enable&1 | code<<4 | round(ref*255)<<8 from context +0x61C/+0x620/+0x624, with GL_NEVER..GL_ALWAYS mapped to the codes dmp_smaph.c p3d_compare decodes. The alpha-function setter (libObj 0x743F21, ILCE-6000 __gl_alpha_func) has no BL, B.W, BLX, aligned-word or relocation reference, and libObj .text has one strb.w and one ldrb.w with offset #0x61C: the context initialiser 0x73B2D2 and the register builder 0x749214."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md"]
+
+[[claim]]
+id = "C64"
+entities = ["lib.dmp-gles-driver"]
+status = "inference"
+text = "No GLES2 API path in the 8.2.5.7 driver sets the alpha-test enable byte, so the fixed-function alpha test stays off in normal use; enabling it would need a write to the driver context. Not traced through every store form and not observed on a camera."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md"]
+
+[[claim]]
+id = "C65"
+entities = ["dev.gpes-bar"]
+status = "verified-offline"
+text = "grm_gles.ko 8.2.5.7 (a8d1dbe8...) waits for a GPU job with schedule_timeout(3000) (movw r6,#0xbb8 at .text+0xC10); on expiry it cycles the GPU clock (sugilite_clock_down_internal, sugilite_clock_up_internal) and re-runs sugilite_register_init."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md"]
+note = "Inference: with the 100.0 Hz Linux tick measured in E1880 on the maintainer's body (8.2.6.0), 3000 jiffies is about 30 s; the tick of the 8.2.5.7 kernel was not measured."
+
+[[claim]]
+id = "C66"
+entities = ["lib.dmp-gles-driver"]
+status = "verified-offline"
+text = "EGL state in libObj.so is per thread (0x732080 -> 0x72F210 -> pthread_self). Three groups of Sony code call EGL: around 0x65D49C (no eglCreateContext), a pbuffer context created at 0x78163C, and the window-surface context of gemini::GraphicsContext3DShaderMusashi (vtable 0x1352718; eglCreateContext at 0x793F18, 0x79409E, 0x79424C; eglSwapBuffers at 0x793848). eglTerminate has exactly three Sony call sites (0x65D4FA, 0x781576, 0x79390A)."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md"]
+
+[[hazard]]
+id = "H01"
+title = "Reading /dev/stream for OSD capture"
+effect = "The camera rebooted during the OSD probe."
+rule = "Never read /dev/stream for capture; use host-side ptrace of im.elf's existing mapping (E0298)."
+evidence = ["E0297", "E0298"]
+
+[[hazard]]
+id = "H02"
+title = "Unvetted /dev/mem pages"
+effect = "External abort on PA 0x000F8000 warm-rebooted the camera."
+rule = "Every /dev/mem access passes tools/devmem_policy.py; never bulk-scan physical memory or read DRAM through /dev/mem."
+evidence = ["E0647"]
+
+[[hazard]]
+id = "H03"
+title = "Bulk /dev/mem physical scan"
+effect = "A 16 MiB-chunk /dev/mem scan dropped the camera's USB and rebooted it (uptime reset to 61 s); the camera recovered with no persistent change."
+rule = "Bulk physical sweeps are excluded from the standing read-only allowance. Only bounded single-page reads with a policy go-ahead, /proc, /sys and kallsyms views are allowed; a bulk scan needs explicit per-incident user approval."
+evidence = ["E0314", "E0647"]
+
+[[hazard]]
+id = "H04"
+title = "Uncaught external abort in a /dev/mem reader"
+effect = "A user-mode external abort with no SIGBUS handler reaches the default core-dump path and em_exception_monitor, which warm-reboots the body even though the fault was precise."
+rule = "Any reader of a GO page must install SIGBUS/SIGSEGV handling (ro_page v2, catching=True) and report the caught fault; imprecise aborts and kernel-mode faults (read() on /dev/mem) cannot be caught and stay forbidden."
+evidence = ["E0647"]
+
+[[hazard]]
+id = "H05"
+title = "A GPU job from new code that never completes"
+effect = "Not observed (offline). grm_gles.ko waits 3000 jiffies for a GPU job (about 30 s at the 100 Hz tick E1880 measured on the 8.2.6.0 body), then cycles the GPU clock and re-runs sugilite_register_init; Sony's UI shares the GPU and is expected to stall for that time."
+rule = "Submit work from new code only through the GL/EGL API, in its own context and thread, with driver-allocated buffers and an existing Sony program binary for the first job; never call /dev/dmpgles2 ioctls directly (the 0xC0048203 wait clears the events it matches, E0530) and never hand the GPU a physical address computed by new code."
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md", "E1880", "E0530:gles-tgid"]
+
+[[frontier]]
+id = "F01"
+title = "Reserved first MiB: what is at 0x000F8000 and what else may be read?"
+state = "blocked-on-user-go"
+entities = ["policy.devmem", "tool.ro-page", "sys.camera-memory"]
+evidence = ["E0647"]
+candidate = "ro_page v2 (529,412 bytes, SHA-256 8c9f360b...5c64) with catching=True, one 4 KiB page per boot."
+verified = "Same FSR 0x008 fault as the reboot, caught as signal 7 on the camera with uptime 3,198.8 -> 3,243.9 s; not a map of the window."
+next = "Bound the first-MiB window with a per-address go-ahead, one page per boot, starting far from 0xF8000; DRAM and read() on /dev/mem stay forbidden."
+read_in_result = "The user-mode fault is reported and caught, the exception monitor stays silent, /proc/uptime remains monotonic, and the page decodes as a device or SRAM page rather than returning zeros."
+
+[[frontier]]
+id = "F02"
+title = "Sigma lens capability through a passive mount-bus capture"
+state = "not-started"
+entities = ["dev.lens"]
+evidence = ["E0648", "E0649"]
+next = "Find the receiver or store of the 0xA2AFEC notifications (candidates: libIMDB and the large anonymous im.elf objects), or read MakerNote LensE-mountVersion and lens firmware fields from host-side JPEGs; compare a Sigma body with the TTArtisan first-generation-only set."
+read_in_result = "The bitmap at BL_LENS_DATA+1 names the second-generation IDs, or the MakerNote values predict which command set the body uses."
+
+[[frontier]]
+id = "F03"
+title = "First GPU job from new code on a physical ILCE-6400"
+state = "not-started"
+entities = ["lib.dmp-gles-driver", "dev.gpes-bar"]
+evidence = ["doc:external-smaph-s30-driver-map-retail-200/README.md", "E0313", "E1880"]
+candidate = "Own EGL context made current in its own pthread (eglChooseConfig with a pbuffer, eglCreateContext with client version 2), one draw with Sony's 237-byte program at libObj 0xFE03B8 into a small framebuffer object, glFinish, glReadPixels; RAM-resident test code, no physical address supplied by the test. The draw itself writes GPU registers and memory and can trigger the 3000-jiffy reset."
+verified = "Offline only: entry points, shader supply, request path and timeout are mapped statically; nothing has run on a camera."
+next = "Record the libObj build first (bytes at a known address), then run the single draw with a watchdog that stops after glFinish exceeds a short budget; read /proc/interrupts (dmpgles2) before and after."
+read_in_result = "glFinish returns well under the 3000-jiffy timeout, the dmpgles2 interrupt count rises, the read-back pixels match the program's expected output, Sony's UI keeps redrawing, and no clock-cycle/re-init path runs (no UI freeze); a freeze of about 30 s followed by recovery means the job never completed and the kernel reset the GPU."

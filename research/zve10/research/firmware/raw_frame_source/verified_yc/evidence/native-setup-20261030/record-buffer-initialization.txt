@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+
+_ZN14MRecFltMgr_bni22SetBaseRecBufInitParamEP18RecLib_RecLineInfoPN13MovieRecorder17MovieRecConvParamEN3MPR11ContentTypeEPN19BaseRecBufferFilter22BaseRecBufferInitParamE @0x3fd630
+[disassembly stripped] 0x003fd630..0x003fd736 (103 instructions)
+  direct_calls: 0x007395cc, 0x007ed384, 0x007ed408

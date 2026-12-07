@@ -1,0 +1,4 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+[disassembly stripped] 0x6374c450..0x6374c666 (199 instructions)
+  direct_calls: 0x636f2f4c, 0x63712f28, 0x63712f58, 0x63718110, 0x6371f4a0, 0x6371f540, 0x6371f6cc, 0x63740f30, 0x637489d4, 0x6374ae88, 0x63ae83ec, 0x63ae8ad0, 0x63c48e0c, 0x63c5fe48, 0x63ce259a, 0x63ce2c10, 0x63ce3594, 0x63cf547c
+  annotated_refs: [6374c674]=000e0b00 | [6374c668]=ff00e004 | [6374c66c]=ff00e005 | [6374c678]=00004e88 | [6374c688]=008002ba | [6374c68c]=00802b7b | [6374c690]=0080b550 | [6374c664]=8000000b | [6374c694]=00d4e142 | [6374c698]=00d4e146 | [6374c69c]=00b082e2 | [6374c6a0]=00005ba4 | [6374c6a4]=000034a4 | [6374c670]=f0f1ffff

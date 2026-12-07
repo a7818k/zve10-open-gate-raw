@@ -1,0 +1,19 @@
+major minor  #blocks  name
+
+ 252        0     484352 nflasha0
+ 252        1       6144 nflasha0p1
+ 252        2      13312 nflasha0p2
+ 252        3      30720 nflasha0p3
+ 252        4      10240 nflasha0p4
+ 252        5      61440 nflasha0p5
+ 252        6       5120 nflasha0p6
+ 252        7       4096 nflasha0p7
+ 252       10       5120 nflasha0p10
+ 252       11       6144 nflasha0p11
+ 252       15     102400 nflasha0p15
+ 252       16      84736 nflasha0p16
+ 252       17     102144 nflasha0p17
+ 252       18      20480 nflasha0p18
+ 252       23       1024 nflasha0p23
+ 250       10   31166976 mmca10
+ 250       11   31162880 mmca10p1

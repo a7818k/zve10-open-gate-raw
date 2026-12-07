@@ -1,0 +1,5 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+63a37e60: pkhbt      r8, r6, sl, lsl #0x10
+[disassembly stripped] 0x63a37e64..0x63a37fb2 (143 instructions)
+  direct_calls: 0x635df72c, 0x635df80c, 0x63a427a8, 0x63c5fe48, 0x63dbf808
+  annotated_refs: literal@63a37f2c=00c0027e | literal@63a37f30=00001278 | literal@63a37f34=00007218 | literal@63a37f38=00008bb4 | literal@63a37f28=00650001 | literal@63a38038=00c001d2 | literal@63a3803c=0059a91f | literal@63a38040=0059a885 | literal@63a38044=0059a94d | literal@63a38048=0059a950 | literal@63a3804c=00008bb4

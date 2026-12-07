@@ -1,0 +1,19 @@
+# Factual metadata summary (raw disassembly stripped per repository policy)
+# VDF Ownership Manager Class (av-cam.bin base 0x635c6000)
+# Instance factory: 0x637489d4
+# Vtable standard: 0x645852c8 | Vtable logging: 0x64585300
+# +0x00 (0x63748bec / 0x63748da0): share_yc_mem -> calls 0x6371f60c (DMM Cmd 2 Share)
+# +0x04 (0x63748bd0 / 0x63cfb054): free_handle -> calls 0x6371f7ac(-1, -1) (DMM Cmd 4 Free)
+# +0x08 (0x63748c0c / 0x63cfb060): release_sds_and_yc_units -> frees categories 0/0x0d YC handles + SSYC handle
+# +0x0c (0x63cfafec / 0x63cfb06c): pack & release sds pin entry
+# +0x10 (0x63748b2c / 0x63748ca8): release_slot_yc_mem -> frees primary/secondary DMM objs for slot
+# +0x14 (0x63cfb020 / 0x63748ce0): release_slot_yc_mem immediate (-1, -1)
+# +0x18 (0x63748a94 / 0x63748d10): free SSYC pin unit handle for slot
+# +0x1c (0x63748a4c / 0x63748d6c): free primary DMM obj and update CtrlData
+# +0x20 (0x63cfb030 / 0x63cfb078): update secondary CtrlData
+# +0x24 (0x63cfb042 / 0x63cfb084): update 40-byte 2-slot pin entry table
+
+=== VDF Ownership Methods (0x63748a40..0x63748e00) (0x63748a40 .. 0x63748e00) ===
+[disassembly stripped] 0x63748a40..0x63748dfc (416 instructions)
+  direct_calls: 0x63712f28, 0x63712f58, 0x6371f540, 0x6371f60c, 0x6371f7ac, 0x63ae83ec, 0x63c5fe48, 0x63ce259a, 0x63de2ba4
+  annotated_refs: [0x63748aa8] = 0xcd0f4605 | [0x63748a90] = 0x00e6b284 | [0x63748b24] = 0x00e6b350 | [0x63748b28] = 0x00e6b324 | [0x63748bc8] = 0x00e6b1e8 | [0x63748bcc] = 0x00e6b200 | [0x63748be8] = 0x00e6b0c0 | [0x63748c08] = 0x00e6b1dc | [0x63748c94] = 0x00e6b016 | [0x63748c98] = 0x00e6b006 | [0x63748c9c] = 0x00e6aff4 | [0x63748ca0] = 0x00e6afe4 | [0x63748ca4] = 0x00e6afd4 | [0x63748cdc] = 0x00e6b1aa | [0x63748d0c] = 0x00e6b1cc | [0x63748d68] = 0x00b0864c | [0x63748d9c] = 0x00e6b18a | [0x63748dd4] = 0x0080624d | [0x63748de8] = 0x00eef340 | [0x63748dec] = 0x00007d7c | [0x63748e1c] = 0x00eef328 | [0x63748e20] = 0x0000a224
