@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build PhotonBin 6MP as a relocatable SMOD v2 mod with nested submenu settings (SMNU).
-# Usage: build_wsl.sh OUTPUT_DIR [--target ilce_6400a]
+# Usage: build_wsl.sh OUTPUT_DIR [--target ilce_6400a|a6100|zv_e10]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 OUT=$1
@@ -24,8 +24,20 @@ elif [[ "$TARGET" == "a6100" ]]; then
   TARGET_DEF="-DTARGET_A6100=1"
   HOOK_TARGET="0x06b04bcc"
   RELOC_LAYOUT="tools/native_camera/mlv2/reference_layout_ilce6400.txt"
+elif [[ "$TARGET" == "zv_e10" || "$TARGET" == "zve10" ]]; then
+  # ZV-E10 2.02/2.03: MakeRawInfoArea = libObj.so (0x06592000) + 0x00d86a48 (mods/zv_e10_202/README.md)
+  TARGET_DEF="-DTARGET_ZVE10=1"
+  HOOK_TARGET="0x07318a48"
+  # The shipped ZV-E10 package relocates against a ZV-E10 maps capture (libObj.so at 0x06592000,
+  # libInfraRemote.so); the ILCE-6400/6400A layouts map the hook word into the wrong library.
+  # Fail closed until a ZV-E10 /proc/PID/maps reference layout is supplied.
+  if [[ -z "${PB_RELOC_LAYOUT:-}" ]]; then
+    echo "zv_e10 needs PB_RELOC_LAYOUT=<ZV-E10 reference /proc/PID/maps capture>" >&2
+    exit 2
+  fi
+  RELOC_LAYOUT="$PB_RELOC_LAYOUT"
 else
-  echo "Unsupported target: $TARGET (supported: ilce_6400a, a6100 / ilce_6100)" >&2
+  echo "Unsupported target: $TARGET (supported: ilce_6400a, a6100 / ilce_6100, zv_e10)" >&2
   exit 2
 fi
 

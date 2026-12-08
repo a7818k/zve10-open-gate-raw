@@ -83,7 +83,7 @@
 #   (menu_touch_policy.c comment updated to reference the ZV-E10 hook identities)
 # -----------------------------------------------------------------------------
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../../.."
 OUT=${1:-artifacts/hardware/zve10}
 NC=tools/native_camera/zve10
 CC=arm-linux-gnueabi-gcc
